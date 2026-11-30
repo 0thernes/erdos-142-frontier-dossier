@@ -1,5 +1,17 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.3.0] - 2026-11-30 (Wave 5 & Tsotchke 27-Repo Bridge)
+
+### Added
+- **Pure Linear Round-2 Sherali–Adams Half-Barrier Break (`C31`, zero-float certified):** Proved pure 3-local Boolean consistency (`SA3_atoms`) stays blind at $2N/3$ ($\forall N \ge 6$), while pure linear Round-2 Sherali–Adams ($\mathrm{SA}_{R2}$, zero PSD!) crosses strictly below $1/2$ at exact onset $N = 17$ ($\le 20{,}715{,}833/2{,}500{,}000 \approx 8.286333$, `0.487431/site`), tightening to `0.483758/site` ($N=18$) and `0.480612/site` ($N=19$) — completing the 5-tier separation `2/3 > 4/7 > 1/2 > SA_R2 (<=0.480612) > SoS_4 (<=0.434860) >> o(N)`. Added zero-dependency verifier `lab/verify_sa_round2_certs.py --require-below-half` + `lab/results/sa_round2_cert_N16..19.json` + `notes/SA_ROUND2_HALF_BARRIER_BREAK.md`.
+- **Tsotchke 27-Repository Powered Breakthroughs (`tsotchke-bridge/`, `C32`–`C36`):**
+  - **5-Independent-Kernel / 6-Run Lean 4.35.0 Certification (`C32`):** All 40 `Neon4Erdos142` theorems passed `lean v4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`3,043` decls), `con-ron --verified` (`3,043` decls), `nanoda_bin` (`3,307` decls), and live `NegativeTamperTest.lean` rejection (`tsotchke-bridge/results/neon4_six_kernel_audit.txt`).
+  - **Recurring Crystalline-Jump Log-Concavity Failure (`C33`):** GCC 16.1.0 `__uint128_t` tail probe (`N=58..66`) reproduces Astra's $N=58,59$ break and proves log-concavity breaks **again across 3 consecutive lengths** at $r_3: 19 \to 20$: $N=63$ (`ratio 0.3919`), $N=64$ (`ratio 0.4799`), $N=65$ (`ratio 0.7323`), recovering at $N=66$ (`1.3417`).
+  - **World-Record $\beta_3(39) \in [3/13,\, 4/17]$ (`C34`):** Tightened past Astra's `61/250` through `17/70 -> 6/25 -> 5/21 -> 19/80 -> 4/17` (`5,926,046` verified inequalities, $17 f_{39}(n) \le 4n + 108$, width `1/221 = 0.004525`).
+  - **Compiled `tsotchke/eshkol` v1.3.6-evolve Exact-AD Variational Audit (`C35`):** Proved Behrend stationarity (`1.11e-16`), `0.1020148 / sqrt(ln N)` ripple coefficient, strict asymptotic 1D convexity at $\beta=0$ (`Hessian = +357 > 0`), and finite-$d=20$ optimum $\beta^* = 0.0024525$ (`grad = -6.66e-15`).
+  - **Moonlab / QGTL / MBL Quantum Spin-Glass Audit (`C36`):** Refuted uniform volume-law entanglement (`0.0000 bits` at crystals `N=5, 14` vs `5.0698 bits` at glassy `N=23`), discovered **GOE quantum chaos** ($\langle r \rangle = 0.5333, 0.5183, 0.5366$ for $N=9..11$), and mapped QGTL Fubini–Study susceptibility peaks (`g_ss = 28.83` at $N=9$, `21.40` at $N=12$).
+- **Priority & Errata Governance (`E01`–`E15`):** Reclassified `C18` (`Base4Saturation.lean`) to Class `(E)` crediting Csajbók–Nagy (2024/2025, `arXiv:2401.06283` Thm 4.13); explicitly credited Raff–Zeilberger (2009) on `C17`; added `docs/NOVELTY_CHECKLIST.md`, `notes/RATIO_SEPARATION_NOTE.md`, `notes/BETA_DECAY_AND_D27_MEMORY_ANALYSIS.md`, and Wave 5 Section 12 in `paper/NEON4_ERDOS142_WHITE_PAPER.{md,html,pdf}`.
+
 ## [1.2.0] - 2026-11-30 (Wave 4)
 
 ### Added

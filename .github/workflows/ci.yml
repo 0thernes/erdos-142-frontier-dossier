@@ -73,5 +73,7 @@ jobs:
           python-version: "3.12"
       - name: Run independent differential & negative probe verifier
         run: python3 lab/verify_all_probes.py
+      - name: Verify Round-2 Sherali-Adams zero-float integer certificates (N=16..19)
+        run: python3 lab/verify_sa_round2_certs.py --require-below-half
       - name: Verify SHA-256 manifest
         run: sha256sum -c CHECKSUMS.sha256
