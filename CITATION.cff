@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, or formalisation audits, please cite this repository."
-title: "Erdős #142 Frontier Dossier: Dual-Certified Bounded-Difference Densities, Exact Θ(√N) Opposite Saturation, SoS₂ Blindness, and Zero-Mathlib Lean 4 Audits"
+message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, white paper, or formalisation audits, please cite this repository."
+title: "Erdős #142 Frontier Dossier: Dual-Certified Bounded-Difference Densities, Exact Opposite Saturation Laws, Three-Tier Polytope/SoS₂ Blindness, and Zero-Mathlib Lean 4 Audits"
 type: software
-version: "1.0.0"
-date-released: "2026-11-29"
+version: "1.1.0"
+date-released: "2026-11-30"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-frontier-dossier"
 authors:
@@ -20,5 +20,7 @@ keywords:
   - "bounded differences"
   - "saturation number"
   - "sum of squares"
+  - "Sherali-Adams"
+  - "positional games"
   - "Lean 4"
   - "formal verification"
