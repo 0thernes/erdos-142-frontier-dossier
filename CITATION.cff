@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, or formalisation audits, please cite this repository."
+title: "Erdős #142 Frontier Dossier: Dual-Certified Bounded-Difference Densities, Exact Θ(√N) Opposite Saturation, SoS₂ Blindness, and Zero-Mathlib Lean 4 Audits"
+type: software
+version: "1.0.0"
+date-released: "2026-11-29"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-frontier-dossier"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+keywords:
+  - "Erdos problem 142"
+  - "Szemeredi theorem"
+  - "Roth theorem"
+  - "arithmetic progressions"
+  - "bounded differences"
+  - "saturation number"
+  - "sum of squares"
+  - "Lean 4"
+  - "formal verification"

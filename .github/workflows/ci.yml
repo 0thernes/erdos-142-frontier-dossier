@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Informational CI (Build Standard v1.2.0 R3: informs, never blocks direct pushes to main).
+name: CI — Lean 4.35.0, Zero-Unsafe Rust Verifiers & Python Parity
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-verify:
+    name: Lean 4.35.0 Zero-Mathlib Build, Axiom Audit & leanchecker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & pinned Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean && lean --version
+      - name: Build with --wfail, audit 23 theorems, run leanchecker & negative tamper test
+        run: |
+          cd lean
+          lake build --wfail
+          lake env lean VerifyAxioms.lean
+          lake env leanchecker Neon4Erdos142
+          if lake env lean NegativeTamperTest.lean; then
+            echo "ERROR: NegativeTamperTest unexpectedly succeeded!"
+            exit 1
+          else
+            echo "PASS: NegativeTamperTest correctly rejected by kernel."
+          fi
+
+  rust-verify:
+    name: Zero-Unsafe Rust Independent Forward-Potential & Saturation Verifiers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile zero-unsafe Rust engines and run fast positive + negative checks
+        run: |
+          rustc -C opt-level=3 rust/beta_exact.rs -o rust/beta_exact
+          rustc -C opt-level=3 rust/verify_beta_independent.rs -o rust/verify_beta_independent
+          rustc -C opt-level=3 rust/entropy_sat.rs -o rust/entropy_sat
+          ./rust/verify_beta_independent 3 14 6 19 0000000101001100101
+          ./rust/verify_beta_independent 4 7 6 11 00010110111
+          ./rust/verify_beta_independent 6 4 4 5 01111
+          ./rust/verify_beta_independent 4 7 1 2 NONE --expect-fail
+          ./rust/entropy_sat sat 1 16
+          ./rust/entropy_sat entropy 1 20 2
+
+  python-verify:
+    name: Python Differential Verifier & SHA-256 Checksum Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run independent differential & negative probe verifier
+        run: python3 lab/verify_all_probes.py
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c CHECKSUMS.sha256

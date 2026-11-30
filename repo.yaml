@@ -1,0 +1,25 @@
+# Project manifest for the Build Standard for LLMs v1.2.0.
+standard: "1.2.0"
+name: "erdos-142-frontier-dossier"
+description: "Zero-Mathlib Lean 4.35.0 formalizations (23 audited theorems, leanchecker-verified), dual-certified zero-unsafe Rust bounded-difference density engines (beta_3(19..26)=8/27, beta_4(7..10)=6/11, beta_5(6)=11/17), exact entropy I_3(1..52), exact Theta(sqrt N) Opposite Erdos #142 resolution, SoS_2 blindness barrier, and formalisation audits for Erdos Problem #142."
+owner: "0thernes"
+year: "2026"
+project_type: research
+stack: [lean4, rust, python]
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: true
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
