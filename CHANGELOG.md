@@ -1,5 +1,20 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.2.0] - 2026-11-30 (Wave 4)
+
+### Added
+- **Zero-Mathlib Lean 4.35.0 formalizations expanded from 28 to 40 audited theorems** (`lake build --wfail` 13/13 jobs, `leanchecker` exit `0`, `0 sorry`, `0` custom axioms, **`29/40` completely free of `Classical.choice`**, including **`12/12` Wave 4 theorems strictly in `[propext, Quot.sound]`**):
+  - `lean/Neon4Erdos142/TranscriptUnstudiedAudits.lean`:
+    - **Object `#3` (Holographic Boundary Membrane):** completely solved — $r_3^{\partial}(N) = 4$ for **all** $N \ge 5$ (`holographic_membrane_no_interior_ge4`, `holographic_membrane_only_boundary_four`, `holographic_membrane_four_achievable`), with unique extremizer $\{0, 1, N-2, N-1\}$ for all $N \ge 8$.
+    - **Object `#5` (Simultaneous Midpoint Erosion):** completely solved — 1-step collapse from $[0, N)$ to $\{0, N-1\}$ ($T(N)=1, |A_\infty|=2$) for all $N \ge 3$ (`midpoint_erosion_one_step_collapse`).
+    - **Object `#18` / Option B (Carryless Binary XOR $a \oplus c = 2b$):** completely refuted — odd binary popcount proves $r_3^{\oplus}(N) \ge \lfloor N/2 \rfloor = \Theta(N)$ (`xor_shift_odd_popcount_valid`, `odd_popcount_count_even`).
+    - **Object `#20` (Monotone-3-AP-Free Permutations):** completely solved via recursive parity-split — $r_k^{\mathrm{perm}}(N) = N$ for all $k \ge 3$ (`parity_split_perm_monotone_3ap_free`, crediting Davis–Entringer–Graham–Simmons 1977).
+    - **Objects `#1, #9, #15, #21, #25`:** exact linear lower bound $r_3^{\mathrm{alt}}(N) \ge 2\lfloor N/4\rfloor$, Klein-bottle sandwich $r_3(\lfloor N/2\rfloor) \le r_3^{\mathrm{KB}}(N) \le r_3(N)$, Braid sublinear bound $r_3^{\mathrm{Braid}}(N) \le r_3(\lfloor N/2\rfloor)+r_3(\lceil N/2\rceil) = o(N)$, Prime-$\Omega$ fiber bound $r_3^{\Omega}(N) \le (\lfloor\log_2 N\rfloor+1)r_3(N) = o(N)$, and Syndetic gap barrier $N \le \tau(|L|+1)$ refuting $O(\log N)$ gaps for all large $N$.
+- **Zero-`unsafe` Rust Wave 4 Engine (`rust/wave4_transcript_probes.rs` $\to$ `lab/results/wave4_transcript_objects.jsonl`, `314` exact witness records):**
+  - Exact Klein-bottle $r_3^{\mathrm{KB}}(1..42)$ (13 splits, refuting Cantor self-destruction at `N=41: 16=16`), Carryless XOR $r_3^{\oplus}(1..40)$ (`N=31: 17/31 = 0.5484 > odd_pop_lb`), Parity-Locked balanced `m(2..32)`, Braid `1..42`, AM-GM `1..42`, Prime-$\Omega$ `1..34` (exposing `24/34 = 0.706` pre-asymptotic trap), 2-Color Disjoint `1..26` (exact $W(3,2)=9$ break), Syndetic $\tau_{\min}(1..42)$, and Option D greedy vs base-3 Cantor (`N=20..5000`, oscillating `0.81×–1.28×` with zero Behrend emergence).
+- **Wave 4 Forensic Audit Report (`WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md`):** Audited 12 mathematical/computational/literature errors (`T01`–`T12`) in the external 3,643-line multi-layer transcript plus a complete 25-object + Options A–E classification preserving all 13 remaining open gaps.
+- **Wave 4 4-Panel Publication Figure (`lab/figures/neon4_wave4_transcript_audit_25.png`, visually verified) & Upgraded 16-Page White Paper `v1.2.0` (`paper/NEON4_ERDOS142_WHITE_PAPER.{md,tex,html,pdf}`, `raw LaTeX leaks=0`, visually verified across all 16 pages).**
+
 ## [1.1.0] - 2026-11-30 (Wave 3)
 
 ### Added

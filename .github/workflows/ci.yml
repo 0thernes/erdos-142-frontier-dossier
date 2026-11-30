@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   lean-verify:
-    name: Lean 4.35.0 Zero-Mathlib Build (28 thms), Axiom Audit & leanchecker
+    name: Lean 4.35.0 Zero-Mathlib Build (40 thms), Axiom Audit & leanchecker
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           cd lean && lean --version
-      - name: Build with --wfail, audit 28 theorems, run leanchecker & negative tamper test
+      - name: Build with --wfail, audit 40 theorems, run leanchecker & negative tamper test
         run: |
           cd lean
           lake build --wfail
@@ -36,7 +36,7 @@ jobs:
           fi
 
   rust-verify:
-    name: Zero-Unsafe Rust Independent Verifiers, Saturation & Positional Games
+    name: Zero-Unsafe Rust Independent Verifiers, Saturation, Games & Wave 4 Probes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +46,7 @@ jobs:
           rustc -C opt-level=3 rust/verify_beta_independent.rs -o rust/verify_beta_independent
           rustc -C opt-level=3 rust/entropy_sat.rs -o rust/entropy_sat
           rustc -C opt-level=3 rust/wave3_sat4_games.rs -o rust/wave3_sat4_games
+          rustc -C opt-level=3 rust/wave4_transcript_probes.rs -o rust/wave4_transcript_probes
           ./rust/verify_beta_independent 3 14 6 19 0000000101001100101
           ./rust/verify_beta_independent 4 7 6 11 00010110111
           ./rust/verify_beta_independent 6 4 4 5 01111
@@ -56,6 +57,11 @@ jobs:
           ./rust/wave3_sat4_games mb 4 16 17
           ./rust/wave3_sat4_games ae 3 5 8
           ./rust/wave3_sat4_games wc 3 7 8
+          ./rust/wave4_transcript_probes kb 1 25
+          ./rust/wave4_transcript_probes xor 1 31
+          ./rust/wave4_transcript_probes alt 2 20
+          ./rust/wave4_transcript_probes braid 1 25
+          ./rust/wave4_transcript_probes syndetic 1 25
 
   python-verify:
     name: Python Differential Verifier & SHA-256 Checksum Audit
