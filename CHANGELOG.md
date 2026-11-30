@@ -1,5 +1,21 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.4.0] - 2026-11-30 (Wave 6 — Tsotchke Nuclear Breakthroughs)
+
+### Added
+- **Complete Exact $k = 4$ World-Record Ladder $\beta_4(1..21)$ + Strict Drop at $D = 22$ + TWO Hidden High-Period $k = 4$ Roth Escapes (`C38`, `C39`, `TS-7`):**
+  - Self-contained 128-bit positive-prefix + Bellman–Ford positive-cycle certifier (`tsotchke-bridge/k4_roth_escape_cert.cpp`, `prefix_k4_ladder.cpp` $\to$ `results/beta4_D11_22_exact_cert.txt`, `results/beta4_D11_24_ladder.csv`) extends the exact $\beta_4(D)$ table by **+11 new exact cutoffs beyond Wave 2 (`D=10`) and +13 beyond Raff–Zeilberger 2009 (`D=8`)**:
+  - **Hidden Roth Escape #1 ($D=11$):** $\beta_4(11) = \mathbf{27/56}$ (`0.482143`, period `56`, `first_ap = 12` — NOT globally 4-AP-free; `52,140` states, `55,983` verified edges, `56 f_{4,11}(n) <= 27n + 215`; beats `8/17` by `11/952`).
+  - **Hidden Roth Escape #2 ($D=12, 13$):** $\beta_4(12) = \beta_4(13) = \mathbf{33/70}$ (`66/140 = 0.471429`, period `140`, `first_ap = 14` — NOT globally 4-AP-free; `302,645`/`93,383` states, `345,301`/`95,979` verified edges, `70 f_{4,12}(n) <= 33n + 278`; beats `8/17` by razor-thin `1/1190`).
+  - **Exact globally 4-AP-free return & drop:** $\beta_4(14..16) = \mathbf{8/17}$ (`63,752` states, `first_ap = 17`), $\beta_4(17..21) = \mathbf{5/11}$ (`423,725` states, `first_ap = 22`), and certified strict drop **$11/27 \le \beta_4(22) \le 7/16 < 5/11$** (`3,740,792` states, `3,740,928` verified edges, `16 f_{4,22}(n) <= 7n + 82`, LB `first_ap = 27`).
+- **Certified Strict Drop Beyond Astra's `D = 51` Plateau at $\beta_3(52)$ (`C37`, `TS-6`):**
+  - 24-byte/slot open-addressed 128-bit positive-prefix solver (`tsotchke-bridge/cyclic_and_prefix_d52.cpp` $\to$ `results/beta3_D52_strict_drop.txt`) proves **`14/65 <= beta_3(52) <= 11/48 < 3/13`** via `48 f_{3,52}(n) <= 11n + 317` (**`16,132,384` histories & verified transition inequalities**!), paired with period-65 witness `14/65` (`first_ap = 65`).
+- **Double-Implementation OpenMP Verification of `C33` (`N=63..69`) & Gap-Free `N=1..75` Log-Concavity Failure Map (`TS-1`):**
+  - 24-core OpenMP descending RTL brancher (`tsotchke-bridge/tail_logconcavity_independent_omp.cpp` $\to$ `results/tail_logconcavity_omp_63_69.csv`) matches `tail_logconcavity_probe.cpp` bit-for-bit on `N=63..66` and closes `N=67..69` (`PASS`), combining with Astra `33f77fc` (`N=70..75`, break at `N=74`) for a 100% gap-free failure map (`{58,59}`, `{63,64,65}`, `{74}`).
+- **Live Native C11 `libquantumsim.dll` (`N=4..14`), Pure-C SpinNN RBM (`N=14..58`), & Compiled 2D Eshkol AD (`C35`, `C36`, `C40`, `TS-8`–`TS-10`):**
+  - Direct C11 link against Tsotchke's `libquantumsim.dll` (`moonlab_native_entanglement.c` $\to$ `results/moonlab_native_entanglement_4_14.csv`, `max_diag_err <= 1.11e-16`), pure-C SpinNN RBM recovering `100%` exact crystals `N=14, 20, 30, 41` (`spinnn_3ap_rbm.c` $\to$ `results/spinnn_3ap_rbm.csv`), and compiled 2D Eshkol exact AD (`eshkol_2d_ehps_block.esk` $\to$ `results/eshkol_2d_ehps_block.txt`).
+- **Upgraded White Paper `v1.4.0` (`paper/NEON4_ERDOS142_WHITE_PAPER.{md,html,pdf}`, `raw LaTeX leaks=0`) & Audited Claims Ledger (`C01`–`C40`).**
+
 ## [1.3.0] - 2026-11-30 (Wave 5 & Tsotchke 27-Repo Bridge)
 
 ### Added

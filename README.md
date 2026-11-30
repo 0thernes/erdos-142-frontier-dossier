@@ -1,22 +1,30 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
-Zero-Mathlib Lean 4.35.0 formalizations (**40 audited theorems**, `leanchecker`-verified, `29/40` completely free of `Classical.choice`), dual-certified zero-`unsafe` Rust 1.94.1 bounded-difference density, positional-game & deformed-variant engines, exact entropy & saturation certificates, 16-page multi-format White Paper (`.md`, `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
+Zero-Mathlib Lean 4.35.0 formalizations (**40 audited theorems**, **5-independent-kernel / 6-run certified**, `29/40` completely free of `Classical.choice`), dual-certified zero-`unsafe` Rust 1.94.1 & GCC 16 C++20/OpenMP bounded-difference density, positional-game & deformed-variant engines, pure-linear $\mathrm{SA}_{R2}$ certificates, Tsotchke 27-repository bridge (`eshkol`, native `libquantumsim.dll`, QGTL/MBL, SpinNN RBM), multi-format White Paper `v1.4.0` (`.md`, `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Status:** Standalone research repository (`v1.2.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
+**Status:** Standalone research repository (`v1.4.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
 
 ## Standalone Multi-Format White Paper (`paper/`)
 
-- **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — 16-page visually verified publication PDF (`v1.2.0`) with all 5 embedded figures and 40 verbatim `#print axioms` lines.
+- **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v1.4.0`, Waves 1–6 + Tsotchke 27-Repo Bridge) with all embedded figures, `raw LaTeX leaks=0`, and 40 verbatim `#print axioms` lines.
 - **[`paper/NEON4_ERDOS142_WHITE_PAPER.tex`](paper/NEON4_ERDOS142_WHITE_PAPER.tex)** — Clean AMS-LaTeX preprint source.
 - **[`paper/NEON4_ERDOS142_WHITE_PAPER.md`](paper/NEON4_ERDOS142_WHITE_PAPER.md)** & **[`paper/NEON4_ERDOS142_WHITE_PAPER.html`](paper/NEON4_ERDOS142_WHITE_PAPER.html)** — Canonical Markdown and offline self-contained HTML.
 
 ---
 
-## Headline Verified Results (`v1.2.0`, Waves 1–4)
+## Headline Verified Results (`v1.4.0`, Waves 1–6)
+
+0. **Waves 5–6 & Tsotchke 27-Repo Nuclear Frontier (`tsotchke-bridge/`, `lab/verify_sa_round2_certs.py`, `C31`–`C40`):**
+   - **Complete Exact $k = 4$ World-Record Ladder $\beta_4(1..21)$ + Strict Drop at $D = 22$ + TWO Hidden High-Period $k = 4$ Roth Escapes (`C38`–`C39`):** Extending Raff–Zeilberger 2009 (`D <= 8`) by **+13 exact cutoffs** (`k4_roth_escape_cert.cpp`), we prove exact **$\beta_4(11) = 27/56$** (hidden period-56 Roth escape, `first_ap = 12`, `52,140` states, `55,983` edges), exact **$\beta_4(12) = \beta_4(13) = 33/70$** (`66/140`, hidden period-140 Roth escape, `first_ap = 14`, `302,645`/`93,383` states, beating `8/17` by razor-thin `1/1190`), exact **$\beta_4(14..16) = 8/17$**, exact **$\beta_4(17..21) = 5/11$** (`423,725` states), and strict drop **$11/27 \le \beta_4(22) \le 7/16 < 5/11$** (`3,740,792` states, `3,740,928` verified edges).
+   - **Certified Strict Drop Beyond Astra's `D = 51` Plateau (`C37`):** Custom 24-byte/slot open-addressed C++20 solver proves **$14/65 \le \beta_3(52) \le 11/48 < 3/13$** via `48 f_{3,52}(n) <= 11 n + 317` (**`16,132,384` histories & verified transition inequalities**!), paired with period-65 witness `14/65` (`first_ap = 65`).
+   - **Pure Linear Round-2 Sherali–Adams Breaks $1/2$ Without PSD (`C31`):** Zero-float stdlib-verified integer certificates (`lab/verify_sa_round2_certs.py --require-below-half`) prove pure linear $\mathrm{SA}_{R2}(N)$ crosses strictly below $1/2$ at exact onset $N=17$ (`0.487431/site`), tightening to `0.483758` ($N=18$) and `0.480612` ($N=19$) — completing the 5-tier separation `2/3 > 4/7 > 1/2 > SA_R2 (<=0.480612) > SoS_4 (<=0.434860) >> o(N)`.
+   - **5-Independent-Kernel / 6-Run Lean 4.35.0 Certification (`C32`):** All 40 `Neon4Erdos142` theorems passed `lean v4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`3,043` decls), `con-ron --verified` (`3,043` decls), `nanoda_bin` (`3,307` decls), and live `NegativeTamperTest.lean` rejection.
+   - **Double-Implementation OpenMP Log-Concavity Verification (`C33`):** Bit-exact cross-verification (`tail_logconcavity_probe.cpp` + 24-core OpenMP RTL `tail_logconcavity_independent_omp.cpp`) confirms the 3-step failure band at $N = 63, 64, 65$ (`ratios 0.3919, 0.4799, 0.7323`) and closes `N = 67..69` (`PASS`), completing (with Astra `33f77fc` `N=70..75`) the **100% gap-free `N=1..75` failure map** (`{58,59}`, `{63,64,65}`, `{74}`).
+   - **Live Compiled 1D & 2D `tsotchke/eshkol` Exact AD, Native C11 `libquantumsim.dll`, QGTL/MBL GOE Quantum Chaos, & Pure-C SpinNN RBM (`C35`, `C36`, `C40`):** Live LLVM Eshkol AD (`dg/dd = 1.11e-16`, 1D convexity `+357`, unique $L_2$ optimality `dC/dp = +0.5887`, crossovers `10^{196,973.3}` / `10^{3,576.4}`), native `libquantumsim.dll` (`N=4..14`, `max_diag_err <= 1.11e-16`), GOE chaos ($\langle r \rangle \approx 0.533, 0.518, 0.537$), and SpinNN RBM `100%` exact crystal recovery (`N=14..41`).
 
 1. **Bounded-Difference Density Breakthroughs & Universal State Identity (`rust/beta_exact.rs`, `rust/verify_beta_independent.rs`):**
    - **Closed Open Empty Cell #2 (`k = 3, D = 19`):** Exact $\beta_3(19) = 8/27$ (`V = 14,273,328`, `E = 19,925,242`, period `27`, `first_prog_step = 27`, `prefix_excess = 104`), dual-certified by independent backward & forward zero-float integer Bellman-Ford verifiers (`3/3` live negative tamper tests rejected), proving **$\beta_3(D) = 8/27$ for all $19 \le D \le 26$**. Non-Cantor period-27 witness (`0` affine equivalences to $C_3 \pmod{27}$), reconciled by Astra 6.2's classification of all 81 branching-tree period-27 orbits.
