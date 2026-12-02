@@ -1,5 +1,16 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.6.0] - 2026-12-02 (Wave 9 — 99-Theorem Zero-Mathlib Lean Closure & 110-Proof Verified-LRAT SAT Suite)
+
+### Added
+- **32 New Zero-Mathlib Lean 4.35.0 Audited Theorems (`67 -> 99/99`, `48/99` Zero-`Classical.choice`, `lake build --wfail` + `leanchecker` exit `0`, zero `sorry`, zero `native_decide`, `C47`–`C49`):**
+  - `lean/Neon4Erdos142/SaturationAsymptotics.lean` (`8` theorems): Defines `sat3 N` & `sat4 N` and formally closes `T5.17` (`thm_5_17`) and Erratum `E21` (`erratum_E21_constant_two`, $s_3(N)^2 \le 4N$).
+  - `lean/Neon4Erdos142/LratSoundness.lean` (`12` theorems, 100% zero `Classical.choice`): Formalizes DIMACS + RUP + explicit-deletion LRAT checking (`lrat_unsat_sound`), replays 6 live CaDiCaL LRAT certificates directly in the Lean kernel (`vdw_2_3_W9`, `r4_N7_tot`, `r5_N9_tot`, `r6_N11_tot`, `cap3_Z8`, `f_3_D1_N12`), proves 4 kernel-checked negative tamper controls, and closes end-to-end zero-TCB $W(2;3) \le 9$ (`vdw_2_3_upper`).
+  - `lean/Neon4Erdos142/RothEscape.lean` (`12` theorems): Proves `periodic_prefix_lower`, the exact $D=12$ period-177 Roth escape (`56/177`, step-13 triple `{9,22,35}`, margin `2/3363` over `6/19`), unconditional cyclic maxima `cap_3(Z_13..Z_19) = 4, 4, 5, 6`, and higher-$k$ hidden Roth escapes ($k=4, D=11..13$; $k=6, D=5$).
+- **Expanded 6-Family Verified-LRAT SAT Proof Suite (`78 -> 110/110` Verified CaDiCaL UNSAT + SAT Proofs, `C46`):**
+  - Added 32 new verified certificates across dual-encoder $r_3..r_6$ (`44 -> 64`, up to `r_3(47)`, `r_4(32)`, `r_5(36)`, `r_6(34)`), saturation (`13 -> 17`), cyclic `A304884` (`9 -> 14`, adding compact saved `cap3_Z15` & `cap3_Z17` `.cnf`/`.lrat` certs), and bounded-diff $f_{k,D}(n)$ (`6 -> 9`); `sat/test_sat_lrat.py` passes `10/10` including `6/6` `SB38` tamper rejections.
+- **Upgraded Standalone Multi-Format White Paper `v1.6.0` (`paper/NEON4_ERDOS142_WHITE_PAPER.{md,html,pdf}`, `raw LaTeX leaks=0`, `0` base64 hits).**
+
 ## [1.5.1] - 2026-12-02
 
 ### Fixed
