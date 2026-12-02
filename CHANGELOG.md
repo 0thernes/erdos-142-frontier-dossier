@@ -1,5 +1,10 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.5.1] - 2026-12-02
+
+### Fixed
+- Normalized 3 text files (`paper/ERRATA-2026-12-01.md`, `tsotchke-bridge/results/tail_logconcavity_70_92_omp.csv`, `tsotchke-bridge/results/wave7_g7_blindspots.txt`) from CRLF to LF and regenerated `CHECKSUMS.sha256` for byte-exact cross-OS `sha256sum -c` parity on Ubuntu CI.
+
 ## [1.5.0] - 2026-12-02 (Waves 7–8 — 67-Theorem 5-Kernel Lean, 6-Family Verified-LRAT SAT, Exact $k=5,6$ Cutoffs, Gap-Free $N=1..96$ Log-Concavity & Errata Closure)
 
 ### Added
