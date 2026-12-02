@@ -1,5 +1,25 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.5.0] - 2026-12-02 (Waves 7–8 — 67-Theorem 5-Kernel Lean, 6-Family Verified-LRAT SAT, Exact $k=5,6$ Cutoffs, Gap-Free $N=1..96$ Log-Concavity & Errata Closure)
+
+### Added
+- **27 New Zero-Mathlib Lean 4.35.0 Theorems (`40 -> 67/67` Audited Theorems, `40/67` Zero-`Classical.choice`, 5-Independent-Kernel / 6-Run Verified, `C32`, `C44`, `C45`):**
+  - `lean/Neon4Erdos142/PsdSeparation.lean` + `PsdSeparationData.lean` (`18` theorems): Formally closes **`T5.11`** (exact PSD onset at $N = 15$: $G(N) < 4N/7$ for every $N \ge 15$ via 7 certified seeds + interval restriction, $G(15) \le 17/2$ via Schur complement + $2Q - 9S \le 68\cdot\text{scale}$, $G(15) \le 433/51$ via 114-row center cut, and universal zero-`Classical.choice` modular PSD witnesses giving $G(N) = 4N/7$ for $N \le 14$ and $G(15) \ge 25/3$) plus **`T5.10`** matching dual (`sa1_block7_upper`, `sa1_block7_multiples`: $\mathrm{SA}_{R1}(7m) \le 4m$).
+  - `lean/Neon4Erdos142/SatTotalizerSound.lean` (`3` theorems, `INF1`): Proves UNSAT of the Bailleux–Boufkhad totalizer + $k$-AP-free CNF implies every valid $k$-AP-free subset $S \subseteq [0, N)$ satisfies $|S| < T$ (`totalizer_unsat_implies_no_subset`).
+  - `lean/Neon4Erdos142/HigherCutoffs.lean` (`6` zero-`Classical.choice` theorems): Certifies `k5_period25_free_24` (`16/25`), `k5_period27_free_26` (`5/9`), `k6_period30_roth_escape` (`11/15`, first 6-AP at step 6), `k6_period7_exact_witness` (`5/7`), `k3_period65_witness` (`14/65`), and Szekeres `szekeres122_valid` ($r_3(122) \ge 32$, `SB14`).
+  - All 67 theorems verified across `lean v4.35.0 --wfail` (`17` jobs), `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`3,820` decls), `con-ron --verified` (`3,820` decls), `nanoda_bin` (`4,167` decls), and live `NegativeTamperTest.lean` rejection (`exit 1`).
+- **6-Family Verified-LRAT SAT Proof Suite & `SB38` Negative-Control Tamper Controls (`sat/`, `C46`):**
+  - `78/78` CaDiCaL 2.1.2 ASCII LRAT UNSAT proofs + matching exact SAT witnesses independently checked by zero-dependency pure-Python `sat/lrat_checker.py` across dual-encoder $r_3..r_6$ (`44`), exact saturation $s_3, s_4$ (`13`), cyclic $\mathrm{cap}_3(\mathbb{Z}_n)$ `A304884` (`9`), $W(2;3)=9$/$W(2;4)=35$ (`2`), finite-field & non-abelian Heisenberg caps $\mathbb{F}_3^2, \mathbb{F}_3^3, H(\mathbb{Z}_3), \mathbb{Z}_4^2$ (`4`), and finite-interval bounded-diff $f_{k,D}(n)$ (`6`).
+  - `sat/test_sat_lrat.py` (wired into `.github/workflows/ci.yml`) replays all compact saved `.cnf`/`.lrat` certificates (`693 KiB`) against SHA-256 receipts and verifies `6/6` `SB38` tamper rejections in `0.076s`.
+- **Exact $k = 5$ (`D=7..25`) & $k = 6$ (`D=5..8`) Cutoffs + Hidden Period-30 $k = 6$ Roth Escape (`tsotchke-bridge/prefix_k5d25_and_k6.cpp`, `C41`, `C42`):**
+  - Proves exact $\beta_5(7..24) = 16/25$, $5/9 \le \beta_5(25) \le 5/8 < 16/25$, **exact $\beta_6(5) = 11/15$** via a hidden period-30 Roth escape `22/30` (`first_ap = 6`, beating cyclic `5/7` by `2/105`), **exact $\beta_6(6) = 5/7$**, $2/3 \le \beta_6(7) \le 13/19$, $2/3 \le \beta_6(8) \le 17/25$, plus verified lower witnesses through $D = 24$.
+- **Gap-Free Exact Top-Tail Log-Concavity Through `N = 96` (`tsotchke-bridge/tail_logconcavity_70_92_omp.cpp`, `C33`) & `G7` Blindspots (`wave7_g7_blindspots.cpp`, `C43`):**
+  - Closes missing `N = 85`, double-verifies `N = 76..86`, and pushes 10 full steps to `N = 96` (`results/tail_logconcavity_70_92_omp.csv`, `results/tail_logconcavity_93_96_omp.csv`, crediting OEIS `A334187` for `n <= 70`); all `N = 75..96` pass.
+  - Charts exact 1/2-swap topology `1..32`, 5-smooth `10..300`, base-10 digit-reversal `1..50`, and $\varepsilon$-near-AP spectra.
+
+### Fixed
+- **Full Neon-Lane Errata Closure (`LA-N1`–`LA-N5`, `E21`, `E28`, `E29`/`OI32`, `E32`/`OI30`, `GR123`):** Updated `NEON4_ERDOS142_WHITE_PAPER.{md,html,pdf}` (`v1.5.0`, `0` raw LaTeX leaks, `0` base64 hits, added `\mathbb{F}`, `\langle`, `\rangle` to `render_paper.py`), `CLAIMS.md`, and `docs/NEON4_SEAT_REPORT.md` to add Elsholtz–Roth (`arXiv:2611.40206v1`, `< 2.17035`, `reported`) & Strjker (`2.219927`, `reported`), fix EHPS vs Elkin/Green–Wolf attribution, label the $k=3$ defect window `derived`, outward-round all rigorous interval endpoints (`< 0.480613`, `> 0.215384`), credit Astra exact $\beta_3(39..51)=3/13$ & $\beta_4(22..26)$, enforce `CC BY-SA 4.0` OEIS terms, and add Section 15 CRediT/COI/Errata pointers.
+
 ## [1.4.0] - 2026-11-30 (Wave 6 — Tsotchke Nuclear Breakthroughs)
 
 ### Added

@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   lean-verify:
-    name: Lean 4.35.0 Zero-Mathlib Build (40 thms), Axiom Audit & leanchecker
+    name: Lean 4.35.0 Zero-Mathlib Build (67 thms), Axiom Audit & leanchecker
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           cd lean && lean --version
-      - name: Build with --wfail, audit 40 theorems, run leanchecker & negative tamper test
+      - name: Build with --wfail, audit 67 theorems, run leanchecker & negative tamper test
         run: |
           cd lean
           lake build --wfail
@@ -75,5 +75,7 @@ jobs:
         run: python3 lab/verify_all_probes.py
       - name: Verify Round-2 Sherali-Adams zero-float integer certificates (N=16..19)
         run: python3 lab/verify_sa_round2_certs.py --require-below-half
+      - name: Replay 6-family Verified-LRAT SAT certificates & SB38 negative-control tamper tests
+        run: python3 -B -m unittest discover -s sat -p "test_*.py" -v
       - name: Verify SHA-256 manifest
         run: sha256sum -c CHECKSUMS.sha256

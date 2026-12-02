@@ -1,30 +1,30 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
-Zero-Mathlib Lean 4.35.0 formalizations (**40 audited theorems**, **5-independent-kernel / 6-run certified**, `29/40` completely free of `Classical.choice`), dual-certified zero-`unsafe` Rust 1.94.1 & GCC 16 C++20/OpenMP bounded-difference density, positional-game & deformed-variant engines, pure-linear $\mathrm{SA}_{R2}$ certificates, Tsotchke 27-repository bridge (`eshkol`, native `libquantumsim.dll`, QGTL/MBL, SpinNN RBM), multi-format White Paper `v1.4.0` (`.md`, `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
+Zero-Mathlib Lean 4.35.0 formalizations (**67 audited theorems**, **5-independent-kernel / 6-run certified**, `40/67` completely free of `Classical.choice`), **6-family Verified-LRAT SAT proof suite** (`78/78` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), dual-certified zero-`unsafe` Rust 1.94.1 & GCC 16 C++20/OpenMP bounded-difference density ($k=3..6$), positional-game & deformed-variant engines, pure-linear $\mathrm{SA}_{R2}$ certificates, Tsotchke 27-repository bridge (`eshkol`, native `libquantumsim.dll`, QGTL/MBL, SpinNN RBM), multi-format White Paper `v1.5.0` (`.md`, `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Status:** Standalone research repository (`v1.4.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
+**Status:** Standalone research repository (`v1.5.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
 
 ## Standalone Multi-Format White Paper (`paper/`)
 
-- **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v1.4.0`, Waves 1–6 + Tsotchke 27-Repo Bridge) with all embedded figures, `raw LaTeX leaks=0`, and 40 verbatim `#print axioms` lines.
-- **[`paper/NEON4_ERDOS142_WHITE_PAPER.tex`](paper/NEON4_ERDOS142_WHITE_PAPER.tex)** — Clean AMS-LaTeX preprint source.
+- **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v1.5.0`, Waves 1–8 + Tsotchke 27-Repo Bridge + Verified-LRAT SAT + errata closure) with all embedded figures, `raw LaTeX leaks=0`, `0` base64 hits, and **67 verbatim `#print axioms` lines**.
+- **[`paper/NEON4_ERDOS142_WHITE_PAPER.tex`](paper/NEON4_ERDOS142_WHITE_PAPER.tex)** — Historical AMS-LaTeX preprint source.
 - **[`paper/NEON4_ERDOS142_WHITE_PAPER.md`](paper/NEON4_ERDOS142_WHITE_PAPER.md)** & **[`paper/NEON4_ERDOS142_WHITE_PAPER.html`](paper/NEON4_ERDOS142_WHITE_PAPER.html)** — Canonical Markdown and offline self-contained HTML.
 
 ---
 
-## Headline Verified Results (`v1.4.0`, Waves 1–6)
+## Headline Verified Results (`v1.5.0`, Waves 1–8)
 
-0. **Waves 5–6 & Tsotchke 27-Repo Nuclear Frontier (`tsotchke-bridge/`, `lab/verify_sa_round2_certs.py`, `C31`–`C40`):**
-   - **Complete Exact $k = 4$ World-Record Ladder $\beta_4(1..21)$ + Strict Drop at $D = 22$ + TWO Hidden High-Period $k = 4$ Roth Escapes (`C38`–`C39`):** Extending Raff–Zeilberger 2009 (`D <= 8`) by **+13 exact cutoffs** (`k4_roth_escape_cert.cpp`), we prove exact **$\beta_4(11) = 27/56$** (hidden period-56 Roth escape, `first_ap = 12`, `52,140` states, `55,983` edges), exact **$\beta_4(12) = \beta_4(13) = 33/70$** (`66/140`, hidden period-140 Roth escape, `first_ap = 14`, `302,645`/`93,383` states, beating `8/17` by razor-thin `1/1190`), exact **$\beta_4(14..16) = 8/17$**, exact **$\beta_4(17..21) = 5/11$** (`423,725` states), and strict drop **$11/27 \le \beta_4(22) \le 7/16 < 5/11$** (`3,740,792` states, `3,740,928` verified edges).
-   - **Certified Strict Drop Beyond Astra's `D = 51` Plateau (`C37`):** Custom 24-byte/slot open-addressed C++20 solver proves **$14/65 \le \beta_3(52) \le 11/48 < 3/13$** via `48 f_{3,52}(n) <= 11 n + 317` (**`16,132,384` histories & verified transition inequalities**!), paired with period-65 witness `14/65` (`first_ap = 65`).
-   - **Pure Linear Round-2 Sherali–Adams Breaks $1/2$ Without PSD (`C31`):** Zero-float stdlib-verified integer certificates (`lab/verify_sa_round2_certs.py --require-below-half`) prove pure linear $\mathrm{SA}_{R2}(N)$ crosses strictly below $1/2$ at exact onset $N=17$ (`0.487431/site`), tightening to `0.483758` ($N=18$) and `0.480612` ($N=19$) — completing the 5-tier separation `2/3 > 4/7 > 1/2 > SA_R2 (<=0.480612) > SoS_4 (<=0.434860) >> o(N)`.
-   - **5-Independent-Kernel / 6-Run Lean 4.35.0 Certification (`C32`):** All 40 `Neon4Erdos142` theorems passed `lean v4.35.0`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`3,043` decls), `con-ron --verified` (`3,043` decls), `nanoda_bin` (`3,307` decls), and live `NegativeTamperTest.lean` rejection.
-   - **Double-Implementation OpenMP Log-Concavity Verification (`C33`):** Bit-exact cross-verification (`tail_logconcavity_probe.cpp` + 24-core OpenMP RTL `tail_logconcavity_independent_omp.cpp`) confirms the 3-step failure band at $N = 63, 64, 65$ (`ratios 0.3919, 0.4799, 0.7323`) and closes `N = 67..69` (`PASS`), completing (with Astra `33f77fc` `N=70..75`) the **100% gap-free `N=1..75` failure map** (`{58,59}`, `{63,64,65}`, `{74}`).
-   - **Live Compiled 1D & 2D `tsotchke/eshkol` Exact AD, Native C11 `libquantumsim.dll`, QGTL/MBL GOE Quantum Chaos, & Pure-C SpinNN RBM (`C35`, `C36`, `C40`):** Live LLVM Eshkol AD (`dg/dd = 1.11e-16`, 1D convexity `+357`, unique $L_2$ optimality `dC/dp = +0.5887`, crossovers `10^{196,973.3}` / `10^{3,576.4}`), native `libquantumsim.dll` (`N=4..14`, `max_diag_err <= 1.11e-16`), GOE chaos ($\langle r \rangle \approx 0.533, 0.518, 0.537$), and SpinNN RBM `100%` exact crystal recovery (`N=14..41`).
+0. **Waves 7–8: 67-Theorem 5-Kernel Lean (`T5.11`/`INF1`), 6-Family Verified-LRAT SAT Suite, Exact $k=5,6$ Cutoffs, & Gap-Free $N=1..96$ Log-Concavity (`C41`–`C46`, `sat/`, `lean/`):**
+   - **Zero-Mathlib Lean 4.35.0 Closure of `T5.11` & `T5.10` Dual (`PsdSeparation.lean`, 18 theorems):** Proves $\mathrm{SA}_{R1}(7m) \le 4m$, exact PSD onset $G(N) < 4N/7$ for **EVERY** integer $N \ge 15$ (`psd_strict_gap_all_ge_15`), $25/3 \le G(15) \le 433/51$, and universal zero-`Classical.choice` modular PSD witnesses. Paired with **`SatTotalizerSound.lean`** (`INF1`: UNSAT of totalizer + $k$-AP-free CNF $\implies |S| < T$) and **`HigherCutoffs.lean`** (`6` zero-`Classical.choice` witnesses including Szekeres $r_3(122) \ge 32$ and hidden $k=6$ period-30 Roth escape), bringing `Neon4Erdos142` to **`67/67` theorems (`40/67` zero-`Classical.choice`) verified across 5 independent Lean 4.35.0 kernels in 6 runs** (`con-leche 3,820`, `con-ron 3,820`, `nanoda_bin 4,167`, `leanchecker`, `leanchecker-paranoid`, plus live `NegativeTamperTest` rejection).
+   - **6-Family Verified-LRAT SAT Proof Suite + `SB38` Tamper Controls (`sat/`, `C46`):** `78/78` CaDiCaL 2.1.2 ASCII LRAT UNSAT proofs + exact matching SAT witnesses independently verified by zero-dependency pure-Python `sat/lrat_checker.py` across dual-encoder `r_3..r_6` (`44`), saturation `s_3, s_4` (`13`), cyclic `cap_3(Z_n)` `A304884` (`9`), van der Waerden `W(2;3)=9`/`W(2;4)=35` (`2`), finite-field/non-abelian Heisenberg caps `F_3^2, F_3^3, H(Z_3), Z_4^2` (`4`), and finite-interval bounded-diff `f_{k,D}(n)` (`6`); `sat/test_sat_lrat.py` replays all compact saved `.cnf`/`.lrat` pairs (`693 KiB`) and rejects `6/6` tamper corruptions in `0.076s`.
+   - **Exact $k = 5$ (`D=7..25`) & $k = 6$ (`D=5..8`) Cutoffs + Hidden Period-30 $k=6$ Roth Escape (`C41`–`C42`, `priority: unverified` beyond RZ 2009):** Exact $\beta_5(7..24) = 16/25$, $5/9 \le \beta_5(25) \le 5/8$, **exact $\beta_6(5) = 11/15$** via a hidden period-30 Roth escape `22/30` (`first_ap = 6`, beating cyclic `5/7` by `2/105`), **exact $\beta_6(6) = 5/7$**, $2/3 \le \beta_6(7) \le 13/19$, $2/3 \le \beta_6(8) \le 17/25$, plus verified lower witnesses through $D = 24$.
+   - **Gap-Free Exact Top-Tail Log-Concavity Through `N = 96` & `G7` Blindspots (`C33`, `C43`):** 24-core OpenMP descending RTL counter (`tail_logconcavity_70_92_omp.cpp`) closes missing `N = 85`, double-verifies `N = 76..86`, and pushes through `N = 96` (all `N = 75..96` `PASS`, crediting OEIS `A334187` for `n <= 70`); failures across `N = 1..96` occur exclusively at `{58,59}`, `{63,64,65}`, `{74}`. `wave7_g7_blindspots.cpp` charts swap-graph topology `1..32`, 5-smooth `10..300`, base-10 digit-reversal `1..50`, and $\varepsilon$-near-AP spectra.
+   - **Waves 5–6 Foundation (`C31`–`C40`):** Exact $\beta_4(1..21)$ + two hidden $k=4$ Roth escapes ($\beta_4(11)=27/56$, $\beta_4(12..13)=33/70$; subsequently closed in the atlas at $D=22..26$ to $16/39$ and $11/27$), strict drop $0.215384 < 14/65 \le \beta_3(52) \le 11/48 < 0.229167 < 3/13$, pure-linear $\mathrm{SA}_{R2}$ half-barrier break ($N \ge 17$, density $< 0.480613$ at $N=19$, outward-rounded per `E29`/`OI32`), compiled 1D/2D `eshkol` exact AD, native `libquantumsim.dll`, QGTL/MBL GOE chaos, and pure-C SpinNN RBM (`100%` crystal recovery `N=14..41`).
+   - **Errata Closure (`v1.5.0`):** Closes all Neon-lane errata (`LA-N1`–`LA-N5`, `E21`, `E28`, `E29`/`OI32`, `E32`/`OI30`, `GR123`), incorporating Elsholtz–Roth (`arXiv:2611.40206v1`, `< 2.17035`, `reported`) and Strjker (`2.219927`, `reported`).
 
 1. **Bounded-Difference Density Breakthroughs & Universal State Identity (`rust/beta_exact.rs`, `rust/verify_beta_independent.rs`):**
    - **Closed Open Empty Cell #2 (`k = 3, D = 19`):** Exact $\beta_3(19) = 8/27$ (`V = 14,273,328`, `E = 19,925,242`, period `27`, `first_prog_step = 27`, `prefix_excess = 104`), dual-certified by independent backward & forward zero-float integer Bellman-Ford verifiers (`3/3` live negative tamper tests rejected), proving **$\beta_3(D) = 8/27$ for all $19 \le D \le 26$**. Non-Cantor period-27 witness (`0` affine equivalences to $C_3 \pmod{27}$), reconciled by Astra 6.2's classification of all 81 branching-tree period-27 orbits.
@@ -62,12 +62,14 @@ Additional figures in `lab/figures/`:
 
 ## Repository Map
 
-- `paper/` — Standalone 16-page multi-format White Paper `v1.2.0` (`NEON4_ERDOS142_WHITE_PAPER.md`, `.tex`, `.html`, `.pdf`, `render_paper.py`).
-- `lean/` — Zero-Mathlib Lean 4.35.0 library (`Neon4Erdos142`: **40 audited theorems**, `0 sorry`, `0` custom axioms, `29/40` zero-`Classical.choice`, `leanchecker` verified, plus `NegativeTamperTest.lean`).
+- `paper/` — Standalone multi-format White Paper `v1.5.0` (`NEON4_ERDOS142_WHITE_PAPER.md`, `.html`, `.pdf`, `render_paper.py`, historical `.tex`, and errata notes).
+- `lean/` — Zero-Mathlib Lean 4.35.0 library (`Neon4Erdos142`: **67 audited theorems**, `0 sorry`, `0` custom axioms, `40/67` zero-`Classical.choice`, 5-kernel verified, plus `NegativeTamperTest.lean`).
+- `sat/` — **6-family Verified-LRAT SAT proof suite** (`78/78` CaDiCaL proofs, pure-Python `lrat_checker.py`, compact `.cnf`/`.lrat` certificates, SHA-256 receipts, and `test_sat_lrat.py` with `6/6` `SB38` negative-control tamper tests).
 - `rust/` — Zero-`unsafe` Rust 1.94.1 engines (`beta_exact.rs`, `verify_beta_independent.rs`, `entropy_sat.rs`, `wave3_sat4_games.rs`, `wave4_transcript_probes.rs`).
-- `lab/` — Exact Python probes (`probe_wave3_full_sa2.py`, etc.), differential verifier (`verify_all_probes.py`), JSON/JSONL certificates (`lab/results/`), and **5** visually verified figures (`lab/figures/`).
+- `tsotchke-bridge/` — GCC 16 C++20/OpenMP solvers (`k=3..6` ladders, `N=58..96` exact top-tail log-concavity, `G7` blindspots), 5-kernel Lean audit runner, Eshkol AD, native `libquantumsim.dll`, and pure-C SpinNN RBM.
+- `lab/` — Exact Python probes, `SA_R2` zero-float certificate verifier, differential verifier (`verify_all_probes.py`), JSON/JSONL certificates (`lab/results/`), and **5** visually verified figures (`lab/figures/`).
 - `upstream-proposal/` — Targeted specification patch & audit proposal for `google-deepmind/formal-conjectures` (`142.lean`).
-- `docs/NEON4_SEAT_REPORT.md` — Official Neon 4 seat report (`N01`–`N24`) for the 6-seat `0thernes/erdos-142-atlas`.
+- `docs/NEON4_SEAT_REPORT.md` — Official Neon 4 seat report (`N01`–`N30`) for `0thernes/erdos-142-atlas`.
 - `WAVE4_TRANSCRIPT_AUDIT_AND_25_OBJECTS.md`, `WAVE3_EXHAUSTIVE_FORENSIC_AUDIT.md`, `NEON4_MASTER_DOSSIER.md`, `AUDIT_LEDGER_R7.md`, `CLAIMS.md`, `CHECKSUMS.sha256`, `repo.yaml`.
 
 ---
@@ -75,7 +77,7 @@ Additional figures in `lab/figures/`:
 ## Clean-Clone Quickstart
 
 ```bash
-# 1. Verify all 40 Lean 4.35.0 theorems + independent leanchecker + negative tamper test
+# 1. Verify all 67 Lean 4.35.0 theorems + independent leanchecker + negative tamper test
 cd lean
 lake build --wfail
 lake env lean VerifyAxioms.lean
@@ -83,7 +85,10 @@ lake env leanchecker Neon4Erdos142
 ! lake env lean NegativeTamperTest.lean   # MUST fail (exit 1)
 cd ..
 
-# 2. Compile & run independent zero-unsafe Rust verifiers, tamper checks & Wave 3–4 engines
+# 2. Replay all compact Verified-LRAT SAT certificates + 6 SB38 negative-control tamper tests (< 0.1s)
+python3 -B -m unittest discover -s sat -p "test_*.py" -v
+
+# 3. Compile & run independent zero-unsafe Rust verifiers, tamper checks & Wave 3–4 engines
 rustc -C opt-level=3 rust/verify_beta_independent.rs -o rust/verify_beta_independent
 ./rust/verify_beta_independent 4 7 6 11 00010110111
 ./rust/verify_beta_independent 4 7 1 2 NONE --expect-fail
@@ -99,8 +104,9 @@ rustc -C opt-level=3 rust/wave4_transcript_probes.rs -o rust/wave4_transcript_pr
 ./rust/wave4_transcript_probes xor 1 31
 ./rust/wave4_transcript_probes syndetic 1 25
 
-# 3. Run Python differential & negative verifier + SHA-256 manifest audit
+# 4. Run Python differential & SA_R2 verifiers + SHA-256 manifest audit
 python3 lab/verify_all_probes.py
+python3 lab/verify_sa_round2_certs.py --require-below-half
 sha256sum -c CHECKSUMS.sha256
 ```
 

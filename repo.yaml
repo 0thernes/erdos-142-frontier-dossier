@@ -1,7 +1,7 @@
 # Project manifest for the Build Standard for LLMs v1.2.0.
 standard: "1.2.0"
 name: "erdos-142-frontier-dossier"
-description: "Zero-Mathlib Lean 4.35.0 formalizations (40 audited theorems, 5-independent-kernel/6-run certified, 29/40 zero Classical.choice), dual-certified Rust & GCC 16 C++20 bounded-difference density engines (complete exact beta_4(1..21) + two hidden high-period k=4 Roth escapes 27/56 & 33/70, beta_4(22) in [11/27, 7/16], beta_3(52) in [14/65, 11/48] < 3/13, beta_3(19..26)=8/27, beta_5(6)=11/17), pure-linear SA_R2 half-barrier break (N>=17, <=0.480612), double-verified N=63..69 log-concavity failure completing gap-free N=1..75 map, native Moonlab libquantumsim.dll & QGTL/MBL GOE quantum chaos, SpinNN RBM, 1D/2D compiled Eshkol exact AD, and multi-format White Paper v1.4.0 for Erdos Problem #142."
+description: "Zero-Mathlib Lean 4.35.0 formalizations (67 audited theorems, 5-independent-kernel/6-run certified, 40/67 zero Classical.choice, closing T5.11 exact PSD onset N=15, T5.10 dual, INF1 SAT totalizer soundness, and Szekeres r_3(122)>=32), 6-family Verified-LRAT SAT proof suite (78/78 CaDiCaL proofs + pure-Python RUP/RAT checker + 6/6 SB38 tamper rejections), dual-certified Rust & GCC 16 C++20 bounded-difference density engines (beta_4(1..21) + two hidden k=4 Roth escapes, beta_5(7..24)=16/25 & beta_5(25) in [5/9, 5/8], beta_6(5)=11/15 hidden period-30 Roth escape & beta_6(6)=5/7, beta_3(52) in [14/65, 11/48]), pure-linear SA_R2 half-barrier break (<0.480613), gap-free double-verified N=1..96 log-concavity map, G7 blindspots, native Moonlab DLL & QGTL/MBL GOE chaos, SpinNN RBM, 1D/2D compiled Eshkol exact AD, and multi-format White Paper v1.5.0 for Erdos Problem #142."
 owner: "0thernes"
 year: "2026"
 project_type: research
