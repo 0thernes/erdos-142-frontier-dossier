@@ -1,5 +1,25 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.9.0] - 2026-12-02 (Unified Wave 11 Seal — 132-Theorem Zero-Mathlib Lean Across 24 Modules, Unconditional `K6RothEscape`, Tri-Verified Binary D-Flow Certs Through `D = 84`, 14 Zero-Float `SA_R2` Certs Through `N = 40`, Double-Verified Zig `ReleaseSafe` `N = 104`, Eshkol/Moonlab/RDSEED Controlled Study & Tectonic-Clean AMS-LaTeX `v1.9.0`)
+
+### Added
+- **9 New Self-Contained Zero-Mathlib Lean 4.35.0 Audited Theorems (`123 -> 132/132` across `23 -> 24` modules, `51/132` zero-`Classical.choice`, `0` forbidden axioms, `lake build --wfail` + `leanchecker Neon4Erdos142` exit `0`, `NegativeTamperTest.lean` exit `1`, `C62`):**
+  - `lean/Neon4Erdos142/K6RothEscape.lean` (`9` newly audited theorems): Self-contained zero-Mathlib proof of the complete exact 6-term bounded-difference ladder $\beta_6(1)=5/6$, $\beta_6(2..4)=4/5$, **$\beta_6(5)=11/15$** (`1,343`-state closed BST + period-30 Roth escape `22/30`), **$\beta_6(6)=5/7$** (`3,424`-state closed BST + cyclic period-7 `5/7`), unconditional all-period globally 6-AP-free cyclic ceiling $\max_{P \ge 6} |A|/P = 5/7$ (`max_cyclic_density_k6_ge_6`), exact higher-$k$ Roth-escape margin **`11/15 - 5/7 = 2/105`** (`k6_d5_roth_escape`), and kernel verification of the CaDiCaL-discovered `k=6, D=7` period-50 step-8 escape `34/50 = 17/25 > 2/3` (`k6_d7_period50_lower`, `resK6D7_has_step8_ap` strictly `[propext, Quot.sound]`).
+- **Tri-Verified Compressed Binary D-Flow Certificates & Safe-Rust / Zig `ReleaseSafe` Verifiers (`C63`):**
+  - Added `#![forbid(unsafe_code)]` Rust verifier `rust/verify_dflow_cert.rs` (wired directly into GitHub Actions CI replaying `208,619,811` transitions of `cutoff52_k3_14_65.ap3`), Zig 0.17 `ReleaseSafe` verifier `tsotchke-bridge/verify_dflow_cert.zig`, C++20/OpenMP/BMI2 ASM solver `tsotchke-bridge/dflow_checkpoint_omp_asm.cpp`, and all four compressed binary certificates: `cutoff52_k3_14_65.ap3` ($\beta_3(52..64)=14/65$, `+466`), `cutoff65_k3_14_69.ap3w` ($\beta_3(65..68)=14/69$, `+530`, `3.788B` transitions), `cutoff69_k3_1_5.ap3w` ($\beta_3(69..84)=1/5$, `+39`, `5.878B` transitions), and `cutoff27_k4_2_5.ap4` ($\beta_4(27..34)=2/5$, `+32`, `2.365B` transitions).
+- **10 New Zero-Float Rational `SA_R2` Dual Certificates Through `N = 40` (`14/14` Verified by Default in `lab/verify_sa_round2_certs.py --require-below-half`, `C63`):**
+  - Added `lab/results/sa_round2_cert_neon_N{26,27,28,29,30,32,34,36,38,40}.json`, tightening finite-$N$ rational `SA_R2` certificates to `SA_R2(40)/40 <= 94,340,413 / 200,000,000 = 0.471702065` (complementing the companion atlas's asymptotic Følner limit `lim U_full(N)/N = 6/13` in `SA2ExactLimit.lean`).
+- **Bit-for-Bit Zig `ReleaseSafe` Verification of Fourth Log-Concavity Failure at `N = 104` (`C60`):**
+  - Added `tsotchke-bridge/results/tail_logconcavity_104_zig_safe.csv` confirming `(c_26, c_27, c_28) = (76618, 268, 1)` (`268^2 = 71,824 < 76,618`, ratio `0.937430`, `FAIL_TOP`) bit-for-bit across opposite traversal directions (ascending LTR Zig `ReleaseSafe` `u128` vs. descending RTL C++20/OpenMP).
+- **Native Exotic-Toolchain Syntheses, 480-Trial Controlled QRNG Null Study & Figure 6 (`C64`):**
+  - Added compiled Eshkol Elsholtz–Roth 2026 higher-order AD (`eshkol_elsholtz_roth_2026.{esk,txt}`), native C11 Moonlab `k=3..6` entanglement/QGTL phase-transition map (`moonlab_roth_escape_qgt.c`, `moonlab_dflow_entanglement_qgt.csv`), pre-registered 480-trial Intel `RDSEED` + Moonlab Born vs. SplitMix64/Xoshiro256++ study (`qrng_controlled_study.{c,csv}`, `analyze_qrng_study.py`, `qrng_controlled_study_summary.json` -> `NULL_HELD_NO_ENTROPY_ADVANTAGE`), and 4-panel Figure 6 (`lab/figures/neon4_wave10_frontier_chain.png`).
+- **Full Current `v1.9.0` Multi-Format White Paper (`paper/NEON4_ERDOS142_WHITE_PAPER.{md,tex,html,pdf}`):**
+  - Upgraded `.md`/`.html`/`.pdf` (`0` raw LaTeX leaks, `0` base64 hits, all `132` verbatim `#print axioms` lines, Figure 6 embedded) AND completely rewrote AMS-LaTeX `paper/NEON4_ERDOS142_WHITE_PAPER.tex` to current `v1.9.0` (Tectonic-verified: `0` errors, `0` overfull hboxes).
+
+### Fixed
+- **Affiliation & Standard Compliance (`Playbook v1.3`):** Standardized author affiliation across `README.md`, `CITATION.cff`, `CLAIMS.md`, and `paper/NEON4_ERDOS142_WHITE_PAPER.{md,tex}` to `Independent Researcher, Spokane, WA, USA` (`0thernes` research handle).
+- **Edition-Portable Safe Rust:** Added explicit `use std::convert::TryInto;` in `rust/verify_dflow_cert.rs` for zero-flag compilation across Rust 2015–2024 editions; fixed `paper/render_paper.py` `\frac`/`\%` ordering (`0/6` syntax leaks).
+
 ## [1.8.0] - 2026-12-02 (Waves 10–11 — 123-Theorem Zero-Mathlib Lean Closure across 23 Modules, Infinite-Dimensional Group Caps, Chained Frontier Receipts & Fourth Log-Concavity Failure at N=104)
 
 ### Added

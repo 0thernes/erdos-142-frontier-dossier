@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   lean-verify:
-    name: Lean 4.35.0 Zero-Mathlib Build (123 thms), Axiom Audit & leanchecker
+    name: Lean 4.35.0 Zero-Mathlib Build (132 thms), Axiom Audit & leanchecker
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           cd lean && lean --version
-      - name: Build with --wfail, audit 123 theorems, run leanchecker & negative tamper test
+      - name: Build with --wfail, audit 132 theorems, run leanchecker & negative tamper test
         run: |
           cd lean
           lake build --wfail
@@ -36,7 +36,7 @@ jobs:
           fi
 
   rust-verify:
-    name: Zero-Unsafe Rust Independent Verifiers, Saturation, Games & Wave 4 Probes
+    name: Zero-Unsafe Rust Independent Verifiers, D-Flow Checkpoint Replay, Saturation & Games
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +44,7 @@ jobs:
         run: |
           rustc -C opt-level=3 rust/beta_exact.rs -o rust/beta_exact
           rustc -C opt-level=3 rust/verify_beta_independent.rs -o rust/verify_beta_independent
+          rustc --edition=2021 -C opt-level=3 rust/verify_dflow_cert.rs -o rust/verify_dflow_cert
           rustc -C opt-level=3 rust/entropy_sat.rs -o rust/entropy_sat
           rustc -C opt-level=3 rust/wave3_sat4_games.rs -o rust/wave3_sat4_games
           rustc -C opt-level=3 rust/wave4_transcript_probes.rs -o rust/wave4_transcript_probes
@@ -51,6 +52,7 @@ jobs:
           ./rust/verify_beta_independent 4 7 6 11 00010110111
           ./rust/verify_beta_independent 6 4 4 5 01111
           ./rust/verify_beta_independent 4 7 1 2 NONE --expect-fail
+          ./rust/verify_dflow_cert tsotchke-bridge/results/cutoff52_k3_14_65.ap3
           ./rust/entropy_sat sat 1 16
           ./rust/entropy_sat entropy 1 20 2
           ./rust/wave3_sat4_games sat4 1 25
@@ -64,7 +66,7 @@ jobs:
           ./rust/wave4_transcript_probes syndetic 1 25
 
   python-verify:
-    name: Python Differential Verifier & SHA-256 Checksum Audit
+    name: Python Differential Verifier, 14 SA_R2 Certs, LRAT Suite & SHA-256 Audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +75,7 @@ jobs:
           python-version: "3.12"
       - name: Run independent differential & negative probe verifier
         run: python3 lab/verify_all_probes.py
-      - name: Verify Round-2 Sherali-Adams zero-float integer certificates (N=16..19)
+      - name: Verify all 14 Round-2 Sherali-Adams zero-float integer certificates (N=16..19 & N=26..40)
         run: python3 lab/verify_sa_round2_certs.py --require-below-half
       - name: Replay 6-family Verified-LRAT SAT certificates & SB38 negative-control tamper tests
         run: python3 -B -m unittest discover -s sat -p "test_*.py" -v

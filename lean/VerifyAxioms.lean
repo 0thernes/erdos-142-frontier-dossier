@@ -129,3 +129,12 @@ import Neon4Erdos142
 #print axioms Extraspecial3APEscape.central_unique_square_escape
 #print axioms Extraspecial3APEscape.nonabelian_sign_flip_k3_vs_k4
 #print axioms ErdosSelfridgeKAP.erdos_selfridge_breaker_wins
+#print axioms K6RothEscape.affine_bound_of_bst_k6
+#print axioms K6RothEscape.density_k6_D1
+#print axioms K6RothEscape.density_k6_D2_to_D4
+#print axioms K6RothEscape.density_k6_D5
+#print axioms K6RothEscape.density_k6_D6
+#print axioms K6RothEscape.max_cyclic_density_k6_ge_6
+#print axioms K6RothEscape.k6_d5_roth_escape
+#print axioms K6RothEscape.k6_d7_period50_lower
+#print axioms K6RothEscape.resK6D7_has_step8_ap

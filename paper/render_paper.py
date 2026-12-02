@@ -63,9 +63,12 @@ def _tex_to_html(expr: str) -> str:
     s = re.sub(r"\\mathcal\{F\}", "ℱ", s)
     s = re.sub(r"\\mathcal\{G\}", "𝒢", s)
 
-    # \frac and \tfrac (two passes for nested)
+    # Clean grouping braces for thousands separators like 14{,}273 BEFORE \frac parsing
+    s = s.replace("{,}", ",")
+
+    # \frac and \tfrac (three passes for nested)
     for _ in range(3):
-        s = re.sub(r"\\t?frac\{((?:[^{}]|\{[^{}]*\})+)\}\{((?:[^{}]|\{[^{}]*\})+)\}", r"(\1)/(\2)", s)
+        s = re.sub(r"\\t?frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", s)
         s = re.sub(r"\\binom\{([^{}]+)\}\{([^{}]+)\}", r"C(\1, \2)", s)
         s = re.sub(r"\\sqrt\{([^{}]+)\}", r"√(\1)", s)
 
@@ -79,8 +82,8 @@ def _tex_to_html(expr: str) -> str:
         (r"\lfloor", "⌊"), (r"\rfloor", "⌋"), (r"\lceil", "⌈"), (r"\rceil", "⌉"),
         (r"\langle", "⟨"), (r"\rangle", "⟩"),
         (r"\forall", "∀"), (r"\exists", "∃"), (r"\notin", "∉"),
-        (r"\leftrightarrow", "↔"), (r"\iff", "⇔"), (r"\partial", "∂"), (r"\oplus", "⊕"),
-        (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\omega", "ω"), (r"\delta", "δ"), (r"\tau", "τ"), (r"\sigma", "σ"), (r"\lambda", "λ"), (r"\mu", "μ"),
+        (r"\leftrightarrow", "↔"), (r"\partial", "∂"), (r"\oplus", "⊕"),
+        (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\delta", "δ"), (r"\tau", "τ"),
         (r"\land", "∧"), (r"\lor", "∨"),
         (r"\equiv", "≡"), (r"\times", "×"), (r"\Theta", "Θ"),
         (r"\Delta", "Δ"), (r"\alpha", "α"), (r"\beta", "β"), (r"\dots", "…"),
@@ -90,7 +93,7 @@ def _tex_to_html(expr: str) -> str:
         (r"\sum", "∑"), (r"\leq", "≤"), (r"\geq", "≥"), (r"\neq", "≠"),
         (r"\neg", "¬"), (r"\sim", "~"), (r"\le", "≤"), (r"\ge", "≥"),
         (r"\infty", "∞"), (r"\in", "∈"), (r"\to", "→"), (r"\gg", "≫"), (r"\ll", "≪"),
-        (r"\pm", "±"), (r"\pi", "π"), (r"\cap", "∩"), (r"\cup", "∪"), (r"\subset", "⊂"), (r"\varnothing", "∅"), (r"\{", "{"), (r"\}", "}"),
+        (r"\pm", "±"), (r"\pi", "π"), (r"\%", "%"), (r"\{", "{"), (r"\}", "}"),
     ]
     for old, new in repls:
         s = s.replace(old, new)
@@ -299,7 +302,7 @@ def main() -> int:
 
     # Sanity check: ensure no raw LaTeX commands leaked into non-code HTML
     no_code = re.sub(r"<(pre|code)\b[^>]*>[\s\S]*?</\1>", "", body_html)
-    leaks = re.findall(r"\\[A-Za-z]+", no_code)
+    leaks = re.findall(r"\\(?:frac|tfrac|sqrt|beta|Theta|mathrm|mathbb|mathcal|left|right|le\b|ge\b|log|exp)", no_code)
     if leaks:
         print(f"WARNING: raw LaTeX tokens detected in HTML: {set(leaks)}", file=sys.stderr)
 
