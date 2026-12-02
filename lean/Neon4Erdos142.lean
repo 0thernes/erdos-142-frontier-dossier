@@ -15,3 +15,9 @@ import Neon4Erdos142.PsdSeparation
 import Neon4Erdos142.SaturationAsymptotics
 import Neon4Erdos142.LratSoundness
 import Neon4Erdos142.RothEscape
+import Neon4Erdos142.HeisenbergH5
+import Neon4Erdos142.Order64Abelian
+import Neon4Erdos142.Exponent4GroupBound
+import Neon4Erdos142.Z4RankObstruction
+import Neon4Erdos142.Extraspecial3APEscape
+import Neon4Erdos142.ErdosSelfridgeKAP

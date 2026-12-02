@@ -1,5 +1,24 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.8.0] - 2026-12-02 (Waves 10–11 — 123-Theorem Zero-Mathlib Lean Closure across 23 Modules, Infinite-Dimensional Group Caps, Chained Frontier Receipts & Fourth Log-Concavity Failure at N=104)
+
+### Added
+- **24 New Zero-Mathlib Lean 4.35.0 Audited Theorems (`99 -> 123/123` across `17 -> 23` modules, `50/123` zero-`Classical.choice`, `0` forbidden axioms, `lake build --wfail` + `leanchecker Neon4Erdos142` exit `0`, `NegativeTamperTest.lean` exit `1`, `C50`–`C55`):**
+  - `lean/Neon4Erdos142/HeisenbergH5.lean` (`6` theorems, closes `Q13`): Self-contained exact closure of $\alpha_4(H_5) = m_3(\mathrm{AG}(3,5)) = 42$ (`h5_iff_ag35`, `witnessAG42_is_3cap`, `witnessH5_42_valid`, 155-plane `+606 > 0` `ag35_max_le_42`, `h5_exact_42`, `cap43_has_plane_ge_10`).
+  - `lean/Neon4Erdos142/Order64Abelian.lean` (`7` theorems): Exact $\mathbb{Z}_2$-doubling law (`z2_doubling`, strictly `[propext, Quot.sound]`), cyclic index-2 upper bound, and 5 exact order-64 abelian 4-AP capacities (`64, 48, 40, 40, 32`).
+  - `lean/Neon4Erdos142/Exponent4GroupBound.lean` (`3` theorems, 5-kernel verified): Universal exponent-4 abelian bound $2|S| \le |G| + |G[2]|$, closing $\alpha_4(\mathbb{Z}_4^3) = 36$ in zero search and $\alpha_4(\mathbb{Z}_4^4) \le 136$.
+  - `lean/Neon4Erdos142/Z4RankObstruction.lean` (`5` theorems, 5-kernel verified): Infinite-dimensional sharp $\mathbb{Z}_4^n$ dichotomy ($\alpha_4(\mathbb{Z}_4^n) \le 2^{n-1}(2^n+1)$ with equality iff $n \in \{1,2,3\}$ and strict drop $\forall n \ge 4$; $\alpha_4(\mathbb{Z}_4^4) \le 135$).
+  - `lean/Neon4Erdos142/Extraspecial3APEscape.lean` (`2` theorems): Universal central-unique-square half-density escape on every extraspecial 2-group $E_d^{\pm}$ ($\forall d \ge 1$) plus exact order-16 non-abelian $k=3$ vs. $k=4$ sign-flip.
+  - `lean/Neon4Erdos142/ErdosSelfridgeKAP.lean` (`1` theorem, strictly `[propext, Quot.sound]`): General $k$-AP Erdős–Selfridge potential theorem for all $k \ge 2, N \in \mathbb{N}$.
+- **Six Verified Wave 11 Frontier Receipts (`tsotchke-bridge/results/`, `C56`–`C61`):**
+  - `results_87_100_zig_complete.csv` & `tail_logconcavity_100_104_omp.csv`: Clean-room Zig 0.17.1 double-verifies gap-free top-tail log-concavity through $N=100$ (`PASS`); 20-thread OpenMP discovers the **4th top-tail failure at $N=104$** (`(76618, 268, 1)`, ratio `0.937430`).
+  - `zig_rust_dflow_receipt.txt` & `six_kernel_chain_audit.txt`: Dual Zig/Safe Rust (`127.66M` verified edges) and 5-kernel/6-run Lean audit (`36` chained frontier theorems across `SAHierarchyBlindness`, `GeneralCompression`, `HigherCutoffsFrontier`, `Exponent4GroupBound`, `Z4RankObstruction`).
+  - `eshkol_chained_ad_receipt.txt` & `moonlab_qgt_qrng_receipt.txt`: Native compiled Eshkol v1.3.6 AD, 16-qubit C11 `libquantumsim.dll` ($\mathbb{Z}_4^2$ vs. $\mathbb{Z}_{16}$), and 40-trial `quantum_rng.o` RCT (`120`-site $\mathbb{Z}_4^4$ witness).
+- **Upgraded Standalone Multi-Format White Paper `v1.8.0` (`paper/NEON4_ERDOS142_WHITE_PAPER.{md,html,pdf}`, `raw LaTeX leaks=0`, `0` base64 hits, all `123` verbatim `#print axioms` lines) and `CLAIMS.md` (`C01`–`C61`).**
+
+### Fixed
+- **Honest Axiom-Prose & Staleness Purge:** Replaced stale `67/67` Section 10 axiom block and outdated `v1.5.0`/`v1.6.0` open-gap prose in `paper/NEON4_ERDOS142_WHITE_PAPER.md` with live `123/123` output and current Dec 2, 2026 frontier status; corrected `v1.6.0`'s over-broad zero-`Classical.choice` wording on `LratSoundness.lean` against live `#print axioms` output; tightened `paper/render_paper.py` macro coverage and leak scanner.
+
 ## [1.6.0] - 2026-12-02 (Wave 9 — 99-Theorem Zero-Mathlib Lean Closure & 110-Proof Verified-LRAT SAT Suite)
 
 ### Added

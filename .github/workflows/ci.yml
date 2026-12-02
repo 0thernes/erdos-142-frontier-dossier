@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   lean-verify:
-    name: Lean 4.35.0 Zero-Mathlib Build (99 thms), Axiom Audit & leanchecker
+    name: Lean 4.35.0 Zero-Mathlib Build (123 thms), Axiom Audit & leanchecker
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           cd lean && lean --version
-      - name: Build with --wfail, audit 99 theorems, run leanchecker & negative tamper test
+      - name: Build with --wfail, audit 123 theorems, run leanchecker & negative tamper test
         run: |
           cd lean
           lake build --wfail
