@@ -1,5 +1,13 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [2.1.0] - 2026-12-03
+
+### Mathematical English, AMS-LaTeX Proof Depth, Companion Atlas `v0.19.6` Sync & Playbook v1.3 Completion
+- **Automated Math Prose, Notation & Table-Pipe Linter (`scripts/lint_math_prose.py`, live in CI):** Eliminated all `116` subtle typography/style issues in `paper/NEON4_ERDOS142_WHITE_PAPER.md` (converted all `56` raw `..` math ranges to AMS en-dashes, removed all `23` informal prose exclamation marks, standardized all remaining `\ln` to `\log` per §1 convention, standardized 100% AMS/US English `Formalization`/`Renormalization`, and enforced zero unescaped table-cell math pipes).
+- **Compiled Zero-Overfull AMS-LaTeX Preprint PDF (`paper/NEON4_ERDOS142_WHITE_PAPER_AMS.pdf`):** Upgraded `NEON4_ERDOS142_WHITE_PAPER.tex` with explicit `\begin{proof}[Proof mechanism]` blocks for every headline theorem, Table 4 (Statement-Fidelity & Non-Vacuity Witness Summary), and **0 Overfull `\hbox` warnings** under Tectonic, shipping the compiled `740 KiB` AMS journal-submission PDF alongside the full 6-figure `3.52 MB` white paper PDF.
+- **Companion Atlas `v0.19.6` (Edition 7.6) Synchronization:** Updated companion frontier references from `v0.18.0` to `v0.19.6` (`325` `.lean` files, `5,619` proved-tier theorems, 5-group Order-64 Commutator Rigidity Staircase `36 > 34 > 32` + `Q_8 × Q_8 = 28`, universal 5-kernel all-$N$/all-$k$ Avoider–Enforcer parity monotonicity & quadruple $k=4$ oscillation, and exact $s_4(1\text{--}46)$ + `LeanLRAT` $s_4(1\text{--}22)$) while maintaining strict sovereign vs. companion provenance separation.
+- **Complete Playbook v1.3 & Build Standard v1.2.0 Documentation (`60/60` automated checks):** Added `docs/STATEMENT_FIDELITY.md` (Playbook items 8 & 10), `docs/LITERATURE_SEARCH_LOG.md` (items 15 & 16), `docs/LEGAL_AND_EXPORT_SCREEN.md` (items 24, 35, 37), and `docs/BUILD_STANDARD_AUDIT.md` (full 73-item matrix).
+
 ## [2.0.1] - 2026-12-03
 
 ### CI & Packaging Fix

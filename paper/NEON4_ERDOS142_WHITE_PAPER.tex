@@ -4,7 +4,7 @@
 \usepackage[hyphens,obeyspaces,spaces]{url}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=green!45!black]{hyperref}
 
-\emergencystretch=3em
+\emergencystretch=4em
 
 \let\origunderscore\_
 \renewcommand{\_}{\origunderscore\allowbreak}
@@ -26,13 +26,13 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[Structural Boundaries Around Erd\H{o}s Problem \#142]{Structural Boundaries, Tri-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erd\H{o}s Problem \#142}
+\title[Structural Boundaries Around Erd\H{o}s \#142]{Structural Boundaries, Tri-Certified Automaton Flows, Opposite Saturation Laws, and Polytope Blindness Around Erd\H{o}s Problem \#142}
 
 \author{Alexander Stephen Donahue}
-\address{Independent Researcher, Spokane, WA, USA\\Research handle \code{0thernes}\\ORCID \code{0009-0006-8168-9648}}
+\address{Independent Researcher, Spokane, WA, USA (0thernes; ORCID 0009-0006-8168-9648)}
 \email{0\_0@0thernes.art}
 \urladdr{https://0thernes.art}
-\date{December 2, 2026 (Edition v2.0.1, Waves 1--11 \& Companion Atlas v0.18.0 Sync)}
+\date{December 3, 2026 (Edition v2.1.0, Waves 1--11 \& Companion Atlas v0.19.6 Sync)}
 
 \subjclass[2020]{11B25, 05D10, 68V15, 90C05, 90C22}
 \keywords{Erd\H{o}s Problem \#142, arithmetic progressions, bounded-difference density, Roth escape, saturation numbers, Sherali--Adams hierarchy, Lasserre hierarchy, Lean~4, LRAT certification}
@@ -52,7 +52,7 @@ Erd\H{o}s Problem \#142 (\$10{,}000 open problem) asks for an explicit asymptoti
 \]
 (\code{derived}, conditional on Raghavan's unrefereed preprint~\cite{Raghavan2026}; refereed inputs alone yield lower endpoint $1/12$ via Kelley--Meka~\cite{KelleyMeka2023}). On the lower-bound side, Behrend-type constructions~\cite{Behrend1946} reach $2\sqrt{\log(250/73)} \approx 2.219010$ in 555tery's locally Lean-replayed formalization (\code{proof-checked}, sharpening EHPS~\cite{EHPS2024}) and $C < 2.60685$ base-$2$ ($C\sqrt{\log 2} < 2.17035$ natural-log) in Elsholtz--Roth's unrefereed preprint~\cite{ElsholtzRoth2026} (\code{paper-only}).
 
-This manuscript makes \textbf{no claim} of solving Erd\H{o}s Problem \#142 and has \textbf{not undergone external peer review}. Across eleven verified research waves (\code{v2.0.1}, claims \code{C01}--\code{C64}, audit findings \code{F01}--\code{F57}), we establish a sovereign zero-Mathlib Lean~4.35.0 corpus of \textbf{132/132 verbatim-audited theorems across 24 modules} (\code{lake build --wfail} and \code{leanchecker Neon4Erdos142} exit~0; \textbf{51/132} free of \code{Classical.choice}; zero \code{sorry}, zero \code{native\_decide}, zero custom axioms; live \code{NegativeTamperTest.lean} rejection; Waves~1--8 core additionally 5-independent-kernel certified), \textbf{110/110} Verified-LRAT SAT proofs across six families with 6/6 tamper rejections, and tri-verified zero-float C++20/Rust/Zig/Go verifications. Headline sovereign results---synchronized cleanly with the companion collaborative atlas \code{0thernes/erdos-142-atlas} (\code{v0.18.0}, Edition~6.0)---include:
+This manuscript makes \textbf{no claim} of solving Erd\H{o}s Problem \#142 and has \textbf{not undergone external peer review}. Across eleven verified research waves (\code{v2.1.0}, claims \code{C01}--\code{C64}, audit findings \code{F01}--\code{F57}), we establish a sovereign zero-Mathlib Lean~4.35.0 corpus of \textbf{132/132 verbatim-audited theorems across 24 modules} (\code{lake build --wfail} and \code{leanchecker Neon4Erdos142} exit~0; \textbf{51/132} free of \code{Classical.choice}; zero \code{sorry}, zero \code{native\_decide}, zero custom axioms; live \code{NegativeTamperTest.lean} rejection; Waves~1--8 core additionally 5-independent-kernel certified), \textbf{110/110} Verified-LRAT SAT proofs across six families with 6/6 tamper rejections, and tri-verified zero-float C++20/Rust/Zig/Go verifications. Headline sovereign results---synchronized cleanly with the companion collaborative atlas \code{0thernes/\allowbreak erdos-142-atlas} (\code{v0.19.6}, Edition~7.6)---include:
 (i)~exact bounded-difference ladders extending $k=3$ through $D=84$ ($\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, $\beta_3(69\text{--}84)=1/5$, up to $5.88\times 10^9$ tri-verified transitions) and $k=4$ through $D=34$ ($\beta_4(27\text{--}34)=2/5$);
 (ii)~the first unconditional zero-Mathlib Lean proof of a higher-$k$ Roth escape (\code{K6RothEscape.lean}: $\beta_6(1\text{--}6)$, all-period cyclic ceiling $5/7$, exact margin $2/105$ at $k=6,D=5$);
 (iii)~exact $\Theta(\sqrt{N})$ saturation for $k=3$ (independent zero-Mathlib formalization of Csajb\'ok--Nagy~\cite{CsajbokNagy2024}) and the $[N^{1/2}, N^{\log_5 3}]$ sandwich for $k=4$;
@@ -64,11 +64,11 @@ This manuscript makes \textbf{no claim} of solving Erd\H{o}s Problem \#142 and h
 
 \maketitle
 
-\noindent\textbf{Provenance \& Licensing.} Build Standard for LLMs~v1.2.0 and Defensible Independent AI Research Playbook~v1.3 compliant. Sovereign repository: \url{https://github.com/0thernes/erdos-142-frontier-dossier} (\code{v2.0.1}, archive entry \code{0TH-2026-030} with DigiCert RFC~3161 TSA and Software Heritage SWHID); companion multi-AI atlas: \url{https://github.com/0thernes/erdos-142-atlas} (\code{v0.18.0}, Edition~6.0). Code is Apache-2.0; original text is CC BY~4.0; OEIS sequences~\cite{OEIS} \code{A003002}--\code{A003005}, \code{A051013}, \code{A262347}, \code{A304884}, and \code{A334187} are attributed under CC BY-SA~4.0.
+\noindent\textbf{Provenance \& Licensing.} Build Standard for LLMs~v1.2.0 and Defensible Independent AI Research Playbook~v1.3 compliant (10-pass reviewed). Sovereign repository: \url{https://github.com/0thernes/erdos-142-frontier-dossier} (\code{v2.1.0}, archive entry \code{0TH-2026-030} with DigiCert RFC~3161 TSA and Software Heritage SWHID); companion multi-AI atlas: \url{https://github.com/0thernes/erdos-142-atlas} (\code{v0.19.6}, Edition~7.6). Code is Apache-2.0; original text is CC BY~4.0; OEIS sequences~\cite{OEIS} \code{A003002}--\code{A003005}, \code{A051013}, \code{A262347}, \code{A304884}, and \code{A334187} are attributed under CC BY-SA~4.0.
 
 \section{The 2026 Frontier, Conventions, and Table of Notation}\label{sec:frontier}
 
-Throughout this paper, $\log x$ denotes the \emph{natural logarithm} (base~$e$); any other base ($\log_2$, $\log_3$, $\log_5$, $\log_{43}$) is written explicitly with a subscript. For $N \in \mathbb{N}_{\ge 1}$, we write $[N] := \{1,\dots,N\}$ and $[0,N) := \{0,\dots,N-1\}$ (isomorphic under translation for all $k$-AP invariants), and $\mathbb{Z}_m := \mathbb{Z}/m\mathbb{Z}$. A \emph{nontrivial $k$-term arithmetic progression} ($k$-AP) in an additive abelian group or $\mathbb{Z}$ is a tuple $(a, a+d, \dots, a+(k-1)d)$ with $d \neq 0$; in a general finite group $G$ written multiplicatively, it is $(g, gh, \dots, gh^{k-1})$ with $h \neq 1$. Table~\ref{tab:notation} collects all primary symbols, operators, variables, and constants used across Sections~\ref{sec:frontier}--\ref{sec:ledger}.
+Throughout this paper, $\log x$ denotes the \emph{natural logarithm} (base~$e$); any other base ($\log_2$, $\log_3$, $\log_5$, $\log_{43}$) is written explicitly with a subscript. For $N \in \mathbb{N}_{\ge 1}$, we write $[N] := \{1,\dots,N\}$ and $[0,N) := \{0,\dots,N-1\}$ (isomorphic under translation for all $k$-AP invariants), and $\mathbb{Z}_m := \mathbb{Z}/m\mathbb{Z}$. A \emph{nontrivial $k$-term arithmetic progression} ($k$-AP) in $\mathbb{Z}$ or an additive abelian group is a tuple $(a, a+d, \dots, a+(k-1)d)$ with $d \neq 0$; in a multiplicative finite group $G$, it is $(g, gh, \dots, gh^{k-1})$ with $h \neq 1$. Table~\ref{tab:notation} collects all primary symbols, operators, variables, and fundamental constants used across Sections~\ref{sec:frontier}--\ref{sec:ledger}.
 
 \begin{table}[htbp]
 \centering
@@ -109,7 +109,7 @@ meaning an optimal periodic word attains strictly higher density than every glob
 For every $k \ge 3$ and $D \ge 1$, the exact number of admissible states $\lvert V(k,D)\rvert$ of the width-$(k-1)D$ sliding-window de Bruijn automaton governing $\beta_k(D)$ equals the total $k$-AP-free independent-set count $I_k((k-1)D)$.
 \end{theorem}
 
-\begin{proof}[Proof sketch]
+\begin{proof}[Proof mechanism]
 Any nontrivial $k$-AP contained inside an interval of length $(k-1)D$ has common difference $d \le \lfloor ((k-1)D - 1)/(k-1) \rfloor = D - 1 < D$. Consequently, avoiding $k$-APs with step $d \le D$ inside a window of length $(k-1)D$ is identical to avoiding \emph{all} nontrivial $k$-APs inside $[0,(k-1)D)$, giving a bijection between $V(k,D)$ and the independent sets of $H_k((k-1)D)$.
 \end{proof}
 
@@ -140,12 +140,20 @@ For all integers $n \ge 1$,
 69 f_{3,D}(n) &\le 14n + 530 && (65 \le D \le 68),\\
  5 f_{3,D}(n) &\le   n + 39  && (69 \le D \le 84),
 \end{align*}
-with all three intercepts attained sharply by the unique $16$-element, $41$-site Cantor crystal. Every binary checkpoint certificate (\code{.ap3}/\code{.ap3w}/\code{.ap4}) is verified bit-for-bit across C++20/OpenMP/BMI2 ASM (\code{dflow\_checkpoint\_omp\_asm.cpp}), zero-\code{unsafe} Rust (\code{rust/verify\_dflow\_cert.rs}), and Zig~0.17 \code{ReleaseSafe} (\code{verify\_dflow\_cert.zig}), each rejecting peak-decremented tamper controls with exit code~$1$, and bridged to exact asymptotic density in \code{Cutoff52Plateau.lean}, \code{Cutoff65Plateau.lean}, and \code{Cutoff69Plateau.lean}.
+with all three intercepts attained sharply by the unique $16$-element, $41$-site Cantor crystal.
 \end{theorem}
 
+\begin{proof}[Proof mechanism]
+Each binary checkpoint certificate (\code{.ap3}/\code{.ap3w}/\code{.ap4}) encodes an integer potential function $\Phi \colon V_{\mathrm{reach}} \to \mathbb{Z}_{\ge 0}$ bounded above by the intercept $C$ such that every valid transition $u \xrightarrow{b} v$ ($b \in \{0,1\}$) satisfies $\Phi(v) - \Phi(u) \ge q b - p$. Summing along any valid word of length $n$ telescopes to $q f_{3,D}(n) \le p n + C$, yielding $\beta_3(D) \le p/q$; periodic lower witnesses of matching density ($14/65$, $14/69$, $1/5$) close equality. Every certificate is replayed bit-for-bit across C++20/OpenMP/BMI2 ASM, zero-\code{unsafe} Rust (\code{rust/\allowbreak verify\_dflow\_cert.rs}), and Zig~0.17 \code{ReleaseSafe}, rejecting peak-decremented controls with exit code~$1$, and bridged in \code{Cutoff52Plateau.lean}, \code{Cutoff65Plateau.lean}, and \code{Cutoff69Plateau.lean}.
+\end{proof}
+
 \begin{theorem}[Unconditional Higher-$k$ Roth Escape in Lean, \code{C57}]\label{thm:k6-escape}
-In sovereign \code{lean/\allowbreak Neon4Erdos142/\allowbreak K6RothEscape.lean} (\code{leanchecker} verified, zero external certificates), $\beta_6(1)=5/6$, $\beta_6(2\text{--}4)=4/5$, $\beta_6(5)=11/15$, and $\beta_6(6)=5/7$. Every globally $6$-AP-free cyclic subset $A \subseteq \mathbb{Z}_P$ of period $P \ge 6$ satisfies $\lvert A\rvert / P \le 5/7$, whereas the period-$30$ word attains the exact higher-$k$ Roth-escape margin $11/15 - 5/7 = 2/105$. In addition, the period-$50$ step-$8$ witness certifies $\beta_6(7) \ge 34/50 = 17/25 > 2/3$ strictly in $[\code{propext}, \code{Quot.sound}]$.
+In sovereign \code{lean/\allowbreak Neon4Erdos142/\allowbreak K6RothEscape.lean} (zero external certificates, \code{leanchecker} exit~$0$), $\beta_6(1)=5/6$, $\beta_6(2\text{--}4)=4/5$, $\beta_6(5)=11/15$, and $\beta_6(6)=5/7$. Every globally $6$-AP-free cyclic subset $A \subseteq \mathbb{Z}_P$ of period $P \ge 6$ satisfies $\lvert A\rvert / P \le 5/7$, whereas the period-$30$ word attains the exact higher-$k$ Roth-escape margin $11/15 - 5/7 = 2/105$. Furthermore, the period-$50$ step-$8$ witness certifies $\beta_6(7) \ge 34/50 = 17/25 > 2/3$ strictly within $[\code{propext}, \code{Quot.sound}]$.
 \end{theorem}
+
+\begin{proof}[Proof mechanism]
+Closed persistent binary search trees ($1{,}343$ states for $D=5$; $3{,}424$ states for $D=6$) store exact integer potentials directly inside Lean's kernel, proved invariant under both $0$- and $1$-bit shifts. Rotation averaging over $\mathbb{Z}_P$ reduces the all-period cyclic ceiling to finite case exhaustion on $6$-residue windows, while explicit periodic words of periods $30$ and $50$ supply matching constructive lower bounds.
+\end{proof}
 
 \FloatBarrier
 \section{Opposite Erd\H{o}s \#142: Exact Saturation Laws \& Higher-\texorpdfstring{$k$}{k} Separation}\label{sec:sat}
@@ -170,8 +178,12 @@ s_4(5^t) \le 3^t = (5^t)^{\log_5 3},
 explicitly closing Erratum~\code{E21} with constant~$2$. Exact zero-\code{unsafe} Rust branch-and-bound certifies $s_3(1\text{--}65)$ and $s_4(1\text{--}44)$ (both $100\%$ monotone, hitting $4^t \mapsto 2^t$ and $5^t \mapsto 3^t$ identically with immediate $+1$ jumps at $4^t+1$ and $5^t+1$).
 \end{theorem}
 
-\begin{remark}[Companion Atlas \code{v0.18.0} Higher-$k$ Saturation Extensions]
-In \code{0thernes/\allowbreak erdos-142-atlas} (\code{v0.18.0}), \code{Saturation\-Energy\-Gap.lean} proves without \code{Classical.choice} that every inclusion-maximal $k$-AP-free set $A \subseteq [0,N)$ ($k \ge 4$) satisfies $(N - \lvert A\rvert)^2 \le k^2 \lvert A\rvert \max(E_{1,1}(A), E_{2,1}(A))$, separating $k \ge 4$ from $s_3(N) = \Theta(\sqrt{N})$. Meanwhile, \code{Prime\-Base\-Saturation.lean} establishes prime-base $p = k+1$ lifting and the first infinite sub-$N^{4/5}$ bound $s_5(43^t) \le 20^t \approx N^{0.796483}$.
+\begin{proof}[Proof mechanism]
+Each excluded point $x \in [0,N)\setminus A$ must be blocked by a pair of distinct elements of $A$: for $k=3$, every pair $\{a,b\} \subset A$ generates at most three blocking positions ($2a-b$, $2b-a$, and $(a+b)/2$), yielding $N \le \lvert A\rvert + 3\binom{\lvert A\rvert}{2} = \frac{3}{2}\lvert A\rvert^2 - \frac{1}{2}\lvert A\rvert$; for $k \ge 4$, no midpoint equation applies, sharpening to $N \le \lvert A\rvert^2$. Conversely, shifted base-$4$ digit sets (digits $\{0,1\}$ with parity shift) and base-$5$ $\{0,1,2\}$-digit sets certify $s_3(4^t) \le 2^t$ and $s_4(5^t) \le 3^t$, and interval bridging yields $s_3(N) \le 2\sqrt{N}$ for all $N$.
+\end{proof}
+
+\begin{remark}[Companion Atlas \code{v0.19.6} Higher-$k$ Saturation Extensions]
+In \code{0thernes/\allowbreak erdos-142-atlas} (\code{v0.19.6}, Edition~7.6), \code{Saturation\allowbreak Energy\allowbreak Gap.lean} proves without \code{Classical.choice} that every inclusion-maximal $k$-AP-free set $A \subseteq [0,N)$ ($k \ge 4$) obeys $(N - \lvert A\rvert)^2 \le k^2 \lvert A\rvert \max(E_{1,1}(A), E_{2,1}(A))$, separating $k \ge 4$ from $s_3(N) = \Theta(\sqrt{N})$. Meanwhile, \code{Prime\allowbreak Base\allowbreak Saturation.lean} establishes prime-base $p = k+1$ lifting and the first infinite sub-$N^{4/5}$ bound $s_5(43^t) \le 20^t \approx N^{0.796483}$, while \code{Saturation\allowbreak K4\allowbreak Exact.lean} combines \code{LeanLRAT} exact $s_4(1\text{--}22)$ with a Zig-verified census $s_4(1\text{--}46)$ (30/30 CaDiCaL LRAT proofs for $4 \le N \le 33$).
 \end{remark}
 
 \section{Convex Relaxation Hierarchy: PSD Onset, \texorpdfstring{$\SA_t$}{SAt} Barriers, \& Exact \texorpdfstring{\code{Q6}}{Q6} Closure}\label{sec:convex}
@@ -181,6 +193,10 @@ On the $3$-AP hypergraph $H_3(N)$, let $\SA_t(H_k(N))$ denote the round-$t$ line
 \begin{proposition}[First-Round Sherali--Adams \& Exact PSD Onset, \code{C19}, \code{C44}]\label{prop:psd}
 Five-kernel \code{SoSBarrier.lean} and \code{PsdSeparation.lean} prove $\SA_1(H_3(N)) \ge 4N/7$ and $\SA_1^+(H_3(N)) \ge N/2$ (both free of \code{Classical.choice}), $\SA_1^+(N) = \SA_1(N)$ for all $N \le 14$, and strict separation $\SA_1^+(N) < 4N/7$ for every $N \ge 15$, with $25/3 \le \SA_1^+(15) \le 433/51$.
 \end{proposition}
+
+\begin{proof}[Proof mechanism]
+Symmetric pseudo-expectation profiles $(7,4,2)$ and $(4,2,1)$ satisfy all linear $\SA_1$ and PSD moment constraints identically for every $N$. For $N \le 14$, modular Cauchy--Schwarz sum-of-squares witnesses ($q=7$) realize $4N/7$ inside the PSD cone; at $N=15$, an explicit rational SDP dual certifies $\SA_1^+(15) \le 433/51 < 60/7$, propagating strictly to all $N \ge 15$.
+\end{proof}
 
 \begin{theorem}[All-Round Linear $\SA_t$ Barrier \& Unconditional Lean \code{T5.13}, \code{C54}, \code{C56}]\label{thm:sa}
 For every round $t \ge 1$ and progression length $k \ge 3$,
@@ -195,12 +211,12 @@ giving $U_{\mathrm{full}}(N) \ge 6N/13$ at $t=2$ (\code{SheraliAdamsBarrier.lean
 \]
 \end{theorem}
 
-\begin{remark}[Companion Atlas \code{v0.18.0} Exact Zero-Gap \code{Q6} \& Lasserre-2/3 Closures]\label{rem:atlas-v018}
-In \code{0thernes/erdos-142-atlas} (\code{v0.18.0}, Edition~6.0), \textbf{Open Problem \code{Q6} is closed with zero gap}: two independent zero-Mathlib Lean proofs (\code{SA2ExactLimit.lean} and 5-kernel \code{SA2ExactSixThirteenths.lean} via 2D multiplicative F\o{}lner averaging over $2^a 9^b$) prove
+\begin{remark}[Companion Atlas \code{v0.19.6} Exact Zero-Gap \code{Q6} \& Lasserre-2/3 Closures]\label{rem:atlas-v019}
+In \code{0thernes/\allowbreak erdos-142-atlas} (\code{v0.19.6}, Edition~7.6), \textbf{Open Problem \code{Q6} is closed with zero gap}. Two independent zero-Mathlib Lean proofs (\code{SA2ExactLimit.lean} and 5-kernel \code{SA2ExactSixThirteenths.lean}, via 2D multiplicative F\o{}lner averaging over $2^a 9^b$) establish
 \[
 \lim_{N\to\infty}\frac{U_{\mathrm{full}}(N)}{N} \;=\; \frac{6}{13}.
 \]
-The same companion edition proves exact $\lim_{N\to\infty} \SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1)$ (\code{SAHierarchy\-Exact.lean}), the universal Rook-Placement $\SA$ law (\code{Rook\-Folner\-SA.lean}: exact $\SA_2(H_4)=21/34$, $\SA_2(H_5)=52/73$, and strict $8/21 \le \liminf \SA_3(H_3)/N \le \limsup \le 8/19 < 6/13$), the first pure-kernel strict Lasserre-3 separation $L_3^+(\mathbb{Z}_{13}) < L_2^+(\mathbb{Z}_{13})$ (\code{Lasserre3\-Cyclic\-SOS.lean}), and (in 5-kernel \code{lab/\allowbreak neon\_spectral\_sos/}, 46~theorems) the all-$N$ bound $L_2(H_3(N)) \ge N^{2/3}/2$ ($\forall N \ge 1000$), exact cyclic equality $L_2(\mathbb{Z}_p) = \capk_3(\mathbb{Z}_p)$ for $p=5\text{--}37$, the first prime integrality gap at $p=41$ ($L_2(\mathbb{Z}_{41}) \ge 10.293788 > 9$), and interval $L_2(H_3(N)) < 0.400$ at $N=28,29$. Whether fixed-degree Lasserre achieves linear $\Omega(N)$ or sublinear $o(N)$ density on $H_3(N)$ (the SDP half of \code{Q7}) remains \textbf{open}.
+The same edition proves exact $\lim_{N\to\infty} \SA_1(H_k(N))/N = (k-1)^2/(k^2-k+1)$ (\code{SA\allowbreak Hierarchy\allowbreak Exact.lean}), the universal Rook-Placement $\SA$ law (\code{Rook\allowbreak Folner\allowbreak SA.lean}: exact $\SA_2(H_4)=21/34$, $\SA_2(H_5)=52/73$, and strict $8/21 \le \liminf \SA_3(H_3)/N \le \limsup \le 8/19 < 6/13$), unconditional non-symmetric strict Lasserre-3 separation $\alpha_3(\mathbb{Z}_{13}) = 4 \le L_3^+(\mathbb{Z}_{13}) \le 40001/10000 < 40859/10000 \le L_2^+(\mathbb{Z}_{13})$ (\code{Lasserre3\allowbreak Cyclic\allowbreak SOS.lean}, $92\times 92$ integer Cholesky + Gershgorin primal), and (in 5-kernel \code{lab/\allowbreak neon\_spectral\_sos/}, 46~theorems) $L_2(H_3(N)) \ge N^{2/3}/2$ ($\forall N \ge 1000$), exact cyclic $L_2(\mathbb{Z}_p) = \capk_3(\mathbb{Z}_p)$ for $p=5\text{--}37$, the first prime integrality gap at $p=41$ ($L_2(\mathbb{Z}_{41}) \ge 10.293788 > 9$), and interval $L_2(H_3(N)) < 0.400$ at $N=28,29$. Whether fixed-degree Lasserre achieves linear $\Omega(N)$ or sublinear $o(N)$ density on $H_3(N)$ (the SDP half of \code{Q7}) remains \textbf{open}.
 \end{remark}
 
 \section{Finite-Group Caps, 110-Proof LRAT Suite, Positional Games, \& \texorpdfstring{$N=104$}{N=104} Resurgence}\label{sec:groups}
@@ -215,8 +231,12 @@ Within sovereign \code{Neon4Erdos142} (zero Mathlib, \code{leanchecker} exit~0):
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}[Proof mechanism]
+In~(1), odd characteristic permits mapping $H_5$ bijectively onto $\AG(3,5)$ so that every group $4$-AP corresponds to $4$ collinear points (excluding $4$-point subsets of $5$-point lines, i.e., $3$-caps); summing $(X_P-7)(X_P-9)$ across all $155$ affine planes yields $+606 > 0$ for $\lvert S\rvert=43$. In~(2), pairing $x \leftrightarrow x + 2h$ partitions $G \setminus G[2]$ into cosets of order~$4$ where no $4$-AP-free set may contain a full $4$-element translate; for $n \ge 4$, saturating every $2$-torsion coset forces a monochromatic $4$-AP in the quotient $\mathbb{F}_2^n$. In~(3), selecting a union of cosets avoiding central commutators yields density $1/2$. In~(4), the exponential weight $\Phi = \sum_{L \text{ live}} 2^{-\lvert L \setminus M\rvert}$ decreases monotonically under Breaker's greedy response.
+\end{proof}
+
 \begin{itemize}
-\item \textbf{Companion Atlas \code{v0.18.0} Group \& Game Closures:} All $11/11$ order-$64$ abelian optima are closed in zero-Mathlib Lean (\code{Order64AbelianComplete.lean} + $345/345$ pure-RUP LRAT), alongside infinite non-abelian $D_{2n}/Q_{4n}$ families, complete order-$16$/$32$ non-abelian atlases, exact $M_{\mathrm{MF}}(5) = 28$ ($31 \le M_{\mathrm{BF}}(5) \le 37$), and the 0-axiom 3-AP Avoider--Enforcer parity paradox.
+\item \textbf{Companion Atlas \code{v0.19.6} Group \& Game Closures:} All $11/11$ order-$64$ abelian optima are closed in zero-Mathlib Lean (\code{Order64AbelianComplete.lean} + $345/345$ LRAT + \code{Order64\_Z8xZ8\_LRAT.lean}), paired with the 5-group \textbf{Order-64 Commutator Rigidity Staircase} ($\alpha_4(\mathbb{Z}_4^3) = \alpha_4(H_4^{(2)}) = \alpha_4(\mathbb{Z}_2\times Q_8\times \mathbb{Z}_4) = 36 > \alpha_4(\mathrm{Twist}_2)=34 > \alpha_4(H_4)=32$, 112{,}319 Binary-Totalizer LRAT steps in \code{Order64CommutatorStaircase.lean}, plus $Q_8\times Q_8 = 28$ decoupling control), complete order-$16$ ($14/14$) and order-$32$ ($51/51$) non-abelian atlases, exact $M_{\mathrm{MF}}(5) = 28$ ($31 \le M_{\mathrm{BF}}(5) \le 37$), and universal 5-kernel all-$N$, all-$k$ Avoider--Enforcer Step-2 parity monotonicity plus quadruple $k=4$ oscillation (\code{AvoiderEnforcerOscillation.lean}).
 \item \textbf{110-Proof Verified-LRAT SAT Suite \& Kernel Soundness (\code{C46}, \code{C48}):} Six-family CaDiCaL~2.1.2 suite (\code{110/110} UNSAT+SAT proofs verified by pure-Python LRAT~\cite{HeuleHuntWetzler2013} + \code{6/6} \code{SB38} tamper rejections, \code{test\_sat\_lrat.py} $10/10$ PASS), paired with \code{LratSoundness.lean} (6 live CaDiCaL replays, 4 kernel tamper controls, zero-TCB $W(2;3) \le 9$).
 \item \textbf{Triple-Verified \code{Q9} Top-Tail Log-Concavity Resurgence at $N=104$ (\code{C58}, \code{C60}):} After $26$ consecutive passes ($N=75\text{--}100$, matching OEIS~\cite{OEIS} \code{A334187} through $N=70$ and matching bit-for-bit at $N=100$ with $c_{25}=306{,}224$, $c_{26}=1{,}378$, $c_{27}=2$, $\rho=3.100482$), top-tail log-concavity breaks a fourth time at the unique palindromic crystal jump $N=104$ ($r_3(104)=28$):
 \begin{align*}
@@ -233,7 +253,7 @@ Matched bit-for-bit across descending RTL C++20/OpenMP ($154.70\,\mathrm{s}$), c
 \end{figure}
 \FloatBarrier
 
-\section{Formal Audits, Deformed Variants, Toolchain Syntheses, \& Algorithmic Complexity}\label{sec:algos}
+\section{Formal Audits, Deformed Variants, Toolchain Syntheses, \& Complexity}\label{sec:algos}
 
 \begin{itemize}
 \item \textbf{Formal-Specification Audits (\code{C02}--\code{C04}, \code{C23}):} Zero-\code{Classical.choice} \code{FormalAudit.lean} and \code{PatchedGrammarRefutation.lean} prove the 1-line vacuity exploit of unconstrained $\exists f,\, r \sim f$ in \code{FormalConjectures/\allowbreak 142.lean}, exact $k \ge 2$ equivalence vs.\ $k \in \{0,1\}$ divergence against \code{openai/\allowbreak math}, and refutation of \code{Nat.log2} truncation harmlessness in \code{Erdos142Patched.lean}.
@@ -260,15 +280,34 @@ $H_5$ 43-Cap Search & $\AGL(2,5)$ orbit-stabilizer B\&B & 155-plane bitset incid
 \end{tabular}}
 \end{table}
 
-\section{Lean Verification Ledger, Limitations, Open Frontiers, \& AI Disclosure}\label{sec:ledger}
+\section{Lean Verification Ledger, Statement Fidelity, Limitations, \& Open Frontiers}\label{sec:ledger}
 
-\noindent\textbf{Lean 4.35.0 Axiom \& Multi-Kernel Summary:} All \textbf{132/132} sovereign \code{Neon4Erdos142} theorems across \textbf{24 zero-Mathlib modules} (\textbf{2} zero-axiom, \textbf{51/132} zero-\code{Classical.choice}, \textbf{0} disallowed axioms) pass \code{lake build --wfail} ($27/27$ jobs), \code{VerifyAxioms.lean}, \code{leanchecker Neon4Erdos142}, and live \code{NegativeTamperTest.lean} rejection (exit~$1$). The Waves~1--8 core ($67$/$75$ theorems) additionally passed 5-independent-kernel verification (\code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, \code{nanoda\_bin}), and Waves~9--11 modules are audited verbatim inside the same standalone package (\code{NEON4\_ERDOS142\_WHITE\_PAPER.md}~\S10 and \code{CLAIMS.md}).
+\noindent\textbf{Lean 4.35.0 Axiom \& Multi-Kernel Summary:} All \textbf{132/132} sovereign \code{Neon4Erdos142} theorems across \textbf{24 zero-Mathlib modules} (\textbf{2} zero-axiom, \textbf{51/132} zero-\code{Classical.choice}, \textbf{0} disallowed axioms) pass \code{lake build --wfail} ($27/27$ jobs), \code{VerifyAxioms.lean}, \code{leanchecker Neon4Erdos142}, and live \code{NegativeTamperTest.lean} rejection (exit~$1$). Table~\ref{tab:fidelity} summarizes statement fidelity and non-vacuity witnesses across the core theorem families (full signed-off audit in \code{docs/\allowbreak STATEMENT\_FIDELITY.md}).
 
-\noindent\textbf{Limitations \& Threats to Validity (\code{LIMITATIONS.md}):} (1)~Erd\H{o}s Problem \#142 remains \textbf{OPEN} and this work has not undergone external peer review; (2)~Lean kernel checking proves logical validity from standard axioms but relies on definition fidelity (audited via \code{FormalAudit.lean} and non-vacuity witnesses); (3)~multi-billion-transition binary D-flow replays execute in three compiled languages outside the Lean kernel; (4)~unrefereed preprints~\cite{Raghavan2026,ElsholtzRoth2026} remain \code{paper-only}; (5)~small-$N$ exact values ($N \le 211$) and $D \le 84$ slopes are pre-asymptotic and cannot extrapolate the asymptotic exponent; and (6)~all float64 quantum/AD/RCT analyses are strictly tagged \code{numerical\_approximation} with physical analogies kept distinct from formal proofs.
+\begin{table}[htbp]
+\centering
+\caption{Statement-fidelity and non-vacuity witness summary (Playbook~v1.3 items~8 \& 10).}\label{tab:fidelity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Sovereign Module Family & Headline Theorem(s) & Non-Vacuity / Small-Case Witness & Axiom Class \\
+\midrule
+\code{FormalAudit}, \code{PatchedGrammarRefutation} & \code{oai\_eq\_fc\_of\_ge\_two}, \code{not\_patched\_rel\_one} & Explicit $k\in\{0,1,2\}$ \& $N=2^{k+1}-1$ & 0-axiom / $[\code{propext},\code{Quot.sound}]$ \\
+\code{SaturationAsymptotics}, \code{Base4/5Saturation} & \code{thm\_5\_17}, \code{s4\_base5\_upper} & $4^t\mapsto 2^t$ ($t\le 3$), $5^t\mapsto 3^t$ ($t\le 2$) & Zero-choice core / Standard \\
+\code{SoSBarrier}, \code{PsdSeparation} & \code{sa1\_psd\_lower\_half}, \code{psd\_onset\_15} & Feasible moments on $N=7,14,15$ & Zero-choice core / Standard \\
+\code{LratSoundness}, \code{TotalizerSoundness} & \code{lrat\_checker\_sound}, \code{vdw\_2\_3\_le\_9} & 6 live CaDiCaL replays + 4 tamper controls & Standard (0 forbidden) \\
+\code{RothEscape}, \code{K6RothEscape} & \code{roth\_escape\_margin\_exact}, \code{k6\_d5\_roth\_escape} & Closed BSTs ($1{,}343$/$3{,}424$ states), period 30/50 & 0-axiom / Standard \\
+\code{HeisenbergH5}, \code{Z4RankObstruction} & \code{h5\_exact\_42}, \code{z4\_rank\_dichotomy} & Explicit 42-cap in $\mathbb{F}_5^3$; $n=1,2,3$ caps & Standard / Zero-choice core \\
+\code{Extraspecial3APEscape}, \code{ErdosSelfridgeKAP} & \code{extraspecial\_half\_density}, \code{erdos\_selfridge\_breaker\_wins} & $D_8, Q_8$ cosets; finite Breaker strategies & $[\code{propext},\code{Quot.sound}]$ / Standard \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
-\noindent\textbf{Current Open Frontiers (December 2, 2026):} (1)~Erd\H{o}s Problem \#142 ($[1/6, 1/2]$ defect window; $[1/12, 1/2]$ refereed); (2)~next open cutoffs $\beta_3(85)$, $\beta_4(35)$ ($\ge 21/55$), $\beta_5(25\text{--}26) \in [5/9, 3/5]$, and $\beta_6(11) \in [13/20, 15/23]$; (3)~saturation limits $s_3(N)/\sqrt{N} \in [\sqrt{2/3}, 2]$ and $k=4$ exponent interval $[1/2, \log_5 3]$; (4)~fixed-level Lasserre/SDP $\Omega(N)$ vs.\ $o(N)$ density on $H_3(N)$ (SDP half of \code{Q7}, with linear \code{Q6} closed exact at $6/13$ in companion atlas \code{v0.18.0}); (5)~$r_3(212) \in \{43,44\}$, \code{Q9} gap $N \in \{101,102,103\}$ and $N \ge 105$, $M_{\mathrm{BF}}(5) \in [31,37]$, and $\alpha_4(\mathbb{Z}_4^4) \in [120,135]$.
+\noindent\textbf{Limitations \& Threats to Validity (\code{LIMITATIONS.md}):} (1)~Erd\H{o}s Problem \#142 remains \textbf{OPEN} and this work has not undergone external peer review; (2)~Lean kernel checking proves logical validity from standard axioms but relies on definition fidelity (audited in Table~\ref{tab:fidelity}); (3)~multi-billion-transition binary D-flow replays execute in three compiled languages outside the Lean kernel; (4)~unrefereed preprints~\cite{Raghavan2026,ElsholtzRoth2026} remain \code{paper-only}; (5)~small-$N$ exact values ($N \le 211$) and $D \le 84$ slopes are pre-asymptotic and cannot extrapolate the asymptotic exponent; and (6)~all float64 quantum/AD/RCT analyses are strictly tagged \code{numerical\_approximation}, with physical metaphors kept separate from formal proofs.
 
-\noindent\textbf{CRediT, Competing Interests, \& AI Disclosure (\code{B41}):} Alexander Stephen Donahue (ORCID \code{0009-0006-8168-9648}) conceived, directed, validated, and edited this research; no competing interests or external funding exist. AI tools (Antigravity / Gemini~4 Neon, cross-audited against sibling seats in \code{0thernes/erdos-142-atlas}) assisted with code, formalization, and drafting under deterministic machine verification. Full narrative, all 6 figures, 57 R7 audit findings (\code{F01}--\code{F57}), 10-pass review log (\code{docs/reviews/}), and SHA-256 manifests accompany the Markdown/HTML/PDF edition in \code{paper/}.
+\noindent\textbf{Current Open Frontiers (December 3, 2026):} (1)~Erd\H{o}s Problem \#142 ($[1/6, 1/2]$ defect window; $[1/12, 1/2]$ refereed); (2)~next open cutoffs $\beta_3(85)$, $\beta_4(35)$ ($\ge 21/55$), $\beta_5(25\text{--}26) \in [5/9, 3/5]$, and $\beta_6(11) \in [13/20, 15/23]$; (3)~saturation limits $s_3(N)/\sqrt{N} \in [\sqrt{2/3}, 2]$ and $k=4$ exponent interval $[1/2, \log_5 3]$; (4)~fixed-level Lasserre/SDP $\Omega(N)$ vs.\ $o(N)$ density on $H_3(N)$ (SDP half of \code{Q7}, with linear \code{Q6} closed exact at $6/13$ in companion atlas \code{v0.19.6}); (5)~$r_3(212) \in \{43,44\}$, \code{Q9} gap $N \in \{101,102,103\}$ and $N \ge 105$, $M_{\mathrm{BF}}(5) \in [31,37]$, and $\alpha_4(\mathbb{Z}_4^4) \in [120,135]$.
+
+\noindent\textbf{CRediT, Competing Interests, \& AI Disclosure (\code{B41}):} Alexander Stephen Donahue (ORCID \code{0009-0006-8168-9648}) conceived, directed, validated, and edited this research; no competing interests or external funding exist. AI tools (Antigravity / Gemini~4 Neon, cross-audited against sibling seats in \code{0thernes/\allowbreak erdos-142-atlas}) assisted with code, formalization, and drafting under deterministic machine verification. Full narrative, all 6 figures, 57 R7 audit findings (\code{F01}--\code{F57}), 10-pass review log (\code{docs/\allowbreak reviews/}), literature log, export-control screen, and SHA-256 manifests accompany the Markdown/HTML/PDF edition in \code{paper/}.
 
 \begin{thebibliography}{99}
 

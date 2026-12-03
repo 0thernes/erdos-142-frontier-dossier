@@ -1,13 +1,13 @@
 # erdos-142-frontier-dossier
 
-> Sovereign zero-Mathlib Lean 4.35.0 formalizations (132 audited theorems across 24 modules), 110-proof Verified-LRAT SAT suite, tri-verified binary bounded-difference certificates through D=84, 14 zero-float SA_R2 rational duals through N=40, bit-for-bit verified N=104 log-concavity resurgence, and AMS-LaTeX white paper v2.0.0 around Erdős Problem #142 (OPEN).
+> Sovereign zero-Mathlib Lean 4.35.0 formalizations (132 audited theorems across 24 modules), 110-proof Verified-LRAT SAT suite, tri-verified binary bounded-difference certificates through D=84, 14 zero-float SA_R2 rational duals through N=40, bit-for-bit verified N=104 log-concavity resurgence, and AMS-LaTeX white paper v2.1.0 around Erdős Problem #142 (OPEN).
 
 ## Primary Entry Points
 - [README.md](README.md): Overview, badges, quickstart, usage examples, and verification summary
 - [AGENTS.md](AGENTS.md): Canonical instructions and non-negotiable verification rules
 - [CLAIMS.md](CLAIMS.md): Complete numbered claim ledger (`C01`–`C64`) with falsification criteria
-- [paper/NEON4_ERDOS142_WHITE_PAPER.md](paper/NEON4_ERDOS142_WHITE_PAPER.md): Full Markdown white paper (`v2.0.0`)
-- [paper/NEON4_ERDOS142_WHITE_PAPER.tex](paper/NEON4_ERDOS142_WHITE_PAPER.tex): Tectonic-clean AMS-LaTeX publication manuscript (`v2.0.0`)
+- [paper/NEON4_ERDOS142_WHITE_PAPER.md](paper/NEON4_ERDOS142_WHITE_PAPER.md): Full Markdown white paper (`v2.1.0`)
+- [paper/NEON4_ERDOS142_WHITE_PAPER.tex](paper/NEON4_ERDOS142_WHITE_PAPER.tex): Tectonic-clean AMS-LaTeX publication manuscript (`v2.1.0`)
 - [REPLICATION.md](REPLICATION.md): Clean-machine offline reproduction protocol
 - [LIMITATIONS.md](LIMITATIONS.md): Trust boundaries, threats to validity, and real-vs-metaphor demarcation
 - [ERRATA.md](ERRATA.md): Append-only errata and correction register

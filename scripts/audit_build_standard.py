@@ -85,6 +85,12 @@ CHECKS = [
     ("B44", "public", r"grep:REPLICATION.md:^\| *[0-9]{4}-", "Independent replication table"),
     ("B45", "always", "file:docs/reviews/red-team-10-pass-review.md", "10-pass red-team review"),
     ("P01", "always", "file:ERRATA.md", "Playbook v1.3 canonical ERRATA.md"),
+    ("P02", "always", "file:docs/STATEMENT_FIDELITY.md", "Playbook v1.3 Statement-Fidelity & Non-Vacuity Audit"),
+    ("P03", "always", "file:docs/LITERATURE_SEARCH_LOG.md", "Playbook v1.3 Dated Literature Search Log"),
+    ("P04", "always", "file:docs/LEGAL_AND_EXPORT_SCREEN.md", "Playbook v1.3 Legal & Export-Control Self-Screen"),
+    ("P05", "always", "file:docs/BUILD_STANDARD_AUDIT.md", "Complete 73-item Build Standard Compliance Matrix"),
+    ("P06", "always", "file:scripts/lint_math_prose.py", "Automated Math Prose, Notation & Table-Pipe Linter"),
+    ("P07", "always", "file:paper/NEON4_ERDOS142_WHITE_PAPER_AMS.pdf", "Compiled Zero-Overfull AMS-LaTeX Preprint PDF"),
 ]
 
 import subprocess

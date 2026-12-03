@@ -6,25 +6,25 @@
 [![Status](https://img.shields.io/badge/Project%20Status-Active%20%28Erd%C5%91s%20%23142%20OPEN%29-e9c46a)](LIMITATIONS.md)
 [![SWH](https://img.shields.io/badge/Software%20Heritage-Archived-blue)](https://archive.softwareheritage.org/api/1/origin/save/2719852/)
 
-Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.0.1`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
+Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.0.1`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
+**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.1.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
 
 ## Standalone Multi-Format White Paper (`paper/`)
 
-- **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v2.0.1`, Waves 1–11 + Tsotchke 27-Repo Bridge + **132-theorem Zero-Mathlib Lean** + **110-proof Verified-LRAT SAT** + tri-verified D-flow certificates + 14 zero-float `SA_R2` certificates + full errata closure) with all **6** embedded figures, `raw LaTeX leaks=0`, `0` base64 hits, and **132 verbatim `#print axioms` lines**.
+- **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v2.1.0`, Waves 1–11 + Tsotchke 27-Repo Bridge + **132-theorem Zero-Mathlib Lean** + **110-proof Verified-LRAT SAT** + tri-verified D-flow certificates + 14 zero-float `SA_R2` certificates + full errata closure) with all **6** embedded figures, `raw LaTeX leaks=0`, `0` base64 hits, and **132 verbatim `#print axioms` lines**.
 - **[`paper/NEON4_ERDOS142_WHITE_PAPER.md`](paper/NEON4_ERDOS142_WHITE_PAPER.md)** & **[`paper/NEON4_ERDOS142_WHITE_PAPER.html`](paper/NEON4_ERDOS142_WHITE_PAPER.html)** — Canonical Markdown and offline self-contained HTML.
-- **[`paper/NEON4_ERDOS142_WHITE_PAPER.tex`](paper/NEON4_ERDOS142_WHITE_PAPER.tex)** — Current **`v2.0.1`** AMS-LaTeX preprint source (Tectonic-verified: `0` errors, `0` overfull hboxes).
+- **[`paper/NEON4_ERDOS142_WHITE_PAPER_AMS.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER_AMS.pdf)** & **[`paper/NEON4_ERDOS142_WHITE_PAPER.tex`](paper/NEON4_ERDOS142_WHITE_PAPER.tex)** — Compiled Tectonic AMS-LaTeX (`amsart`) journal preprint PDF (`0` errors, `0` overfull hboxes, MSC 2020, proof mechanisms, Statement-Fidelity table & 19-entry bibliography).
 
 ---
 
-## Headline Verified Results (`v2.0.1`, Waves 1–11)
+## Headline Verified Results (`v2.1.0`, Waves 1–11)
 
-- **Wave 11 Unified Seal (`v2.0.1`): `132`-Theorem Zero-Mathlib Lean Closure (`24` Modules, `51/132` Zero `Classical.choice`), Tri-Verified D-Flow Certificates Through `D = 84`, `14/14` `SA_R2` Certificates Through `N = 40`, & Exotic-Toolchain Null Study (`C50`–`C64`):**
+- **Wave 11 Unified Seal (`v2.1.0`): `132`-Theorem Zero-Mathlib Lean Closure (`24` Modules, `51/132` Zero `Classical.choice`), Tri-Verified D-Flow Certificates Through `D = 84`, `14/14` `SA_R2` Certificates Through `N = 40`, & Exotic-Toolchain Null Study (`C50`–`C64`):**
   - **`K6RothEscape.lean` (`9` newly audited theorems, `C62`):** Self-contained zero-Mathlib Lean 4.35.0 closure of the complete exact 6-term bounded-difference ladder $\beta_6(1)=5/6$, $\beta_6(2..4)=4/5$, **$\beta_6(5)=11/15$** (`1,343`-state closed BST + period-30 Roth escape `22/30`), **$\beta_6(6)=5/7$** (`3,424`-state closed BST + cyclic period-7), unconditional all-period globally 6-AP-free cyclic ceiling $\max_{P \ge 6} |A|/P = 5/7$, exact higher-$k$ Roth-escape margin **`11/15 - 5/7 = 2/105`** (`k6_d5_roth_escape`), plus kernel verification of the CaDiCaL-discovered `k=6, D=7` period-50 escape `34/50 = 17/25 > 2/3` (`resK6D7_has_step8_ap` strictly `[propext, Quot.sound]`).
   - **Tri-Verified Compressed Binary D-Flow Certificates Through `D = 84` (`C57`, `C63`):** `#![forbid(unsafe_code)]` Rust verifier (`rust/verify_dflow_cert.rs`, live in CI), Zig 0.17 `ReleaseSafe` verifier (`tsotchke-bridge/verify_dflow_cert.zig`), and C++20/OpenMP/BMI2 ASM solver (`dflow_checkpoint_omp_asm.cpp`) independently verify all four compressed binary certificates archived right in `tsotchke-bridge/results/`: `cutoff52_k3_14_65.ap3` ($\beta_3(52..64)=14/65$, `+466`, `208.6M` transitions), `cutoff65_k3_14_69.ap3w` ($\beta_3(65..68)=14/69$, `+530`, `3.788B` transitions), `cutoff69_k3_1_5.ap3w` ($\beta_3(69..84)=1/5$, `+39`, `5.878B` transitions), and `cutoff27_k4_2_5.ap4` ($\beta_4(27..34)=2/5$, `+32`, `2.365B` transitions), paired with `5/9 <= beta_5(25..26) <= 3/5` and exact $\beta_6(7..10)$ + $13/20 \le \beta_6(11) \le 15/23$ (`C58`).
   - **`14/14` Zero-Float `SA_R2` Dual Certificates Through `N = 40` + Asymptotic `Q6`/`Q7` Closure (`C59`, `C63`):** `lab/verify_sa_round2_certs.py --require-below-half` verifies all 14 zero-float integer certificates (`N=16..19` and `N=26..40`, tightening finite-$N$ rational duals to **`SA_R2(40)/40 <= 94,340,413/200,000,000 = 0.471702065`**), complementing the companion atlas's zero-gap 2D Følner closure of `Q6` ($\lim_{N\to\infty} U_{\mathrm{full}}(N)/N = 6/13$ in `SA2ExactLimit.lean`) and all-round linear Sherali–Adams barrier $\mathrm{SA}_t(H_3(N)) \ge \frac{2(t+1)}{t^2+3t+3}N$ (`Q7` linear half + Erratum `E34`; Lasserre/SDP `Q7` remains open).
@@ -36,7 +36,7 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
   - `110/110` CaDiCaL 2.1.2 UNSAT + SAT proofs across all 6 families (`64` dual-encoder $r_3..r_6$ up to `r_3(47), r_4(32), r_5(36), r_6(34)`, `17` saturation, `14` cyclic `A304884`, `2` van der Waerden, `4` finite-field/Heisenberg, `9` bounded-diff $f_{k,D}(n)$) + `6/6` `SB38` tamper controls (`sat/test_sat_lrat.py` `10/10` PASS).
 - **Waves 7–8 (`v1.5.0`): 5-Kernel Lean (`T5.11` exact PSD onset $N=15$, `T5.10` dual, `INF1` totalizer soundness, `HigherCutoffs`), Exact $\beta_5(7..24)=16/25$, $\beta_6(5)=11/15$ (hidden period-30 Roth escape), $\beta_6(6)=5/7$, & `G7` Blindspots (`C41`–`C46`).**
 - **Waves 5–6 (`v1.3.0`–`v1.4.0`): Exact $\beta_4(1..21)$ + two hidden $k=4$ Roth escapes ($27/56$, $33/70$), pure-linear $\mathrm{SA}_{R2}$ half-barrier break ($N \ge 17$, `< 0.480613` at $N=19$), compiled Eshkol AD, native `libquantumsim.dll`, QGTL/MBL GOE chaos, & pure-C SpinNN RBM (`C31`–`C40`).**
-- **Waves 1–4 (`v1.0.0`–`v1.2.0`): Dual-certified $\beta_3(19..26)=8/27$ (`14.27M` states), Universal State Identity $|V(k,D)|=I_k((k-1)D)$, Opposite Erdős #142 ($k=3$ $\Theta(\sqrt{N})$ & $k=4$ $[N^{1/2}, N^{\log_5 3}]$), Three-Tier Polytope/SDP Blindness (`SoSBarrier.lean`), Exact Positional Games (Avoider–Enforcer & Waiter–Client), Formalisation Audits & `Erdos142Patched.lean` Refutation, and Wave 4 External Transcript Forensic Audit (`12` errors + `12` zero-`Classical.choice` theorems on 10 unstudied variants) (`C01`–`C30`).**
+- **Waves 1–4 (`v1.0.0`–`v1.2.0`): Dual-certified $\beta_3(19..26)=8/27$ (`14.27M` states), Universal State Identity $|V(k,D)|=I_k((k-1)D)$, Opposite Erdős #142 ($k=3$ $\Theta(\sqrt{N})$ & $k=4$ $[N^{1/2}, N^{\log_5 3}]$), Three-Tier Polytope/SDP Blindness (`SoSBarrier.lean`), Exact Positional Games (Avoider–Enforcer & Waiter–Client), Formalization Audits & `Erdos142Patched.lean` Refutation, and Wave 4 External Transcript Forensic Audit (`12` errors + `12` zero-`Classical.choice` theorems on 10 unstudied variants) (`C01`–`C30`).**
 
 ---
 
@@ -55,7 +55,7 @@ Additional figures in `lab/figures/`:
 
 ## Repository Map
 
-- `paper/` — Standalone multi-format White Paper **`v2.0.1`** (`NEON4_ERDOS142_WHITE_PAPER.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`, `render_paper.py`, and errata notes).
+- `paper/` — Standalone multi-format White Paper **`v2.1.0`** (`NEON4_ERDOS142_WHITE_PAPER.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`, `render_paper.py`, and errata notes).
 - `lean/` — Zero-Mathlib Lean 4.35.0 library (`Neon4Erdos142`: **`132` audited theorems across `24` modules**, `0 sorry`, `0` custom axioms, **`51/132` zero-`Classical.choice`**, `lake build --wfail` + `leanchecker` verified, plus `NegativeTamperTest.lean`).
 - `sat/` — **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs, pure-Python `lrat_checker.py`, compact `.cnf`/`.lrat` certificates, SHA-256 receipts, and `test_sat_lrat.py` with `6/6` `SB38` negative-control tamper tests).
 - `rust/` — Zero-`unsafe` Rust 1.94.1 engines (`beta_exact.rs`, `verify_beta_independent.rs`, `verify_dflow_cert.rs`, `entropy_sat.rs`, `wave3_sat4_games.rs`, `wave4_transcript_probes.rs`).
@@ -75,8 +75,9 @@ Run individual verification engines or reproduce the entire repository end-to-en
 # Full clean-clone reproduction (Lean 4.35.0 + Safe Rust + SAT/LRAT + Python + SHA-256)
 just reproduce
 
-# Run Build Standard v1.2.0 & Playbook v1.3 self-audit
+# Run Build Standard v1.2.0 & Playbook v1.3 self-audit + Math Prose/LaTeX linter
 python3 scripts/audit_build_standard.py
+python3 scripts/lint_math_prose.py
 
 # Verify all 14 exact rational SA_R2 certificates (N=16..19 & N=26..40) strictly below 1/2
 python3 -B lab/verify_sa_round2_certs.py --require-below-half
@@ -85,7 +86,7 @@ python3 -B lab/verify_sa_round2_certs.py --require-below-half
 python3 -B -m unittest lab/test_property_metamorphic_mutation.py -v
 ```
 
-See [REPLICATION.md](REPLICATION.md), [docs/glossary.md](docs/glossary.md), [LIMITATIONS.md](LIMITATIONS.md), [ERRATA.md](ERRATA.md), [PREREGISTRATION.md](PREREGISTRATION.md), and [docs/reviews/red-team-10-pass-review.md](docs/reviews/red-team-10-pass-review.md) for complete documentation.
+See [REPLICATION.md](REPLICATION.md), [docs/glossary.md](docs/glossary.md), [LIMITATIONS.md](LIMITATIONS.md), [ERRATA.md](ERRATA.md), [PREREGISTRATION.md](PREREGISTRATION.md), [docs/reviews/red-team-10-pass-review.md](docs/reviews/red-team-10-pass-review.md), [docs/STATEMENT_FIDELITY.md](docs/STATEMENT_FIDELITY.md), [docs/LITERATURE_SEARCH_LOG.md](docs/LITERATURE_SEARCH_LOG.md), [docs/LEGAL_AND_EXPORT_SCREEN.md](docs/LEGAL_AND_EXPORT_SCREEN.md), and [docs/BUILD_STANDARD_AUDIT.md](docs/BUILD_STANDARD_AUDIT.md) for complete documentation.
 
 ## Clean-Clone Quickstart
 

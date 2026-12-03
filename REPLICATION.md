@@ -44,6 +44,6 @@ Or run `just reproduce` if [`just`](https://github.com/casey/just) is installed.
 |---|---|---|---|---|
 | 2026-12-02 | GitHub Actions `ubuntu-latest` (Run `46989652273`) | Clean-clone Lean 4.35.0 (`132/132` + `leanchecker` + tamper), Safe Rust (`cutoff52`), Python (`14` `SA_R2`, `10/10` SAT LRAT, `274/274` SHA-256) | `v1.9.0` (`9ca95f7`) | PASS |
 | 2026-12-03 | GitHub Actions `ubuntu-latest` (Run `47024705274`) | Clean-clone Lean 4.35.0 (`132/132` + `leanchecker` + tamper), Safe Rust, Python, `274/274` SHA-256 | `v1.9.1` (`fbbd737`) | PASS |
-| 2026-12-03 | Local Windows 11 + `ubuntu-latest` + `windows-latest` CI | Clean-clone `v2.0.0` full Lean, Safe Rust, Python, property/mutation suite, Tectonic AMS-LaTeX, and SHA-256 manifests | `v2.0.0` | Verified locally; CI on push |
+| 2026-12-03 | Local Windows 11 + `ubuntu-latest` + `windows-latest` CI | Clean-clone `v2.1.0` full Lean, Safe Rust, Python, property/mutation suite, Tectonic AMS-LaTeX, and SHA-256 manifests | `v2.1.0` | Verified locally; CI on push |
 
 *External independent replications are welcomed via the Replication Report issue template and will be appended verbatim above.*

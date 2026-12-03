@@ -1,6 +1,6 @@
 # Research & Verification Roadmap
 
-Current release: **`v2.0.0`** (December 2, 2026). Erdős Problem #142 itself remains **OPEN**.
+Current release: **`v2.1.0`** (December 2, 2026). Erdős Problem #142 itself remains **OPEN**.
 
 ## Active Mathematical Frontiers
 
@@ -10,7 +10,7 @@ Current release: **`v2.0.0`** (December 2, 2026). Erdős Problem #142 itself rem
    - $k=5$: Close the exact bracket $5/9 \le \beta_5(25\text{--}26) \le 3/5$.
    - $k=6$: Close the exact bracket $13/20 \le \beta_6(11) \le 15/23$ (width $1/460$) and extend $D \ge 12$.
 2. **Semidefinite / Lasserre Hierarchy (`Q7`):**
-   - With linear Sherali–Adams `Q6` ($6/13$) and all-round $\mathrm{SA}_t$ closed in the companion atlas (`v0.18.0`) and $L_2(H_3(N)) \ge N^{2/3}/2$ established, determine whether fixed-degree Lasserre $L_t(H_3(N))$ achieves linear $\Omega(N)$ or sublinear $o(N)$ density.
+   - With linear Sherali–Adams `Q6` ($6/13$) and all-round $\mathrm{SA}_t$ closed in the companion atlas (`v0.19.6`) and $L_2(H_3(N)) \ge N^{2/3}/2$ established, determine whether fixed-degree Lasserre $L_t(H_3(N))$ achieves linear $\Omega(N)$ or sublinear $o(N)$ density.
 3. **Saturation Exponents (`Q10`):**
    - Resolve convergence of $s_3(N)/\sqrt{N} \in [\sqrt{2/3}, 2]$ and tighten the unconditional $k=4$ exponent interval $[1/2, \log_5 3]$.
 4. **Finite Groups (`Q13` higher ranks):**

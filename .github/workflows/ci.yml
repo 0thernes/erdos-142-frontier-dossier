@@ -102,8 +102,9 @@ jobs:
           python-version: "3.12"
       - name: Static syntax compilation & Build Standard v1.2.0 self-audit
         run: |
-          python3 -m py_compile lab/*.py sat/*.py paper/render_paper.py scripts/audit_build_standard.py
+          python3 -m py_compile lab/*.py sat/*.py paper/render_paper.py scripts/audit_build_standard.py scripts/lint_math_prose.py
           python3 scripts/audit_build_standard.py
+          python3 scripts/lint_math_prose.py
       - name: Run independent differential & negative probe verifier
         run: python3 -B lab/verify_all_probes.py
       - name: Verify all 14 Round-2 Sherali-Adams zero-float integer certificates (N=16..19 & N=26..40)

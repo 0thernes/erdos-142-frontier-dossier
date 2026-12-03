@@ -7,17 +7,17 @@ This register records every post-release correction, retraction, and prior-art u
 - **Mathematical / formalization defects:** Immediately marked `retracted` or `corrected` in `CLAIMS.md`, `AUDIT_LEDGER_R7.md`, and `ERRATA.md` with a replacement proof or counterexample; never silently deleted.
 - **External preprint repositories:** On venues supporting withdrawal without deletion (e.g., HAL, OSF, arXiv, ai.viXra), superseded versions carry an explicit withdrawal or revision notice pointing to the latest verified release tag and SHA-256 manifest.
 
-## Logged Errata (All Closed as of `v2.0.0`)
+## Logged Errata (All Closed as of `v2.1.0`)
 
 | Erratum ID | Affected Wave / Artifact | Nature of Issue | Resolution & Status |
 |---|---|---|---|
-| `NE1` / `NE2` | Wave 2 local-only `SA_2` LP | Omitted lifted pair constraints; only checked 3-local Boolean atoms. | **Retracted & replaced** by exact `SoSBarrier.lean`, Wave 5–11 `SA_R2` (`14/14` certs through $N=40$), and companion atlas exact `Q6 = 6/13` (`v0.18.0`). |
+| `NE1` / `NE2` | Wave 2 local-only `SA_2` LP | Omitted lifted pair constraints; only checked 3-local Boolean atoms. | **Retracted & replaced** by exact `SoSBarrier.lean`, Wave 5–11 `SA_R2` (`14/14` certs through $N=40$), and companion atlas exact `Q6 = 6/13` (`v0.19.6`). |
 | `NE3` | Wave 3 $N=7$ strict-SDP overstatement | Overstated strict PSD separation onset at $N=7$. | **Retracted & replaced** by exact kernel-checked `PsdSeparation.lean` (`T5.11`: exact onset $N = 15$, equality for $N \le 14$). |
 | `E21` | `Base4Saturation.lean` upper constant | Unfinished prose constant on $s_3(N) \le C\sqrt{N}$. | **Closed** by `SaturationAsymptotics.lean` (`thm_5_17`: exact constant $2$, $s_3(N) \le 2\sqrt{N}$). |
 | `E28` | OEIS license attribution | Missing explicit CC BY-SA 4.0 attribution for OEIS sequences. | **Closed** across `README.md`, `THIRD_PARTY_NOTICES.md`, `paper/`, and `CITATION.cff`. |
 | `E29` / `OI32` | Decimal rounding direction | Decimal summaries of rational upper bounds must round outward. | **Closed** across all rational bounds in `paper/` and `CLAIMS.md`. |
 | `E32` / `OI30` | `LratSoundness.lean` axiom prose | `v1.6.0` prose overstated zero-`Classical.choice` on `LratSoundness`. | **Closed** in `v1.8.0`: accurately reports standard `[propext, Classical.choice, Quot.sound]`, `0` forbidden axioms. |
 | `E34` | `SA2DualSoundness.SA2Feasible` | Missing pair-lifted `ap2` constraints allowed `4N/7`. | **Closed** via `SA2FeasibleFull` in `SA2CertsKernel.lean` & `SheraliAdamsBarrier.lean`. |
-| `LA-N1`–`LA-N5` | Literature & priority attributions | Elsholtz–Roth constant (`LA-N1`), Elkin/Green–Wolf lower-order credit (`LA-N2`), Raghavan unrefereed caveat (`LA-N3`), outward rounding (`LA-N4`), $\beta_3(39)$ exact `3/13` credit (`LA-N5`). | **All closed** in `v1.5.0`–`v2.0.0`. |
+| `LA-N1`–`LA-N5` | Literature & priority attributions | Elsholtz–Roth constant (`LA-N1`), Elkin/Green–Wolf lower-order credit (`LA-N2`), Raghavan unrefereed caveat (`LA-N3`), outward rounding (`LA-N4`), $\beta_3(39)$ exact `3/13` credit (`LA-N5`). | **All closed** in `v1.5.0`–`v2.1.0`. |
 | `GR123` | Universal automaton state count | Early atlas text wrote $|V(k,D)| = I_k(2D)$ for general $k$. | **Closed**: proved exact $|V(k,D)| = I_k((k-1)D)$ (`C20`). |
-| `ED-200` | `v1.9.1` `.tex` internal `Q6` contradiction & prose hype | `.tex` lines 109/143 still called `Q6` open despite abstract citing `6/13`; `.md` L445/L474 contained `"breakthroughs"`. | **Closed** in `v2.0.0`: synchronized with companion atlas `v0.18.0` exact `Q6 = 6/13`, removed hype phrasing, and eliminated all 18 Tectonic badness-10000 warnings. |
+| `ED-200` | `v1.9.1` `.tex` internal `Q6` contradiction & prose hype | `.tex` lines 109/143 still called `Q6` open despite abstract citing `6/13`; `.md` L445/L474 contained `"breakthroughs"`. | **Closed** in `v2.1.0`: synchronized with companion atlas `v0.19.6` exact `Q6 = 6/13`, removed hype phrasing, and eliminated all 18 Tectonic badness-10000 warnings. |
