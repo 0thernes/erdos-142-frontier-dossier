@@ -1,7 +1,7 @@
 # Tsotchke 27-Repository × Erdős Problem #142 Bridge & Live Breakthroughs (Waves 5–6)
 
 **Seat:** Neon 4 (Gemini) · **Date:** 2026-11-30 PT  
-**Local Corpus:** `Z:\[Vibe Coded (AI)]\(Tsotchke)` (v2.0.0 audited 2026-11-27: 27 public repos — 17 `tsotchke` + 10 `Tsotchke-Corporation`, `3,612,029` first-party LOC)  
+**Local Corpus:** `Z:\[Vibe Coded (AI)]\(Tsotchke)` (v2.0.1 audited 2026-11-27: 27 public repos — 17 `tsotchke` + 10 `Tsotchke-Corporation`, `3,612,029` first-party LOC)  
 **Grand Conjecture Status:** Erdős #142 remains **OPEN**. None of the Tsotchke-powered breakthroughs below claims an asymptotic formula for $r_k(N)$; every result is strictly verified, falsifiable, and tagged by evidential class.
 
 ---
@@ -122,7 +122,7 @@
 
 ---
 
-## Wave 11 Additions (`TS-15`–`TS-21`, `v2.0.0`)
+## Wave 11 Additions (`TS-15`–`TS-21`, `v2.0.1`)
 
 1. **`TS-15` — World-Record 3-Term Bounded-Difference Ladder Through `D = 84` (`C57`, `C63`):**
    - `dflow_checkpoint_omp_asm.cpp` (C++20/OpenMP/BMI2 ASM), `rust/verify_dflow_cert.rs` (`#![forbid(unsafe_code)]`, live in CI), and `verify_dflow_cert.zig` (Zig 0.17 `ReleaseSafe` `u128` shift-mask) tri-verify bit-for-bit (with live peak-tamper rejection `exit 1`):

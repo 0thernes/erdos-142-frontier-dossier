@@ -87,12 +87,16 @@ CHECKS = [
     ("P01", "always", "file:ERRATA.md", "Playbook v1.3 canonical ERRATA.md"),
 ]
 
-all_files = [
-    p.relative_to(ROOT).as_posix()
-    for p in ROOT.rglob("*")
-    if p.is_file()
-    and not p.relative_to(ROOT).as_posix().startswith((".git/", "lean/.lake/"))
-]
+import subprocess
+try:
+    all_files = subprocess.check_output(["git", "-C", str(ROOT), "ls-files"], text=True).splitlines()
+except Exception:
+    all_files = [
+        p.relative_to(ROOT).as_posix()
+        for p in ROOT.rglob("*")
+        if p.is_file()
+        and not p.relative_to(ROOT).as_posix().startswith((".git/", "lean/.lake/"))
+    ]
 file_set = set(all_files)
 
 failed = []

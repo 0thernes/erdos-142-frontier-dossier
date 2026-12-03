@@ -7,3 +7,4 @@ rust/entropy_sat
 **/__pycache__/
 *.pyc
 .venv/
+!.env.example

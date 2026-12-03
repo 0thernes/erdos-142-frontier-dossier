@@ -119,7 +119,7 @@ python lab/dedupe.py && python -m unittest discover -s lab/tests -v
 
 ---
 
-## Waves 9–11 Unified Seal Addendum (`v2.0.0`, 2026-12-02 PT — 132 Sovereign Lean Theorems, `D = 84`, `SA_R2 N = 40`, `K6RothEscape`, `N = 104` Q9 & 480-Trial `RDSEED` Study)
+## Waves 9–11 Unified Seal Addendum (`v2.0.1`, 2026-12-02 PT — 132 Sovereign Lean Theorems, `D = 84`, `SA_R2 N = 40`, `K6RothEscape`, `N = 104` Q9 & 480-Trial `RDSEED` Study)
 
 | id | class | finding | evidence | next | label |
 |---|---|---|---|---|---|

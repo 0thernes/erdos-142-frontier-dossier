@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, white paper, or formalisation audits, please cite this repository."
-title: "Erdős #142 Frontier Dossier: 132-Theorem Zero-Mathlib Lean 4.35.0 Proofs (Heisenberg H_5=42, Z_4^n Infinite Dichotomy, Extraspecial 2-Groups, Erdős–Selfridge, Unconditional k=6 Roth Escape, Polytope/SoS_2 Blindness, Opposite Saturation, LRAT Soundness), Tri-Certified Automata, and White Paper v2.0.0"
+title: "Erdős #142 Frontier Dossier: 132-Theorem Zero-Mathlib Lean 4.35.0 Proofs (Heisenberg H_5=42, Z_4^n Infinite Dichotomy, Extraspecial 2-Groups, Erdős–Selfridge, Unconditional k=6 Roth Escape, Polytope/SoS_2 Blindness, Opposite Saturation, LRAT Soundness), Tri-Certified Automata, and White Paper v2.0.1"
 type: software
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-02"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-frontier-dossier"

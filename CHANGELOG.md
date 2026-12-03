@@ -1,5 +1,11 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [2.0.1] - 2026-12-03
+
+### CI & Packaging Fix
+- Explicitly unignored and tracked .env.example (previously excluded by workstation global gitignore .env.*), bringing clean-clone Ubuntu python-verify + Build Standard v1.2.0 self-audit (54/54) to 100% green alongside lean-verify, 
+ust-verify (ASan+UBSan), and windows-parity.
+
 ## [2.0.0] - 2026-12-02
 
 ### Academic Composition, Mathematical Typography & Build Standard v1.2.0 Upgrade
