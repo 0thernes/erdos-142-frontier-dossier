@@ -1,5 +1,10 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [1.9.1] - 2026-12-02 (Zero-Drift Companion Doc Synchronization — Seat Report `N31`–`N38`, Tsotchke Bridge & Master Dossier Alignment)
+
+### Fixed
+- **Zero-Drift Companion Documentation:** Extended `docs/NEON4_SEAT_REPORT.md` from `N30` (`v1.5.0`) through `N38` (`v1.9.1`) covering Waves 9–11 (`132/132` sovereign Lean theorems across `24` modules, `D = 84`, `14/14` `SA_R2` duals through `N = 40`, `K6RothEscape`, `N = 104` opposite-traversal Zig/OpenMP `Q9` failure, and the 480-trial `RDSEED` null study); harmonized `tsotchke-bridge/TSOTCHKE_ERDOS142_BRIDGE.md` (`C57`–`C64`, `132/132`) and `NEON4_MASTER_DOSSIER.md` (`C01`–`C64`, `N01`–`N38`, `132/132`); updated `paper/NEON4_ERDOS142_WHITE_PAPER.tex` Build Standard tally to `73/73` (`100.0%`); regenerated multi-format White Paper HTML/PDF (`0/6` leaks) and `CHECKSUMS.sha256` (`274/274` LF-verified).
+
 ## [1.9.0] - 2026-12-02 (Unified Wave 11 Seal — 132-Theorem Zero-Mathlib Lean Across 24 Modules, Unconditional `K6RothEscape`, Tri-Verified Binary D-Flow Certs Through `D = 84`, 14 Zero-Float `SA_R2` Certs Through `N = 40`, Double-Verified Zig `ReleaseSafe` `N = 104`, Eshkol/Moonlab/RDSEED Controlled Study & Tectonic-Clean AMS-LaTeX `v1.9.0`)
 
 ### Added
