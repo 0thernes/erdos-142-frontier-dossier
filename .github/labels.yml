@@ -1,0 +1,31 @@
+# Finding-class labels per Build Standard v1.2.0 (A30)
+- name: bug
+  color: "d73a4a"
+  description: "Defect in code, verifier, or build script"
+- name: error
+  color: "b60205"
+  description: "Confirmed mathematical, logical, or numerical error"
+- name: issue
+  color: "e99695"
+  description: "Operational, tooling, or reproducibility issue"
+- name: problem
+  color: "fbca04"
+  description: "Open mathematical or engineering subproblem"
+- name: concern
+  color: "f9d0c4"
+  description: "Methodology, governance, or attribution concern"
+- name: dilemma
+  color: "fef2c0"
+  description: "Design or modeling tradeoff requiring decision"
+- name: conflict
+  color: "5319e7"
+  description: "Disagreement between seats, tools, or literature sources"
+- name: gap
+  color: "0075ca"
+  description: "Missing proof, test, or intermediate range"
+- name: hole
+  color: "0e8a16"
+  description: "Structural omission in an argument or certificate pipeline"
+- name: blindspot
+  color: "bfdadc"
+  description: "Previously unexamined regime or adversarial failure mode"

@@ -122,7 +122,7 @@
 
 ---
 
-## Wave 11 Additions (`TS-15`–`TS-21`, `v1.9.1`)
+## Wave 11 Additions (`TS-15`–`TS-21`, `v2.0.0`)
 
 1. **`TS-15` — World-Record 3-Term Bounded-Difference Ladder Through `D = 84` (`C57`, `C63`):**
    - `dflow_checkpoint_omp_asm.cpp` (C++20/OpenMP/BMI2 ASM), `rust/verify_dflow_cert.rs` (`#![forbid(unsafe_code)]`, live in CI), and `verify_dflow_cert.zig` (Zig 0.17 `ReleaseSafe` `u128` shift-mask) tri-verify bit-for-bit (with live peak-tamper rejection `exit 1`):

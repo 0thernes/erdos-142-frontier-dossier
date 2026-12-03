@@ -1,0 +1,18 @@
+name: Erratum / Claim Falsification
+description: Report a mathematical error, counterexample, specification gap, or prior-art omission
+labels: ["error"]
+body:
+  - type: input
+    id: claim_id
+    attributes:
+      label: Claim ID / Theorem / Paper Section
+      placeholder: "e.g., C56, K6RothEscape.k6_d5_roth_escape, Section 4"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Counterexample, Proof Defect, or Prior-Art Citation
+      description: Provide exact witness, arXiv/DOI/OEIS reference, or falsifying test output.
+    validations:
+      required: true

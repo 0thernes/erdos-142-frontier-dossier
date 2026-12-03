@@ -1,0 +1,10 @@
+# Verification & Release Run Audit Trail (`B40`)
+
+| Date (UTC) | Release / Wave | Commit | Key Verification Receipts |
+|---|---|---|---|
+| 2026-11-30 | Waves 1–5 (`v1.0.0`–`v1.3.0`) | Historical tags | Initial Lean 4.35.0 formalizations, $\beta_3(19\text{--}26)=8/27$, Wave 4 transcript audit (`40/40` Lean), `SA_R2` $N=17\text{--}19$ certs. |
+| 2026-12-01 | Waves 6–8 (`v1.4.0`–`v1.5.0`) | Historical tags | 5-independent-kernel Lean (`67/67`), 6-family Verified-LRAT SAT (`78/78`), $\beta_4(1\text{--}21)$, $\beta_5(7\text{--}24)$, $\beta_6(5\text{--}6)$, gap-free $N=1\text{--}96$ log-concavity. |
+| 2026-12-02 | Wave 9 (`v1.6.0`–`v1.8.0`) | Historical tags | `99` -> `123` zero-Mathlib Lean (`T5.17`/`E21`, `LratSoundness`, `RothEscape`, `HeisenbergH5`, `Order64Abelian`, `Exponent4GroupBound`, `Z4RankObstruction`, `Extraspecial3APEscape`, `ErdosSelfridgeKAP`), `110/110` Verified-LRAT SAT, CI Run `46974617271`. |
+| 2026-12-02 | Wave 11 (`v1.9.0`) | `9ca95f7` | Unified `132/132` Lean (`24` modules incl. `K6RothEscape.lean`, `51/132` zero-choice), `14/14` `SA_R2` certs ($N=40$), `4` binary D-flow certs ($D=84$), $N=104$ Zig double-check, CI Run [`46989652273`](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/46989652273) PASS, SWH `2718792`. |
+| 2026-12-03 | Zero-Drift Seal (`v1.9.1`) | `fbbd737` | Companion docs & Tectonic `.tex` sync, CI Run [`47024705274`](https://github.com/0thernes/erdos-142-frontier-dossier/actions/runs/47024705274) PASS (`3/3` jobs), SWH [`2719852`](https://archive.softwareheritage.org/api/1/origin/save/2719852/) (`swh:1:snp:1e7195a6994a83a78789f846773f2b174bb09bca`), `0thernes-research-archive` `ce9e5a6` DigiCert RFC 3161 PASS. |
+| 2026-12-03 | Academic & Build Standard Edition (`v2.0.0`) | Current | Full Build Standard v1.2.0 repo compliance, Playbook v1.3 10-pass review, zero-warning AMS-LaTeX monograph with bibliography/notation/complexity tables, companion `erdos-142-atlas` `v0.18.0` synchronization, property/metamorphic/mutation suite, and cross-platform CI. |

@@ -51,6 +51,7 @@ def _tex_to_html(expr: str) -> str:
 
     # Text / operator wrappers
     s = re.sub(r"\\pmod\{([^{}]*)\}", r"(mod \1)", s)
+    s = s.replace(r"\text{---}", "—").replace(r"\text{--}", "–")
     s = re.sub(r"\\(?:mathrm|text|operatorname)\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\\mathbf\{([^{}]*)\}", r"<b>\1</b>", s)
     s = re.sub(r"\\tilde\{\\mathbb\{E\}\}", "Ẽ", s)
@@ -58,10 +59,15 @@ def _tex_to_html(expr: str) -> str:
     s = re.sub(r"\\mathbb\{Z\}", "ℤ", s)
     s = re.sub(r"\\mathbb\{Q\}", "ℚ", s)
     s = re.sub(r"\\mathbb\{R\}", "ℝ", s)
+    s = re.sub(r"\\mathbb\{C\}", "ℂ", s)
     s = re.sub(r"\\mathbb\{F\}", "𝔽", s)
+    s = re.sub(r"\\mathbb\{P\}", "ℙ", s)
     s = re.sub(r"\\mathcal\{E\}", "ℰ", s)
     s = re.sub(r"\\mathcal\{F\}", "ℱ", s)
     s = re.sub(r"\\mathcal\{G\}", "𝒢", s)
+    s = re.sub(r"\\mathcal\{H\}", "ℋ", s)
+    s = re.sub(r"\\mathcal\{O\}", "𝒪", s)
+    s = re.sub(r"\\mathcal\{P\}", "𝒫", s)
 
     # Clean grouping braces for thousands separators like 14{,}273 BEFORE \frac parsing
     s = s.replace("{,}", ",")
@@ -77,17 +83,25 @@ def _tex_to_html(expr: str) -> str:
         (r"^\top", "<sup>T</sup>"),
         (r"\varepsilon", "ε"), (r"\epsilon", "ε"),
         (r"\limsup", "lim sup"), (r"\liminf", "lim inf"),
-        (r"\setminus", "∖"), (r"\subseteq", "⊆"), (r"\implies", "⇒"),
+        (r"\setminus", "∖"), (r"\subseteq", "⊆"), (r"\supseteq", "⊇"),
+        (r"\implies", "⇒"), (r"\iff", "⇔"),
         (r"\approx", "≈"), (r"\succeq", "⪰"), (r"\mapsto", "↦"),
         (r"\lfloor", "⌊"), (r"\rfloor", "⌋"), (r"\lceil", "⌈"), (r"\rceil", "⌉"),
         (r"\langle", "⟨"), (r"\rangle", "⟩"),
+        (r"\lvert", "|"), (r"\rvert", "|"),
         (r"\forall", "∀"), (r"\exists", "∃"), (r"\notin", "∉"),
         (r"\leftrightarrow", "↔"), (r"\partial", "∂"), (r"\oplus", "⊕"),
-        (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\delta", "δ"), (r"\tau", "τ"),
+        (r"\varphi", "φ"), (r"\Omega", "Ω"), (r"\Lambda", "Λ"),
+        (r"\lambda", "λ"), (r"\sigma", "σ"), (r"\kappa", "κ"),
+        (r"\delta", "δ"), (r"\gamma", "γ"), (r"\tau", "τ"), (r"\rho", "ρ"), (r"\chi", "χ"), (r"\mu", "μ"),
+        (r"\subset", "⊂"), (r"\supset", "⊃"), (r"\cup", "∪"), (r"\cap", "∩"), (r"\circ", "∘"),
         (r"\land", "∧"), (r"\lor", "∨"),
-        (r"\equiv", "≡"), (r"\times", "×"), (r"\Theta", "Θ"),
-        (r"\Delta", "Δ"), (r"\alpha", "α"), (r"\beta", "β"), (r"\dots", "…"),
+        (r"\equiv", "≡"), (r"\times", "×"), (r"\Theta", "Θ"), (r"\prod", "∏"),
+        (r"\Delta", "Δ"), (r"\alpha", "α"), (r"\beta", "β"),
+        (r"\ldots", "…"), (r"\cdots", "⋯"), (r"\dots", "…"),
+        (r"\colon", ":"), (r"\mid", " | "),
         (r"\cdot", "·"), (r"\text", ""), (r"\max", "max"), (r"\min", "min"),
+        (r"\sup", "sup"), (r"\inf", "inf"), (r"\gcd", "gcd"), (r"\dim", "dim"), (r"\det", "det"),
         (r"\log", "log"), (r"\exp", "exp"),
         (r"\lim", "lim"), (r"\ln", "ln"), (r"\eta", "η"), (r"\top", "ᵀ"),
         (r"\sum", "∑"), (r"\leq", "≤"), (r"\geq", "≥"), (r"\neq", "≠"),
@@ -341,6 +355,24 @@ def main() -> int:
     if res.returncode != 0 or not PDF_PATH.exists():
         print(f"Chrome PDF failed ({res.returncode}): {res.stderr}", file=sys.stderr)
         return 1
+    try:
+        from pypdf import PdfReader, PdfWriter
+        reader = PdfReader(str(PDF_PATH))
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        for page in writer.pages:
+            page.compress_content_streams(level=9)
+        writer.compress_identical_objects()
+        tmp_pdf = PDF_PATH.with_suffix(".tmp.pdf")
+        with tmp_pdf.open("wb") as fh:
+            writer.write(fh)
+        if tmp_pdf.stat().st_size < PDF_PATH.stat().st_size:
+            tmp_pdf.replace(PDF_PATH)
+        else:
+            tmp_pdf.unlink(missing_ok=True)
+    except Exception as exc:
+        print(f"Note: optional pypdf lossless compression skipped ({exc})", file=sys.stderr)
     print(f"Wrote {PDF_PATH} ({PDF_PATH.stat().st_size:,} bytes)")
     return 0
 

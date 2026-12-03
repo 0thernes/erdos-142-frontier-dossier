@@ -1,0 +1,5 @@
+---
+description: Canonical rules and verification invariants for erdos-142-frontier-dossier (Build Standard v1.2.0)
+alwaysApply: true
+---
+Follow `AGENTS.md` as the canonical instruction source. Keep Lean 4.35.0 zero-Mathlib with zero `sorry`/`native_decide`/custom axioms, keep Rust verifiers `#![forbid(unsafe_code)]`, keep exact certificates zero-float, preserve LF line endings, and verify `CHECKSUMS.sha256` before committing.

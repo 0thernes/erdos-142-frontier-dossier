@@ -1,0 +1,18 @@
+name: Independent Replication Report
+description: Submit an independent clean-machine replication receipt for REPLICATION.md
+labels: ["issue"]
+body:
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA or Release Tag
+      placeholder: "e.g., v2.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware, OS, Toolchain Versions & Verification Output
+      description: Paste Lean/Rust/Python versions and summary outputs of the checks run.
+    validations:
+      required: true

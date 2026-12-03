@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Informational CI (Build Standard v1.2.0 R3: informs, never blocks direct pushes to main).
-name: CI — Lean 4.35.0, Zero-Unsafe Rust Verifiers & Python Parity
+name: CI — Lean 4.35.0, Zero-Unsafe Rust, Cross-Platform Parity & Provenance
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -36,15 +37,15 @@ jobs:
           fi
 
   rust-verify:
-    name: Zero-Unsafe Rust Independent Verifiers, D-Flow Checkpoint Replay, Saturation & Games
+    name: Zero-Unsafe Rust Verifiers, D-Flow Replay & ASan/UBSan Native Check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile zero-unsafe Rust engines and run fast positive + negative checks
+      - name: Compile zero-unsafe Rust engines (-D warnings) and run positive + negative checks
         run: |
           rustc -C opt-level=3 rust/beta_exact.rs -o rust/beta_exact
-          rustc -C opt-level=3 rust/verify_beta_independent.rs -o rust/verify_beta_independent
-          rustc --edition=2021 -C opt-level=3 rust/verify_dflow_cert.rs -o rust/verify_dflow_cert
+          rustc --edition=2021 -C opt-level=3 -D warnings rust/verify_beta_independent.rs -o rust/verify_beta_independent
+          rustc --edition=2021 -C opt-level=3 -D warnings rust/verify_dflow_cert.rs -o rust/verify_dflow_cert
           rustc -C opt-level=3 rust/entropy_sat.rs -o rust/entropy_sat
           rustc -C opt-level=3 rust/wave3_sat4_games.rs -o rust/wave3_sat4_games
           rustc -C opt-level=3 rust/wave4_transcript_probes.rs -o rust/wave4_transcript_probes
@@ -64,20 +65,83 @@ jobs:
           ./rust/wave4_transcript_probes alt 2 20
           ./rust/wave4_transcript_probes braid 1 25
           ./rust/wave4_transcript_probes syndetic 1 25
+      - name: Native C++20 AddressSanitizer + UBSan verifier self-check
+        run: |
+          cat << 'EOF' > /tmp/cantor_asan_check.cpp
+          #include <array>
+          #include <cassert>
+          #include <cstdint>
+          #include <iostream>
+          int main() {
+            constexpr std::array<int, 16> c = {0,1,3,4,9,10,12,13,27,28,30,31,36,37,39,40};
+            std::uint64_t mask = 0;
+            for (int x : c) mask |= (std::uint64_t{1} << x);
+            for (size_t i = 0; i < c.size(); ++i)
+              for (size_t j = i + 1; j < c.size(); ++j) {
+                int z = 2 * c[j] - c[i];
+                if (z < 64) assert(((mask >> z) & 1ULL) == 0);
+              }
+            std::cout << "PASS: 41-site Cantor crystal 3-AP-free under ASan+UBSan\n";
+            return 0;
+          }
+          EOF
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined /tmp/cantor_asan_check.cpp -o /tmp/cantor_asan_check
+          /tmp/cantor_asan_check
 
   python-verify:
-    name: Python Differential Verifier, 14 SA_R2 Certs, LRAT Suite & SHA-256 Audit
+    name: Python Differential, 14 SA_R2 Certs, LRAT, Mutation, Build Standard & Provenance
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Static syntax compilation & Build Standard v1.2.0 self-audit
+        run: |
+          python3 -m py_compile lab/*.py sat/*.py paper/render_paper.py scripts/audit_build_standard.py
+          python3 scripts/audit_build_standard.py
       - name: Run independent differential & negative probe verifier
-        run: python3 lab/verify_all_probes.py
+        run: python3 -B lab/verify_all_probes.py
       - name: Verify all 14 Round-2 Sherali-Adams zero-float integer certificates (N=16..19 & N=26..40)
-        run: python3 lab/verify_sa_round2_certs.py --require-below-half
+        run: python3 -B lab/verify_sa_round2_certs.py --require-below-half
       - name: Replay 6-family Verified-LRAT SAT certificates & SB38 negative-control tamper tests
         run: python3 -B -m unittest discover -s sat -p "test_*.py" -v
-      - name: Verify SHA-256 manifest
-        run: sha256sum -c CHECKSUMS.sha256
+      - name: Run property-based, metamorphic & mutation-killing verification tests
+        run: python3 -B -m unittest lab/test_property_metamorphic_mutation.py -v
+      - name: Verify dataset & repository SHA-256 manifests and emit SHA256SUMS
+        run: |
+          sha256sum -c data/MANIFEST.sha256
+          sha256sum -c CHECKSUMS.sha256
+          cp CHECKSUMS.sha256 SHA256SUMS
+      - name: Attest build provenance for SHA256SUMS & White Paper PDF (report-only)
+        uses: actions/attest-build-provenance@v2
+        continue-on-error: true
+        with:
+          subject-path: |
+            SHA256SUMS
+            paper/NEON4_ERDOS142_WHITE_PAPER.pdf
+
+  windows-parity:
+    name: Cross-Platform Windows Parity (Safe Rust D-Flow + Python + SHA-256)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify zero-unsafe Rust D-flow cert replay on Windows
+        shell: pwsh
+        run: |
+          rustc --edition=2021 -C opt-level=3 -D warnings rust/verify_dflow_cert.rs -o rust/verify_dflow_cert.exe
+          .\rust\verify_dflow_cert.exe tsotchke-bridge/results/cutoff52_k3_14_65.ap3
+      - name: Verify SA_R2 certs, SAT LRAT, mutation tests & cross-platform SHA-256 parity
+        shell: pwsh
+        run: |
+          python -B lab/verify_sa_round2_certs.py --require-below-half
+          python -B -m unittest discover -s sat -p "test_*.py" -v
+          python -B -m unittest lab/test_property_metamorphic_mutation.py -v
+          python -c "import hashlib, pathlib; root = pathlib.Path('.'); [exec('assert hashlib.sha256((root/r).read_bytes()).hexdigest()==h, r') for h, r in (l.split('  ', 1) for l in (root/'CHECKSUMS.sha256').read_text(encoding='utf-8').splitlines())]; print('WINDOWS SHA-256 PARITY PASS')"

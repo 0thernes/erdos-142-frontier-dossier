@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Replication Protocol
+    url: https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/REPLICATION.md
+    about: Step-by-step clean-machine verification instructions
+  - name: Canonical Errata Register
+    url: https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/ERRATA.md
+    about: Check already logged and closed errata before opening a new report
