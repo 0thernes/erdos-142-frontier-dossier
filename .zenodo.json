@@ -1,0 +1,38 @@
+{
+  "title": "Erdős #142 Frontier Dossier: 132-Theorem Zero-Mathlib Lean 4.35.0 Proofs, Tri-Certified Automata, and White Paper v2.1.0",
+  "description": "Zero-Mathlib Lean 4.35.0 formalizations (132 proved theorems, 6 independent kernels, zero sorry/admit/native_decide/custom axioms), independent Rust/Python verifiers, and AMS-LaTeX preprint on finite-group arithmetic-progression-free sets, Heisenberg H_5 = 42, Z_4^n infinite dichotomy, extraspecial 2-groups, Erdős–Selfridge games, k=6 Roth escape, polytope/SoS_2 blindness, opposite saturation, and LRAT soundness. Unconditional Erdős #142 remains open; zero value-placeholder loopholes.",
+  "upload_type": "software",
+  "version": "2.1.0",
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Erdos problem 142",
+    "Szemeredi theorem",
+    "Roth theorem",
+    "arithmetic progressions",
+    "Heisenberg group",
+    "Lean 4",
+    "formal verification",
+    "LRAT",
+    "sum of squares"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-frontier-dossier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "swh:1:snp:b91fcb9a9dc548c111f30528434bc22fdd24bf7c",
+      "relation": "isIdenticalTo",
+      "scheme": "other"
+    }
+  ]
+}
