@@ -15,6 +15,11 @@ lean:
     cd lean && lake build --wfail && lake env lean VerifyAxioms.lean && lake env leanchecker Neon4Erdos142
     cd lean && if lake env lean NegativeTamperTest.lean; then echo "ERROR: tamper accepted"; exit 1; else echo "PASS: NegativeTamperTest rejected"; fi
 
+# Replay joint defect profiles and least future gaps separately from the core (notes/PROFILE_REPLAY.md)
+profiles:
+    python3 -B lab/power_profiles/replay.py
+    python3 -B lab/profile_supplement/replay.py
+
 # Compile and run zero-unsafe Rust verifiers and binary D-flow replay
 rust:
     rustc --edition=2021 -C opt-level=3 -D warnings rust/verify_beta_independent.rs -o rust/verify_beta_independent
