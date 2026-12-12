@@ -14,6 +14,8 @@ One signed functional satisfies every monomial bound and violates a localizing i
 
 ## Interval growth at a glance
 
+The [joint Lean proof](../lab/growth_bridge/README.md) puts all nine comparisons on one function. A [subsequent theorem](../lab/five_blocks/README.md) gives the sharp doubling factor of 3/2 for lengths of progression at least four.
+
 [Nine comparisons](../lab/SP34.md) connect the dilation hypotheses to their Lean theorems, including the uniform doubling factor of 160/137 and a gain of 133/132 at five thirds. The [21-target audit](../lab/uniform_doubling/coverage8-28.md) records exactly which questions the pinned evidence addresses.
 
 Run `python -B scripts/check_sp34.py` from the repository root with Lean 4.35.0 and Python 3.10 or newer. This checks the two standalone papers, their dependency reports and the finite example behind [the open 5/4 question](https://github.com/0thernes/erdos-142-atlas/issues/7). The parallel 54-part argument has [a separate replay](../lab/interval_growth/README.md).
