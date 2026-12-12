@@ -8,6 +8,8 @@
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)
 
+**Attack 25 · Slow variation and exceptional cutoffs.** The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) proves `β₃(3D+2) ≥ (2/3)β₃(D)` for every positive cutoff, with equality at D = 2. A persistent doubling loss would require long intervals of exceptional cutoffs. [Lean checks and 45 comparisons](lab/exceptional_cutoffs/README.md) accompany the argument. Slow variation and pointwise comparison remain open.
+
 **Cap-set constant 4a · 11 December 2026.** The [32-step rule](lab/capacity32/README.md) gives a candidate Λ > 2.22965686417 under Lu’s filling hypotheses. The [paper](lab/capacity32/paper.pdf) and [exact verifier](lab/capacity32/verify_walk.py) separate the finite checks from the asymptotic argument. This is a result in 𝔽₃ⁿ. Erdős #142 remains open.
 
 **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.

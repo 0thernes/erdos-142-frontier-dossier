@@ -227,3 +227,7 @@ Executed live on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 24 z
 'K6RothEscape.k6_d7_period50_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'K6RothEscape.resK6D7_has_step8_ap' depends on axioms: [propext, Quot.sound]
 ```
+
+## Attack 25 · 11 December 2026
+
+The [supplement](lab/exceptional_cutoffs/README.md) is separate from the numbered Lean suite. The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) derives the all-cutoff bound `β₃(3D+2) ≥ (2/3)β₃(D)`, a natural-density condition for persistent loss and a weighted estimate for the comparison error. The finite lemmas have [Lean checks](lab/exceptional_cutoffs/checks.txt). The asymptotic arguments are paper-only. D2, P3 and Erdős #142 remain open.
