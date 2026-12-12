@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, white paper, or formalization audits, please cite this repository."
-title: "Erdős #142 Frontier Dossier — Reducible sets and exact interval cutoffs"
+title: "Erdős #142 Frontier Dossier — constructions, stability and verification"
 type: software
 version: "2.4.0"
 date-released: "2026-12-12"

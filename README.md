@@ -1,21 +1,20 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
-## Proofs in this release
+**Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
 
-**[v2.4.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.4.0) · 12 December 2026** · [Atlas](https://0thernes.github.io/erdos-142-atlas/) · [Review of 21 research questions](lab/roadmap_review/ROADMAP-08-28.md)
+**[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The triple-versus-four gap and Erdős #142 remain open.
 
-Erdős #142 asks for the asymptotic size of a largest progression-free set in an interval. It remains open. These unrefereed studies separate an affirmative answer to a finite-group question from the restrictions proved for intervals.
+**[Version 2.4.0](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
 
-| Research question | Result | Evidence |
-|---|---|---|
-| Can a finite reducible set attain progression-free capacity? | No, for nontrivial finite abelian groups of odd order. The proof addresses [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). | [Paper](lab/strict_cube/Cube.pdf) · [Lean](lab/strict_cube/Rate.lean) |
-| How large a gain can a missing projection give? | In $d=a+b$ coordinates over an odd-order group of size $q>1$, $a≥1$ and $m<q^a$ give $m^3+2^b$ points in triple dimension. | [Supplement](lab/fibre_growth/Fibres.pdf) · [Proof replay](lab/fibre_growth/README.md) |
-| Can nearby cutoffs both be exact? | If $D<E$ are exact at their respective window lengths $2D+1$ and $2E+1$, then $2D<E$. | [Window proof](lab/period_transfer/PeriodTransfer.pdf) · [Lean](lab/fibre_growth/Exact.lean) |
-| Does the conclusion require a periodic input? | One sufficiently dense finite prefix forces an exact periodic witness. The argument applies to a sequence of different finite optimizers. | [Finite proof](lab/finite_windows/Finite.pdf) · [Kernel replay](lab/finite_windows/README.md) |
+Erdős #142 asks for an asymptotic formula for the largest size of a progression-free subset of an interval. The question remains open. The [seven-grid theorem](lab/torus7/Main.lean) gives an exact finite maximum of 19. Two separate searches and a translation argument give the torus area bound $163/441$. See the [paper](lab/torus7/Torus.pdf) and the [21-angle audit](lab/torus7/Roadmap.md).
 
-The papers disclose AI assistance. The formal proofs check the stated mathematical claims. Independent review and priority assessment remain pending.
+The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
 
-## Research updates
+**Source version 2.4.0 · 12 December 2026 · Open problem**
+
+[Research guide](docs/RESEARCH_GUIDE.md) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
+
+Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf) or [the slow variation criterion](lab/scale_stability/Stability.pdf). The [proof directory](lab/scale_stability/README.md) separates Lean theorems from the asymptotic estimates derived in the papers. The historical 132-theorem audit counts the original core. Each additional study has its own evidence and dependencies. The asymptotic formula for Erdős #142 remains open.
 
 **Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
 
@@ -155,7 +154,7 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 **Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 

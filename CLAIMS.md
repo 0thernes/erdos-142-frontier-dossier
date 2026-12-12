@@ -16,9 +16,13 @@
 
 ---
 
+## Reducible sets on the torus
+
+The [standalone study](lab/torus7/README.md) proves $M(7,2)=19$ using Lean and a compiled LRAT check. Two C++ searches rule out the profile $(18,19,19)$. Together with a quotient argument and translation averaging, this gives $M(21,2)\le163$ and $v_2\le163/441$. The last two claims are computer-assisted. See the [replay instructions and evidence limits](docs/TORUS_REPLAY.md). The original ledger counts below refer to the core.
+
 ## Claims Ledger
 
-**Atlas editorial update, 1 December 2026 (GR210, computer-assisted).** C38 below gives the original strict-drop certificate at cutoff 22. The atlas subsequently established $\beta_4(22)=16/39$ using a period-78 witness of weight 32 and a certificate for $39f_{4,22}(n)\le16n+236$ at every length. The 23/55 intermediate bound also has an independent replay. [Exact result and certificate](../lab/cutoff22-future/README.md) · [Intermediate certificate](../lab/cutoff22-23-55/README.md)
+**Atlas editorial update, 1 December 2026 (GR210, computer-assisted).** C38 below gives the original strict-drop certificate at cutoff 22. The atlas subsequently established $\beta_4(22)=16/39$ using a period-78 witness of weight 32 and a certificate for $39f_{4,22}(n)\le16n+236$ at every length. The 23/55 intermediate bound also has an independent replay. [Exact result and certificate](https://github.com/0thernes/erdos-142-atlas/blob/ade992ef8b902459c094315d4ded2b89afdeb1b6/lab/cutoff22-future/README.md) · [Intermediate certificate](https://github.com/0thernes/erdos-142-atlas/blob/ade992ef8b902459c094315d4ded2b89afdeb1b6/lab/cutoff22-23-55/README.md)
 
 | Claim ID | Class | Precise Claim | Evidence / Artifact | Exact vs Numerical | What Would Falsify It (`B42`) |
 |---|---|---|---|---|---|
