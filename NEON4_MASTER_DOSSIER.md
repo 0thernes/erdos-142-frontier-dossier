@@ -53,6 +53,12 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 
 ---
 
+## SP-46 · Infinite sets and finite optima
+
+**SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
+
+Lean 4.35.0 checks the all-length lower bound with the standard library. The profile and sharpness proofs use pinned Mathlib proofs of Roth and Behrend. The ten modules are separate from the original 132-theorem audit. See the [Atlas entry](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/prefix_profiles).
+
 ## Item 20 · Power lower bounds for saturation
 
 **Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)

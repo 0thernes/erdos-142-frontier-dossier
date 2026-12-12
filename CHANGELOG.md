@@ -1,5 +1,9 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## Unreleased · 12 December 2026
+
+- Added [prescribed prefix counts](lab/prefix_profiles/README.md), a five-page paper, ten Lean modules and independent enumeration.
+
 ## Joint profiles · 12 December 2026
 
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
