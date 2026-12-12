@@ -15,6 +15,8 @@
 
 ## Unreleased
 
+- **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
+
 - **[Four interval definitions](lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](lab/order_criterion/README.md).
 
 ## [2.5.1]· GitHub working version · 12 December 2026
