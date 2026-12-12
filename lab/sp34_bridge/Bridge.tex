@@ -1,0 +1,187 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\U}{r_{\mathrm{B}}}
+\newcommand{\I}{r_{\mathrm{I}}}
+\newcommand{\R}{r_{\mathrm{R}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\base}{https://github.com/0thernes/erdos-142-frontier-dossier/blob/bd5be9a78d9683637fbd88e9965b14b27896c964/lab}
+\title[Three definitions of a progression-free maximum]{Three definitions of the maximum size of a\\progression-free subset of an interval}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://github.com/0thernes}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Independent Researcher, Spokane, Washington. GitHub \href{https://github.com/0thernes}{0thernes}.}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25. Secondary 05D05, 68V15}
+\keywords{Arithmetic progressions, extremal sets, Lean 4, formal verification}
+\begin{document}
+\begin{abstract}
+Three formal proofs of interval growth bounds use different definitions
+of the extremal function. We identify their feasible cardinalities for
+every interval length, including zero, and every forbidden length
+$k\ge2$. The discrepancy at $k=1$ is genuine. A Lean~4 proof imports the
+three developments unchanged and expresses nine of their inequalities
+using one common function. This establishes compatibility of the proofs
+and leaves the fixed-$k$ asymptotic question open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For fixed $k\ge3$, Erd\H{o}s problem 142 \cite{ep} asks for an
+asymptotic formula for the maximum size of a subset of $n$ consecutive
+integers containing no nonconstant $k$-term arithmetic progression.
+A related finite question, SP-34 \cite{table}, asks for a uniform gain
+when the interval length doubles. Three Lean developments give bounds
+at doubling and at other dilations \cite{bool,rat,int}. Their extremal
+functions have different names and use different representations of a
+set. This note addresses the compatibility question in
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/3}{Dossier issue 3}.
+No new dilation factor is asserted.
+
+\section{Preliminaries}
+Write $I_n=\{x\in\N:x<n\}$, with $0\in\N$. A progression of length
+$k\ge2$ has points $a+id$ for $0\le i<k$, with $a\in\N$ and $d\ge1$.
+A negative step can be replaced by its positive opposite by reversing
+the order. Denote the maximum in the Boolean development
+\texttt{UniformDoubling} by $\U(k,n)$. A function
+$A\colon\N\to\{\mathrm{false},\mathrm{true}\}$ represents the points
+of $I_n$ where $A$ returns true. Its values outside $I_n$ are unrestricted.
+For $k>0$ the Boolean definition forbids every positive-step list of
+$k$ selected points contained in $I_n$.
+
+Denote the maxima from \texttt{IntervalGrowth} and
+\texttt{RationalGrowth} by $\I(k,n)$ and $\R(k,n)$. Each uses a
+predicate $S$ on $\N$ with $S(x)\Rightarrow x<n$. Its freeness
+condition applies when $k\ge2$. Each counts the selected points in
+$I_n$ by adding the indicator of the last site to the previous count,
+starting at zero.
+
+\section{Formal proof}
+\begin{theorem}\label{bridge}
+For every $n\ge0$ and $k\ge2$, the three developments have the same
+set of feasible cardinalities. In particular
+\[
+ \U(k,n)=\R(k,n)=\I(k,n).
+\]
+The last equality holds for every $k\ge0$. At $(k,n)=(1,1)$ the three
+values, in the displayed order, are $0,1,1$.
+\end{theorem}
+\begin{proof}
+For a Boolean function $A$ set
+\[
+ S_A(x)\ \Longleftrightarrow\ (x<n)\ \land\ (A(x)=\mathrm{true}).
+\]
+The first conjunct supplies the support condition. A forbidden
+progression in $S_A$ would consist of $k$ sites in $I_n$ where $A$ is
+true, contrary to Boolean freeness. Conversely, for a supported
+predicate $S$ take $A_S(x)$ to be its truth value. A forbidden
+progression for $A_S$ in $I_n$ is one for $S$, since $k\ge2$.
+Both transformations preserve the count. More generally, if the two
+representations agree on $I_n$, induction on $n$ identifies their
+counts. The base case has count zero. The induction step uses agreement
+on the shorter interval and then equality of the two indicators at the
+new site.
+
+The two predicate versions have identical support and freeness
+conditions. Induction on $n$ identifies their recursive counts
+without a condition on $k$. Thus each feasible cardinality transfers
+to the other representation, and applying this to maximizers gives
+the stated equalities. At $k=1$ the Boolean condition excludes a point
+at zero by taking $a=0$ and $d=1$, whereas the predicate condition
+allows the singleton. This gives the asserted values.
+\end{proof}
+
+\begin{corollary}
+Let $r_k(n)=\I(k,n)$. For integers $k\ge3$ and $N,X\ge0$, each row
+below implies $b\,r_k(X)\ge a\,r_k(N)$ under the indicated conditions.
+\end{corollary}
+\begin{center}
+\small
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+Minimum $k$ & Condition & $a/b$ & Source & Lean theorem\\
+\midrule
+3 & $3X\ge5N$ & $133/132$ & \cite{rat} & \texttt{five\_thirds}\\
+3 & $271X\ge525N$ & $42/41$ & \cite{bool} & \texttt{near}\\
+3 & $391X\ge777N$ & $15/14$ & \cite{bool} & \texttt{dilation}\\
+3 & $X=2N$ & $160/137$ & \cite{int} & \texttt{doubling}\\
+4 & $8X\ge15N$ & $6/5$ & \cite{bool} & \texttt{dilation4}\\
+5 & $8X\ge15N$ & $4/3$ & \cite{bool} & \texttt{dilation5}\\
+5 & $23X\ge45N$ & $10/7$ & \cite{bool} & \texttt{growth5}\\
+7 & $19X\ge35N$ & $3/2$ & \cite{bool} & \texttt{dilation7}\\
+7 & $46X\ge91N$ & $18/11$ & \cite{bool} & \texttt{growth7}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Replace both extrema in each cited inequality by the common extremum
+using Theorem~\ref{bridge}. The integer form avoids division at $N=0$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The source \texttt{Bridge.lean} imports \texttt{Doubling},
+\texttt{Envelope} and \texttt{IntervalGrowth} without modifying any of
+the three files. All new declarations are in the namespace
+\texttt{SP34}. The following list describes what the kernel checks.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Scope\\
+\midrule
+\texttt{counts} & Agreement on $I_n$ suffices to identify counts\\
+\texttt{predicateCounts} & Equality of both predicate recursions\\
+\texttt{feasible} & Boolean and predicate feasible sizes for $k\ge2$\\
+\texttt{boolean\_eq} & The two maxima coincide for $k\ge2$\\
+\texttt{predicate\_eq} & The two predicate maxima coincide for every $k$\\
+\texttt{agree} & The three-way comparison for $k\ge3$\\
+\texttt{singleton} & The counterexample at $k=n=1$\\
+\texttt{comparisons} & The nine inequalities for \texttt{IntervalGrowth.r}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a manual replay, place the three cited sources beside
+\texttt{Bridge.lean}. With Lean 4.35.0 on the search path, run
+the following in that directory.
+\begin{verbatim}
+export LEAN_PATH="$PWD"
+for m in Doubling Envelope IntervalGrowth Bridge
+do
+  lean -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" || exit 1
+done
+leanchecker Doubling Envelope IntervalGrowth Bridge
+\end{verbatim}
+All eight printed dependency reports list only propositional
+extensionality, classical choice and quotient soundness. The intrinsic
+Software Heritage identifier of the bridge source is
+\begin{center}
+\small\texttt{swh:1:cnt:d377ed6afcd61ffff37593153ab77b4ee373cf45}.
+\end{center}
+This identifies the exact source bytes independently of archive
+availability. AI agents developed the proof, code and manuscript under
+the author's project direction. The note documents a formal interface
+check. It has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ep} T.~Bloom (ed.), \emph{Erd\H{o}s Problems}, problem 142,
+\url{https://www.erdosproblems.com/142}.
+\bibitem{table} A.~S. Donahue, \emph{How much does a longer interval buy?},
+\href{\base/SP34.md}{SP-34 comparison table}, Frontier Dossier,
+revision \texttt{bd5be9a} (2026).
+\bibitem{bool} A.~S. Donahue, \emph{Uniform dilation bounds for progression-free sets},
+\href{\base/uniform_doubling/Doubling.lean}{\texttt{Doubling.lean}},
+Frontier Dossier, revision \texttt{bd5be9a} (2026).
+\bibitem{rat} A.~S. Donahue, \emph{A uniform gain at dilation five thirds for progression-free sets},
+\href{\base/five_thirds/Envelope.lean}{\texttt{Envelope.lean}},
+Frontier Dossier, revision \texttt{bd5be9a} (2026).
+\bibitem{int} A.~S. Donahue, \emph{Uniform growth for progression-free
+intervals below the golden ratio},
+\href{\base/interval_growth/IntervalGrowth.lean}{\texttt{IntervalGrowth.lean}},
+Frontier Dossier, revision \texttt{bd5be9a} (2026).
+\end{thebibliography}
+\end{document}
