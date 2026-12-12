@@ -21,7 +21,7 @@ A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equ
 
 ## SP-35 · Fix the progression length
 
-**Derived from published bounds.** Some fixed $k$ between 3 and 4096 has $r_{k+1}(N)-r_k(N)\to\infty$ through **all** sufficiently large lengths. The deduction leaves the index unidentified.
+**Proof-checked in the later joint development.** Some fixed $k$ between 3 and 4096 has $r_{k+1}(N)-r_k(N)\to\infty$ through **all** sufficiently large lengths. The deduction leaves the index unidentified.
 
 For $k\ge3$, $L\ge1$ and $N\ge 2L-1$, reserve the last $2L-1$ sites. Keep an optimal $k$-free initial block, leave $L-1$ empty sites and append a length-$L$ optimum for $k+1$. The empty sites rule out a crossing progression. Subtracting the cost of the reserved sites gives
 
@@ -31,9 +31,13 @@ $$
 
 One large surplus at $L$ therefore persists at all later lengths starting at $2L-1$. Selection over a finite chain of indices supplies a recurring index.
 
-Lean verifies the transfer and selection and takes the [Kelley–Meka bound as presented by Bloom and Sisask](https://msp.org/ent/2023/2-1/ent-v2-n1-p02-p.pdf#page=4) and [O'Bryant's Corollary 1](https://arxiv.org/pdf/0811.3057#page=2) as hypotheses. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) tracks the remaining triple upper estimate. [Combined proof](lab/adjacent_agreement/README.md) · **Update.** The separate [Rankin construction](lab/persistent_gap/README.md) supplies the long-progression estimate in Lean. The [interface proof](lab/adjacent_agreement/Agreement.lean) verifies equality of the two interval maxima and recovers the quantitative result with only the triple upper bound as an analytic premise. The [supplement](lab/adjacent_agreement/Agreement.pdf) explains the deduction.
+**Three verification stages**
 
-The additive conclusion alone does not give a diverging ratio.
+1. The [original argument](lab/adjacent_persistence/Consequence.lean) formalizes the deduction from two explicit estimates. See [Bloom and Sisask on Kelley–Meka](https://arxiv.org/abs/2302.07211) and [O'Bryant, Corollary 1](https://arxiv.org/pdf/0811.3057#page=2).
+2. The [agreement supplement](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ef1c29d3021623e460018b6bc2edd91089fd79a6/lab/adjacent_agreement) identifies the list and finite-set optima at every length. It supplies the Rankin lower estimate, leaving the triple upper bound as the sole analytic premise of that proof.
+3. The [joint completion](https://github.com/0thernes/erdos-142-frontier-dossier/tree/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km) supplies the triple estimate from the pinned Erdős 140 formalization. The [terminal declarations](https://github.com/0thernes/erdos-142-frontier-dossier/blob/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km/Complete.lean) Splice.sp35_complete and Adjacent.sp35_complete have no analytic hypotheses. The [audit](https://github.com/0thernes/erdos-142-frontier-dossier/blob/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km/verification.txt) reports only standard Lean foundations. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) is closed.
+
+The joint completion has its own replay and upstream dependencies. The two-package commands below reproduce the original developments. The index, triple-versus-four gap and a diverging ratio remain undetermined by these results.
 
 [Proof map and reproduction](lab/adjacent_persistence/README.md) · [TeX source](lab/adjacent_persistence/Gaps.tex) · [Later supplement on the least future gap](https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f970d437f958778b02d3eefa665bd441f723370/lab/profile_supplement)
 
