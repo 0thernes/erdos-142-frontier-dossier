@@ -52,6 +52,8 @@
 
 **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
 
+**Five-term construction and stability · 12 December 2026.** [Two papers and reproducible proofs](lab/scale_stability/README.md) give a finite lower bound on r₅(N) including the counting step in Lean and a criterion for slow variation for each k ≥ 3. The [five-term paper](lab/scale_stability/FiveTerms.pdf) derives a binary coefficient of 5.419597. The [stability paper](lab/scale_stability/Stability.pdf) relates the distribution of nearly largest sets to dyadic losses. The asymptotic equivalent remains open. [Roadmap 8–28 evidence](lab/scale_stability/audit.md).
+
 **P11 · 11 December 2026.** The [staircase experiment](lab/p11_staircase/README.md) covers k = 3 through 16. The [research draft](lab/p11_staircase/paper.pdf) derives a five-term binary coefficient of 5.517446 (rounded) against O’Bryant’s 6. Lean checks the finite exclusion and a four-term obstruction. Averaging and asymptotics remain paper-only. The optimal exponent is open.
 
 **Interval Lasserre · 11 December 2026.** The [angle 13 certificates](lab/interval_l2_13/README.md) give L₂(H₃(17)) = 8 and identify the optimal face as the simplex on 43 eight-sets. The [paper](lab/interval_l2_13/interval.pdf) proves 384/2687 ≤ lim L₂(H₃(N))/N < 0.27624251. These computer-assisted results leave the exact limit and Erdős #142 open.
