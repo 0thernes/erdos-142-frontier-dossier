@@ -1,5 +1,7 @@
 # Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 
+**[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The triple-versus-four gap and Erdős #142 remain open.
+
 **Source version 2.4.0 · 12 December 2026 · Open problem**
 
 [Research guide](docs/RESEARCH_GUIDE.md) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
