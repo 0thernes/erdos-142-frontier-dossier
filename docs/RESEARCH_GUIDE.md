@@ -24,7 +24,15 @@ Run `python -B scripts/check_sp34.py` from the repository root with Lean 4.35.0 
 
 Fix the power of the logarithmic prefactor and the constant offset. The two-power comparison recovers the remaining exponent and leading coefficient if its hypotheses hold. For three-term progressions the [Kelley–Meka estimate](https://arxiv.org/abs/2302.05537v6) supplies the growth hypothesis. Both signed limits still require proof. The [square-root study](../lab/power_residual/README.md) instead fixes the exponent and recovers the offset from a single limit.
 
+## How small can a maximal set be?
+
+A set is inclusion-maximal if adding any missing integer creates a progression. For k ≥ 20 every such set in an interval of length N has at least N^(7/12) elements. The [saturation paper](../lab/scale_windows/Slots.pdf) and [Lean proofs](../lab/scale_windows/README.md) give higher exponents as k increases. The [second paper](../lab/scale_windows/Windows.pdf) studies the maximum and explains the extra hypothesis needed for sharp counting.
+
+The [GitHub workflow](../.github/workflows/scale-windows.yml) checks both papers' file identifiers, the 16 core Lean modules and four finite experiments. The [full local replay](../lab/scale_windows/README.md#reproduce-the-checks) includes the five Mathlib modules. The [evidence audit](../lab/scale_windows/AUDIT.md) reviews questions 8–28 at a fixed Atlas revision.
+
 ## Can we construct larger sets?
+
+The [two-state reflection review](../lab/reflection_transfer/README.md) derives explicit height constants and checks the transfer to integer sets conditional on a spectral inequality. [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) tracks review of the external construction.
 
 [Five-term construction](../lab/scale_stability/FiveTerms.pdf) · [Lean bound](../lab/scale_stability/Bound.lean) · [Proof package](../lab/scale_stability/README.md)
 
