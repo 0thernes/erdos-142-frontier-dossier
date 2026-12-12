@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, white paper, or formalization audits, please cite this repository."
-title: "Erdős #142 Frontier Dossier with dyadic oscillation and simultaneous regularity of progression-free sets"
+title: "Erdős #142 Frontier Dossier with a power residual for progression-free sets"
 type: software
-version: "2.2.0"
+version: "2.3.0"
 date-released: "2026-12-12"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-frontier-dossier"

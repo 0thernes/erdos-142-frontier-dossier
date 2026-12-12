@@ -1,7 +1,7 @@
 {
-  "title": "Erdős #142 Frontier Dossier with dyadic oscillation and simultaneous regularity of progression-free sets",
+  "title": "Erdős #142 Frontier Dossier with a power residual for progression-free sets",
   "upload_type": "software",
-  "description": "Research software, preprints and verification materials for Erdős problem 142. Version 2.2.0 adds Dyadic oscillation and simultaneous regularity of progression-free sets by Alexander Stephen Donahue. Its eleven Lean 4.35.0 modules use Mathlib and are separate from the 132-theorem zero-Mathlib core. The results bound density variation across dyadic intervals and give a simultaneous comparison with shorter lengths outside exceptional scales. The archive also includes a review of roadmap items 8 through 28. The asymptotic formula for the interval maximum remains open. The collection includes AI-assisted research and work awaiting independent review.",
+  "description": "Research software, papers and exact verification materials for Erdős problem 142. Version 2.3.0 adds A power residual for progression-free sets by Alexander Stephen Donahue. The study proves a two-power criterion for a relative asymptotic and equivalent tests using signed averages and geometric means. It includes fourteen Lean 4.35.0 modules built against pinned Mathlib, a replay script, tests, LaTeX and a PDF. The collection retains the earlier dyadic regularity study, the audit of roadmap items 8 through 28 and the separate 132-theorem Lean core. The asymptotic formula for progression-free sets remains open. AI tools assisted with research, proof engineering and writing. These research notes have not been independently refereed.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -11,7 +11,7 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "language": "eng",
   "keywords": [
     "Erdos problem 142",
@@ -24,5 +24,5 @@
     "LRAT",
     "sum of squares"
   ],
-  "notes": "The software DOI identifies the complete Dossier release. The paper and Lean sources are in lab/dyadic_regularity. The original white paper and the zero-Mathlib core retain their historical versions."
+  "notes": "The software DOI identifies this complete release of the Dossier. The power residual paper and proofs are in lab/power_residual. The release contains concurrent research from other projects in the Dossier. Individual papers and the original Lean core retain their historical versions."
 }
