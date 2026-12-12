@@ -1,8 +1,20 @@
 # From the extremal question to the proof files
 
+[One infinite set for every prefix](UNIFORM_PREFIX.md) · [Proof and finite checks](../lab/uniform_prefix/README.md) · [Behrend arithmetic review](../lab/issue6_review/README.md)
+
 **Dossier 2.4.0 · 12 December 2026** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.
+
+## Which square tests detect a failed progression inequality?
+
+One signed functional satisfies every monomial bound and violates a localizing inequality. The [exact order theorem](../lab/edge_moments/ExactOrder.lean) identifies the first degree at which it fails positivity. The [supplement](../lab/edge_moments/ExactOrder.pdf) and [replay steps](../lab/edge_moments/README.md) explain the distinction between feasible regions and optimal values.
+
+## Interval growth at a glance
+
+[Nine comparisons](../lab/SP34.md) connect the dilation hypotheses to their Lean theorems, including the uniform doubling factor of 160/137 and a gain of 133/132 at five thirds. The [21-target audit](../lab/uniform_doubling/coverage8-28.md) records exactly which questions the pinned evidence addresses.
+
+Run `python -B scripts/check_sp34.py` from the repository root with Lean 4.35.0 and Python 3.10 or newer. This checks the two standalone papers, their dependency reports and the finite example behind [the open 5/4 question](https://github.com/0thernes/erdos-142-atlas/issues/7). The parallel 54-part argument has [a separate replay](../lab/interval_growth/README.md).
 
 ## Can we construct larger sets?
 

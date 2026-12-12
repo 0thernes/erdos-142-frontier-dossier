@@ -1,5 +1,7 @@
 # How often can an extremal set concentrate in short arithmetic progressions?
 
+[Local proof package](../lab/partition_law/README.md) · [Paper](../lab/partition_law/paper.pdf) · [21-topic audit](../lab/partition_law/coverage.md). The audit links to the original Atlas revision. Software Heritage archived the [original Atlas package](https://archive.softwareheritage.org/swh:1:dir:1c486aa6a1d2bd0d26318e749d5c56e6a3123d8a/).
+
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 
 **12 December 2026 · proof-checked · gap.** Fix k ≥ 3. In each of H consecutive scales starting at exponent J+L, take any length n from 3^t through 3^(t+1), any extremal set S and any partition into at most 3^L arithmetic progressions. Let p and u be the probability distributions on the cells induced by the uniform measures on S and on the interval.
