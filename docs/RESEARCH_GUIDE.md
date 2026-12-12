@@ -6,6 +6,10 @@
 
 Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.
 
+## Which square tests detect a failed progression inequality?
+
+One signed functional satisfies every monomial bound and violates a localizing inequality. The [exact order theorem](../lab/edge_moments/ExactOrder.lean) identifies the first degree at which it fails positivity. The [supplement](../lab/edge_moments/ExactOrder.pdf) and [replay steps](../lab/edge_moments/README.md) explain the distinction between feasible regions and optimal values.
+
 ## Interval growth at a glance
 
 [Nine comparisons](../lab/SP34.md) connect the dilation hypotheses to their Lean theorems, including the uniform doubling factor of 160/137 and a gain of 133/132 at five thirds. The [21-target audit](../lab/uniform_doubling/coverage8-28.md) records exactly which questions the pinned evidence addresses.

@@ -4,6 +4,8 @@
 
 - Added an [independent algebraic replay](lab/behrend_issue6_exact/README.md) of 555tery’s two-state witness and the [signed affine kernel proof](lab/behrend_signed_radius/README.md). Their integer applications remain under review.
 
+- Added [exact moment separation](lab/edge_moments/README.md). Seven Lean modules verify the general signed witness, its first failure of positivity and the exact unnormalized violation. [Paper](lab/edge_moments/ExactOrder.pdf) · [Replay](lab/edge_moments/replay.txt).
+
 - **12 December 2026.** **Sharp doubling for $k\ge4$ · proof-checked.** For every positive $n$, $2r_k(2n)\ge3r_k(n)$, with equality at $k=4,n=2$. This reduces [the proposed $5/4$ bound](https://github.com/0thernes/erdos-142-atlas/issues/7) to triples. For all $k\ge3$ a five-block construction gives a uniform positive gain at every fixed dilation above $55/34$. [Paper](lab/five_blocks/Five.pdf) · [Lean proof](lab/five_blocks/Lower.lean) · [Examples and replay](lab/five_blocks/README.md).
 
 - Linked [nine interval bounds](lab/SP34.md) to their Lean proofs and added [CI replay](.github/workflows/interval-growth.yml) for two companion papers. The [sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) remains open for triples and four-term progressions. Clarified how many SAT proof pairs are stored.
