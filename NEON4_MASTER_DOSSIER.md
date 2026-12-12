@@ -142,6 +142,8 @@ Solving the fractional independent-set LP on $[N]$ with all $3$-AP cuts plus all
 
 ## 3. Portal III — Spin-Glass Physics, Lee-Yang Zeros, Shattering & Spectral Inversion
 
+**Item 26 · Counting progression-free subsets, 11 December 2026.** The [entropy addendum](notes/entropy-e1.md) explains the exact factor 46/49 for overlapping triples, gives finite comparisons and links to the Atlas proof. The all-length question remains open.
+
 ### 3.1 Exact Partition Function $Z_N(z)$, Log-Concavity & Lee-Yang / Fisher Zeros (`P2A`, Fig. 2A)
 Treating 3-AP avoidance as an infinite-repulsion 3-body lattice gas on $[N]$ with fugacity $z = e^\beta$, we computed the exact integer independence polynomial $Z_N(z) = \sum_{j=0}^{r_3(N)} c_{N,j} z^j$ for $N = 1..24$:
 - **Log-concavity & Unimodality:** 100% of $Z_N(z)$ for $N = 1..24$ satisfy Newton's log-concavity inequalities $c_{N,j}^2 \ge c_{N,j-1} c_{N,j+1}$ and unimodality (`0` failures), despite $\mathcal{H}_3(N)$ being a 3-uniform hypergraph (not claw-free)!
