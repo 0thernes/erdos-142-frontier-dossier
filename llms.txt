@@ -16,3 +16,5 @@
 - [LIMITATIONS.md](LIMITATIONS.md): Trust boundaries, threats to validity, and real-vs-metaphor demarcation
 - [ERRATA.md](ERRATA.md): Append-only errata and correction register
 - [docs/glossary.md](docs/glossary.md): Complete mathematical notation, symbol, constant, and algorithm glossary
+
+[Two-state tower](lab/strip6/README.md) · [Proof and scope](lab/strip6/Strips.pdf) · [Open torus profile](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4)

@@ -22,6 +22,12 @@
 
 ---
 
+## Fixed-witness bound
+
+**Exact endpoints for a two-state tower.** The [strip calculation](lab/strip6/README.md) evaluates 4,227,201 nodes of Pokulevskii’s witness for Deldor14’s displacement construction. The lower endpoint exceeds $0.580509644353653$. The [paper](lab/strip6/Strips.pdf) separates that calculation from the conditional integer coefficient $C<2.505367133564$ in base two.
+
+[Lean](lab/strip6/Strips.lean) checks the interpolation implication and two fraction comparisons. Positive growth on the full grid is a computer-assisted result. No integer theorem is added to the standalone core.
+
 ## Reducible sets on the torus
 
 The [standalone study](lab/torus7/README.md) proves $M(7,2)=19$ using Lean and a compiled LRAT check. Two C++ searches rule out the profile $(18,19,19)$. Together with a quotient argument and translation averaging, this gives $M(21,2)\le163$ and $v_2\le163/441$. The last two claims are computer-assisted. See the [replay instructions and evidence limits](docs/TORUS_REPLAY.md). The original ledger counts below refer to the core.
