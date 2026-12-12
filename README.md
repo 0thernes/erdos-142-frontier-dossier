@@ -6,6 +6,8 @@
 [![Status](https://img.shields.io/badge/Project%20Status-Active%20%28Erd%C5%91s%20%23142%20OPEN%29-e9c46a)](LIMITATIONS.md)
 [![SWH](https://img.shields.io/badge/Software%20Heritage-Archived-blue)](https://archive.softwareheritage.org/api/1/origin/save/2719852/)
 
+**Angle 21 · Five-term progressions in the Heisenberg group · 11 December 2026.** The maximum is **70** in both H₅ and affine three-space over 𝔽₅. The [paper](lab/h5_five/paper.pdf) rules out 54-point line blockers by a plane count and two exhaustive searches. [Code, Lean checks and results](lab/h5_five/README.md) distinguish the computer-assisted upper bound from the kernel-checked witness and incidence arithmetic. This finite result leaves Erdős #142 open.
+
 **Angle 23 · 11 December 2026.** The [finite verification](lab/angle23/README.md) gives all 42 exact cutoff-doubling ratios and bounds the next drop between 1/30 and 2/35. A self-contained Lean proof checks the known interval maxima through N = 59. [Research note](lab/angle23/angle23.pdf) · [Exact data](lab/angle23/doubling.csv). Erdős #142 remains open.
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)
