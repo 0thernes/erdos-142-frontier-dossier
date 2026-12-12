@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.
+
 - Added [continuous verification](.github/workflows/sharp-growth.yml) for the sharp doubling result, interval growth above 55/34 and the three real limits. The [interval guide](lab/SP34.md) now isolates the remaining triple case of Atlas issue 7.
 
 - Added the [exact five-strip calculation](lab/strip6/README.md), two integer integration checks, the [paper](lab/strip6/Strips.pdf) and a separate Lean verification of the interpolation step. [Issue 4](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) tracks the unresolved fibre profile.
