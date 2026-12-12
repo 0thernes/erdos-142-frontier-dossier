@@ -31,6 +31,8 @@
 
 **Attack 18 · Finite exclusions (computer-assisted).** Any progression-free 44-set in [212] must have at most 19 unordered pairs of distinct points at each sum. Any progression-free 65-set in [365] must meet the 64-point ternary seed in at most 51 points. Both existence questions remain open here. [Searches and replay](lab/attack18/README.md) · [Paper](lab/attack18/Attack18.pdf)
 
+**Angle 22 · Adjacent coefficients (December 2026).** The [paper](lab/adjacent_coefficients/Bulk.pdf) gives a two-sided estimate for consecutive sizes and strict log-concavity at large strides for every fixed progression length on a set of logarithmic density one. [Lean checks](lab/adjacent_coefficients/README.md) cover the finite lower bound for triples, two upper estimates and the separated-stride implication. General asymptotic statements are paper-only. Universal unimodality, infinitely many unit-stride failures and Erdős #142 remain open.
+
 **Problem 22 · 11 December 2026.** The [coefficient audit](lab/interval_shape/README.md) finds unimodality through 80 and six negative minors, each at the top. The separate failure at 104 concerns the top triple. The [research note](lab/interval_shape/shape.pdf) gives initial log-concavity and upper-tail descent results. Infinitude and global unimodality remain open. The [four Lean files](lab/interval_shape/axioms.txt) are a separate audit outside the numbered theorem count.
 
 **Behrend 4c · 11 December 2026.** The [five-stage certificate](lab/behrend_depth5/README.md) verifies λ = 0.5603029833 for a continuous tower recurrence. The [paper](lab/behrend_depth5/depth-five.pdf) derives a base-two coefficient below 2.585685086402 conditional on the geometric lifts. The exponent remains 1/2 and Erdős #142 remains open.
