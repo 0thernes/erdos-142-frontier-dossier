@@ -1,5 +1,7 @@
 # Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 
+**Repeated squaring · 12 December 2026 · proof-checked.** Sampling the normalized three-term logarithmic deficit at $N=2^{b2^j}$ retains at least 0.7507322285142 of its global limsup for each positive integer $b$. The exact factor is sharp for nonnegative nondecreasing subadditive sequences. The sign of the limsup and the asymptotic formula remain open. [Paper](lab/dyadic_sampling/Sampling.pdf) · [Standalone Lean proof](lab/dyadic_sampling/Sampling.lean) · [Replay](lab/dyadic_sampling/README.md) · [Roadmap update](lab/dyadic_sampling/roadmap-update.md)
+
 **Sharp density variation · 12 December 2026.** As $k\to\infty$, the worst relative loss at doubling over all interval lengths is asymptotic to $1/k$. The [two-prime comparison](lab/scale_growth/Mesh.lean) is proof-checked. The [paper](lab/scale_growth/Growth.pdf) uses the prime number theorem to obtain the asymptotic. The fixed-$k$ formula in Erdős #142 remains open. [Proof scope](lab/scale_growth/README.md) · [Audit of items 8–28](lab/scale_growth/ROADMAP_08_28.md).
 
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
