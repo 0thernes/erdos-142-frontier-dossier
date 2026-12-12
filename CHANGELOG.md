@@ -7,6 +7,8 @@
 
 ## Unreleased
 
+- **[Four interval definitions](lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](lab/order_criterion/README.md).
+
 ## [2.5.1]· GitHub working version · 12 December 2026
 
 - [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
