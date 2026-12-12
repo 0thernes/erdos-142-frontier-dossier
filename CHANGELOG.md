@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [2.5.1] · GitHub working version · 12 December 2026
+
+- [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
+
+The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
+
 - **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
 
 ## [2.5.0] · GitHub working version · 12 December 2026
