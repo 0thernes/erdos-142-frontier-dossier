@@ -228,6 +228,10 @@ Executed live on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 24 z
 'K6RothEscape.resK6D7_has_step8_ap' depends on axioms: [propext, Quot.sound]
 ```
 
+## A quantitative comparison at five thirds
+
+**SP-34 · A numerical gain at five thirds (proof-checked).** If k ≥ 3 and 5 N ≤ 3 X, then 133 rₖ(N) ≤ 132 rₖ(X). The [paper](lab/five_thirds/Envelope.pdf) proves that linear interpolation preserves subadditivity and the two-block inequality. The [Lean proof](lab/five_thirds/Envelope.lean) verifies the comparison at every scale using [29 weighted inequalities](lab/five_thirds/README.md).
+
 ## Uniform dilation
 
 **SP-34 · Uniform doubling at every scale (12 December 2026, proof-checked).** The [paper](lab/uniform_doubling/Doubling.pdf) answers the fixed dilation question E142-G-0601. For k ≥ 3 and 777 N ≤ 391 X, the exact inequality is 15 rₖ(N) ≤ 14 rₖ(X). At X = 2N the factors for k ≥ 4, 5 and 7 improve to 6/5, 10/7 and 18/11 respectively. An optimizer at a jump must use the final position. Counting its lifted digits in the last incomplete block removes the rounding loss. [Lean proof](lab/uniform_doubling/Doubling.lean) · [Checks and provenance](lab/uniform_doubling/README.md). The optimal factor, ratio convergence and the unrestricted asymptotic formula remain open here.
