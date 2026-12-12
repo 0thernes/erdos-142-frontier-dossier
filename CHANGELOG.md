@@ -1,5 +1,9 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## [Unreleased]
+
+- **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.
+
 ## Unreleased
 
 - **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).

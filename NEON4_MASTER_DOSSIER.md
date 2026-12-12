@@ -254,3 +254,9 @@ Inside `neon4-dossier/lean/` (`leanprover/lean4:v4.35.0`, **zero Mathlib**, `aut
 - **`NegativeTamperTest.lean`:** Live negative test verifying that the Lean 4.35.0 kernel rejects the deliberately false claim that `satWitness16` saturates `[0, 17)` with non-zero exit code.
 
 *(See `CLAIMS.md` and `README.md` for verbatim `#print axioms` output and reproduction commands.)*
+
+## Roadmap 24 · A numerical three-term estimate
+
+[Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
+
+The proposed estimate has the log-log denominator inside the sixth root. Rankin excludes an extension at this scale for every fixed length at least 65. The existing finite Dossier theorem counts and certificate results are unchanged. The analytic proof, the finite counterexample, and the source comparison have separate scopes in the [replay notes](lab/p9/README.md).

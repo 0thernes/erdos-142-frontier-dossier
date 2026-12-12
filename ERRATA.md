@@ -21,3 +21,7 @@ This register records every post-release correction, retraction, and prior-art u
 | `LA-N1`–`LA-N5` | Literature & priority attributions | Elsholtz–Roth constant (`LA-N1`), Elkin/Green–Wolf lower-order credit (`LA-N2`), Raghavan unrefereed caveat (`LA-N3`), outward rounding (`LA-N4`), $\beta_3(39)$ exact `3/13` credit (`LA-N5`). | **All closed** in `v1.5.0`–`v2.1.0`. |
 | `GR123` | Universal automaton state count | Early atlas text wrote $|V(k,D)| = I_k(2D)$ for general $k$. | **Closed**: proved exact $|V(k,D)| = I_k((k-1)D)$ (`C20`). |
 | `ED-200` | `v1.9.1` `.tex` internal `Q6` contradiction & prose hype | `.tex` lines 109/143 still called `Q6` open despite abstract citing `6/13`; `.md` L445/L474 contained `"breakthroughs"`. | **Closed** in `v2.1.0`: synchronized with companion atlas `v0.19.6` exact `Q6 = 6/13`, removed hype phrasing, and eliminated all 18 Tectonic badness-10000 warnings. |
+
+## 11 December 2026 · P9, external preprint statement
+
+In [Raghavan v3](https://arxiv.org/pdf/2603.27045v3#page=19), the smoothing assertion in Theorem 4.9 fails for a singleton translated away from zero. [P9](lab/p9/README.md) gives the exact example, a difference-kernel repair and a proposed numerical estimate. The objection is local to the stated lemma. The status of the unrefereed analytic proof is paper-only. Kıral S28 was withdrawn on 2 December 2026 and is excluded from the active bounds.
