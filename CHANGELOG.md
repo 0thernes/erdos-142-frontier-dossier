@@ -2,6 +2,8 @@
 
 ## Unreleased · 12 December 2026
 
+- Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.
+
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
 ## 2.3.0 · 12 December 2026
