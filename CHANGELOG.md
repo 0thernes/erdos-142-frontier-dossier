@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Uniform prefix replay](docs/UNIFORM_PREFIX.md) now checks all nine Lean modules and the independent [issue 6 arithmetic](lab/issue6_review/README.md) in separate [GitHub Actions jobs](.github/workflows/uniform-prefix.yml).
+
 - **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
 
 ## [2.5.0] · GitHub working version · 12 December 2026
