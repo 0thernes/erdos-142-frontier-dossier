@@ -1,5 +1,7 @@
 # Independent arithmetic replay of the bound in Atlas issue 6
 
+**Follow-up.** See the [two-sided comparison](../two_state_audit/README.md) for the enclosure using the same witness and exact rational endpoints.
+
 **12 December 2026 · computer-assisted · gap**
 
 The [10 December update by 555tery](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) reports a two-state construction for a Behrend-type lower bound on $r_3(N)$. The [pinned proof and parameters](https://github.com/555tery/quandle-orbit-series/blob/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367/PROOF.md) credit Deldor14 for the tower geometry and height argument. This directory records an AI-assisted reimplementation of the arithmetic using those published parameters. Attribution of the construction stays with its authors.
