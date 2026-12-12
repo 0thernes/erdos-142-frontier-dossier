@@ -1,6 +1,12 @@
 # Clean-Machine Replication Protocol
 
-Every machine-checked theorem, SAT/LRAT refutation, exact rational certificate, binary D-flow certificate, and SHA-256 digest in `0thernes/erdos-142-frontier-dossier` can be independently reproduced offline from a fresh clone.
+The uniform prefix study has a separate standard-library Lean 4.35.0 replay. From this repository run `python -B lab/uniform_prefix/replay.py`. The [arithmetic review](lab/issue6_review/README.md) gives the independent C++ and Python commands for the external certificate.
+
+For the individual studies in source version 2.4.0, see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
+
+The commands below cover the standalone Lean core and repository verification suite. Install the toolchains and fetch required dependencies first. Individual studies in the lab have their own builds.
+
+For the ten Lean files and three C++ programs in the torus study, use the [separate replay guide](docs/TORUS_REPLAY.md). The core build does not verify the torus area theorem.
 
 See the [core replay](notes/CORE_REPLAY_2026_12_12.md) for the additional 110-proof regeneration using CaDiCaL. The [exact cardinality package](lab/exact_cardinality/README.md) uses its own Lean 4.35.0 and Mathlib replay. The core commands below do not build the separate Mathlib packages.
 
@@ -50,6 +56,16 @@ sha256sum -c CHECKSUMS.sha256
 ```
 
 Or run `just reproduce` if [`just`](https://github.com/casey/just) is installed.
+
+## Two-power studies
+
+Use Python 3.10 or later, Lean 4.35.0 and a clean, built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) with its Lake dependencies. Set MATHLIB to its absolute path. Keep both study directories in the same clone. Run from the repository root.
+
+    python lab/power_residual/replay.py --mathlib "$MATHLIB"
+    python lab/order_criterion/replay.py --mathlib "$MATHLIB"
+    python lab/order_criterion/stress.py
+
+The [first replay](lab/power_residual/README.md) checks the square-root test. The [second replay](lab/order_criterion/README.md) compiles 19 modules in a fresh directory and compares 34 reports with [axioms.txt](lab/order_criterion/axioms.txt). It reads six sources from the sibling power_residual directory. The finite stress tests exercise constructions and examples. The two signed limits remain open.
 
 ## Independent Replication Ledger (`B44`)
 

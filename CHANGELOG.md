@@ -1,12 +1,41 @@
 # Changelog — `erdos-142-frontier-dossier`
 
-## Unreleased · 12 December 2026
+## Unreleased
 
-## 2.4.0 · 12 December 2026
+- **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
+
+## [2.5.0] · GitHub working version · 12 December 2026
 
 - Added [dyadic sampling and interval splits](lab/dyadic_splits/README.md), a six-page preprint, 13 Lean modules, 44 dependency reports and an independent exact enumeration. The study proves a block bound and equivalent pointwise tests. Erdős #142 remains open.
 - Linked [triangular weights](lab/triangle_criterion/README.md), [uniform variation](lab/uniform_variation/README.md) and the [21-item evidence audit](lab/dyadic_splits/STATUS.md). Separated the Mathlib replay from the 132-theorem core.
 - Tracked the [optimal additive constant](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) with a reproducible lower witness.
+
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). Both limits and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+
+The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from the earlier study. Its 34 [dependency reports](lab/order_criterion/axioms.txt) include 22 from the new proofs. This version identifies the working files on main. For a reproducible citation, include the commit.
+
+- **12 December 2026.** **Sharp density variation · proof-checked.** As $k\to\infty$, the worst relative loss at doubling over all interval lengths is asymptotic to $1/k$. [The revised paper](lab/scale_limits/GrowthII.pdf) and [Lean proof](lab/scale_limits/Sharp.lean) cover the prime number theorem input, real suprema and limits. The fixed-$k$ formula in Erdős #142 remains open. [Replay and dependencies](lab/scale_limits/README.md) · [Audit of items 8–28](lab/scale_growth/ROADMAP_08_28.md).
+
+- Added [exact moment separation](lab/edge_moments/README.md). Seven Lean modules verify the general signed witness, its first failure of positivity and the exact unnormalized violation. [Paper](lab/edge_moments/ExactOrder.pdf) · [Replay](lab/edge_moments/replay.txt).
+
+- **12 December 2026.** **Sharp doubling for $k\ge4$ · proof-checked.** For every positive $n$, $2r_k(2n)\ge3r_k(n)$, with equality at $k=4,n=2$. This reduces [the proposed $5/4$ bound](https://github.com/0thernes/erdos-142-atlas/issues/7) to triples. For all $k\ge3$ a five-block construction gives a uniform positive gain at every fixed dilation above $55/34$. [Paper](lab/five_blocks/Five.pdf) · [Lean proof](lab/five_blocks/Lower.lean) · [Examples and replay](lab/five_blocks/README.md).
+
+- Linked [nine interval bounds](lab/SP34.md) to their Lean proofs and added [CI replay](.github/workflows/interval-growth.yml) for two companion papers. The [sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) remains open for triples and four-term progressions. Clarified how many SAT proof pairs are stored.
+
+- **[Adjacent ratios and infinite prefixes](lab/persistent_gap/README.md) · study version 1.0.0 · 12 December 2026.** The [Lean proof](lab/persistent_gap/PersistentGap.lean) connects SP-35 and SP-46. A bounded adjacent gap along a subsequence forces an infinite progression-free set whose prefix counts are at least half the next maximum minus a fixed constant. The [paper](lab/persistent_gap/PersistentGap.pdf) gives a sharp buffer for arbitrary blocks and an explicit lower estimate for all progression lengths above 4096. The three-versus-four gap and the asymptotic formula remain open.
+
+## 2.4.0 · 12 December 2026
+
+- **One infinite set for all prefixes · 12 December 2026.** For long progressions, one infinite set attains at least $1-(4+o(1))/k$ of the finite optimum at every prefix length. When $k=6t+3$ and $t\ge1$, the best worst relative loss at the two lengths $2k-1$ and $3k-1$ is exactly $1/(3k-4)$. The [finite theorems](lab/uniform_prefix/README.md) are proof-checked. The [paper](lab/uniform_prefix/Paper.pdf) derives the limit bounds. The fixed-$k$ formula in Erdős #142 remains open.
+- **Behrend comparison · computer-assisted.** The [independent check of Atlas issue 6](lab/issue6_review/README.md) reconstructs the witness reported by 555tery, checks all 4,227,201 node inequalities and brackets the base-two coefficient. The geometric and asymptotic transfer remains a separate review task.
+
+- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
+
+- Added the [research guide](docs/RESEARCH_GUIDE.md), with direct links to individual results, prerequisites, checked scopes and replay commands.
+- Integrated work on [fixed and growing forbidden lengths](lab/uniform_variation/README.md), [triangular weights](lab/triangle_criterion/README.md), [step budgets](lab/sa2_step_budget/README.md) and [signed kernels](lab/behrend_signed_radius/README.md).
+- Distinguished the historical core audit and paper edition from subsequent lab studies. The asymptotic question remains open.
+
+- Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.
 
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
@@ -14,16 +43,16 @@
 
 **[A power residual for progression-free sets](lab/power_residual/README.md) · proof-checked.** For fixed k ≥ 3 and d ≥ 0, put F(n) = log(n/rₖ(n)) + d log log n. The limit 12F(n) − 3F(n⁴) − 2F(n⁹) → L is equivalent to rₖ(n) ∼ n (log n)ᵈ exp(−C√(log n) − L/7) for some C ≥ 0. Convergence of the signed averages also suffices. A tail error of e in the first statement costs at most e/7 in log scale. The [Lean proof](lab/power_residual/MeanCriterion.lean) starts with the finite interval definition. The [paper](lab/power_residual/Residual.pdf) uses published estimates to exclude this shape for k ≥ 5. Convergence for k = 3, 4 and Erdős #142 remain open.
 
-## Research notes · 12 December 2026 · Exact cardinality
+### Exact cardinality and core replay
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 - Added a [pinned core replay](notes/CORE_REPLAY_2026_12_12.md) and distinguished stored SAT evidence from the full regeneration.
 
-## Research notes · 12 December 2026
+### Prefix profiles
 
 - Added [prescribed prefix counts](lab/prefix_profiles/README.md), a five-page paper, ten Lean modules and independent enumeration.
 
-## Joint profiles · 12 December 2026
+### Joint profiles · 12 December 2026
 
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
 
@@ -32,15 +61,14 @@
 - Added [dyadic oscillation and simultaneous regularity](lab/dyadic_regularity/README.md), an eight-page preprint with eleven Mathlib modules, a finite test suite and a [review of items 8–28](lab/dyadic_regularity/ROADMAP.md).
 - Preserved the separate 132-theorem core and earlier release evidence. The SAT test replays 45 saved proofs among 110 records. The new work does not resolve Erdős #142.
 
-## Research notes · 11 December 2026
+## Unreleased · 11 December 2026
 
 - Added [three power lower bounds for saturation](lab/saturation_powers/README.md), a five-page paper, six standalone Lean proofs and an independent finite check.
 
-## Earlier research notes
+## [Unreleased]
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 
-- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
 
 - 12 December 2026 · [Uniform dilation](lab/uniform_doubling/README.md) answers SP-34 at every positive scale. The comparison uses the contribution of the final partial block. For k ≥ 7 it gives a doubling factor of 18/11. Includes a [21-target evidence audit](lab/uniform_doubling/coverage8-28.md).
 

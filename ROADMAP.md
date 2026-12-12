@@ -1,8 +1,18 @@
 # Research & Verification Roadmap
 
-Current release: **`v2.1.0`** (December 2, 2026). Erdős Problem #142 itself remains **OPEN**.
+[Uniform prefix comparison](docs/UNIFORM_PREFIX.md) · Open questions include the best unrestricted leading constant for growing progression length and [the three-term liminf](https://github.com/0thernes/erdos-142-atlas/issues/8).
 
-## Active Mathematical Frontiers
+The [research guide](docs/RESEARCH_GUIDE.md) maps recent progress on five-term sets, averaging, partitions and relaxation bounds to the relevant proof files. The [8–28 audit](lab/scale_stability/audit.md) gives the historical baseline.
+
+The [working version](VERSION) tracks updates on main. [Erdős #142](https://www.erdosproblems.com/142) remains **open**.
+
+## Relative asymptotics for triples
+
+The [two-power criterion](lab/order_criterion/README.md) gives a precise target for any fixed log power and offset. Prove that both signed means vanish for the actual three-term extremum, or show that at least one fails for the proposed parameters. A failure excludes only that choice. A finite table or the vanishing of just one mean does not settle the question.
+
+## Earlier research targets
+
+This list records the questions from the earlier core edition. Check the [Atlas bound register](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv) and [current studies](README.md) for subsequent changes.
 
 1. **Bounded-Difference Ladders (`D`-flow):**
    - $k=3$: Advance past the tri-verified $D=84$ plateau ($\beta_3(69\text{--}84) = 1/5$) to $D = 85$ and beyond.
