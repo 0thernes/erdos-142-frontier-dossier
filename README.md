@@ -1,5 +1,29 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**[Erdős #142](https://www.erdosproblems.com/142) is open.** How large can a subset of the first $N$ positive integers be if it contains no nonconstant arithmetic progression of length $k$? Write $r_k(N)$ for this maximum. The goal is an asymptotic equivalent for fixed $k$. This repository collects proofs, finite certificates, counterexamples and unrefereed research toward that goal.
+
+**Maintenance status:** Active · [Latest release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Changes on main](CHANGELOG.md) · [Quickstart](#clean-clone-quickstart) · [Replication](REPLICATION.md) · [Atlas](https://github.com/0thernes/erdos-142-atlas) · [Report an error or replication](https://github.com/0thernes/erdos-142-frontier-dossier/issues/new/choose)
+
+| Start here | What the evidence covers |
+|---|---|
+| [Core proof audit](notes/CORE_REPLAY_2026_12_12.md) · [Claim ledger](CLAIMS.md) | The Lean 4.35.0 core has 132 audited theorems across 24 modules without Mathlib. The audit identifies the exact revision checked. |
+| [SAT and exact certificates](REPLICATION.md) | The standard replay reads 110 SAT records, checks 45 stored CNF/LRAT pairs and tests six corruptions. Regenerating all 110 pairs requires a separate solver run. |
+| [Behrend towers](#behrend-towers) · [Roadmap items 8–28](lab/behrend_depth_limit/LANES.md) | The signed integral operators, finite schedules and depth bounds address different questions. Several roadmap targets remain open. |
+| [Power residual](lab/power_residual/README.md) · [Dyadic splits](lab/dyadic_splits/README.md) · [Triangular weights](lab/triangle_criterion/README.md) | These criteria identify sufficient or equivalent conditions. Their unresolved hypotheses matter for the original question. |
+| [Paper](paper/NEON4_ERDOS142_WHITE_PAPER.pdf) · [Limitations](LIMITATIONS.md) · [Errata](ERRATA.md) | The historical v2.1.0 monograph covers the original core. Subsequent studies have individual evidence and replay instructions in [lab](lab/). |
+
+## Behrend towers
+
+**Atlas issue 6 · computer-assisted.** The [two-state arithmetic review](lab/behrend_issue6_exact/README.md) checks all 4,227,201 nodal inequalities with unrounded endpoints. The reported integer bound remains under review. This construction uses a different state space from the signed affine kernels.
+
+For the affine integral kernels, the [signed verification note](lab/behrend_signed_radius/radius.pdf) and [Lean proof](lab/behrend_signed_radius/SignedRadius.lean) establish a sharp weight of $5/4$ in the equal-weight family and joint spectral radius $1/2$. The [replay instructions](lab/behrend_signed_radius/README.md) specify the Mathlib revision. This companion is separate from the 132-theorem core.
+
+The [fixed-schedule comparison](lab/behrend_depth5/COMPARISON.md) separates three choices of cuts by directed rational bounds. The [depth-limit study](lab/behrend_depth_limit/README.md) bounds the loss from optimizing at finite depth in the continuous model. Its [Lean reduction](lab/behrend_depth_limit/Limit.lean) takes eight score hypotheses, justified in the [paper](lab/behrend_depth_limit/joint.pdf). Neither result determines the optimum or proves an integer record.
+
+**Reported externally.** [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) describes reflection-doubling towers and a rational two-state refinement. Those claims concern different operators and have no independent replay in this study.
+
+## Research updates on main
+
 **Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
@@ -95,7 +119,7 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.1.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
+**Maintenance status** · Active · [Repository version](VERSION) · [Release history](https://github.com/0thernes/erdos-142-frontier-dossier/releases) · Unrefereed · Erdős #142 remains **open**.
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
@@ -194,6 +218,8 @@ See [REPLICATION.md](REPLICATION.md), [docs/glossary.md](docs/glossary.md), [LIM
 
 ## Clean-Clone Quickstart
 
+These checks cover the core. Run them from the repository root with the [prerequisites](REPLICATION.md). For the separate signed-kernel study use [its own Lean command](lab/behrend_signed_radius/README.md).
+
 ```bash
 # 1. Verify all 132 Lean 4.35.0 theorems (24 modules) + independent leanchecker + negative tamper test
 cd lean
@@ -203,7 +229,7 @@ lake env leanchecker Neon4Erdos142
 ! lake env lean NegativeTamperTest.lean   # MUST fail (exit 1)
 cd ..
 
-# 2. Replay all compact Verified-LRAT SAT certificates + 6 SB38 negative-control tamper tests (< 0.1s)
+# 2. Check 110 records, replay 45 stored pairs and reject six corruptions
 python3 -B -m unittest discover -s sat -p "test_*.py" -v
 
 # 3. Compile & run independent zero-unsafe Rust verifiers (incl. D-flow cutoff52 208.6M transitions), tamper checks & Wave 3–4 engines
@@ -227,6 +253,8 @@ rustc -C opt-level=3 rust/wave4_transcript_probes.rs -o rust/wave4_transcript_pr
 # 4. Run Python differential & 14-cert SA_R2 (N=16..40) verifiers + SHA-256 manifest audit
 python3 lab/verify_all_probes.py
 python3 lab/verify_sa_round2_certs.py --require-below-half
+python3 -B -m unittest lab/test_property_metamorphic_mutation.py -v
+sha256sum -c data/MANIFEST.sha256
 sha256sum -c CHECKSUMS.sha256
 ```
 

@@ -1,6 +1,14 @@
 # Changelog — `erdos-142-frontier-dossier`
 
-## Unreleased · 12 December 2026
+## v2.4.0 · 12 December 2026
+
+- Added an independent [two-state arithmetic review](lab/behrend_issue6_exact/README.md) with exact endpoints, two replays and a list of open analytic checks.
+
+- **Proof-checked.** [Signed affine Behrend kernels](lab/behrend_signed_radius/README.md) extends the [depth-limit study](lab/behrend_depth_limit/README.md) to signed inputs. The standalone Lean file establishes the sharp common weight $5/4$ and the joint spectral radius $1/2$ for the explicit kernels. Its 54 theorem declarations include 34 shared with the earlier file.
+- **Computer-assisted.** The [fixed-schedule comparison](lab/behrend_depth5/COMPARISON.md) bounds the continuous recurrence at specified cuts. Its transfer to the integer problem requires additional arguments. [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) reports a separate construction.
+- The [reading guide](README.md) and [replication instructions](REPLICATION.md) distinguish the Mathlib-free core, the separate research studies, the 45 stored SAT proof pairs and the 110-case regeneration. The [roadmap audit](lab/behrend_depth_limit/LANES.md) records the evidence for items 8–28 at its cited snapshot.
+
+### Additional studies since v2.3.0
 
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
@@ -8,12 +16,12 @@
 
 **[A power residual for progression-free sets](lab/power_residual/README.md) · proof-checked.** For fixed k ≥ 3 and d ≥ 0, put F(n) = log(n/rₖ(n)) + d log log n. The limit 12F(n) − 3F(n⁴) − 2F(n⁹) → L is equivalent to rₖ(n) ∼ n (log n)ᵈ exp(−C√(log n) − L/7) for some C ≥ 0. Convergence of the signed averages also suffices. A tail error of e in the first statement costs at most e/7 in log scale. The [Lean proof](lab/power_residual/MeanCriterion.lean) starts with the finite interval definition. The [paper](lab/power_residual/Residual.pdf) uses published estimates to exclude this shape for k ≥ 5. Convergence for k = 3, 4 and Erdős #142 remain open.
 
-## Unreleased · 12 December 2026 · Exact cardinality
+### Additional studies since v2.3.0 · Exact cardinality
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 - Added a [pinned core replay](notes/CORE_REPLAY_2026_12_12.md) and distinguished stored SAT evidence from the full regeneration.
 
-## Unreleased · 12 December 2026
+### Additional studies since v2.3.0
 
 - Added [prescribed prefix counts](lab/prefix_profiles/README.md), a five-page paper, ten Lean modules and independent enumeration.
 
