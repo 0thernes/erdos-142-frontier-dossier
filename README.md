@@ -1,28 +1,21 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
-**[Erdős #142](https://www.erdosproblems.com/142) is open.** How large can a subset of the first $N$ positive integers be if it contains no nonconstant arithmetic progression of length $k$? Write $r_k(N)$ for this maximum. The goal is an asymptotic equivalent for fixed $k$. This repository collects proofs, finite certificates, counterexamples and unrefereed research toward that goal.
+**[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The triple-versus-four gap and Erdős #142 remain open.
 
-**Maintenance status:** Active · [Latest release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Changes on main](CHANGELOG.md) · [Quickstart](#clean-clone-quickstart) · [Replication](REPLICATION.md) · [Atlas](https://github.com/0thernes/erdos-142-atlas) · [Report an error or replication](https://github.com/0thernes/erdos-142-frontier-dossier/issues/new/choose)
+**[Version 2.4.0](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
 
-| Start here | What the evidence covers |
-|---|---|
-| [Core proof audit](notes/CORE_REPLAY_2026_12_12.md) · [Claim ledger](CLAIMS.md) | The Lean 4.35.0 core has 132 audited theorems across 24 modules without Mathlib. The audit identifies the exact revision checked. |
-| [SAT and exact certificates](REPLICATION.md) | The standard replay reads 110 SAT records, checks 45 stored CNF/LRAT pairs and tests six corruptions. Regenerating all 110 pairs requires a separate solver run. |
-| [Behrend towers](#behrend-towers) · [Roadmap items 8–28](lab/behrend_depth_limit/LANES.md) | The signed integral operators, finite schedules and depth bounds address different questions. Several roadmap targets remain open. |
-| [Power residual](lab/power_residual/README.md) · [Dyadic splits](lab/dyadic_splits/README.md) · [Triangular weights](lab/triangle_criterion/README.md) | These criteria identify sufficient or equivalent conditions. Their unresolved hypotheses matter for the original question. |
-| [Paper](paper/NEON4_ERDOS142_WHITE_PAPER.pdf) · [Limitations](LIMITATIONS.md) · [Errata](ERRATA.md) | The historical v2.1.0 monograph covers the original core. Subsequent studies have individual evidence and replay instructions in [lab](lab/). |
+Erdős #142 asks for an asymptotic formula for the largest size of a progression-free subset of an interval. The question remains open. The [seven-grid theorem](lab/torus7/Main.lean) gives an exact finite maximum of 19. Two separate searches and a translation argument give the torus area bound $163/441$. See the [paper](lab/torus7/Torus.pdf) and the [21-angle audit](lab/torus7/Roadmap.md).
 
-## Behrend towers
+The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
 
-**Atlas issue 6 · computer-assisted.** The [two-state arithmetic review](lab/behrend_issue6_exact/README.md) checks all 4,227,201 nodal inequalities with unrounded endpoints. The reported integer bound remains under review. This construction uses a different state space from the signed affine kernels.
+**Source version 2.4.0 · 12 December 2026 · Open problem**
 
-For the affine integral kernels, the [signed verification note](lab/behrend_signed_radius/radius.pdf) and [Lean proof](lab/behrend_signed_radius/SignedRadius.lean) establish a sharp weight of $5/4$ in the equal-weight family and joint spectral radius $1/2$. The [replay instructions](lab/behrend_signed_radius/README.md) specify the Mathlib revision. This companion is separate from the 132-theorem core.
+[Research guide](docs/RESEARCH_GUIDE.md) · [Nine interval bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
 
-The [fixed-schedule comparison](lab/behrend_depth5/COMPARISON.md) separates three choices of cuts by directed rational bounds. The [depth-limit study](lab/behrend_depth_limit/README.md) bounds the loss from optimizing at finite depth in the continuous model. Its [Lean reduction](lab/behrend_depth_limit/Limit.lean) takes eight score hypotheses, justified in the [paper](lab/behrend_depth_limit/joint.pdf). Neither result determines the optimum or proves an integer record.
+Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf) or [the slow variation criterion](lab/scale_stability/Stability.pdf). The [proof directory](lab/scale_stability/README.md) separates Lean theorems from the asymptotic estimates derived in the papers. The historical 132-theorem audit counts the original core. Each additional study has its own evidence and dependencies. The asymptotic formula for Erdős #142 remains open.
 
-**Reported externally.** [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) describes reflection-doubling towers and a rational two-state refinement. Those claims concern different operators and have no independent replay in this study.
-
-## Research updates on main
+<details>
+<summary>Individual studies, proofs and research updates for December 2026</summary>
 
 **Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
 
@@ -108,6 +101,8 @@ The [fixed-schedule comparison](lab/behrend_depth5/COMPARISON.md) separates thre
 
 **Problem 22 · 11 December 2026.** The [coefficient audit](lab/interval_shape/README.md) finds unimodality through 80 and six negative minors, each at the top. The separate failure at 104 concerns the top triple. The [research note](lab/interval_shape/shape.pdf) gives initial log-concavity and upper-tail descent results. Infinitude and global unimodality remain open. The [four Lean files](lab/interval_shape/axioms.txt) are a separate audit outside the numbered theorem count.
 
+**Atlas issue 6 · computer-assisted.** The [two-state arithmetic review](lab/behrend_issue6_exact/README.md) checks all 4,227,201 nodal inequalities with unrounded endpoints. The reported integer bound remains under review. This construction uses a different state space from the signed affine kernels.
+
 **Signed Behrend kernels · proof-checked.** The [Lean companion](lab/behrend_signed_radius/README.md) proves the sharp common weight 5/4 and the joint spectral radius 1/2 for the signed integral kernels. The [three-page note](lab/behrend_signed_radius/radius.pdf) explains the operator norm and scope. Integer transfer remains open.
 
 **Behrend depth limit · 12 December 2026.** The [common norm and finite search](lab/behrend_depth_limit/README.md) bound the gain over the best depth-K rate by (125/84)(25/28)ᴷ in the specified continuous model. At K = 248 the loss is below 10⁻¹². The [proof and formal scope](lab/behrend_depth_limit/joint.pdf) leave the optimized value and Erdős #142 open. [Roadmap evidence, items 8–28](lab/behrend_depth_limit/LANES.md). [Zenodo 1.0.0](https://doi.org/10.5281/zenodo.25120437) · [All versions](https://doi.org/10.5281/zenodo.25120436) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:5101d9a75e8ce2205771a68d7677f40cbfd284d8/).
@@ -116,10 +111,12 @@ The [fixed-schedule comparison](lab/behrend_depth5/COMPARISON.md) separates thre
 
 The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The [two-sided check](lab/behrend_depth5/COMPARISON.md) caps the five-stage rate at 0.560302983399. This separates the two fixed schedules by at least 10⁻¹². The application to integers remains conditional.
 
-Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
+</details>
+
+Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (110 SAT records, 45 stored proof pairs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance status** · Active · [Repository version](VERSION) · [Release history](https://github.com/0thernes/erdos-142-frontier-dossier/releases) · Unrefereed · Erdős #142 remains **open**.
+**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.4.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
@@ -162,7 +159,7 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 **Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 
@@ -185,7 +182,7 @@ Additional figures in `lab/figures/`:
 
 - `paper/` — Standalone multi-format White Paper **`v2.1.0`** (`NEON4_ERDOS142_WHITE_PAPER.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`, `render_paper.py`, and errata notes).
 - `lean/` — Zero-Mathlib Lean 4.35.0 library (`Neon4Erdos142`: **`132` audited theorems across `24` modules**, `0 sorry`, `0` custom axioms, **`51/132` zero-`Classical.choice`**, `lake build --wfail` + `leanchecker` verified, plus `NegativeTamperTest.lean`).
-- `sat/` — **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs, pure-Python `lrat_checker.py`, compact `.cnf`/`.lrat` certificates, SHA-256 receipts, and `test_sat_lrat.py` with `6/6` `SB38` negative-control tamper tests).
+- `sat/` — **6-family Verified-LRAT SAT proof suite** (110 SAT records, 45 stored proof pairs, pure-Python `lrat_checker.py`, compact `.cnf`/`.lrat` certificates, SHA-256 receipts, and `test_sat_lrat.py` with `6/6` `SB38` negative-control tamper tests).
 - `rust/` — Zero-`unsafe` Rust 1.94.1 engines (`beta_exact.rs`, `verify_beta_independent.rs`, `verify_dflow_cert.rs`, `entropy_sat.rs`, `wave3_sat4_games.rs`, `wave4_transcript_probes.rs`).
 - `tsotchke-bridge/` — GCC 16 C++20/OpenMP/BMI2 ASM solvers & Zig 0.17 `ReleaseSafe` verifiers (`cutoff52`/`65`/`69`/`27` compressed binary certificates, `N=58..104` double-verified exact top-tail log-concavity, `G7` blindspots), 5-kernel Lean audit receipts, compiled Eshkol Elsholtz–Roth 2026 AD, native `libquantumsim.dll` (`k=3..6` QGTL), 480-trial Intel `RDSEED` + Moonlab RCT, and pure-C SpinNN RBM.
 - `lab/` — Exact Python probes, `SA_R2` zero-float certificate verifier (`14/14` certificates `N=16..19` & `N=26..40`), differential verifier (`verify_all_probes.py`), Lean generators (`gen_k6_roth_escape_lean.py`, `gen_sa2_lean_certs.py`, `hunt_roth_escapes_sat.py`), JSON/JSONL certificates (`lab/results/`), and **6** visually verified figures (`lab/figures/`).
@@ -218,8 +215,6 @@ See [REPLICATION.md](REPLICATION.md), [docs/glossary.md](docs/glossary.md), [LIM
 
 ## Clean-Clone Quickstart
 
-These checks cover the core. Run them from the repository root with the [prerequisites](REPLICATION.md). For the separate signed-kernel study use [its own Lean command](lab/behrend_signed_radius/README.md).
-
 ```bash
 # 1. Verify all 132 Lean 4.35.0 theorems (24 modules) + independent leanchecker + negative tamper test
 cd lean
@@ -229,7 +224,7 @@ lake env leanchecker Neon4Erdos142
 ! lake env lean NegativeTamperTest.lean   # MUST fail (exit 1)
 cd ..
 
-# 2. Check 110 records, replay 45 stored pairs and reject six corruptions
+# 2. Replay all compact Verified-LRAT SAT certificates + 6 SB38 negative-control tamper tests (< 0.1s)
 python3 -B -m unittest discover -s sat -p "test_*.py" -v
 
 # 3. Compile & run independent zero-unsafe Rust verifiers (incl. D-flow cutoff52 208.6M transitions), tamper checks & Wave 3–4 engines
@@ -253,8 +248,6 @@ rustc -C opt-level=3 rust/wave4_transcript_probes.rs -o rust/wave4_transcript_pr
 # 4. Run Python differential & 14-cert SA_R2 (N=16..40) verifiers + SHA-256 manifest audit
 python3 lab/verify_all_probes.py
 python3 lab/verify_sa_round2_certs.py --require-below-half
-python3 -B -m unittest lab/test_property_metamorphic_mutation.py -v
-sha256sum -c data/MANIFEST.sha256
 sha256sum -c CHECKSUMS.sha256
 ```
 

@@ -1,8 +1,12 @@
 # Clean-Machine Replication Protocol
 
-This protocol verifies the 132-theorem Lean core, selected exact certificates, the saved SAT proof pairs and the integrity manifests. Install the toolchains before running offline. The commits covered by published replay logs are listed in those logs.
+For the individual studies in source version 2.4.0, see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
 
-See the [core replay](notes/CORE_REPLAY_2026_12_12.md) for the additional 110-proof regeneration using CaDiCaL. The ordinary SAT tests read all 110 records and replay the 45 stored proof pairs. Separate studies have their own commands, including [exact cardinality](lab/exact_cardinality/README.md), [signed Behrend kernels](lab/behrend_signed_radius/README.md), the [depth reduction](lab/behrend_depth_limit/README.md) and the [fixed-schedule comparison](lab/behrend_depth5/COMPARISON.md). A green core run covers only the commands below.
+The commands below cover the standalone Lean core and repository verification suite. Install the toolchains and fetch required dependencies first. Individual studies in the lab have their own builds.
+
+For the ten Lean files and three C++ programs in the torus study, use the [separate replay guide](docs/TORUS_REPLAY.md). The core build does not verify the torus area theorem.
+
+See the [core replay](notes/CORE_REPLAY_2026_12_12.md) for the additional 110-proof regeneration using CaDiCaL. The [exact cardinality package](lab/exact_cardinality/README.md) uses its own Lean 4.35.0 and Mathlib replay. The core commands below do not build the separate Mathlib packages.
 
 ## Prerequisites
 - **Lean 4.35.0** via `elan` (pinned automatically by `lean/lean-toolchain`)
