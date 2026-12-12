@@ -4,12 +4,12 @@
 
 [Current version](VERSION) · [Torus result and separate verification](docs/TORUS_REPLAY.md) · [Roadmap 8–28](lab/torus7/Roadmap.md). The exact maximum on the 7-grid is 19. The area bound 163/441 depends on exhaustive searches. Erdős #142 remains open.
 
-> Sovereign zero-Mathlib Lean 4.35.0 formalizations (132 audited theorems across 24 modules), 110-proof Verified-LRAT SAT suite, tri-verified binary bounded-difference certificates through D=84, 14 zero-float SA_R2 rational duals through N=40, bit-for-bit verified N=104 log-concavity resurgence, and AMS-LaTeX white paper v2.1.0 around Erdős Problem #142 (OPEN).
+> Sovereign zero-Mathlib Lean 4.35.0 formalizations (132 audited theorems across 24 modules), 110 SAT records with 45 proof pairs stored for offline replay, tri-verified binary bounded-difference certificates through D=84, 14 zero-float SA_R2 rational duals through N=40, bit-for-bit verified N=104 log-concavity resurgence, and AMS-LaTeX white paper v2.1.0 around Erdős Problem #142 (OPEN).
 
 ## Primary Entry Points
 - [README.md](README.md): Overview, badges, quickstart, usage examples, and verification summary
 - [AGENTS.md](AGENTS.md): Canonical instructions and non-negotiable verification rules
-- [CLAIMS.md](CLAIMS.md): Complete numbered claim ledger (`C01`–`C64`) with falsification criteria
+- [CLAIMS.md](CLAIMS.md): Core claims `C01`–`C64`, falsification criteria and later research notes
 - [paper/NEON4_ERDOS142_WHITE_PAPER.md](paper/NEON4_ERDOS142_WHITE_PAPER.md): Full Markdown white paper (`v2.1.0`)
 - [paper/NEON4_ERDOS142_WHITE_PAPER.tex](paper/NEON4_ERDOS142_WHITE_PAPER.tex): Tectonic-clean AMS-LaTeX publication manuscript (`v2.1.0`)
 - [REPLICATION.md](REPLICATION.md): Clean-machine offline reproduction protocol
@@ -18,3 +18,16 @@
 - [docs/glossary.md](docs/glossary.md): Complete mathematical notation, symbol, constant, and algorithm glossary
 
 [Two-state tower](lab/strip6/README.md) · [Proof and scope](lab/strip6/Strips.pdf) · [Open torus profile](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4)
+
+## Research since the v2.1.0 monograph
+
+- [Research guide](docs/RESEARCH_GUIDE.md) connects questions to results, dependencies and replication commands.
+- [Repository version](VERSION) and [change history](CHANGELOG.md) track releases and work on main.
+- [Core replay](notes/CORE_REPLAY_2026_12_12.md) documents the separate regeneration of 110 SAT proofs and the audit of 132 Lean declarations at a fixed revision.
+- [Dyadic regularity](lab/dyadic_regularity/README.md) gives bounds across scales.
+- [Power residual](lab/power_residual/README.md) gives a criterion for a proposed asymptotic form. The required convergence remains open.
+- [Deletion distance](notes/entropy-distance.md) distinguishes the upper bound per deletion from the upper bound per packed overlap and the lower bound per deletion. The [Atlas sources](https://github.com/0thernes/erdos-142-atlas/tree/cc37abda4aab7d39437b8d73b0d6e8f7d53f9c6f/lab/entropy_distance) contain the Lean and Python checks.
+- [One-point intersection criterion](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/Threshold.lean) sharpens the rational deletion factor for triples to 47789/50000.
+- [Interval splits](lab/dyadic_splits/README.md), [variation across progressions](lab/uniform_variation/README.md) and [least future gaps](lab/profile_supplement/README.md) describe additional research and its verification scope.
+
+Each study specifies its own verification scope. Erdős #142 remains open.

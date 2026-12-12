@@ -139,7 +139,7 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **Cap-set constant 4a · 11 December 2026.** The [32-step rule](lab/capacity32/README.md) gives a candidate Λ > 2.22965686417 under Lu’s filling hypotheses. The [paper](lab/capacity32/paper.pdf) and [exact verifier](lab/capacity32/verify_walk.py) separate the finite checks from the asymptotic argument. This is a result in 𝔽₃ⁿ. Erdős #142 remains open.
 
-**Item 26 · Distance to a matching, 12 December 2026.** The [new upper bound](notes/entropy-distance.md) gives a factor of 239/250 per necessary deletion for triples. Eight integers show why the packing factor 46/49 cannot be charged per deletion. E1 is open.
+**Item 26 · Distance to a matching, 12 December 2026.** The [upper bound](notes/entropy-distance.md) gives a factor of 47789/50000 per necessary deletion for triples. A one-point intersection determines the threshold for this argument. Eight integers show why the packing factor 46/49 cannot be charged per deletion. E1 is open.
 
 **Item 26 · Counting progression-free subsets, 11 December 2026.** The [entropy addendum](notes/entropy-e1.md) explains the exact factor 46/49 for overlapping triples, gives finite comparisons and links to the Atlas proof. The all-length question remains open.
 
@@ -282,7 +282,7 @@ lake env leanchecker Neon4Erdos142
 ! lake env lean NegativeTamperTest.lean   # MUST fail (exit 1)
 cd ..
 
-# 2. Replay all compact Verified-LRAT SAT certificates + 6 SB38 negative-control tamper tests (< 0.1s)
+# 2. Check 110 SAT records, replay 45 stored proof pairs and run six tamper tests
 python3 -B -m unittest discover -s sat -p "test_*.py" -v
 
 # 3. Compile & run independent zero-unsafe Rust verifiers (incl. D-flow cutoff52 208.6M transitions), tamper checks & Wave 3–4 engines

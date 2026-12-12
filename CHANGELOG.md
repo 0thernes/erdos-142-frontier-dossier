@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The [deletion-distance note](notes/entropy-distance.md) explains the Atlas improvement from $239/250$ to $47789/50000$ for triples and separates the Lean theorem from its real-valued extension.
+- Corrected the [replication guide](REPLICATION.md) and [quickstart](README.md) to distinguish 45 stored SAT proof pairs from 110 records. Thirteen of the 14 certified round-two bounds are strictly below $1/2$ per site.
+
 - **SP-35 · derived.** The [combined proof](lab/adjacent_agreement/README.md) supplies the Rankin lower estimate to the original adjacent-gap argument. Four Lean declarations connect the interval definitions and reduce the analytic inputs to the published upper bound for triples.
 
 ## 2.6.0 · 12 December 2026
@@ -55,7 +58,7 @@ The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from t
 
 - **12 December 2026.** **Sharp doubling for $k\ge4$ · proof-checked.** For every positive $n$, $2r_k(2n)\ge3r_k(n)$, with equality at $k=4,n=2$. This reduces [the proposed $5/4$ bound](https://github.com/0thernes/erdos-142-atlas/issues/7) to triples. For all $k\ge3$ a five-block construction gives a uniform positive gain at every fixed dilation above $55/34$. [Paper](lab/five_blocks/Five.pdf) · [Lean proof](lab/five_blocks/Lower.lean) · [Examples and replay](lab/five_blocks/README.md).
 
-- Linked [nine interval bounds](lab/SP34.md) to their Lean proofs and added [CI replay](.github/workflows/interval-growth.yml) for two companion papers. The [sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) remains open for triples and four-term progressions. Clarified how many SAT proof pairs are stored.
+- Linked [nine interval bounds](lab/SP34.md) to their Lean proofs and added [CI replay](.github/workflows/interval-growth.yml) for two companion papers. The [sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) remains open for triples. The [five-block theorem](lab/five_blocks/README.md) covers four-term progressions. Clarified how many SAT proof pairs are stored.
 
 - **[Adjacent ratios and infinite prefixes](lab/persistent_gap/README.md) · study version 1.0.0 · 12 December 2026.** The [Lean proof](lab/persistent_gap/PersistentGap.lean) connects SP-35 and SP-46. A bounded adjacent gap along a subsequence forces an infinite progression-free set whose prefix counts are at least half the next maximum minus a fixed constant. The [paper](lab/persistent_gap/PersistentGap.pdf) gives a sharp buffer for arbitrary blocks and an explicit lower estimate for all progression lengths above 4096. The three-versus-four gap and the asymptotic formula remain open.
 
@@ -96,11 +99,11 @@ The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from t
 - Added [dyadic oscillation and simultaneous regularity](lab/dyadic_regularity/README.md), an eight-page preprint with eleven Mathlib modules, a finite test suite and a [review of items 8–28](lab/dyadic_regularity/ROADMAP.md).
 - Preserved the separate 132-theorem core and earlier release evidence. The SAT test replays 45 saved proofs among 110 records. The new work does not resolve Erdős #142.
 
-## Unreleased · 11 December 2026
+### Earlier saturation study
 
 - Added [three power lower bounds for saturation](lab/saturation_powers/README.md), a five-page paper, six standalone Lean proofs and an independent finite check.
 
-## [Unreleased]
+## Additional research notes · 11–12 December 2026
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 
@@ -109,7 +112,7 @@ The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from t
 
 - **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.
 
-## Unreleased
+### Adjacent ratios and transfer estimates
 
 - **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).
 

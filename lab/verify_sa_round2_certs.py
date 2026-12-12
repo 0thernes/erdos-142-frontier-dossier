@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Zero-dependency, zero-float integer verifier for Round-2 Sherali-Adams LP certificates on H_3(N).
 
-Uses ONLY Python 3 standard library integer arithmetic (zero SciPy, zero NumPy, zero floats).
+Uses the Python standard library. All decisions use integers and exact fractions.
+The summary also prints decimal approximations for readability.
 Reconstructs every symbolic inequality from scratch from its tag:
   - ("atom", (a,b,c), mask): prod_{i in (a,b,c)} (x_i if bit else 1-x_i) >= 0
   - ("ap0", (a,b,c)): 2 - x_a - x_b - x_c >= 0  (checked that (a,b,c) is a genuine 3-AP)
@@ -10,7 +11,8 @@ Reconstructs every symbolic inequality from scratch from its tag:
 Verifies that every weight w > 0 is an integer, expands the exact integer linear combination
 sum_k w_k * row_k(y) <= rhs_num, absorbs any nonnegative column residuals over [0, 1] (with
 y_T = 0 on genuine 3-APs T), and checks that the proved rational bound matches the recorded
-certificate and (when --require-below-half is passed) proves SA_R2(N)/N < 1/2 strictly.
+certificate. With --require-below-half the CLI also requires SA_R2(N)/N < 1/2
+for N >= 17. The stored N=16 certificate gives 8000009/16000000 per site.
 """
 from __future__ import annotations
 
@@ -144,8 +146,8 @@ def verify_cert(path: Path, require_below_half: bool = False) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify Round-2 Sherali-Adams rational dual certificates.")
-    ap.add_argument("files", nargs="*", help="Certificate JSON files (defaults to neon4-dossier/lab/results/sa_round2_cert_N*.json)")
-    ap.add_argument("--require-below-half", action="store_true", help="Fail unless upper/N < 1/2 strictly")
+    ap.add_argument("files", nargs="*", help="Certificate JSON files (defaults to lab/results/sa_round2_cert_*.json)")
+    ap.add_argument("--require-below-half", action="store_true", help="For N >= 17, fail unless upper/N < 1/2 strictly")
     args = ap.parse_args()
 
     if args.files:
