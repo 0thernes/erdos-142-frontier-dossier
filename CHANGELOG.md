@@ -1,11 +1,19 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## Unreleased
+
+- **[Adjacent ratios and infinite prefixes](lab/persistent_gap/README.md) · study version 1.0.0 · 12 December 2026.** The [Lean proof](lab/persistent_gap/PersistentGap.lean) connects SP-35 and SP-46. A bounded adjacent gap along a subsequence forces an infinite progression-free set whose prefix counts are at least half the next maximum minus a fixed constant. The [paper](lab/persistent_gap/PersistentGap.pdf) gives a sharp buffer for arbitrary blocks and an explicit lower estimate for all progression lengths above 4096. The three-versus-four gap and the asymptotic formula remain open.
+
 ## 2.4.0 · 12 December 2026
 
 - **One infinite set for all prefixes · 12 December 2026.** For long progressions, one infinite set attains at least $1-(4+o(1))/k$ of the finite optimum at every prefix length. When $k=6t+3$ and $t\ge1$, the best worst relative loss at the two lengths $2k-1$ and $3k-1$ is exactly $1/(3k-4)$. The [finite theorems](lab/uniform_prefix/README.md) are proof-checked. The [paper](lab/uniform_prefix/Paper.pdf) derives the limit bounds. The fixed-$k$ formula in Erdős #142 remains open.
 - **Behrend comparison · computer-assisted.** The [independent check of Atlas issue 6](lab/issue6_review/README.md) reconstructs the witness reported by 555tery, checks all 4,227,201 node inequalities and brackets the base-two coefficient. The geometric and asymptotic transfer remains a separate review task.
 
-## Unreleased · 12 December 2026
+- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
+
+- Added the [research guide](docs/RESEARCH_GUIDE.md), with direct links to individual results, prerequisites, checked scopes and replay commands.
+- Integrated work on [fixed and growing forbidden lengths](lab/uniform_variation/README.md), [triangular weights](lab/triangle_criterion/README.md), [step budgets](lab/sa2_step_budget/README.md) and [signed kernels](lab/behrend_signed_radius/README.md).
+- Distinguished the historical core audit and paper edition from subsequent lab studies. The asymptotic question remains open.
 
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
@@ -39,7 +47,6 @@
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 
-- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
 
 - 12 December 2026 · [Uniform dilation](lab/uniform_doubling/README.md) answers SP-34 at every positive scale. The comparison uses the contribution of the final partial block. For k ≥ 7 it gives a doubling factor of 18/11. Includes a [21-target evidence audit](lab/uniform_doubling/coverage8-28.md).
 

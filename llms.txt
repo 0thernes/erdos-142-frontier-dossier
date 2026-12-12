@@ -1,5 +1,7 @@
 # erdos-142-frontier-dossier
 
+[Current version](VERSION) · [Torus result and separate verification](docs/TORUS_REPLAY.md) · [Roadmap 8–28](lab/torus7/Roadmap.md). The exact maximum on the 7-grid is 19. The area bound 163/441 depends on exhaustive searches. Erdős #142 remains open.
+
 > Sovereign zero-Mathlib Lean 4.35.0 formalizations (132 audited theorems across 24 modules), 110-proof Verified-LRAT SAT suite, tri-verified binary bounded-difference certificates through D=84, 14 zero-float SA_R2 rational duals through N=40, bit-for-bit verified N=104 log-concavity resurgence, and AMS-LaTeX white paper v2.1.0 around Erdős Problem #142 (OPEN).
 
 ## Primary Entry Points

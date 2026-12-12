@@ -1,0 +1,56 @@
+# From the extremal question to the proof files
+
+[One infinite set for every prefix](UNIFORM_PREFIX.md) · [Proof and finite checks](../lab/uniform_prefix/README.md) · [Behrend arithmetic review](../lab/issue6_review/README.md)
+
+**Dossier 2.4.0 · 12 December 2026** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
+
+Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.
+
+## Can we construct larger sets?
+
+[Five-term construction](../lab/scale_stability/FiveTerms.pdf) · [Lean bound](../lab/scale_stability/Bound.lean) · [Proof package](../lab/scale_stability/README.md)
+
+For positive odd $s$, take $q=15s$. The two digit intervals $[2s,7s)$ and $[11s,15s)$ retain three fifths of the alphabet. Fixing the number of high digits eliminates two possible wraparounds. The Lean theorem `Five.five_bound` proves the finite counting inequality. The paper derives the binary coefficient $6(\log_2(5/3))^{1/3}$, approximately 5.419597, with exponent $1/3$. That optimization is a separate mathematical argument.
+
+- [Signed Behrend kernels](../lab/behrend_signed_radius/README.md) give an exact exponential rate $1/2$ for signed differences in the affine tower. Passing from these operators to integer sets requires further arguments.
+- [Seven-grid obstruction](../lab/torus7/README.md) and [missing projection fibres](../lab/fibre_growth/README.md) constrain reducible sets. Their hypotheses matter when comparing them with unrestricted constructions.
+
+## Do the densities change slowly?
+
+Let $\delta_k(N)=r_k(N)/N$. A vanishing average loss across many scales still allows exceptional lengths. The following tests isolate what is missing.
+
+| Question | Route into the evidence |
+|---|---|
+| Can one detect a failure of slow variation from a nearly largest set? | [Stability theorem](../lab/scale_stability/Stability.pdf) and [Lean equivalence](../lab/scale_stability/Equivalence.lean). Deduct the relative shortfall from optimality before measuring excess concentration. |
+| Which losses are seen at sampled scales? | [Dyadic sampling](../lab/dyadic_sampling/README.md), [interval splits](../lab/dyadic_splits/README.md) and [density windows](../lab/scale_windows/README.md). Check the starting scale, window length and the averaging operation in each theorem. |
+| How does doubling relate to a weighted optimum? | [Triangular weights](../lab/triangle_criterion/README.md) test the doubling relation by changing the objective. A weighted optimizer need not maximize cardinality. |
+| What happens at a specific dilation or when the forbidden length grows? | [Five thirds](../lab/five_thirds/README.md) treats a fixed dilation. [Uniform variation](../lab/uniform_variation/README.md) treats partitions as the forbidden length grows. |
+| How could one recognize a relative asymptotic? | [Power residual](../lab/power_residual/README.md) tests a candidate family using the fourth and ninth powers. Establishing the required limit for the actual maxima remains a separate task. |
+
+## Which nearby problems change the question?
+
+- [Persistent additive gaps](../lab/adjacent_persistence/README.md) and [the least future gap](../lab/profile_supplement/README.md) compare adjacent forbidden lengths. Additive divergence does not establish ratio separation.
+- [Exposed coefficients](../lab/stride_centers/README.md) cover counts by size. The finite Lean certificate and the local limit argument have different scopes.
+- [Round-two step budget](../lab/sa2_step_budget/README.md) characterizes when a budget can recover the limiting relaxation value $6/13$ for triples. This is a relaxation value. The [exact-cardinality study](../lab/exact_cardinality/README.md) explains why changing the constraints can matter.
+
+## Reproduce one result at a time
+
+Use Python 3.10 or newer and install Lean 4.35.0 through elan. Run each block from the repository root in a separate shell. These two examples use the Lean standard library.
+
+```sh
+cd lab/scale_stability
+python -B replay.py
+```
+
+The runner rebuilds 12 modules, compares 35 dependency reports, runs leanchecker and exercises the exact Python checks. Compare [expected output](../lab/scale_stability/checks.txt) and [allowed dependencies](../lab/scale_stability/axioms.txt).
+
+```sh
+cd lab/sa2_step_budget
+python -B replay.py
+```
+
+This checks a separate suite with [48 dependency reports](../lab/sa2_step_budget/axioms.txt) and deliberate corruption tests. For work requiring Mathlib, use the commit and the imports in that study's own instructions. The [core replication protocol](../REPLICATION.md) covers the historical 132-theorem Lean suite. That number excludes the independent lab studies. The [roadmap evidence audit](../lab/scale_stability/audit.md) records 21 investigations at pinned revisions. Several have since advanced.
+
+## Cite the evidence you used
+
+Record the output of `git rev-parse HEAD`, the study directory and the paper title or Lean declaration. The [citation file](../CITATION.cff) identifies the Dossier source version. The [original white paper](../paper/NEON4_ERDOS142_WHITE_PAPER.pdf) keeps its own edition. The root [checksum list](../CHECKSUMS.sha256) authenticates file contents relative to the chosen commit. It cannot determine whether a mathematical claim is true.

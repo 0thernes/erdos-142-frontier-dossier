@@ -1,5 +1,9 @@
 # Research & Verification Roadmap
 
+[Uniform prefix comparison](docs/UNIFORM_PREFIX.md) · Open questions include the best unrestricted leading constant for growing progression length and [the three-term liminf](https://github.com/0thernes/erdos-142-atlas/issues/8).
+
+The [2.4.0 research guide](docs/RESEARCH_GUIDE.md) maps recent progress on five-term sets, averaging, partitions and relaxation bounds to the relevant proof files. The [8–28 audit](lab/scale_stability/audit.md) gives the historical baseline.
+
 Current release: **`v2.1.0`** (December 2, 2026). Erdős Problem #142 itself remains **OPEN**.
 
 ## Active Mathematical Frontiers
