@@ -1,5 +1,10 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## Unreleased · 12 December 2026 · Exact cardinality
+
+- **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
+- Added a [pinned core replay](notes/CORE_REPLAY_2026_12_12.md) and distinguished stored SAT evidence from the full regeneration.
+
 ## Unreleased · 12 December 2026
 
 - Added [prescribed prefix counts](lab/prefix_profiles/README.md), a five-page paper, ten Lean modules and independent enumeration.

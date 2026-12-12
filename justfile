@@ -23,7 +23,7 @@ rust:
     ./rust/verify_beta_independent 4 7 1 2 NONE --expect-fail
     ./rust/verify_dflow_cert tsotchke-bridge/results/cutoff52_k3_14_65.ap3
 
-# Replay all 110 Verified-LRAT SAT proofs + 6/6 SB38 negative tamper controls
+# Check 110 SAT records, replay 45 stored proof pairs and run six tamper controls
 sat:
     python3 -B -m unittest discover -s sat -p "test_*.py" -v
 

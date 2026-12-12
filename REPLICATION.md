@@ -2,6 +2,8 @@
 
 Every machine-checked theorem, SAT/LRAT refutation, exact rational certificate, binary D-flow certificate, and SHA-256 digest in `0thernes/erdos-142-frontier-dossier` can be independently reproduced offline from a fresh clone.
 
+See the [core replay](notes/CORE_REPLAY_2026_12_12.md) for the additional 110-proof regeneration using CaDiCaL. The [exact cardinality package](lab/exact_cardinality/README.md) uses its own Lean 4.35.0 and Mathlib replay. The core commands below do not build the separate Mathlib packages.
+
 ## Prerequisites
 - **Lean 4.35.0** via `elan` (pinned automatically by `lean/lean-toolchain`)
 - **Rust** (`rustc` $\ge 1.75$, zero external crates)
@@ -25,7 +27,7 @@ rustc --edition=2021 -C opt-level=3 rust/verify_dflow_cert.rs -o rust/verify_dfl
 ./rust/verify_beta_independent 4 7 1 2 NONE --expect-fail
 ./rust/verify_dflow_cert tsotchke-bridge/results/cutoff52_k3_14_65.ap3
 
-# 3. Run Python differential, SA_R2 (14/14 certs), SAT/LRAT (110/110 + 6/6 tamper), and property/mutation suites
+# 3. Check 14 SA certificates, 110 SAT records, 45 stored proofs, 6 tamper tests and properties
 python3 -B lab/verify_all_probes.py
 python3 -B lab/verify_sa_round2_certs.py --require-below-half
 python3 -B -m unittest discover -s sat -p "test_*.py" -v
