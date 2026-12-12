@@ -42,6 +42,8 @@
 
 **Cap-set constant 4a · 11 December 2026.** The [32-step rule](lab/capacity32/README.md) gives a candidate Λ > 2.22965686417 under Lu’s filling hypotheses. The [paper](lab/capacity32/paper.pdf) and [exact verifier](lab/capacity32/verify_walk.py) separate the finite checks from the asymptotic argument. This is a result in 𝔽₃ⁿ. Erdős #142 remains open.
 
+**Item 26 · Distance to a matching, 12 December 2026.** The [new upper bound](notes/entropy-distance.md) gives a factor of 239/250 per necessary deletion for triples. Eight integers show why the packing factor 46/49 cannot be charged per deletion. E1 is open.
+
 **Item 26 · Counting progression-free subsets, 11 December 2026.** The [entropy addendum](notes/entropy-e1.md) explains the exact factor 46/49 for overlapping triples, gives finite comparisons and links to the Atlas proof. The all-length question remains open.
 
 **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
