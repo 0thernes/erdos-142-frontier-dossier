@@ -35,6 +35,8 @@
 
 **Problem 22 · 11 December 2026.** The [coefficient audit](lab/interval_shape/README.md) finds unimodality through 80 and six negative minors, each at the top. The separate failure at 104 concerns the top triple. The [research note](lab/interval_shape/shape.pdf) gives initial log-concavity and upper-tail descent results. Infinitude and global unimodality remain open. The [four Lean files](lab/interval_shape/axioms.txt) are a separate audit outside the numbered theorem count.
 
+**Behrend depth limit · 12 December 2026.** The [common norm and finite search](lab/behrend_depth_limit/README.md) bound the gain over the best depth-K rate by (125/84)(25/28)ᴷ in the specified continuous model. At K = 248 the loss is below 10⁻¹². The [proof and formal scope](lab/behrend_depth_limit/joint.pdf) leave the optimized value and Erdős #142 open. [Roadmap evidence, items 8–28](lab/behrend_depth_limit/LANES.md).
+
 **Behrend 4c · 11 December 2026.** The [five-stage certificate](lab/behrend_depth5/README.md) verifies λ = 0.5603029833 for a continuous tower recurrence. The [paper](lab/behrend_depth5/depth-five.pdf) derives a base-two coefficient below 2.585685086402 conditional on the geometric lifts. The exponent remains 1/2 and Erdős #142 remains open.
 
 The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The [two-sided check](lab/behrend_depth5/COMPARISON.md) caps the five-stage rate at 0.560302983399. This separates the two fixed schedules by at least 10⁻¹². The application to integers remains conditional.
