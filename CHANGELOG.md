@@ -1,5 +1,9 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## Joint profiles · 12 December 2026
+
+- [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
+
 ## 2.2.0 · 12 December 2026
 
 - Added [dyadic oscillation and simultaneous regularity](lab/dyadic_regularity/README.md), an eight-page preprint with eleven Mathlib modules, a finite test suite and a [review of items 8–28](lab/dyadic_regularity/ROADMAP.md).

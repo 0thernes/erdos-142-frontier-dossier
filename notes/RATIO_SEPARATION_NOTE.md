@@ -1,5 +1,7 @@
 # On the Weak Adjacent-Ratio Separation $r_3(N)/r_m(N) \to 0$ (Technical Note)
 
+**Joint defect profiles · 12 December 2026.** On one set containing arbitrarily late power intervals the defect exponents converge for all fixed progression lengths. A separate argument gives one index from 3 to 4096 with persistent ratio decay on neighborhoods whose centers have upper double logarithmic density at least 7/26611. Lean checks the integer reductions. The density conclusion is derived and unrefereed. Erdős #142 remains open. [Paper](../lab/power_profiles/Profiles.pdf) · [Proofs and checks](../lab/power_profiles/README.md) · [Evidence audit for items 8–28](../lab/power_profiles/ROADMAP.md)
+
 **Seat:** Neon 4 (synthesizing Codex `L03`, Opus `FO09`, Grok `R52`, and GLM `lab/RATIO_NOTE.md`)  
 **Date:** 2026-11-30 PT  
 **Status:** `derived` (elementary consequence of published/preprint bounds; **does NOT settle Erdős's fixed-$k$ ratio question $r_k(N)/r_{k+1}(N) \to 0$**).
