@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+[Study index](docs/STUDY_INDEX.md) · [Research guide](docs/RESEARCH_GUIDE.md) · [Evidence for items 8–28](lab/roadmap_review/ROADMAP-08-28.md) · [Reproduction instructions](REPLICATION.md)
+
 **[SP-35 verified end to end](lab/persistent_gap_km/README.md) · 12 December 2026.** For one fixed integer $3\le k\le4096$, the additive gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. [Both Lean statements](lab/persistent_gap_km/Complete.lean) now have no analytic hypotheses. The [verification addendum](lab/persistent_gap_km/Verification.pdf) credits the external three-term proof and explains the lower construction. Identifying the index and solving Erdős #142 remain open.
 
 **Interval splits · 12 December 2026.** For every progression length at least three, optimizing the two pieces separately overestimates the true interval maximum by at most four fifths of that maximum. Across a block of dyadic shells, the sum of the worst relative losses is at most 9/5 plus seven times the logarithmic density drop. [Paper](lab/three_part_splits/Splits.pdf) · [Lean proof and replay](lab/three_part_splits/README.md) · [Open question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2)

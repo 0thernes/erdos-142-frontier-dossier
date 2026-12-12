@@ -1,5 +1,7 @@
 # erdos-142-frontier-dossier
 
+[Study index](docs/STUDY_INDEX.md) groups the lab papers with their source and verification instructions.
+
 [Prefix and gap guide](PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)
 
 [Current version](VERSION) · [Torus result and separate verification](docs/TORUS_REPLAY.md) · [Roadmap 8–28](lab/torus7/Roadmap.md). The exact maximum on the 7-grid is 19. The area bound 163/441 depends on exhaustive searches. Erdős #142 remains open.

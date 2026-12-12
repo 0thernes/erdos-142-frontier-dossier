@@ -1,0 +1,121 @@
+"""Build the study index from tracked lab studies and their own titles."""
+
+import argparse
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = ROOT / "docs" / "STUDY_INDEX.md"
+SECTIONS = {
+    "Dilation, sampling and asymptotic tests": (
+        "growth_bridge interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits scale_stability "
+        "angle28 dyadic_regularity dyadic_sampling dyadic_splits triangle_criterion "
+        "power_residual order_criterion exceptional_cutoffs"
+    ),
+    "Adjacent lengths, distributions and prescribed prefixes": (
+        "persistent_gap_km adjacent_agreement prime_windows adjacent_windows power_profiles adjacent_persistence profile_supplement persistent_gap "
+        "uniform_variation period_transfer prefix_profiles partition_law uniform_prefix"
+    ),
+    "Counting, maximal sets and games": (
+        "local_curvature interval_shape adjacent_coefficients stride_centers saturation_powers "
+        "scale_windows prime_thresholds mb5_boundary"
+    ),
+    "Optimization and moment relaxations": (
+        "lasserre_fourier interval_l2_13 sa3-angle14 sa2_sparse_steps "
+        "sa2_step_budget angle16 edge_transfer edge_moments exact_cardinality"
+    ),
+    "Constructions, upper bounds and transfer to intervals": (
+        "p9 behrend_depth5 behrend_depth_limit behrend_signed_radius affine_ceiling "
+        "p11_staircase strict_cube torus7 fibre_growth"
+    ),
+    "Two-state constructions and independent checks": (
+        "reflection_transfer issue6_review behrend_issue6_exact one_sided "
+        "tower_envelope two_sided_tower two_state_audit strip6"
+    ),
+    "Finite restrictions, groups and bounded differences": (
+        "finite_windows attack18 h5_five capacity32 angle23 dflow17"
+    ),
+}
+
+
+def render() -> str:
+    paths = subprocess.check_output(
+        ["git", "ls-files", "-z", "--", "lab"], cwd=ROOT
+    ).decode("utf-8").split("\0")
+    studies = {p.split("/")[1] for p in paths
+               if p.count("/") == 2 and p.endswith("/README.md")}
+    sections = {heading: items.split() for heading, items in SECTIONS.items()}
+    names = [name for group in sections.values() for name in group]
+    if len(names) != len(set(names)):
+        raise ValueError("A study appears under more than one heading.")
+    missing = set(names) - studies
+    if missing:
+        raise ValueError(f"Missing study guides: {sorted(missing)}")
+    if studies - set(names):
+        sections["Further studies"] = sorted(studies - set(names))
+    pdfs = [p for p in paths if p.count("/") == 2 and p.endswith(".pdf")
+            and p.split("/")[1] in studies]
+    lines = [
+        "# Study index for Erdős #142", "",
+        "Erdős #142 asks for an asymptotic formula for the largest size of a "
+        "subset of an interval containing no arithmetic progression of a fixed "
+        "length. The problem remains open.", "",
+        f"Browse **{len(studies)} study guides** and **{len(pdfs)} PDFs**. "
+        "The first link in each row opens the study guide. The last link "
+        "opens its source directory. We count direct children of `lab/` with a "
+        "tracked `README.md` and PDFs in those directories.", "",
+        "## Where to start", "",
+        "- [Research guide](RESEARCH_GUIDE.md) introduces the central questions "
+        "and connects them to their proofs.",
+        "- [Roadmap items 8–28](../lab/roadmap_review/ROADMAP-08-28.md) "
+        "compares 21 targets at pinned revisions. Consult the studies below "
+        "for later results.",
+        "- [Counting and exchange bounds](../notes/ENTROPY_TRANSFER.md) "
+        "explains why one fewer progression can mean fewer independent sets. "
+        "The note links to the proof in the companion Atlas.",
+        "- [Core reproduction](../REPLICATION.md) covers the separate 132-declaration "
+        "Lean library, finite certificates and integrity checks. Each study "
+        "defines its own proof and computational scope.",
+        "- [Release history](../CHANGELOG.md) records changes between versions. "
+        "The [v2.1.0 white paper](../paper/NEON4_ERDOS142_WHITE_PAPER.pdf) "
+        "describes the earlier core.", "",
+        "A formal proof covers the declarations in its source. Some papers "
+        "also use unformalized theorems or conditional transfers. A successful "
+        "finite computation applies within the tested range.", "",
+    ]
+    for heading, group in sections.items():
+        lines.extend([f"## {heading}", "", "| Study and evidence | Papers | Files |",
+                      "| --- | --- | --- |"])
+        for name in group:
+            base = f"lab/{name}/"
+            first = (ROOT / base / "README.md").read_text(encoding="utf-8-sig").splitlines()[0]
+            if not first.startswith("# "):
+                raise ValueError(f"Expected a title in {base}README.md")
+            title = first[2:].strip().replace("|", r"\|")
+            docs = sorted(p for p in pdfs if p.startswith(base))
+            papers = " · ".join(f"[{Path(p).stem if len(docs) > 1 else 'PDF'}](../{p})"
+                                for p in docs) or "See guide"
+            lines.append(f"| [{title}](../{base}README.md) | {papers} | [Source](../{base}) |")
+        lines.append("")
+    lines.extend(["---", "", "Run `python3 scripts/study_index.py --check` "
+                  "from the repository root to compare this index with the tracked "
+                  "studies. Use `--write` to refresh it.", ""])
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    content = render().encode("utf-8")
+    if args.write:
+        GUIDE.write_bytes(content)
+    elif not GUIDE.exists() or GUIDE.read_bytes() != content:
+        raise SystemExit("Stale study index. Run python3 scripts/study_index.py --write.")
+    print("Study index matches tracked lab files.")
+
+
+if __name__ == "__main__":
+    main()

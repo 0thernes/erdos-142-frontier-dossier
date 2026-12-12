@@ -1,5 +1,7 @@
 # Clean-Machine Replication Protocol
 
+For a specific paper, use the [study index](docs/STUDY_INDEX.md) to locate its own replay instructions. The core commands below cover a separate set of declarations and certificates.
+
 The independent Mathlib packages provide separate replay commands for [prime thresholds](lab/prime_thresholds/README.md) and [local curvature](lab/local_curvature/README.md). Their declaration counts are separate from the core build below.
 
 The uniform prefix study has a separate standard-library Lean 4.35.0 replay. From this repository run `python -B lab/uniform_prefix/replay.py`. The [arithmetic review](lab/issue6_review/README.md) gives the independent C++ and Python commands for the external certificate.

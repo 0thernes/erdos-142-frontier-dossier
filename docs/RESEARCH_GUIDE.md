@@ -1,5 +1,7 @@
 # From the extremal question to the proof files
 
+[Browse the studies by topic](STUDY_INDEX.md) for each paper, source directory and verification guide.
+
 **[Four interval definitions](../lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](../lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](../lab/order_criterion/README.md).
 
 - [Two-state growth enclosure](../lab/two_state_audit/README.md) · [Claim comparison](../lab/two_state_audit/comparison.md) · [Paper](../lab/two_state_audit/Enclosure.pdf) · [Lean statement](../lab/two_state_audit/TwoState.lean)
@@ -65,6 +67,10 @@ Let $\delta_k(N)=r_k(N)/N$. A vanishing average loss across many scales still al
 - [Counting by deletion distance](../notes/entropy-distance.md) explains the Atlas upper bound for triples. Each deletion needed to leave disjoint progressions costs a factor of $47789/50000$ relative to the cover bound. A one-point intersection determines the threshold for this argument. The optimal universal factor remains open.
 - [Exposed coefficients](../lab/stride_centers/README.md) cover counts by size. The finite Lean certificate and the local limit argument have different scopes.
 - [Round-two step budget](../lab/sa2_step_budget/README.md) characterizes when a budget can recover the limiting relaxation value $6/13$ for triples. This is a relaxation value. The [exact-cardinality study](../lab/exact_cardinality/README.md) explains why changing the constraints can matter.
+
+## Does removing a progression increase the number of ways to avoid them?
+
+In the set $\{1,2,3,4,6,7,8,10\}$ replace 10 by 9. The number of three-term progressions drops from nine to eight. A lower bound improves, yet the number of independent subsets falls from 125 to 124. The [exchange note](../notes/ENTROPY_TRANSFER.md#when-fewer-progressions-give-fewer-independent-sets) explains how separated copies amplify the loss. The asymptotic count on whole intervals remains open.
 
 ## Reproduce one result at a time
 

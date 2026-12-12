@@ -1,0 +1,131 @@
+# Study index for Erdős #142
+
+Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
+
+Browse **72 study guides** and **70 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+
+## Where to start
+
+- [Research guide](RESEARCH_GUIDE.md) introduces the central questions and connects them to their proofs.
+- [Roadmap items 8–28](../lab/roadmap_review/ROADMAP-08-28.md) compares 21 targets at pinned revisions. Consult the studies below for later results.
+- [Counting and exchange bounds](../notes/ENTROPY_TRANSFER.md) explains why one fewer progression can mean fewer independent sets. The note links to the proof in the companion Atlas.
+- [Core reproduction](../REPLICATION.md) covers the separate 132-declaration Lean library, finite certificates and integrity checks. Each study defines its own proof and computational scope.
+- [Release history](../CHANGELOG.md) records changes between versions. The [v2.1.0 white paper](../paper/NEON4_ERDOS142_WHITE_PAPER.pdf) describes the earlier core.
+
+A formal proof covers the declarations in its source. Some papers also use unformalized theorems or conditional transfers. A successful finite computation applies within the tested range.
+
+## Dilation, sampling and asymptotic tests
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [A common extremal function for the interval papers](../lab/growth_bridge/README.md) | [PDF](../lab/growth_bridge/GrowthBridge.pdf) | [Source](../lab/growth_bridge/) |
+| [When do the four interval maxima agree?](../lab/interval_models/README.md) | See guide | [Source](../lab/interval_models/) |
+| [SP-34 · One extremum for three proofs](../lab/sp34_bridge/README.md) | [PDF](../lab/sp34_bridge/Bridge.pdf) | [Source](../lab/sp34_bridge/) |
+| [Uniform growth for progression-free intervals below the golden ratio](../lab/interval_growth/README.md) | [PDF](../lab/interval_growth/paper.pdf) | [Source](../lab/interval_growth/) |
+| [Five blocks and uniform growth for progression-free intervals](../lab/five_blocks/README.md) | [PDF](../lab/five_blocks/Five.pdf) | [Source](../lab/five_blocks/) |
+| [Uniform dilation bounds for progression-free sets](../lab/uniform_doubling/README.md) | [PDF](../lab/uniform_doubling/Doubling.pdf) | [Source](../lab/uniform_doubling/) |
+| [A uniform gain at dilation five thirds for progression-free sets](../lab/five_thirds/README.md) | [PDF](../lab/five_thirds/Envelope.pdf) | [Source](../lab/five_thirds/) |
+| [Sharp density variation for progression-free sets as the progression length grows](../lab/scale_growth/README.md) | [PDF](../lab/scale_growth/Growth.pdf) | [Source](../lab/scale_growth/) |
+| [Sharp density variation for progression-free sets as the progression length grows](../lab/scale_limits/README.md) | [PDF](../lab/scale_limits/GrowthII.pdf) | [Source](../lab/scale_limits/) |
+| [Five-term constructions and density stability](../lab/scale_stability/README.md) | [FiveTerms](../lab/scale_stability/FiveTerms.pdf) · [Stability](../lab/scale_stability/Stability.pdf) | [Source](../lab/scale_stability/) |
+| [Doubling losses in the Atlas countermodel](../lab/angle28/README.md) | [PDF](../lab/angle28/Doubling.pdf) | [Source](../lab/angle28/) |
+| [Dyadic oscillation and simultaneous regularity of progression-free sets](../lab/dyadic_regularity/README.md) | [PDF](../lab/dyadic_regularity/paper.pdf) | [Source](../lab/dyadic_regularity/) |
+| [Sharp dyadic sampling of logarithmic deficits for progression-free sets](../lab/dyadic_sampling/README.md) | [PDF](../lab/dyadic_sampling/Sampling.pdf) | [Source](../lab/dyadic_sampling/) |
+| [Dyadic sampling and sharp bounds for interval splits in progression-free sets](../lab/dyadic_splits/README.md) | [PDF](../lab/dyadic_splits/paper.pdf) | [Source](../lab/dyadic_splits/) |
+| [A triangular weight test for doubling of progression-free sets](../lab/triangle_criterion/README.md) | [PDF](../lab/triangle_criterion/paper.pdf) | [Source](../lab/triangle_criterion/) |
+| [A power residual for progression-free sets](../lab/power_residual/README.md) | [PDF](../lab/power_residual/Residual.pdf) | [Source](../lab/power_residual/) |
+| [Recovering a logarithmic exponent from two power comparisons](../lab/order_criterion/README.md) | [PDF](../lab/order_criterion/Order.pdf) | [Source](../lab/order_criterion/) |
+| [Attack 25 · Slow variation and exceptional cutoffs](../lab/exceptional_cutoffs/README.md) | [PDF](../lab/exceptional_cutoffs/cutoffs.pdf) | [Source](../lab/exceptional_cutoffs/) |
+
+## Adjacent lengths, distributions and prescribed prefixes
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [SP-35 with both analytic estimates checked in Lean](../lab/persistent_gap_km/README.md) | [PDF](../lab/persistent_gap_km/Verification.pdf) | [Source](../lab/persistent_gap_km/) |
+| [A single analytic input for persistent adjacent gaps](../lab/adjacent_agreement/README.md) | [PDF](../lab/adjacent_agreement/Agreement.pdf) | [Source](../lab/adjacent_agreement/) |
+| [Sharp distribution bounds for progression-free sets as the forbidden length grows](../lab/prime_windows/README.md) | [PDF](../lab/prime_windows/PrimeWindows.pdf) | [Source](../lab/prime_windows/) |
+| [Adjacent ratios on intervals of lengths](../lab/adjacent_windows/README.md) | [PDF](../lab/adjacent_windows/paper.pdf) | [Source](../lab/adjacent_windows/) |
+| [Joint defect profiles and persistent adjacent ratios for progression-free sets](../lab/power_profiles/README.md) | [PDF](../lab/power_profiles/Profiles.pdf) | [Source](../lab/power_profiles/) |
+| [Persistent additive gaps between adjacent progression-free maxima](../lab/adjacent_persistence/README.md) | [PDF](../lab/adjacent_persistence/Gaps.pdf) | [Source](../lab/adjacent_persistence/) |
+| [The least future gap between adjacent progression-free maxima](../lab/profile_supplement/README.md) | [PDF](../lab/profile_supplement/Supplement.pdf) | [Source](../lab/profile_supplement/) |
+| [Adjacent ratios, persistent gaps and infinite progression-free prefixes](../lab/persistent_gap/README.md) | [PDF](../lab/persistent_gap/PersistentGap.pdf) | [Source](../lab/persistent_gap/) |
+| [How evenly do extremizers meet arithmetic progressions?](../lab/uniform_variation/README.md) | [PDF](../lab/uniform_variation/variation.pdf) | [Source](../lab/uniform_variation/) |
+| [Window deficits and cyclic progression-free sets](../lab/period_transfer/README.md) | [PDF](../lab/period_transfer/PeriodTransfer.pdf) | [Source](../lab/period_transfer/) |
+| [Prescribed prefix counts in infinite sets without three-term progressions](../lab/prefix_profiles/README.md) | [PDF](../lab/prefix_profiles/Prefixes.pdf) | [Source](../lab/prefix_profiles/) |
+| [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
+| [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
+
+## Counting, maximal sets and games
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [Local curvature of progression-free rank sequences](../lab/local_curvature/README.md) | [PDF](../lab/local_curvature/Curvature.pdf) | [Source](../lab/local_curvature/) |
+| [Problem 22 · Coefficients of the 3-AP-free triangle](../lab/interval_shape/README.md) | [PDF](../lab/interval_shape/shape.pdf) | [Source](../lab/interval_shape/) |
+| [Adjacent coefficients of progression-free sets](../lab/adjacent_coefficients/README.md) | [PDF](../lab/adjacent_coefficients/Bulk.pdf) | [Source](../lab/adjacent_coefficients/) |
+| [Exposed coefficients and local limits for progression-free sets](../lab/stride_centers/README.md) | [PDF](../lab/stride_centers/Exposed.pdf) | [Source](../lab/stride_centers/) |
+| [Power lower bounds for progression saturation](../lab/saturation_powers/README.md) | [PDF](../lab/saturation_powers/Saturation.pdf) | [Source](../lab/saturation_powers/) |
+| [Dyadic density losses and maximal progression-free sets in intervals](../lab/scale_windows/README.md) | [Slots](../lab/scale_windows/Slots.pdf) · [Windows](../lab/scale_windows/Windows.pdf) | [Source](../lab/scale_windows/) |
+| [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
+| [Three second moves suffice and two fail on 31 cells](../lab/mb5_boundary/README.md) | See guide | [Source](../lab/mb5_boundary/) |
+
+## Optimization and moment relaxations
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [Item 12 · Fourier mixtures for progression-free sets](../lab/lasserre_fourier/README.md) | [PDF](../lab/lasserre_fourier/FourierLasserre.pdf) | [Source](../lab/lasserre_fourier/) |
+| [Angle 13 · Order-two Lasserre on intervals](../lab/interval_l2_13/README.md) | [PDF](../lab/interval_l2_13/interval.pdf) | [Source](../lab/interval_l2_13/) |
+| [Angle 14 · Round three on integer intervals](../lab/sa3-angle14/README.md) | [PDF](../lab/sa3-angle14/paper.pdf) | [Source](../lab/sa3-angle14/) |
+| [Sparse steps suffice at round two](../lab/sa2_sparse_steps/README.md) | [PDF](../lab/sa2_sparse_steps/IntervalRate.pdf) | [Source](../lab/sa2_sparse_steps/) |
+| [How many common differences suffice at round two for three-term progressions?](../lab/sa2_step_budget/README.md) | [PDF](../lab/sa2_step_budget/StepBudget.pdf) | [Source](../lab/sa2_step_budget/) |
+| [Angle 16 · The shortest Lasserre separation on an interval](../lab/angle16/README.md) | [PDF](../lab/angle16/angle16.pdf) | [Source](../lab/angle16/) |
+| [Sharp localizing degrees for progression-free sets](../lab/edge_transfer/README.md) | [PDF](../lab/edge_transfer/EdgeTransfer.pdf) | [Source](../lab/edge_transfer/) |
+| [The exact positivity order of an isolated progression witness](../lab/edge_moments/README.md) | [PDF](../lab/edge_moments/ExactOrder.pdf) | [Source](../lab/edge_moments/) |
+| [Exact cardinality in Boolean moment relaxations for progression-free sets](../lab/exact_cardinality/README.md) | [PDF](../lab/exact_cardinality/ExactSize.pdf) | [Source](../lab/exact_cardinality/) |
+
+## Constructions, upper bounds and transfer to intervals
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [An explicit three-term coefficient · P9](../lab/p9/README.md) | [PDF](../lab/p9/P9.pdf) | [Source](../lab/p9/) |
+| [Roadmap 9 · Five side stages for the Behrend constant](../lab/behrend_depth5/README.md) | [PDF](../lab/behrend_depth5/depth-five.pdf) | [Source](../lab/behrend_depth5/) |
+| [How much can more Behrend stages buy?](../lab/behrend_depth_limit/README.md) | [PDF](../lab/behrend_depth_limit/joint.pdf) | [Source](../lab/behrend_depth_limit/) |
+| [Signed affine Behrend kernels](../lab/behrend_signed_radius/README.md) | [PDF](../lab/behrend_signed_radius/radius.pdf) | [Source](../lab/behrend_signed_radius/) |
+| [A uniform volume ceiling for affine Behrend towers](../lab/affine_ceiling/README.md) | [PDF](../lab/affine_ceiling/paper.pdf) | [Source](../lab/affine_ceiling/) |
+| [P11 · Can a digit construction explain the staircase?](../lab/p11_staircase/README.md) | [PDF](../lab/p11_staircase/paper.pdf) | [Source](../lab/p11_staircase/) |
+| [Strict growth for non-midpoint reducible sets](../lab/strict_cube/README.md) | [PDF](../lab/strict_cube/Cube.pdf) | [Source](../lab/strict_cube/) |
+| [A three-fibre obstruction for reducible sets on the two-dimensional torus](../lab/torus7/README.md) | [PDF](../lab/torus7/Torus.pdf) | [Source](../lab/torus7/) |
+| [Missing fibres in products of reducible sets](../lab/fibre_growth/README.md) | [PDF](../lab/fibre_growth/Fibres.pdf) | [Source](../lab/fibre_growth/) |
+
+## Two-state constructions and independent checks
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [Reflection-doubling towers and the transfer to integers](../lab/reflection_transfer/README.md) | See guide | [Source](../lab/reflection_transfer/) |
+| [Independent arithmetic replay of the bound in Atlas issue 6](../lab/issue6_review/README.md) | See guide | [Source](../lab/issue6_review/) |
+| [Atlas issue 6 · Independent check of the two-state certificate](../lab/behrend_issue6_exact/README.md) | See guide | [Source](../lab/behrend_issue6_exact/) |
+| [One-sided interpolation for a two-state progression-free construction](../lab/one_sided/README.md) | [PDF](../lab/one_sided/margin.pdf) | [Source](../lab/one_sided/) |
+| [How much volume can this reflection-doubling tower supply?](../lab/tower_envelope/README.md) | [PDF](../lab/tower_envelope/Envelope.pdf) | [Source](../lab/tower_envelope/) |
+| [How much can the fixed two-state tower improve?](../lab/two_sided_tower/README.md) | [PDF](../lab/two_sided_tower/Enclosure.pdf) | [Source](../lab/two_sided_tower/) |
+| [A two-sided growth enclosure for a fixed two-state Behrend operator](../lab/two_state_audit/README.md) | [PDF](../lab/two_state_audit/Enclosure.pdf) | [Source](../lab/two_state_audit/) |
+| [Exact endpoint integration for a two-state Behrend tower](../lab/strip6/README.md) | [PDF](../lab/strip6/Strips.pdf) | [Source](../lab/strip6/) |
+
+## Finite restrictions, groups and bounded differences
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [Periodic witnesses from finite window counts](../lab/finite_windows/README.md) | [PDF](../lab/finite_windows/Finite.pdf) | [Source](../lab/finite_windows/) |
+| [Attack 18 · Two finite restrictions for three-term progression-free sets](../lab/attack18/README.md) | [PDF](../lab/attack18/Attack18.pdf) | [Source](../lab/attack18/) |
+| [Five-term right progressions in H₅](../lab/h5_five/README.md) | [PDF](../lab/h5_five/paper.pdf) | [Source](../lab/h5_five/) |
+| [Frontier 4a · Two scores for ternary cap sets](../lab/capacity32/README.md) | [PDF](../lab/capacity32/paper.pdf) | [Source](../lab/capacity32/) |
+| [Cutoff doubling and exact interval maxima](../lab/angle23/README.md) | [PDF](../lab/angle23/angle23.pdf) | [Source](../lab/angle23/) |
+| [Angle 17 · A unique period of 89 at the six-term cutoff](../lab/dflow17/README.md) | [PDF](../lab/dflow17/cutoff89.pdf) | [Source](../lab/dflow17/) |
+
+## Further studies
+
+| Study and evidence | Papers | Files |
+| --- | --- | --- |
+| [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
+
+---
+
+Run `python3 scripts/study_index.py --check` from the repository root to compare this index with the tracked studies. Use `--write` to refresh it.

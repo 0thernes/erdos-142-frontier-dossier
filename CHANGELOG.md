@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a [study index](docs/STUDY_INDEX.md) linking each tracked lab guide to its papers and source files. Use `python3 scripts/study_index.py --check` to check the index and `--write` to regenerate it.
+
 - [One extremal function for nine comparisons](lab/growth_bridge/README.md) verifies the equivalence of three Lean developments and checks their combined theorem in isolation.
 
 - The [deletion-distance note](notes/entropy-distance.md) explains the Atlas improvement from $239/250$ to $47789/50000$ for triples and separates the Lean theorem from its real-valued extension.
