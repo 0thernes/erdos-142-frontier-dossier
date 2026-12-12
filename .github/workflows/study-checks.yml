@@ -7,6 +7,8 @@ on:
     paths:
       - 'lab/prefix_profiles/**'
       - 'lab/adjacent_persistence/**'
+      - 'lab/adjacent_agreement/**'
+      - 'lab/persistent_gap/PersistentGap.lean'
       - 'PREFIX_AND_GAP.md'
       - 'scripts/check_prefix_and_gap.py'
       - '.github/workflows/study-checks.yml'
@@ -25,3 +27,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -B scripts/check_prefix_and_gap.py
+      - run: python -B lab/adjacent_agreement/replay.py
