@@ -1,6 +1,18 @@
 # Changelog — `erdos-142-frontier-dossier`
 
-## Unreleased · 12 December 2026
+## Unreleased
+
+- Linked [nine interval bounds](lab/SP34.md) to their Lean proofs and added [CI replay](.github/workflows/interval-growth.yml) for two companion papers. The [sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) remains open for triples and four-term progressions. Clarified how many SAT proof pairs are stored.
+
+- **[Adjacent ratios and infinite prefixes](lab/persistent_gap/README.md) · study version 1.0.0 · 12 December 2026.** The [Lean proof](lab/persistent_gap/PersistentGap.lean) connects SP-35 and SP-46. A bounded adjacent gap along a subsequence forces an infinite progression-free set whose prefix counts are at least half the next maximum minus a fixed constant. The [paper](lab/persistent_gap/PersistentGap.pdf) gives a sharp buffer for arbitrary blocks and an explicit lower estimate for all progression lengths above 4096. The three-versus-four gap and the asymptotic formula remain open.
+
+## 2.4.0 · 12 December 2026
+
+- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
+
+- Added the [research guide](docs/RESEARCH_GUIDE.md), with direct links to individual results, prerequisites, checked scopes and replay commands.
+- Integrated work on [fixed and growing forbidden lengths](lab/uniform_variation/README.md), [triangular weights](lab/triangle_criterion/README.md), [step budgets](lab/sa2_step_budget/README.md) and [signed kernels](lab/behrend_signed_radius/README.md).
+- Distinguished the historical core audit and paper edition from subsequent lab studies. The asymptotic question remains open.
 
 - Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.
 
@@ -36,7 +48,6 @@
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 
-- **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
 
 - 12 December 2026 · [Uniform dilation](lab/uniform_doubling/README.md) answers SP-34 at every positive scale. The comparison uses the contribution of the final partial block. For k ≥ 7 it gives a doubling factor of 18/11. Includes a [21-target evidence audit](lab/uniform_doubling/coverage8-28.md).
 
