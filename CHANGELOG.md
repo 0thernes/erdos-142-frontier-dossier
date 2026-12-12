@@ -2,18 +2,24 @@
 
 ## Unreleased · 12 December 2026
 
+## 2.4.0 · 12 December 2026
+
+- Added [dyadic sampling and interval splits](lab/dyadic_splits/README.md), a six-page preprint, 13 Lean modules, 44 dependency reports and an independent exact enumeration. The study proves a block bound and equivalent pointwise tests. Erdős #142 remains open.
+- Linked [triangular weights](lab/triangle_criterion/README.md), [uniform variation](lab/uniform_variation/README.md) and the [21-item evidence audit](lab/dyadic_splits/STATUS.md). Separated the Mathlib replay from the 132-theorem core.
+- Tracked the [optimal additive constant](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) with a reproducible lower witness.
+
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
 ## 2.3.0 · 12 December 2026
 
 **[A power residual for progression-free sets](lab/power_residual/README.md) · proof-checked.** For fixed k ≥ 3 and d ≥ 0, put F(n) = log(n/rₖ(n)) + d log log n. The limit 12F(n) − 3F(n⁴) − 2F(n⁹) → L is equivalent to rₖ(n) ∼ n (log n)ᵈ exp(−C√(log n) − L/7) for some C ≥ 0. Convergence of the signed averages also suffices. A tail error of e in the first statement costs at most e/7 in log scale. The [Lean proof](lab/power_residual/MeanCriterion.lean) starts with the finite interval definition. The [paper](lab/power_residual/Residual.pdf) uses published estimates to exclude this shape for k ≥ 5. Convergence for k = 3, 4 and Erdős #142 remain open.
 
-## Unreleased · 12 December 2026 · Exact cardinality
+## Research notes · 12 December 2026 · Exact cardinality
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 - Added a [pinned core replay](notes/CORE_REPLAY_2026_12_12.md) and distinguished stored SAT evidence from the full regeneration.
 
-## Unreleased · 12 December 2026
+## Research notes · 12 December 2026
 
 - Added [prescribed prefix counts](lab/prefix_profiles/README.md), a five-page paper, ten Lean modules and independent enumeration.
 
@@ -26,11 +32,11 @@
 - Added [dyadic oscillation and simultaneous regularity](lab/dyadic_regularity/README.md), an eight-page preprint with eleven Mathlib modules, a finite test suite and a [review of items 8–28](lab/dyadic_regularity/ROADMAP.md).
 - Preserved the separate 132-theorem core and earlier release evidence. The SAT test replays 45 saved proofs among 110 records. The new work does not resolve Erdős #142.
 
-## Unreleased · 11 December 2026
+## Research notes · 11 December 2026
 
 - Added [three power lower bounds for saturation](lab/saturation_powers/README.md), a five-page paper, six standalone Lean proofs and an independent finite check.
 
-## [Unreleased]
+## Earlier research notes
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 

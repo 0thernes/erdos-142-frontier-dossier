@@ -1,5 +1,44 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Erdős #142 is open.** For fixed $k\ge3$, how large can a subset of $N$ consecutive integers be if it contains no nonconstant $k$-term arithmetic progression? The goal is an explicit function asymptotic to this maximum, $r_k(N)$.
+
+[Core replay](REPLICATION.md) · [Verification report](notes/CORE_REPLAY_2026_12_12.md) · [Master dossier](NEON4_MASTER_DOSSIER.md) · [Atlas](https://github.com/0thernes/erdos-142-atlas) · [Releases](https://github.com/0thernes/erdos-142-frontier-dossier/releases) · [Changelog](CHANGELOG.md)
+
+The Dossier contains reproducible proof and certificate packages. The core has 132 audited theorems in 24 modules without Mathlib. The separate interval-split study below uses Mathlib and has its own replay.
+
+## What a cut can cost
+
+For triples, each half of a ten-point interval can hold four points. The full interval holds only five. Optimizing the halves separately overestimates the answer by **three points**, or **60%**. Yet the maximum doubles exactly from length 8 to 16. The [finite replay](lab/dyadic_splits/replay.txt) shows both effects in the same range.
+
+**Proof-checked.** Let $L_j$ be the worst relative overestimate across all cuts of intervals with length between $2^j$ and $2^{j+1}$. For $F_j=r_k(2^j)$, any starting scale $a$ and any block of $H$ scales,
+
+$$
+\Delta \le \sum_{j=a}^{a+H-1} L_j \le 8+14\Delta,
+\qquad \Delta=\log\frac{2^H F_a}{F_{a+H}}.
+$$
+
+For each fixed positive tolerance, the proportion of scales exceeding it tends to zero uniformly in the starting scale. Infinitely many isolated exceptions could survive. [Atlas issue #9](https://github.com/0thernes/erdos-142-atlas/issues/9) asks whether they occur. [Dossier issue #2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) asks how far the constant 8 can fall.
+
+| Question | Evidence | Scope |
+|---|---|---|
+| How large can a single cut loss be? | [Finite inequality](lab/dyadic_splits/Cuts.lean) · [Equality cases](lab/dyadic_splits/Sharp.lean) | Sharp coefficients for monotone subadditive functions. Sharpness for the actual maxima remains open. |
+| How many scales can have a large loss? | [Block bound](lab/dyadic_splits/Energy.lean) · [Exception count](lab/dyadic_splits/EverySplit.lean) | Every block, every cut and every fixed $k\ge3$. |
+| Does doubling approach a factor of two? | [Dyadic criterion](lab/dyadic_splits/Interval.lean) · [Triangular weights](lab/triangle_criterion/README.md) | Equivalent tests. The pointwise limit remains open. |
+| Which other targets have evidence? | [Roadmap items 8–28](lab/dyadic_splits/STATUS.md) · [Shell oscillation](lab/dyadic_regularity/README.md) · [Power residual](lab/power_residual/README.md) | The roadmap is a dated audit. Each study states its own assumptions and verification status. |
+
+[Read the six-page paper](lab/dyadic_splits/paper.pdf) · [LaTeX](lab/dyadic_splits/paper.tex) · [Rebuild all 13 Lean modules](lab/dyadic_splits/README.md#replay) · [44 dependency reports](lab/dyadic_splits/replay.txt)
+
+To reproduce the finite example and stress tests from the repository root, run `python -B lab/dyadic_splits/Finite.py` with Python 3.10 or newer. The [full replay](lab/dyadic_splits/verify.py) also needs Lean 4.35.0 and the pinned Mathlib revision. The preprint is AI-assisted and unrefereed.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/0thernes/erdos-142-frontier-dossier/ci.yml?branch=main&label=CI%20%28Lean%2BRust%2BPython%2BWin%29)](https://github.com/0thernes/erdos-142-frontier-dossier/actions)
+[![Lean 4.35.0](https://img.shields.io/badge/Lean%204.35.0-132%2F132%20theorems%20%28zero%20Mathlib%29-2a9d8f)](lean/VerifyAxioms.lean)
+[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20CC--BY--4.0-1b4965)](LICENSE)
+[![Status](https://img.shields.io/badge/Project%20Status-Active%20%28Erd%C5%91s%20%23142%20OPEN%29-e9c46a)](LIMITATIONS.md)
+[![SWH](https://img.shields.io/badge/Software%20Heritage-Archived-blue)](https://archive.softwareheritage.org/api/1/origin/save/2719852/)
+
+<details>
+<summary>Research notes from 11–12 December 2026</summary>
+
 **Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
@@ -35,12 +74,6 @@
 **Roadmap 28 · Doubling losses.** The [countermodel and three-scale test](lab/angle28/README.md) separate a leading constant from a relative formula. Lean verifies the full interval of limiting log losses for the rounded model and an exact local criterion under uniform growth. The [paper](lab/angle28/Doubling.pdf) gives a separate Fekete counterexample. The local inequality for `r_k` remains open.
 
 **11 December 2026 · Bounded differences.** [Angle 17](lab/dflow17/README.md) gives the exact six-term density $58/89$ at cutoff 11, the unique periodic orbit and the sharp all-length bound $89m\le58n+464$. The next cutoff has upper bound $154/237$. For three, four and five terms the unrestricted ranges remain open. [Working paper](lab/dflow17/cutoff89.pdf) · [Lean reduction](lab/dflow17/DFlow17.lean) · [Replay](lab/dflow17/replay.py). The enumeration is computer-assisted and separate from the original 132-theorem count. Erdős #142 remains open.
-
-[![CI](https://img.shields.io/github/actions/workflow/status/0thernes/erdos-142-frontier-dossier/ci.yml?branch=main&label=CI%20%28Lean%2BRust%2BPython%2BWin%29)](https://github.com/0thernes/erdos-142-frontier-dossier/actions)
-[![Lean 4.35.0](https://img.shields.io/badge/Lean%204.35.0-132%2F132%20theorems%20%28zero%20Mathlib%29-2a9d8f)](lean/VerifyAxioms.lean)
-[![License](https://img.shields.io/badge/License-Apache--2.0%20%2F%20CC--BY--4.0-1b4965)](LICENSE)
-[![Status](https://img.shields.io/badge/Project%20Status-Active%20%28Erd%C5%91s%20%23142%20OPEN%29-e9c46a)](LIMITATIONS.md)
-[![SWH](https://img.shields.io/badge/Software%20Heritage-Archived-blue)](https://archive.softwareheritage.org/api/1/origin/save/2719852/)
 
 **Angle 21 · Five-term progressions in the Heisenberg group · 11 December 2026.** The maximum is **70** in both H₅ and affine three-space over 𝔽₅. The [paper](lab/h5_five/paper.pdf) rules out 54-point line blockers by a plane count and two exhaustive searches. [Code, Lean checks and results](lab/h5_five/README.md) distinguish the computer-assisted upper bound from the kernel-checked witness and incidence arithmetic. This finite result leaves Erdős #142 open.
 
@@ -92,10 +125,12 @@
 
 The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The [two-sided check](lab/behrend_depth5/COMPARISON.md) caps the five-stage rate at 0.560302983399. This separates the two fixed schedules by at least 10⁻¹². The application to integers remains conditional.
 
+</details>
+
 Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.1.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
+**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.4.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)<br>
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
