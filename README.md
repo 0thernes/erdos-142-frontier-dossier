@@ -58,7 +58,7 @@ Erdős #142 asks for an asymptotic formula for the largest size of a progression
 
 The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
 
-[Research guide](docs/RESEARCH_GUIDE.md) · [Prefix and gap guide](PREFIX_AND_GAP.md) · [Nine interval bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
+[Research guide](docs/RESEARCH_GUIDE.md) · [Prefix and gap guide](PREFIX_AND_GAP.md) · [Interval growth bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf) or [the slow variation criterion](lab/scale_stability/Stability.pdf). The [proof directory](lab/scale_stability/README.md) separates Lean theorems from the asymptotic estimates derived in the papers. The historical 132-theorem audit counts the original core. Each additional study has its own evidence and dependencies. The asymptotic formula for Erdős #142 remains open.
 
