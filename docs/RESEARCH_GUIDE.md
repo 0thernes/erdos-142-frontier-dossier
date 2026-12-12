@@ -4,6 +4,12 @@
 
 Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.
 
+## Interval growth at a glance
+
+[Nine comparisons](../lab/SP34.md) connect the dilation hypotheses to their Lean theorems, including the uniform doubling factor of 160/137 and a gain of 133/132 at five thirds. The [21-target audit](../lab/uniform_doubling/coverage8-28.md) records exactly which questions the pinned evidence addresses.
+
+Run `python -B scripts/check_sp34.py` from the repository root with Lean 4.35.0 and Python 3.10 or newer. This checks the two standalone papers, their dependency reports and the finite example behind [the open 5/4 question](https://github.com/0thernes/erdos-142-atlas/issues/7). The parallel 54-part argument has [a separate replay](../lab/interval_growth/README.md).
+
 ## Can we construct larger sets?
 
 [Five-term construction](../lab/scale_stability/FiveTerms.pdf) · [Lean bound](../lab/scale_stability/Bound.lean) · [Proof package](../lab/scale_stability/README.md)
