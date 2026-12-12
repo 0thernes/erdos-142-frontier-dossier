@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **[Complete dyadic blocks](lab/short_blocks/README.md) · proof-checked.** One infinite progression-free set retains at least a third of every finite maximum for $k\ge5$, two fifths for $k\ge6$, half for $k\ge7$ and two thirds for $k\ge11$. The [paper](lab/short_blocks/ShortBlocks.pdf) gives the construction. [Lean](lab/short_blocks/ShortLimit.lean) also relates convergence at the ends of its gaps to the open doubling question.
+
 - Added a [study index](docs/STUDY_INDEX.md) linking each tracked lab guide to its papers and source files. Use `python3 scripts/study_index.py --check` to check the index and `--write` to regenerate it.
 
 - [One extremal function for nine comparisons](lab/growth_bridge/README.md) verifies the equivalence of three Lean developments and checks their combined theorem in isolation.
