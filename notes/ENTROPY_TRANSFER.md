@@ -34,6 +34,20 @@ The qualitative reduction is due to [Tianchi Yang, Proposition 5.3](https://tian
 
 The [overlap study](entropy-e1.md) gives an upper bound based on packed pairs of progressions. The [companion calculation](https://github.com/0thernes/erdos-142-atlas/blob/9616abf7acf72b5e4c375ecd53216afef3b3d9cb/lab/entropy_transfer/README.md#combining-the-two-item-26-tests) groups pairs in a lower bound. Each pair of intersecting triples contributes at least another $\log_2(50/49)$ bits over the raw score, provided that no triple is used twice. For the length-20 witness the corrected bound is about 11.11 bits. Exact enumeration gives 4,225 independent subsets, or about 12.04 bits. Under SP-43, any sequence of hosts whose raw score is within a sublinear deficit relative to the extremal size must reduce to maximum degree one after deleting a vanishing fraction of that extremal size. This last implication is conditional and paper-only.
 
+## Sharp avoidance and equality
+
+[Five-page paper](https://github.com/0thernes/erdos-142-atlas/blob/8b8bfd2f174bcd5079b8c4972c037057c6007ffd/lab/entropy_stability/sharp-avoidance.pdf) · [LaTeX](https://github.com/0thernes/erdos-142-atlas/blob/8b8bfd2f174bcd5079b8c4972c037057c6007ffd/lab/entropy_stability/sharp-avoidance.tex) · [Lean source](https://github.com/0thernes/erdos-142-atlas/blob/8b8bfd2f174bcd5079b8c4972c037057c6007ffd/lab/entropy_stability/SharpAvoidance.lean) · [Checks](https://github.com/0thernes/erdos-142-atlas/blob/8b8bfd2f174bcd5079b8c4972c037057c6007ffd/lab/entropy_stability/checks.txt) · [Reproduction guide](https://github.com/0thernes/erdos-142-atlas/blob/8b8bfd2f174bcd5079b8c4972c037057c6007ffd/lab/entropy_stability/README.md)
+
+**Proof-checked.** The [follow-up Atlas commit](https://github.com/0thernes/erdos-142-atlas/commit/8b8bfd2f174bcd5079b8c4972c037057c6007ffd) proves a finite refinement of the overlap calculation. In a finite $k$-uniform hypergraph with $m$ edges, let $t$ be the minimum number of vertices that must be deleted for the remaining edges to be pairwise disjoint. Deletion discards every incident edge. Choose vertices independently with rational probability $0<q<1$ and put $A=1-q^k$. The avoidance probability satisfies
+
+$$
+\Pr(\text{no complete edge})\ge A^{m-2t}\big(A^2+q^{2k-1}(1-q)\big)^t.
+$$
+
+The proof finds $t$ intersecting pairs without reusing an edge and applies [Harris’s inequality](https://doi.org/10.1017/S0305004100034241) to the groups. Equality holds precisely for disjoint components that are single edges or pairs sharing one vertex, with isolated vertices allowed. For every $k\ge3$ the first $k$ nonnegative integers and their multiples by $2k$ induce exactly two such progressions, so the factor is sharp even in the arithmetic setting.
+
+For triples the gain over the product lower bound is at least $(50/49)^t$. The five sites 0, 1, 2, 6 and 12 have exactly 25 independent subsets. The Lean theorem `Rigidity.classification` verifies the general inequality and the equality criterion. `Rigidity.triples_test` gives a finite integer test for excess. The standalone file imports only `Std`. This result leaves SP-43 and Erdős #142 open and does not change the historical Neon theorem count.
+
 ## Verification boundary
 
 - **Proof-checked.** [Peeling.uniformCharge](https://github.com/0thernes/erdos-142-atlas/blob/9616abf7acf72b5e4c375ecd53216afef3b3d9cb/lab/entropy_transfer/Peeling.lean) bounds recorded choices in finite traces at positive integer thresholds. [Host](https://github.com/0thernes/erdos-142-atlas/blob/9616abf7acf72b5e4c375ecd53216afef3b3d9cb/lab/entropy_transfer/Host.lean) and [SamplingDeletion](https://github.com/0thernes/erdos-142-atlas/blob/9616abf7acf72b5e4c375ecd53216afef3b3d9cb/lab/entropy_transfer/SamplingDeletion.lean) cover separate finite steps in SP-42.

@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Item 26 · proof-checked finite theorem.** The [sharp avoidance bound and equality cases](notes/ENTROPY_TRANSFER.md#sharp-avoidance-and-equality) give a factor of 50/49 per required vertex deletion for triples. A standalone Lean proof covers all positive rational sampling probabilities below one. SP-43 and Erdős #142 remain open.
+
 **Angle 26 · 11 December 2026 · paper-only.** [SP-42 and SP-43](notes/ENTROPY_TRANSFER.md) connect random sampling with sharp counting. For triples the draft improves the relative error of the degree restriction from an inverse cube root to an inverse square root, up to subpolynomial factors. The exact test through length 20 leaves SP-43 and Erdős #142 open.
 
 **Roadmap 28 · Doubling losses.** The [countermodel and three-scale test](lab/angle28/README.md) separate a leading constant from a relative formula. Lean verifies the full interval of limiting log losses for the rounded model and an exact local criterion under uniform growth. The [paper](lab/angle28/Doubling.pdf) gives a separate Fekete counterexample. The local inequality for `r_k` remains open.
