@@ -45,3 +45,5 @@ The [quotient proof](../lab/torus7/Quotient.lean) uses the finite hypotheses to 
 The [Atlas snapshot](https://github.com/0thernes/erdos-142-atlas/tree/ade992ef8b902459c094315d4ded2b89afdeb1b6/lab/torus7) and [Dossier snapshot](https://github.com/0thernes/erdos-142-frontier-dossier/tree/311bcbcb437bca1d324bf01b74027b6e46798612/lab/torus7) contain the same 28 files. Their intrinsic directory identifier is swh:1:dir:07b149ffff9733c00fdb2d3f28af91fc11acb32c. The identifier follows from the Git tree and does not attest to archive ingestion.
 
 The results concern finite grids and a continuous extremal problem. Determining the asymptotic equivalent in Erdős #142 remains open.
+
+[Dossier issue 4](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) tracks the line with sizes 19, 18, 18 and gives criteria for checking a witness or an exclusion.

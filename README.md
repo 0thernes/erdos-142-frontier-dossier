@@ -50,7 +50,7 @@ To reproduce the finite example and stress tests from the repository root, run `
 
 **[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The triple-versus-four gap and Erdős #142 remain open.
 
-**[Version 2.5.0](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
+**[Source version](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
 
 Erdős #142 asks for an asymptotic formula for the largest size of a progression-free subset of an interval. The question remains open. The [seven-grid theorem](lab/torus7/Main.lean) gives an exact finite maximum of 19. Two separate searches and a translation argument give the torus area bound $163/441$. See the [paper](lab/torus7/Torus.pdf) and the [21-angle audit](lab/torus7/Roadmap.md).
 
@@ -164,7 +164,7 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (110 SAT records, 45 stored proof pairs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3$ through $D=84$ and $k=4$ for $27\le D\le34$), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..30,32,34,36,38,40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (source v2.4.0) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)
+**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository ([current version](VERSION)) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
@@ -206,6 +206,8 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 ## Round-two interval limits and sparse steps
 
 **Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
+
+**Exact endpoints for a two-state tower.** The [strip calculation](lab/strip6/README.md) evaluates 4,227,201 nodes of Pokulevskii’s witness for Deldor14’s displacement construction. The lower endpoint exceeds $0.580509644353653$. The [paper](lab/strip6/Strips.pdf) separates that calculation from the conditional integer coefficient $C<2.505367133564$ in base two.
 
 [Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 

@@ -388,3 +388,7 @@ The proposed estimate has the log-log denominator inside the sixth root. Rankin 
 [Elsholtz and Roth, §7](https://arxiv.org/pdf/2611.40206v1#page=26) ask for the greatest possible area and give an upper bound of $2/5$. A translate of the 21-torsion grid has nine fibres indexed by the affine plane of order three. If a fibre has 19 points, the other eight form four pairs of total size at most 36 each. Without a full fibre the total is at most 162. Averaging the resulting bound over all translates gives the stated area estimate.
 
 The [rigidity proof](lab/torus7/Rigidity.lean) assumes the finite size restrictions. At 163 there is either one full fibre with eight of size 18, or two full fibres and a collinear fibre of size 17 with the other six of size 18. Both patterns require a line of sizes $(19,18,18)$. Ruling out that line would imply $v_2\le162/441$. The exact area and the asymptotic equivalent of $r_3(N)$ remain open here.
+
+## Exact integration on five strips
+
+**Exact endpoints for a two-state tower.** The [strip calculation](lab/strip6/README.md) evaluates 4,227,201 nodes of Pokulevskii’s witness for Deldor14’s displacement construction. The lower endpoint exceeds $0.580509644353653$. The [paper](lab/strip6/Strips.pdf) separates that calculation from the conditional integer coefficient $C<2.505367133564$ in base two.
