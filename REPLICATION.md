@@ -23,6 +23,8 @@ python -B lab/dyadic_splits/verify.py --mathlib /path/to/mathlib4
 
 Compare the [recorded run](lab/dyadic_splits/replay.txt) and [source hashes](lab/dyadic_splits/IDENTIFIERS.md). The 13 modules are separate from the zero-Mathlib core below.
 
+The [fixed-witness replay](lab/strip6/README.md) supplies a separate exact-endpoint checker, a witness hash, a pinned generator and a two-lemma dependency report. Follow those commands for the tower comparison.
+
 ## Prerequisites
 - **Lean 4.35.0** via `elan` (pinned automatically by `lean/lean-toolchain`)
 - **Rust** (`rustc` $\ge 1.75$, zero external crates)
