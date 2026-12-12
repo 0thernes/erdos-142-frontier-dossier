@@ -1,5 +1,7 @@
 # Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 
+**11 December 2026 · Bounded differences.** [Angle 17](lab/dflow17/README.md) gives the exact six-term density $58/89$ at cutoff 11, the unique periodic orbit and the sharp all-length bound $89m\le58n+464$. The next cutoff has upper bound $154/237$. For three, four and five terms the unrestricted ranges remain open. [Working paper](lab/dflow17/cutoff89.pdf) · [Lean reduction](lab/dflow17/DFlow17.lean) · [Replay](lab/dflow17/replay.py). The enumeration is computer-assisted and separate from the original 132-theorem count. Erdős #142 remains open.
+
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, lab handle `0thernes`)  
