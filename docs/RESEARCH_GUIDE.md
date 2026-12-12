@@ -72,3 +72,11 @@ This checks a separate suite with [48 dependency reports](../lab/sa2_step_budget
 ## Cite the evidence you used
 
 Record the output of `git rev-parse HEAD`, the study directory and the paper title or Lean declaration. The [citation file](../CITATION.cff) identifies the Dossier source version. The [original white paper](../paper/NEON4_ERDOS142_WHITE_PAPER.pdf) keeps its own edition. The root [checksum list](../CHECKSUMS.sha256) authenticates file contents relative to the chosen commit. It cannot determine whether a mathematical claim is true.
+
+## How much do separate interval optima overcount?
+
+[Preprint](../lab/dyadic_splits/paper.pdf) · [Sharp finite inequality](../lab/dyadic_splits/Cuts.lean) · [Block sum](../lab/dyadic_splits/Energy.lean) · [Replication](../REPLICATION.md#interval-splits-and-dyadic-sampling)
+
+The finite estimate controls the absolute cost of a cut. The block theorem controls the sum of the worst relative costs, even if every scale chooses a different length and cut. The [dyadic criterion](../lab/dyadic_splits/Interval.lean) reduces pointwise doubling to one sequence of ratios. The criterion is proved and the limit remains open.
+
+The [archived study directory](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/) contains the same 22 files as the [Atlas study](https://github.com/0thernes/erdos-142-atlas/tree/ba69754c1a39661bc345faae7703cf5b9047afa2/lab/dyadic_splits). [Issue #2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) records a lower witness for the optimal additive constant.
