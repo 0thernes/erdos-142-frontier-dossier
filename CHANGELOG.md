@@ -2,6 +2,10 @@
 
 ## Unreleased · 12 December 2026
 
+## 2.4.0 · 12 December 2026
+
+Added the [finite prefix criterion](lab/finite_windows/README.md), [projection gains](lab/fibre_growth/README.md), [strict capacity theorem](lab/strict_cube/README.md) and [window deficit estimates](lab/period_transfer/README.md). The release includes a [scope review of angles 8–28](lab/roadmap_review/ROADMAP-08-28.md).
+
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
 ## 2.3.0 · 12 December 2026

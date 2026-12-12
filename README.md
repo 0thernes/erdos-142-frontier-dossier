@@ -1,5 +1,22 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+## Proofs in this release
+
+**[v2.4.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.4.0) · 12 December 2026** · [Atlas](https://0thernes.github.io/erdos-142-atlas/) · [Review of 21 research questions](lab/roadmap_review/ROADMAP-08-28.md)
+
+Erdős #142 asks for the asymptotic size of a largest progression-free set in an interval. It remains open. These unrefereed studies separate an affirmative answer to a finite-group question from the restrictions proved for intervals.
+
+| Research question | Result | Evidence |
+|---|---|---|
+| Can a finite reducible set attain progression-free capacity? | No, for nontrivial finite abelian groups of odd order. The proof addresses [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). | [Paper](lab/strict_cube/Cube.pdf) · [Lean](lab/strict_cube/Rate.lean) |
+| How large a gain can a missing projection give? | In $d=a+b$ coordinates over an odd-order group of size $q>1$, $a≥1$ and $m<q^a$ give $m^3+2^b$ points in triple dimension. | [Supplement](lab/fibre_growth/Fibres.pdf) · [Proof replay](lab/fibre_growth/README.md) |
+| Can nearby cutoffs both be exact? | If $D<E$ are exact at their respective window lengths $2D+1$ and $2E+1$, then $2D<E$. | [Window proof](lab/period_transfer/PeriodTransfer.pdf) · [Lean](lab/fibre_growth/Exact.lean) |
+| Does the conclusion require a periodic input? | One sufficiently dense finite prefix forces an exact periodic witness. The argument applies to a sequence of different finite optimizers. | [Finite proof](lab/finite_windows/Finite.pdf) · [Kernel replay](lab/finite_windows/README.md) |
+
+The papers disclose AI assistance. The formal proofs check the stated mathematical claims. Independent review and priority assessment remain pending.
+
+## Research updates
+
 **Distribution across progressions · 12 December 2026.** For $2\le H=o(\sqrt{k})$, the worst total variation between cell shares of an extremizer and the ambient interval is asymptotic to $1/k$ as $k$ grows. The supremum includes every interval length and partitions into at most $H$ progressions. [Paper](lab/uniform_variation/variation.pdf) · [Lean-checked finite bounds](lab/uniform_variation/UniformVariation.lean) · [Evidence and limits](lab/uniform_variation/README.md).
 
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
@@ -95,7 +112,7 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (`110/110` CaDiCaL proofs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3..6$ through **$D=84$**), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.1.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)  
+**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (`v2.4.0`) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---

@@ -1,5 +1,22 @@
 # Erdős Problem #142 — Conceptual-Blockbusting Research Dossier & Trans-Domain Atlas
 
+## Proofs in this release
+
+**[v2.4.0](https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/v2.4.0) · 12 December 2026** · [Atlas](https://0thernes.github.io/erdos-142-atlas/) · [Review of 21 research questions](lab/roadmap_review/ROADMAP-08-28.md)
+
+Erdős #142 asks for the asymptotic size of a largest progression-free set in an interval. It remains open. These unrefereed studies separate an affirmative answer to a finite-group question from the restrictions proved for intervals.
+
+| Research question | Result | Evidence |
+|---|---|---|
+| Can a finite reducible set attain progression-free capacity? | No, for nontrivial finite abelian groups of odd order. The proof addresses [Elsholtz and Roth, Remark 7.4](https://arxiv.org/pdf/2611.40206v1#page=26). | [Paper](lab/strict_cube/Cube.pdf) · [Lean](lab/strict_cube/Rate.lean) |
+| How large a gain can a missing projection give? | In $d=a+b$ coordinates over an odd-order group of size $q>1$, $a≥1$ and $m<q^a$ give $m^3+2^b$ points in triple dimension. | [Supplement](lab/fibre_growth/Fibres.pdf) · [Proof replay](lab/fibre_growth/README.md) |
+| Can nearby cutoffs both be exact? | If $D<E$ are exact at their respective window lengths $2D+1$ and $2E+1$, then $2D<E$. | [Window proof](lab/period_transfer/PeriodTransfer.pdf) · [Lean](lab/fibre_growth/Exact.lean) |
+| Does the conclusion require a periodic input? | One sufficiently dense finite prefix forces an exact periodic witness. The argument applies to a sequence of different finite optimizers. | [Finite proof](lab/finite_windows/Finite.pdf) · [Kernel replay](lab/finite_windows/README.md) |
+
+The papers disclose AI assistance. The formal proofs check the stated mathematical claims. Independent review and priority assessment remain pending.
+
+## Research updates
+
 **Interval splits · 12 December 2026 · proof-checked.** For every $k\ge3$, the sum of the worst relative split losses over any block of dyadic scales lies between the logarithmic density drop $\Delta$ and $8+14\Delta$. [Lean also proves](lab/dyadic_splits/Interval.lean) that the Angle 28 three-scale test at powers of two suffices for full doubling. The test itself and Erdős #142 remain open. [Preprint](lab/dyadic_splits/paper.pdf) · [Proofs and replay](lab/dyadic_splits/README.md) · [Audit of items 8–28](lab/dyadic_splits/STATUS.md)
 
 **12 December 2026 · Triangular weights · proof-checked.** A [finite inverse and six Lean modules](lab/triangle_criterion/README.md) show that $r_k(2n)\sim2r_k(n)$ exactly when the optimum with weights $2n-1-2x$ is asymptotic to $n r_k(n)$. At $k=3,n=9$ every weighted optimizer has four points and every largest set has five. The [paper](lab/triangle_criterion/paper.pdf) also gives an unconditional sum bound and a joint counting test. D2, E1 and Erdős #142 remain open. These companion proofs are separate from the original 132-theorem corpus.
