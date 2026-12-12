@@ -10,18 +10,30 @@ For a finite host of $v$ integers, let $I$ count subsets with no nonconstant $k$
 
 $$
 I\le 2^v p^\tau g_k^t,\qquad
-g_3=239/250,\qquad
+g_3=47789/50000,\qquad
 g_k=1-u(1-2u)/(3p^2)\quad(k\ge4).
 $$
 
 The proof tracks the first absent point in a short edge or in the common part of two full edges. If every common point is present, each private part needs its own absent point. A queried present point shortens a constraint. Any shortened constraint must be hit before a matching can count as a successful residual state.
+
+## The one-point intersection determines the threshold
+
+**Proof-checked for rational factors.** The [Lean supplement](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/Threshold.lean) improves the original $239/250$ for triples. Put $q_j=1-2^{-j}$, $x=q_kg$ and $a=q_{k-1}$. The branching proof checks short edges and all possible intersection sizes $1\le s<k$. For $k\ge3$ and $0<g\le1$, `valid_iff_one` proves that all these tests hold exactly when
+
+$$
+2x^2\ge x+a^2.
+$$
+
+The right side comes from two full edges sharing one point. For $k=3$, $95577/100000$ fails this test and $47789/50000$ passes. `triple_bound` applies the latter to every finite 3-uniform hypergraph. Failure of the test alone gives no counterexample to a counting inequality.
+
+**Paper-only real extension.** The [supplement](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/threshold.pdf) ([LaTeX](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/threshold.tex)) passes to a decreasing sequence of rational factors. The limiting factor is $(1+\sqrt{1+8a^2})/(4q_k)$, equal to $(2+\sqrt{22})/7$ for triples. This is the threshold for the branching proof. The optimal factor for all hypergraphs may be smaller.
 
 ## Which factor belongs to which parameter
 
 | Comparison for triples | Exponent | Baseline for $I/2^v$ |
 |---|---|---|
 | [Earlier upper factor](entropy-e1.md) $46/49$ | Maximum number of overlapping pairs with pairwise disjoint supports | $(7/8)^\tau$ |
-| Upper factor $239/250$ | Minimum deletions $t$ | $(7/8)^\tau$ |
+| Upper factor $47789/50000$ | Minimum deletions $t$ | $(7/8)^\tau$ |
 | [Lower factor](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/entropy_stability) $50/49$ | Minimum deletions $t$ | $(7/8)^e$ for $e$ progressions |
 
 **Refuted proposal.** The set $\{0,1,2,3,7,9,11,18\}$ has five triples. The three points $0,1,7$ hit them all, and deleting $0,3$ leaves disjoint triples. Both choices are minimum. Lean checks that $I=152$. Applying $46/49$ twice would give $I\le1058/7$, which fails. This leaves the earlier packing theorem intact.

@@ -62,6 +62,7 @@ Let $\delta_k(N)=r_k(N)/N$. A vanishing average loss across many scales still al
 ## Which nearby problems change the question?
 
 - [Persistent additive gaps](../lab/adjacent_persistence/README.md) and [the least future gap](../lab/profile_supplement/README.md) compare adjacent forbidden lengths. Additive divergence does not establish ratio separation.
+- [Counting by deletion distance](../notes/entropy-distance.md) explains the Atlas upper bound for triples. Each deletion needed to leave disjoint progressions costs a factor of $47789/50000$ relative to the cover bound. A one-point intersection determines the threshold for this argument. The optimal universal factor remains open.
 - [Exposed coefficients](../lab/stride_centers/README.md) cover counts by size. The finite Lean certificate and the local limit argument have different scopes.
 - [Round-two step budget](../lab/sa2_step_budget/README.md) characterizes when a budget can recover the limiting relaxation value $6/13$ for triples. This is a relaxation value. The [exact-cardinality study](../lab/exact_cardinality/README.md) explains why changing the constraints can matter.
 

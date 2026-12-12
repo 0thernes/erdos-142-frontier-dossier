@@ -4,7 +4,7 @@ The independent Mathlib packages provide separate replay commands for [prime thr
 
 The uniform prefix study has a separate standard-library Lean 4.35.0 replay. From this repository run `python -B lab/uniform_prefix/replay.py`. The [arithmetic review](lab/issue6_review/README.md) gives the independent C++ and Python commands for the external certificate.
 
-For the individual studies in source version 2.4.0, see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
+For individual studies in the [current source version](VERSION), see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
 
 The commands below cover the standalone Lean core and repository verification suite. Install the toolchains and fetch required dependencies first. Individual studies in the lab have their own builds.
 
@@ -24,6 +24,8 @@ python -B lab/dyadic_splits/verify.py --mathlib /path/to/mathlib4
 Compare the [recorded run](lab/dyadic_splits/replay.txt) and [source hashes](lab/dyadic_splits/IDENTIFIERS.md). The 13 modules are separate from the zero-Mathlib core below.
 
 The [fixed-witness replay](lab/strip6/README.md) supplies a separate exact-endpoint checker, a witness hash, a pinned generator and a two-lemma dependency report. Follow those commands for the tower comparison.
+
+The 14 round-two certificates include 13 upper bounds strictly below $1/2$ per site. At $N=16$ the certified upper bound per site is $8000009/16000000$. The flag `--require-below-half` enforces the strict inequality for $N\ge 17$.
 
 ## Prerequisites
 - **Lean 4.35.0** via `elan` (pinned automatically by `lean/lean-toolchain`)
