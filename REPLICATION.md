@@ -1,5 +1,7 @@
 # Clean-Machine Replication Protocol
 
+For the individual studies in source version 2.4.0, see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
+
 Every machine-checked theorem, SAT/LRAT refutation, exact rational certificate, binary D-flow certificate, and SHA-256 digest in `0thernes/erdos-142-frontier-dossier` can be independently reproduced offline from a fresh clone.
 
 See the [core replay](notes/CORE_REPLAY_2026_12_12.md) for the additional 110-proof regeneration using CaDiCaL. The [exact cardinality package](lab/exact_cardinality/README.md) uses its own Lean 4.35.0 and Mathlib replay. The core commands below do not build the separate Mathlib packages.

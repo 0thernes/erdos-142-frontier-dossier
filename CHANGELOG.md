@@ -1,6 +1,12 @@
 # Changelog — `erdos-142-frontier-dossier`
 
-## Unreleased · 12 December 2026
+## Unreleased
+
+## 2.4.0 · 12 December 2026
+
+- Added the [research guide](docs/RESEARCH_GUIDE.md), with direct links to individual results, prerequisites, checked scopes and replay commands.
+- Integrated work on [fixed and growing forbidden lengths](lab/uniform_variation/README.md), [triangular weights](lab/triangle_criterion/README.md), [step budgets](lab/sa2_step_budget/README.md) and [signed kernels](lab/behrend_signed_radius/README.md).
+- Distinguished the historical core audit and paper edition from subsequent lab studies. The asymptotic question remains open.
 
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
