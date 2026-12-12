@@ -1,5 +1,11 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**[Version 2.4.0](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
+
+Erdős #142 asks for an asymptotic formula for the largest size of a progression-free subset of an interval. The question remains open. The [seven-grid theorem](lab/torus7/Main.lean) gives an exact finite maximum of 19. Two separate searches and a translation argument give the torus area bound $163/441$. See the [paper](lab/torus7/Torus.pdf) and the [21-angle audit](lab/torus7/Roadmap.md).
+
+The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
+
 **Source version 2.4.0 · 12 December 2026 · Open problem**
 
 [Research guide](docs/RESEARCH_GUIDE.md) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
@@ -144,7 +150,7 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 **Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
 
-[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Zenodo](https://doi.org/10.5281/zenodo.25120734) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
+[Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 
 [Roadmap 24 · P9](lab/p9/README.md) gives a [paper-only derivation](lab/p9/P9.pdf) of the three-term coefficient $2^{-22}$ for $n\ge16$ at Raghavan's scale. Lean checks the finite counterexample to the literal wording of v3 Theorem 4.9 and selected numerical inequalities. The analytic repair uses balanced differences and awaits independent review. [Higher lengths](lab/p9/HigherLengths.md) separates the OpenAI paper and Lean statements and explains the obstruction at $k=65$.
 
