@@ -228,6 +228,10 @@ Executed live on `leanprover/lean4:v4.35.0` (`lake build --wfail` exit `0`, 24 z
 'K6RothEscape.resK6D7_has_step8_ap' depends on axioms: [propext, Quot.sound]
 ```
 
+## Uniform dilation
+
+**SP-34 · Uniform doubling at every scale (12 December 2026, proof-checked).** The [paper](lab/uniform_doubling/Doubling.pdf) answers the fixed dilation question E142-G-0601. For k ≥ 3 and 777 N ≤ 391 X, the exact inequality is 15 rₖ(N) ≤ 14 rₖ(X). At X = 2N the factors for k ≥ 4, 5 and 7 improve to 6/5, 10/7 and 18/11 respectively. An optimizer at a jump must use the final position. Counting its lifted digits in the last incomplete block removes the rounding loss. [Lean proof](lab/uniform_doubling/Doubling.lean) · [Checks and provenance](lab/uniform_doubling/README.md). The optimal factor, ratio convergence and the unrestricted asymptotic formula remain open here.
+
 ## Attack 25 · 11 December 2026
 
 The [supplement](lab/exceptional_cutoffs/README.md) is separate from the numbered Lean suite. The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) derives the all-cutoff bound `β₃(3D+2) ≥ (2/3)β₃(D)`, a natural-density condition for persistent loss and a weighted estimate for the comparison error. The finite lemmas have [Lean checks](lab/exceptional_cutoffs/checks.txt). The asymptotic arguments are paper-only. D2, P3 and Erdős #142 remain open.

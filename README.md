@@ -2,6 +2,8 @@
 
 **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
 
+**12 December 2026 · Arithmetic partitions.** The [quadratic concentration theorem](notes/ARITHMETIC_PARTITIONS.md) gives a uniform sum over whole ranges of lengths. It leaves the pointwise asymptotic for Erdős #142 open.
+
 **Item 26 · proof-checked finite theorem.** The [sharp avoidance bound and equality cases](notes/ENTROPY_TRANSFER.md#sharp-avoidance-and-equality) give a factor of 50/49 per required vertex deletion for triples. A standalone Lean proof covers all positive rational sampling probabilities below one. SP-43 and Erdős #142 remain open.
 
 **Angle 26 · 11 December 2026 · paper-only.** [SP-42 and SP-43](notes/ENTROPY_TRANSFER.md) connect random sampling with sharp counting. For triples the draft improves the relative error of the degree restriction from an inverse cube root to an inverse square root, up to subpolynomial factors. The exact test through length 20 leaves SP-43 and Erdős #142 open.
@@ -23,6 +25,8 @@
 **Angle 23 · 11 December 2026.** The [finite verification](lab/angle23/README.md) gives all 42 exact cutoff-doubling ratios and bounds the next drop between 1/30 and 2/35. A self-contained Lean proof checks the known interval maxima through N = 59. [Research note](lab/angle23/angle23.pdf) · [Exact data](lab/angle23/doubling.csv). Erdős #142 remains open.
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)
+
+**SP-34 · Uniform doubling (12 December 2026, proof-checked).** For all k ≥ 3 and N ≥ 1, the maximum size of a progression-free set grows by a factor of at least 15/14 from N to 2N. The [paper](lab/uniform_doubling/Doubling.pdf) and [Lean proof](lab/uniform_doubling/Doubling.lean) give [seven dilation bounds](lab/uniform_doubling/README.md) with no minimum scale. The [audit of targets 8–28](lab/uniform_doubling/coverage8-28.md) separates closed finite questions from the open asymptotic problem.
 
 **Attack 25 · Slow variation and exceptional cutoffs.** The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) proves `β₃(3D+2) ≥ (2/3)β₃(D)` for every positive cutoff, with equality at D = 2. A persistent doubling loss would require long intervals of exceptional cutoffs. [Lean checks and 45 comparisons](lab/exceptional_cutoffs/README.md) accompany the argument. Slow variation and pointwise comparison remain open.
 

@@ -2,6 +2,8 @@
 
 **Dyadic oscillation · 12 December 2026 · proof-checked.** The [paper](lab/dyadic_regularity/paper.pdf) compares total shell oscillation with endpoint log loss and bounds all shorter lengths simultaneously off a sparse set of shells. [Lean proofs and checks](lab/dyadic_regularity/README.md) · [21 roadmap targets](lab/dyadic_regularity/ROADMAP.md). An asymptotic formula for Erdős #142 remains open.
 
+**12 December 2026 · Arithmetic partitions.** The [quadratic concentration theorem](notes/ARITHMETIC_PARTITIONS.md) gives a uniform sum over whole ranges of lengths. It leaves the pointwise asymptotic for Erdős #142 open.
+
 **Item 26 · proof-checked finite theorem.** The [sharp avoidance bound and equality cases](notes/ENTROPY_TRANSFER.md#sharp-avoidance-and-equality) give a factor of 50/49 per required vertex deletion for triples. A standalone Lean proof covers all positive rational sampling probabilities below one. SP-43 and Erdős #142 remain open.
 
 **Angle 26 · 11 December 2026 · paper-only.** [SP-42 and SP-43](notes/ENTROPY_TRANSFER.md) connect random sampling with sharp counting. For triples the draft improves the relative error of the degree restriction from an inverse cube root to an inverse square root, up to subpolynomial factors. The exact test through length 20 leaves SP-43 and Erdős #142 open.
