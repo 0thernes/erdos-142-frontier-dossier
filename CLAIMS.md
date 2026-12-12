@@ -1,5 +1,11 @@
 # CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
 
+## Companion studies · 2.5.1
+
+**One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+
+**Interval doubling · proof-checked.** The [triangular criterion](lab/triangle_criterion/Triangle.lean) relates interval doubling to a weighted optimum. The implication has no hypothesis that a weighted maximizer is largest. [Nine.lean](lab/triangle_criterion/Nine.lean) rules out that assumption at length nine. The six modules and the separate arithmetic checks are outside the original 132 core theorems.
+
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, lab handle `0thernes`)  
 **Standard:** Build Standard v1.2.0 (`B04`, `B05`, `B06`, `B41`, `B42`) & Defensible Independent AI Research Playbook v1.3  
 **Grand Conjecture Status:** Erdős Problem #142 remains **OPEN** (`0` grand Mega-Atlas problems retired). **Not peer reviewed.**
