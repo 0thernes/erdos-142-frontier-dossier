@@ -13,8 +13,11 @@ import random
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from fractions import Fraction
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 try:
     import hypothesis  # noqa: F401
@@ -23,6 +26,8 @@ except ImportError:
     HAS_HYPOTHESIS = False
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "lab"))
+import verify_sa_round2_certs as mod
 
 
 def is_k_ap_free(subset: set[int], k: int = 3) -> bool:
@@ -76,9 +81,6 @@ class PropertyMetamorphicMutationTests(unittest.TestCase):
 
     def test_sa_r2_n40_certificate_mutation_killed(self) -> None:
         '''Mutation test: perturbing a dual multiplier in sa_round2_cert_neon_N40.json must fail.'''
-        sys.path.insert(0, str(ROOT / "lab"))
-        import verify_sa_round2_certs as mod
-
         cert_path = ROOT / "lab" / "results" / "sa_round2_cert_neon_N40.json"
         self.assertTrue(cert_path.is_file())
         res = mod.verify_cert(cert_path, require_below_half=True)
@@ -92,8 +94,58 @@ class PropertyMetamorphicMutationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             mp = Path(td) / "mutated_N40.json"
             mp.write_text(json.dumps(mutated), encoding="utf-8")
-            with self.assertRaises(Exception):
+            with self.assertRaises(AssertionError):
                 mod.verify_cert(mp, require_below_half=True)
+
+    def test_sa_r2_rejects_lossy_integer_inputs(self) -> None:
+        source = ROOT / "lab" / "results" / "sa_round2_cert_N16.json"
+        data = json.loads(source.read_bytes())
+        self.assertEqual(mod.verify_cert(source)["per_site"], "8000009/16000000")
+        with self.assertRaisesRegex(AssertionError, "NOT strictly below"):
+            mod.verify_cert(source, require_below_half=True)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "mutant.json"
+            for keys, value in [
+                (["n"], 16.99),
+                (["denominator"], str(data["denominator"])),
+                (["rhs_numerator"], data["rhs_numerator"] + 0.5),
+                (["active_terms"], len(data["terms"]) - 1),
+                (["terms", 0, "w"], data["terms"][0]["w"] + 0.25),
+                (["terms", 0, "tag", 1, 0], False),
+                (["terms", 0, "tag", 2], 2.75),
+            ]:
+                with self.subTest(keys=keys):
+                    mutant = copy.deepcopy(data)
+                    obj = mutant
+                    for key in keys[:-1]:
+                        obj = obj[key]
+                    obj[keys[-1]] = value
+                    path.write_text(json.dumps(mutant), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        mod.verify_cert(path)
+            path.write_text('{"n": 99, ' + json.dumps(data)[1:], encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate certificate field"):
+                mod.verify_cert(path)
+
+    def test_sa_r2_partial_default_suite_fails(self) -> None:
+        sample = ROOT / "lab" / "results" / "sa_round2_cert_N17.json"
+        errors = StringIO()
+        with patch.object(Path, "glob", return_value=[sample]), patch.object(
+            sys, "argv", ["verify_sa_round2_certs.py", "--require-below-half"]
+        ), redirect_stderr(errors), self.assertRaises(SystemExit) as stopped:
+            mod.main()
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn("Missing bundled certificate sizes", errors.getvalue())
+
+    def test_sa_r2_strict_all_rejects_n16(self) -> None:
+        sample = ROOT / "lab" / "results" / "sa_round2_cert_N16.json"
+        errors = StringIO()
+        with patch.object(
+            sys, "argv", ["verify_sa_round2_certs.py", "--require-all-below-half", str(sample)]
+        ), redirect_stderr(errors), self.assertRaises(SystemExit) as stopped:
+            mod.main()
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn("8000009/16000000", errors.getvalue())
 
 
 if __name__ == "__main__":
