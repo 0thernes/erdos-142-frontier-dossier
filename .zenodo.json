@@ -1,7 +1,7 @@
 {
-  "title": "Erdős #142 Frontier Dossier: 132-Theorem Zero-Mathlib Lean 4.35.0 Proofs, Tri-Certified Automata, and White Paper",
+  "title": "Erdős #142 Frontier Dossier with dyadic oscillation and simultaneous regularity of progression-free sets",
   "upload_type": "software",
-  "description": "Zero-Mathlib Lean 4.35.0 formalizations (132 proved theorems verified across independent kernels, zero sorry/admit/native_decide/custom axioms, autoImplicit=false), independent zero-unsafe Rust and Python verifiers, and AMS-LaTeX preprint on finite-group arithmetic-progression-free sets, Heisenberg H_5 = 42, Z_4^n infinite dichotomy, extraspecial 2-groups, Erdős-Selfridge games, k=6 Roth escape, polytope/SoS_2 blindness, opposite saturation, and LRAT soundness. Unconditional Erdős #142 remains OPEN; zero value-placeholder loopholes. Not peer reviewed. Prepared with transparent AI assistance.",
+  "description": "Research software, preprints and verification materials for Erdős problem 142. Version 2.2.0 adds Dyadic oscillation and simultaneous regularity of progression-free sets by Alexander Stephen Donahue. Its eleven Lean 4.35.0 modules use Mathlib and are separate from the 132-theorem zero-Mathlib core. The results bound density variation across dyadic intervals and give a simultaneous comparison with shorter lengths outside exceptional scales. The archive also includes a review of roadmap items 8 through 28. The asymptotic formula for the interval maximum remains open. The collection includes AI-assisted research and work awaiting independent review.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -11,7 +11,7 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "language": "eng",
   "keywords": [
     "Erdos problem 142",
@@ -24,5 +24,5 @@
     "LRAT",
     "sum of squares"
   ],
-  "notes": "Not peer reviewed. AI tools assisted with proof search, code generation, and LaTeX drafting under human mathematical oversight; unconditional asymptotic Erdős Problem #142 remains OPEN."
+  "notes": "The software DOI identifies the complete Dossier release. The paper and Lean sources are in lab/dyadic_regularity. The original white paper and the zero-Mathlib core retain their historical versions."
 }

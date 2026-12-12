@@ -1,5 +1,10 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## 2.2.0 · 12 December 2026
+
+- Added [dyadic oscillation and simultaneous regularity](lab/dyadic_regularity/README.md), an eight-page preprint with eleven Mathlib modules, a finite test suite and a [review of items 8–28](lab/dyadic_regularity/ROADMAP.md).
+- Preserved the separate 132-theorem core and earlier release evidence. The SAT test replays 45 saved proofs among 110 records. The new work does not resolve Erdős #142.
+
 ## Unreleased · 11 December 2026
 
 - Added [three power lower bounds for saturation](lab/saturation_powers/README.md), a five-page paper, six standalone Lean proofs and an independent finite check.
