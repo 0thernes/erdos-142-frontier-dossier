@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The [deletion-distance note](notes/entropy-distance.md) explains the Atlas improvement from $239/250$ to $47789/50000$ for triples and separates the Lean theorem from its real-valued extension.
+- Corrected the [replication guide](REPLICATION.md) and [quickstart](README.md) to distinguish 45 stored SAT proof pairs from 110 records. Thirteen of the 14 certified round-two bounds are strictly below $1/2$ per site.
+
 - **[SP-35 verified end to end](lab/persistent_gap_km/README.md) · 12 December 2026.** For one fixed integer $3\le k\le4096$, the additive gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. [Both Lean statements](lab/persistent_gap_km/Complete.lean) now have no analytic hypotheses. The [verification addendum](lab/persistent_gap_km/Verification.pdf) credits the external three-term proof and explains the lower construction. Identifying the index and solving Erdős #142 remain open.
 
 - [Three-part interval bounds](lab/three_part_splits/README.md) reduce the upper estimate for the sum of split losses from 8 + 14Δ to 9/5 + 7Δ. The optimal constant in [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open.
@@ -111,7 +114,6 @@ The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from t
 ## [Unreleased]
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
-
 
 - 12 December 2026 · [Uniform dilation](lab/uniform_doubling/README.md) answers SP-34 at every positive scale. The comparison uses the contribution of the final partial block. For k ≥ 7 it gives a doubling factor of 18/11. Includes a [21-target evidence audit](lab/uniform_doubling/coverage8-28.md).
 
