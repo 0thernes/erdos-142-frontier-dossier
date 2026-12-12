@@ -156,6 +156,8 @@ Evaluating exact additive energy $E(A)/|A|^3$, sumset doubling $K(A) = |A+A|/|A|
 
 ## 4. Portal IV — Game Theory: Mirror Poisoning, Nimber Shattering & Online Paradoxes (`P2D`)
 
+**[Roadmap 19 · Breaker-first five-term progressions](lab/mb5_boundary/README.md).** The Atlas CP20F2 computation already gives the threshold **32**. On 31 cells, once Breaker opens at 16, the smallest set of possible second moves that preserves a win has size **three**. The set {13, 15, 17} works. The [strategy checker](lab/mb5_boundary/check32.cpp) replays the 32-cell win and 31 counterstrategies ruling out all two-cell sets. The [defense search](lab/mb5_boundary/check31.cpp) checks the three-cell rule. Lean checks the reductions conditional on the finite game outcomes. This computer-assisted result leaves the asymptotic problem open.
+
 ### 4.1 Impartial 3-AP-Free Placement Game: Sprague-Grundy Nimbers $\mathcal{G}_3(1..21)$ (Fig. 2B)
 Two players alternate choosing unused $x \in [N]$ without creating a 3-AP (normal play: last move wins). Exact canonical minimax (`P2D`, independently cross-checked by brute force for $N \le 11$):
 $$\mathcal{G}_3(1..21) = [1,\; 0, 0,\; 1, 1,\; 0, 0, 0, 0,\; 3, 3,\; 0, 0, 0, 0, 0,\; \mathbf{2},\; 0, 0, 0, 0].$$
