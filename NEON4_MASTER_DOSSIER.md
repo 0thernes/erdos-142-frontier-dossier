@@ -23,7 +23,7 @@
 
 **Behrend 4c · 11 December 2026.** The [five-stage certificate](lab/behrend_depth5/README.md) verifies λ = 0.5603029833 for a continuous tower recurrence. The [paper](lab/behrend_depth5/depth-five.pdf) derives a base-two coefficient below 2.585685086402 conditional on the geometric lifts. The exponent remains 1/2 and Erdős #142 remains open.
 
-The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The numerical application remains unverified.
+The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The [two-sided check](lab/behrend_depth5/COMPARISON.md) caps the five-stage rate at 0.560302983399. This separates the two fixed schedules by at least 10⁻¹². The application to integers remains conditional.
 
 ---
 
