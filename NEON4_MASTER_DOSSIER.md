@@ -11,6 +11,8 @@
 
 **Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
 
+**P11 · 11 December 2026.** The [staircase experiment](lab/p11_staircase/README.md) covers k = 3 through 16. The [research draft](lab/p11_staircase/paper.pdf) derives a five-term binary coefficient of 5.517446 (rounded) against O’Bryant’s 6. Lean checks the finite exclusion and a four-term obstruction. Averaging and asymptotics remain paper-only. The optimal exponent is open.
+
 **Behrend 4c · 11 December 2026.** The [five-stage certificate](lab/behrend_depth5/README.md) verifies λ = 0.5603029833 for a continuous tower recurrence. The [paper](lab/behrend_depth5/depth-five.pdf) derives a base-two coefficient below 2.585685086402 conditional on the geometric lifts. The exponent remains 1/2 and Erdős #142 remains open.
 
 ---
