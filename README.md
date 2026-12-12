@@ -98,6 +98,8 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 **12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md) · [DOI](https://doi.org/10.5281/zenodo.25120482)
 
+**SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
+
 ## Standalone Multi-Format White Paper (`paper/`)
 
 - **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v2.1.0`, Waves 1–11 + Tsotchke 27-Repo Bridge + **132-theorem Zero-Mathlib Lean** + **110-proof Verified-LRAT SAT** + tri-verified D-flow certificates + 14 zero-float `SA_R2` certificates + full errata closure) with all **6** embedded figures, `raw LaTeX leaks=0`, `0` base64 hits, and **132 verbatim `#print axioms` lines**.
