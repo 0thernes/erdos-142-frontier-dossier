@@ -2,17 +2,23 @@
 
 **[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
 
+**Prime-length progressions · computer-assisted · unrefereed.** The [paper](lab/prime_thresholds/Grid.pdf) gives an argument for Maran, Reddy, Sharma and Tripathi’s Conjecture 4.2, $w_2(p;p+2)=p(p-1)+3$ for primes $p>3$. It combines a rigidity proof for $p\ge29$ with exhaustive checks through 23. [Lean components and independent SAT replay](lab/prime_thresholds/README.md) · [Exact thresholds near primes](lab/prime_thresholds/Thresholds.pdf) · [Local curvature and counterexamples](lab/local_curvature/README.md). The fixed-length asymptotic question in Erdős #142 remains open.
+
+**One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+
 **Two-state Behrend comparison · 12 December 2026 · computer-assisted.** For the fixed 555tery operator based on Deldor14’s geometry, [all 4,227,201 nodes](lab/two_state_audit/checks.txt) give a growth enclosure of **[0.580509634454, 0.580509669844]** using the written interpolation estimate. [Paper](lab/two_state_audit/Enclosure.pdf) · [Proof scope](lab/two_state_audit/README.md) · [Issue 6 comparison](lab/two_state_audit/comparison.md). The integer coefficient below 2.505367173 remains conditional on the geometric transfer. The [affine ceiling](lab/affine_ceiling/README.md) concerns a separate recurrence. Erdős #142 remains open.
 
 **Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
 
-**Open problem · GitHub working version [2.5.1](CHANGELOG.md) · Unrefereed**
+**Open problem · GitHub working version [2.6.0](CHANGELOG.md) · Unrefereed**
 
 For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. [Erdős #142](https://www.erdosproblems.com/142) asks for an explicit $g_k$ such that $r_k(N)/g_k(N)\to 1$.
 
 [Master dossier](NEON4_MASTER_DOSSIER.md) · [Reproduce](REPLICATION.md) · [Roadmap](ROADMAP.md) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
 
-**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). Both limits and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+**[Four interval definitions](lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](lab/order_criterion/README.md).
+
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). [Both limits](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
 
 The [core audit](notes/CORE_REPLAY_2026_12_12.md) covers 132 Lean declarations. Default SAT tests check 110 records and replay 45 stored proofs. The report also documents a separate run that regenerated all 110. The [Mathlib studies](REPLICATION.md#two-power-studies) have their own replay commands.
 
@@ -66,6 +72,8 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 <details>
 <summary>Individual studies, proofs and research updates for December 2026</summary>
+
+**Distribution for sublinear partitions · 12 December 2026 · derived.** For every $2\le H=o(k)$, the worst total variation and Pearson divergence of an extremizer across at most $H$ arithmetic progressions are each asymptotic to $1/k$. The [one-prime proof](lab/prime_windows/README.md) extends the [earlier total variation range](lab/uniform_variation/README.md) and controls very short cells. [Paper](lab/prime_windows/PrimeWindows.pdf) · [Lean 4](lab/prime_windows/PrimeWindows.lean) · [Exact checks](lab/prime_windows/check.json)
 
 **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
 

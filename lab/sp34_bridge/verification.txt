@@ -1,0 +1,14 @@
+Lean 4.35.0
+Doubling.lean SHA-256 92416e535e025e67324c85c3cfecc4c611e80bf3a3913bfb47affc2dba6b4ef6, 9 dependency reports
+Envelope.lean SHA-256 ca9a23f51548e92049128f9e38bc2314c21d62c1084ee2442b73987f9b34ef72, 4 dependency reports
+IntervalGrowth.lean SHA-256 565c92f604dab390e49de0a3ab1734c9be31c91628911436ba563869c8007220, 7 dependency reports
+Bridge.lean SHA-256 3c0af9d5f3612cd8b92301b5e3cc6c43ebe015958955b1f891720e0ebf3cef8c, 8 dependency reports
+'SP34.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.predicateCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.boolean_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.predicate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP34.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS leanchecker Doubling Envelope IntervalGrowth Bridge

@@ -1,5 +1,7 @@
 # From the extremal question to the proof files
 
+**[Four interval definitions](../lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](../lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](../lab/order_criterion/README.md).
+
 - [Two-state growth enclosure](../lab/two_state_audit/README.md) · [Claim comparison](../lab/two_state_audit/comparison.md) · [Paper](../lab/two_state_audit/Enclosure.pdf) · [Lean statement](../lab/two_state_audit/TwoState.lean)
 
 [Prefix and gap guide](../PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)
