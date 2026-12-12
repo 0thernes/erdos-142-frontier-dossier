@@ -76,6 +76,14 @@ The truth value of Erdős #142 **bifurcates violently** across six rigorous clas
 | **$\mathcal{F}_5$** | **Primitive Recursive / Computable** | Exact $r_k(N)$ computed by exhaustive search in $2^{O(N)}$ time | **TRIVIALLY TRUE** | Proves computability alone does not capture "formula". |
 | **$\mathcal{F}_6$** | **Unconstrained `ℕ → ℝ`** (`formal-conjectures/142.lean`) | Arbitrary set-theoretic function | **1-LINE TAUTOLOGY** | Proved in `FormalAudit.lean`; severe benchmark reward-hacking hole (`F32`). |
 
+### 1.2a Doubling losses and explicit equivalents
+
+**Roadmap 28 · Doubling losses.** The [countermodel and three-scale test](lab/angle28/README.md) separate a leading constant from a relative formula. Lean verifies the full interval of limiting log losses for the rounded model and an exact local criterion under uniform growth. The [paper](lab/angle28/Doubling.pdf) gives a separate Fekete counterexample. The local inequality for `r_k` remains open.
+
+For the ceiling model with a = b = 1/100 and γ = 1/2, the log deficit is asymptotic to √(log n)/100. Nevertheless the cluster set of U(2n)/(2U(n)) is the whole interval [2^(−1/100), 1]. A formula whose normalized doubling ratio tends to one therefore cannot give a relative equivalent for U. Wider languages can express the unrounded model itself.
+
+Under the block hypothesis, full doubling is equivalent to limsup f(n)f(4n)/f(2n)² ≤ 1. The criterion uses Lean core. The real-variable proof uses Mathlib. Both are [external to the 132-theorem release suite](lab/angle28/axioms.txt). The sharpness examples, the real-scale extension and the proposed formula grammar are paper-only. The work establishes no new bound for the AP extremal function.
+
 ### 1.3 Arithmetical Hierarchy & Non-Effective Limits (Computability Blindspot `F40`)
 Even though $r_k(N)$ is primitive recursive (computable in $O(N)$ space, $\mathrm{PSPACE}$), the **limiting deficit constant**:
 $$c_k(\alpha) := \limsup_{N \to \infty} \frac{\log(N / r_k(N))}{(\log N)^\alpha}$$
