@@ -216,6 +216,19 @@ Every tunnel below specifies both the **exact mathematical transfer** AND its **
 
 ---
 
+## Round-two interval limits and sparse steps
+
+For fixed $k\ge3$, the [round-two argument](lab/sa2_sparse_steps/README.md) gives
+
+$$
+\lim_{N\to\infty}\frac{\mathrm{SA}_2(H_k(N))}{N}
+=\frac{(k-1)(k^2-3k+3)}{k^3-3k^2+5k-2}.
+$$
+
+The earlier [interval theorem for seven](https://github.com/0thernes/erdos-142-atlas/blob/b215cebcffe5a131b517e2074b07e4afdce244b9/lean/SA2PrimeResonanceClosure.lean) establishes $186/229$ independently of the cyclic computation. The [paper](lab/sa2_sparse_steps/IntervalRate.pdf) shows that steps with prime factors at most $4k^4$ suffice. For any prescribed budget tending to infinity, a single suitable infinite step set eventually stays under that budget while preserving the limit. All translates of each selected step are retained.
+
+**Evidence.** The general interval and sparsity arguments are paper-only. The [grid reduction](lab/sa2_sparse_steps/Grid.lean) and [rate arithmetic](lab/sa2_sparse_steps/Rate.lean) are proof-checked under their stated hypotheses. The [finite replay](lab/sa2_sparse_steps/verify.py) verified 99 lengths and rejected 83 altered weights. The true asymptotic for $r_k(N)$ remains open.
+
 ## 7. Portal VII — Machine-Checked Zero-Mathlib Lean 4.35.0 Verification Suite
 
 Inside `neon4-dossier/lean/` (`leanprover/lean4:v4.35.0`, **zero Mathlib**, `autoImplicit = false`, **zero `sorry`**, **zero `native_decide`**), we formally verified **17 headline theorems** across 5 modules:

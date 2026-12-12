@@ -48,6 +48,10 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 ---
 
+## Round-two interval limits and sparse steps
+
+[Roadmap 15](lab/sa2_sparse_steps/README.md) gives the all-length round-two interval formula and an explicit estimate using only smooth steps. The interval value $186/229$ for $k=7$ was already proved in the Atlas. The new [paper](lab/sa2_sparse_steps/IntervalRate.pdf) separates the paper-only limit argument from the proof-checked Lean reductions and the verified finite replay.
+
 ## Visual Frontier
 
 ![Wave 11 Unified Frontier Chain: D=84 Plateau, SA_R2 N=40 Corridor, Q9 N=104 Resurgence & 480-Trial RDSEED Null Study](lab/figures/neon4_wave10_frontier_chain.png)
