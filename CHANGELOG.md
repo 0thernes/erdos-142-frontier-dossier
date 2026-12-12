@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **SP-35 · derived.** The [combined proof](lab/adjacent_agreement/README.md) supplies the Rankin lower estimate to the original adjacent-gap argument. Four Lean declarations connect the interval definitions and reduce the analytic inputs to the published upper bound for triples.
+
 ## 2.6.0 · 12 December 2026
 
 **Prime-length progressions · computer-assisted · unrefereed.** The [paper](lab/prime_thresholds/Grid.pdf) gives an argument for Maran, Reddy, Sharma and Tripathi’s Conjecture 4.2, $w_2(p;p+2)=p(p-1)+3$ for primes $p>3$. It combines a rigidity proof for $p\ge29$ with exhaustive checks through 23. [Lean components and independent SAT replay](lab/prime_thresholds/README.md) · [Exact thresholds near primes](lab/prime_thresholds/Thresholds.pdf) · [Local curvature and counterexamples](lab/local_curvature/README.md). The fixed-length asymptotic question in Erdős #142 remains open.
