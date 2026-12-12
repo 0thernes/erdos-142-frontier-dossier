@@ -4,6 +4,39 @@
 
 - [One extremal function for nine comparisons](lab/growth_bridge/README.md) verifies the equivalence of three Lean developments and checks their combined theorem in isolation.
 
+- **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.
+
+- Added an [independent algebraic replay](lab/behrend_issue6_exact/README.md) of 555tery’s two-state witness and the [signed affine kernel proof](lab/behrend_signed_radius/README.md). Their integer applications remain under review.
+
+- **SP-35 · derived.** The [combined proof](lab/adjacent_agreement/README.md) supplies the Rankin lower estimate to the original adjacent-gap argument. Four Lean declarations connect the interval definitions and reduce the analytic inputs to the published upper bound for triples.
+
+## 2.6.0 · 12 December 2026
+
+**Prime-length progressions · computer-assisted · unrefereed.** The [paper](lab/prime_thresholds/Grid.pdf) gives an argument for Maran, Reddy, Sharma and Tripathi’s Conjecture 4.2, $w_2(p;p+2)=p(p-1)+3$ for primes $p>3$. It combines a rigidity proof for $p\ge29$ with exhaustive checks through 23. [Lean components and independent SAT replay](lab/prime_thresholds/README.md) · [Exact thresholds near primes](lab/prime_thresholds/Thresholds.pdf) · [Local curvature and counterexamples](lab/local_curvature/README.md). The fixed-length asymptotic question in Erdős #142 remains open.
+
+- Added three papers and 18 Lean modules across two independent packages. Each package includes a replay script, transcripts, hashes and a statement of proof scope.
+
+## 2.5.1 · 12 December 2026
+
+- **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
+- [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
+
+## Unreleased
+
+- **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
+
+- **[Four interval definitions](lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](lab/order_criterion/README.md).
+
+## [2.5.1]· GitHub working version · 12 December 2026
+
+- [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
+
+The new comparison uses a fixed displacement and witness. The [scalar affine bound](lab/affine_ceiling/README.md) covers arbitrary depths in another family. Neither result resolves Erdős #142. These versions identify source on main. Cite the exact commit when reproducing a calculation.
+
+- **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
+
+- Added [continuous verification](.github/workflows/sharp-growth.yml) for the sharp doubling result, interval growth above 55/34 and the three real limits. The [interval guide](lab/SP34.md) now isolates the remaining triple case of Atlas issue 7.
+
 - Added the [exact five-strip calculation](lab/strip6/README.md), two integer integration checks, the [paper](lab/strip6/Strips.pdf) and a separate Lean verification of the interpolation step. [Issue 4](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) tracks the unresolved fibre profile.
 
 - [Uniform prefix replay](docs/UNIFORM_PREFIX.md) now checks all nine Lean modules and the independent [issue 6 arithmetic](lab/issue6_review/README.md) in separate [GitHub Actions jobs](.github/workflows/uniform-prefix.yml).

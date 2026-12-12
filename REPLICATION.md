@@ -1,5 +1,7 @@
 # Clean-Machine Replication Protocol
 
+The independent Mathlib packages provide separate replay commands for [prime thresholds](lab/prime_thresholds/README.md) and [local curvature](lab/local_curvature/README.md). Their declaration counts are separate from the core build below.
+
 The uniform prefix study has a separate standard-library Lean 4.35.0 replay. From this repository run `python -B lab/uniform_prefix/replay.py`. The [arithmetic review](lab/issue6_review/README.md) gives the independent C++ and Python commands for the external certificate.
 
 For the individual studies in source version 2.4.0, see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
@@ -68,6 +70,19 @@ Use Python 3.10 or later, Lean 4.35.0 and a clean, built [Mathlib checkout](http
     python lab/order_criterion/stress.py
 
 The [first replay](lab/power_residual/README.md) checks the square-root test. The [second replay](lab/order_criterion/README.md) compiles 19 modules in a fresh directory and compares 34 reports with [axioms.txt](lab/order_criterion/axioms.txt). It reads six sources from the sibling power_residual directory. The finite stress tests exercise constructions and examples. The two signed limits remain open.
+
+## Reading the round-two certificates
+
+The [rational checker](lab/verify_sa_round2_certs.py) requires the 14 bundled sizes when run without file arguments. Those sizes are 16–19, 26–30, 32, 34, 36, 38 and 40. It rejects duplicate JSON keys and noninteger proof fields. Decimal summaries play no role in the inequalities.
+
+The standard `--require-below-half` check enforces a strict upper bound per site at the 13 sizes from 17 onward. At 16 the stored bound is $8000009/16000000$, slightly above one half. This certificate alone leaves the exact optimum at 16 undetermined.
+
+For a strict check on every selected file, use `--require-all-below-half`. The first example should pass. The second should exit with status 2 and display the bound above.
+
+```bash
+python3 -B lab/verify_sa_round2_certs.py --require-all-below-half lab/results/sa_round2_cert_N17.json
+python3 -B lab/verify_sa_round2_certs.py --require-all-below-half lab/results/sa_round2_cert_N16.json
+```
 
 ## Independent Replication Ledger (`B44`)
 

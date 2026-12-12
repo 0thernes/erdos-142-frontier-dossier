@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Zero-dependency, zero-float integer verifier for Round-2 Sherali-Adams LP certificates on H_3(N).
 
-Uses ONLY Python 3 standard library integer arithmetic (zero SciPy, zero NumPy, zero floats).
+Uses the Python standard library. All decisions use integers and exact fractions.
+The summary also prints decimal approximations for readability.
 Reconstructs every symbolic inequality from scratch from its tag:
   - ("atom", (a,b,c), mask): prod_{i in (a,b,c)} (x_i if bit else 1-x_i) >= 0
   - ("ap0", (a,b,c)): 2 - x_a - x_b - x_c >= 0  (checked that (a,b,c) is a genuine 3-AP)
@@ -10,7 +11,9 @@ Reconstructs every symbolic inequality from scratch from its tag:
 Verifies that every weight w > 0 is an integer, expands the exact integer linear combination
 sum_k w_k * row_k(y) <= rhs_num, absorbs any nonnegative column residuals over [0, 1] (with
 y_T = 0 on genuine 3-APs T), and checks that the proved rational bound matches the recorded
-certificate and (when --require-below-half is passed) proves SA_R2(N)/N < 1/2 strictly.
+certificate. With --require-below-half the CLI also requires SA_R2(N)/N < 1/2
+for N >= 17. The stored N=16 certificate gives 8000009/16000000 per site.
+Use --require-all-below-half to apply the strict test to every selected input.
 """
 from __future__ import annotations
 
@@ -21,6 +24,28 @@ import sys
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
+
+
+def exact_int(value: object, name: str) -> int:
+    """Reject truncation, decimal strings and booleans in the mathematical input."""
+    if type(value) is not int:
+        raise ValueError(f"{name} must be a JSON integer, got {value!r}")
+    return value
+
+
+def unique_fields(pairs: list[tuple[str, object]]) -> dict:
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"Duplicate certificate field: {key}")
+        fields[key] = value
+    return fields
+
+
+def indices(values: list, count: int) -> tuple[int, ...]:
+    if not isinstance(values, list) or len(values) != count:
+        raise ValueError(f"Expected {count} indices, got {values!r}")
+    return tuple(exact_int(v, "vertex") for v in values)
 
 
 def mul_poly_int(p1: dict[tuple[int, ...], int], p2: dict[tuple[int, ...], int]) -> dict[tuple[int, ...], int]:
@@ -38,11 +63,14 @@ def is_3ap(t: tuple[int, int, int], n: int) -> bool:
 
 
 def expand_tag_ge_zero(tag: list, n: int) -> dict[tuple[int, ...], int]:
+    if (not isinstance(tag, list) or not tag or not isinstance(tag[0], str)
+            or len(tag) != {"atom": 3, "ap0": 2, "ap2": 4}.get(tag[0])):
+        raise ValueError(f"Invalid tag: {tag!r}")
     kind = tag[0]
     if kind == "atom":
-        T = tuple(tag[1])
-        mask = int(tag[2])
-        if len(T) != 3 or not (0 <= T[0] < T[1] < T[2] < n) or not (0 <= mask < 8):
+        T = indices(tag[1], 3)
+        mask = exact_int(tag[2], "mask")
+        if not (0 <= T[0] < T[1] < T[2] < n) or not (0 <= mask < 8):
             raise ValueError(f"Invalid atom tag: {tag}")
         poly = {(): 1}
         for bit, v in enumerate(T):
@@ -50,18 +78,18 @@ def expand_tag_ge_zero(tag: list, n: int) -> dict[tuple[int, ...], int]:
             poly = mul_poly_int(poly, factor)
         return poly
     elif kind == "ap0":
-        ap = tuple(tag[1])
+        ap = indices(tag[1], 3)
         if not is_3ap(ap, n):
             raise ValueError(f"Tag ap0 is not a valid 3-AP: {ap}")
         a, b, c = ap
         return {(): 2, (a,): -1, (b,): -1, (c,): -1}
     elif kind == "ap2":
-        ap = tuple(tag[1])
-        pair = tuple(tag[2])
-        fkind = int(tag[3])
+        ap = indices(tag[1], 3)
+        pair = indices(tag[2], 2)
+        fkind = exact_int(tag[3], "factor kind")
         if not is_3ap(ap, n):
             raise ValueError(f"Tag ap2 is not a valid 3-AP: {ap}")
-        if len(pair) != 2 or not (0 <= pair[0] < pair[1] < n) or fkind not in (0, 1, 2, 3):
+        if not (0 <= pair[0] < pair[1] < n) or fkind not in (0, 1, 2, 3):
             raise ValueError(f"Invalid ap2 pair/kind: {tag}")
         a, b, c = ap
         u, v = pair
@@ -80,17 +108,22 @@ def expand_tag_ge_zero(tag: list, n: int) -> dict[tuple[int, ...], int]:
 def verify_cert(path: Path, require_below_half: bool = False) -> dict:
     raw_bytes = path.read_bytes()
     sha256 = hashlib.sha256(raw_bytes).hexdigest()
-    cert = json.loads(raw_bytes.decode("utf-8"))
+    cert = json.loads(raw_bytes.decode("utf-8"), object_pairs_hook=unique_fields)
 
-    n = int(cert["n"])
-    denom = int(cert["denominator"])
-    if denom <= 0:
-        raise ValueError("Denominator must be positive")
+    n = exact_int(cert["n"], "n")
+    denom = exact_int(cert["denominator"], "denominator")
+    upper_denom = exact_int(cert["upper_denominator"], "upper_denominator")
+    if min(n, denom, upper_denom) <= 0:
+        raise ValueError("Interval size and denominators must be positive")
+    if not isinstance(cert["terms"], list):
+        raise ValueError("Expected a list of terms")
+    if "active_terms" in cert and exact_int(cert["active_terms"], "active_terms") != len(cert["terms"]):
+        raise ValueError("Recorded active term count does not match the certificate")
 
     col_sum: dict[tuple[int, ...], int] = {}
     rhs_num = 0
     for term in cert["terms"]:
-        w = int(term["w"])
+        w = exact_int(term["w"], "weight")
         if w <= 0:
             raise ValueError(f"Non-positive multiplier weight: {w}")
         poly = expand_tag_ge_zero(term["tag"], n)
@@ -117,12 +150,13 @@ def verify_cert(path: Path, require_below_half: bool = False) -> dict:
     upper = Fraction(rhs_num + slack_num, denom)
     per_site = upper / n
 
-    if rhs_num != int(cert["rhs_numerator"]) or slack_num != int(cert["slack_numerator"]):
+    if (rhs_num != exact_int(cert["rhs_numerator"], "rhs_numerator")
+            or slack_num != exact_int(cert["slack_numerator"], "slack_numerator")):
         raise AssertionError(
             f"Numerator mismatch in {path.name}: computed ({rhs_num}, {slack_num}) "
             f"vs recorded ({cert['rhs_numerator']}, {cert['slack_numerator']})"
         )
-    if upper != Fraction(int(cert["upper_numerator"]), int(cert["upper_denominator"])):
+    if upper != Fraction(exact_int(cert["upper_numerator"], "upper_numerator"), upper_denom):
         raise AssertionError(f"Upper bound fraction mismatch in {path.name}")
 
     below_half = per_site < Fraction(1, 2)
@@ -144,26 +178,32 @@ def verify_cert(path: Path, require_below_half: bool = False) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify Round-2 Sherali-Adams rational dual certificates.")
-    ap.add_argument("files", nargs="*", help="Certificate JSON files (defaults to neon4-dossier/lab/results/sa_round2_cert_N*.json)")
-    ap.add_argument("--require-below-half", action="store_true", help="Fail unless upper/N < 1/2 strictly")
+    ap.add_argument("files", nargs="*", help="Certificate JSON files (defaults to lab/results/sa_round2_cert_*.json)")
+    ap.add_argument("--require-below-half", action="store_true", help="For N >= 17, fail unless upper/N < 1/2 strictly")
+    ap.add_argument("--require-all-below-half", action="store_true", help="Require upper/N < 1/2 for every selected N")
     args = ap.parse_args()
 
     if args.files:
         paths = [Path(f) for f in args.files]
     else:
         res_dir = Path(__file__).resolve().parent / "results"
-        paths = sorted(
-            res_dir.glob("sa_round2_cert_*.json"),
-            key=lambda p: (int(json.loads(p.read_text(encoding="utf-8"))["n"]), p.name),
-        )
+        paths = sorted(res_dir.glob("sa_round2_cert_*.json"))
 
     if not paths:
         print("No certificate files found.", file=sys.stderr)
         return 1
 
-    for p in paths:
-        req = args.require_below_half and (int(json.loads(p.read_text(encoding="utf-8"))["n"]) >= 17)
-        info = verify_cert(p, require_below_half=req)
+    # Use the same decoded certificate for the arithmetic and threshold checks.
+    verified = [verify_cert(p) for p in paths]
+    if not args.files:
+        required = {16, 17, 18, 19, 26, 27, 28, 29, 30, 32, 34, 36, 38, 40}
+        missing = required.difference(info["n"] for info in verified)
+        if missing:
+            ap.error(f"Missing bundled certificate sizes: {sorted(missing)}")
+    for info in sorted(verified, key=lambda row: (row["n"], row["file"])):
+        strict = args.require_all_below_half or (args.require_below_half and info["n"] >= 17)
+        if strict and not info["strictly_below_half"]:
+            ap.error(f"N={info['n']}: bound {info['per_site']} is not strictly below 1/2")
         status = "< 1/2 STRICT" if info["strictly_below_half"] else ">= 1/2"
         print(
             f"VERIFIED {info['file']}: N={info['n']:2d} | active={info['active_terms']:4d} | "

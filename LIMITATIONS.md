@@ -1,5 +1,7 @@
 # Limitations, Threats to Validity & Real-vs-Metaphor Boundaries
 
+The [prime threshold proof](lab/prime_thresholds/Grid.pdf) uses written reductions and exhaustive Python searches. Lean checks the stated components. The [curvature estimate](lab/local_curvature/Curvature.pdf) concerns sparse ranks. Neither gives a fixed-length asymptotic formula.
+
 ## 1. Grand Problem Status
 - **Erdős Problem #142 remains OPEN.** Nothing in this repository proves an asymptotic formula for $r_k(N)$, narrows the asymptotic $k=3$ defect exponent window $[1/6, 1/2]$ (or $[1/12, 1/2]$ on refereed inputs alone), or retires any Erdős prize problem.
 - **Not externally peer reviewed.** All preprints and dossiers are independent, AI-assisted research preprints under human direction and deterministic machine verification.
