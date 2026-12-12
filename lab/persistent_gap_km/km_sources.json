@@ -1,0 +1,730 @@
+{
+  "repositories": {
+    "plby/lean-proofs": "8822f7ddef30fadbd92e1c6ab4ed897af356af5e",
+    "YaelDillies/apap": "77b71151ce7656c187e3ee2172dd255b73da8e91",
+    "leanprover-community/add-combi": "e6fb8d30cd318865f82227d711885831c1f0f578"
+  },
+  "modules": {
+    "ErdosProblems.Erdos140.Counting": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Counting.lean",
+      "sha256": "c77a7837829beb4268f6eff09f9b16a8a6d0102a1d912bd18cac72b097776c18",
+      "requires": []
+    },
+    "ErdosProblems.Erdos140.Endpoint": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Endpoint.lean",
+      "sha256": "14422a3c16346a9b85467d0b579517b7b351972aa41a3f37549d7ed0f607506c",
+      "requires": []
+    },
+    "ErdosProblems.Erdos140.Quantitative": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Quantitative.lean",
+      "sha256": "49db0afe8f1cab9a6c3b6e5d482db8da91522617636a3b14cc8dfba20c606fcc",
+      "requires": [
+        "ErdosProblems.Erdos140.Counting",
+        "ErdosProblems.Erdos140.Endpoint"
+      ]
+    },
+    "ErdosProblems.Erdos140.DensityIteration": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/DensityIteration.lean",
+      "sha256": "62be903f02dcb28e7f0a76bbd3ca70a106bddd42b321b3951d59eab631769671",
+      "requires": []
+    },
+    "ErdosProblems.Erdos140.ReachableIteration": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/ReachableIteration.lean",
+      "sha256": "ef54a0621f70440e16b185ee38fc603bfe0bf0e3f248210971e98890c1e13241",
+      "requires": [
+        "ErdosProblems.Erdos140.DensityIteration"
+      ]
+    },
+    "ErdosProblems.Erdos140.BohrBasic": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BohrBasic.lean",
+      "sha256": "eed91dfb1c61c628de0654b95810c4188a13694aa21c4c94721578189b53c4b8",
+      "requires": []
+    },
+    "APAP.Prereqs.Convolution.Discrete.Defs": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Convolution/Discrete/Defs.lean",
+      "sha256": "8c12c686cdde015eb88e8b4d9560deb23e3f40b44ad611dc900964a92e6e4c26",
+      "requires": []
+    },
+    "APAP.Mathlib.Analysis.RCLike.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Analysis/RCLike/Basic.lean",
+      "sha256": "76fcaab59f208419795b14ce60af825405f4342c4cdf5ef1a2e296558e886579",
+      "requires": []
+    },
+    "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean",
+      "sha256": "6c3833c448fdcaaa387c8dcaa836cd8223be37d8f589103ff582b42ab276a3ce",
+      "requires": [
+        "APAP.Mathlib.Analysis.RCLike.Basic"
+      ]
+    },
+    "APAP.Prereqs.LpNorm.Discrete.Defs": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/LpNorm/Discrete/Defs.lean",
+      "sha256": "3033e2e5048f79dbb09d7778f7b47b21f069ed8b61b380b1aa63497159823162",
+      "requires": [
+        "APAP.Mathlib.Analysis.RCLike.Basic",
+        "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.Basic"
+      ]
+    },
+    "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/MeasureTheory/Function/LpSeminorm/CompareExp.lean",
+      "sha256": "17d4676a8f2190f27f073a58a96f0c62901d6bff766710cf746a5f7582ddd92b",
+      "requires": []
+    },
+    "APAP.Prereqs.LpNorm.Weighted": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/LpNorm/Weighted.lean",
+      "sha256": "a023e80ec031c9f67edb6aa68dc3434e071e992fa69467339872e6058f8d26fd",
+      "requires": [
+        "APAP.Prereqs.LpNorm.Discrete.Defs",
+        "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp"
+      ]
+    },
+    "AddCombi.Mathlib.Algebra.Notation.Indicator": {
+      "repo": "leanprover-community/add-combi",
+      "path": "AddCombi/Mathlib/Algebra/Notation/Indicator.lean",
+      "sha256": "28947b7f16ac1a598810dfcbfbdd6c97999c1d43fe713a499f8f8b20eec80d04",
+      "requires": []
+    },
+    "AddCombi.Mathlib.Algebra.GroupWithZero.Indicator": {
+      "repo": "leanprover-community/add-combi",
+      "path": "AddCombi/Mathlib/Algebra/GroupWithZero/Indicator.lean",
+      "sha256": "945739b50bb605a23b1ce19f30e6f95dfdd4148bd7dcb14632685c83e398d787",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "AddCombi.Mathlib.Algebra.Star.Pi": {
+      "repo": "leanprover-community/add-combi",
+      "path": "AddCombi/Mathlib/Algebra/Star/Pi.lean",
+      "sha256": "c4d0b44167dacdf5687b3de8edd5e54ebd0d92faecacacf82482c59d9f4771c6",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "APAP.Mathlib.Algebra.Group.Pointwise.Set.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/Group/Pointwise/Set/Basic.lean",
+      "sha256": "22b82ceaeaf5bf6104ef86446442000f6af66531da498815e0212f9fbca45bea",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "APAP.Prereqs.Mu": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Mu.lean",
+      "sha256": "dd2a021f96a4a4c80ce1af7e9cf7276a8c94200306ce87b102970cf72ea7e26e",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator",
+        "AddCombi.Mathlib.Algebra.GroupWithZero.Indicator",
+        "AddCombi.Mathlib.Algebra.Star.Pi",
+        "APAP.Mathlib.Algebra.Group.Pointwise.Set.Basic"
+      ]
+    },
+    "APAP.Physics.Unbalancing": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Physics/Unbalancing.lean",
+      "sha256": "31754e3985aafa0e33afd1947875cd2e067031ba93c179121d4e2c2e2c70ea19",
+      "requires": [
+        "APAP.Prereqs.Convolution.Discrete.Defs",
+        "APAP.Prereqs.LpNorm.Weighted",
+        "APAP.Prereqs.Mu"
+      ]
+    },
+    "ErdosProblems.Erdos140.Unbalancing": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Unbalancing.lean",
+      "sha256": "15e49b0225cd022b6acf75690809c174c752802ac646b08a98b51c1100fa5e37",
+      "requires": [
+        "APAP.Physics.Unbalancing"
+      ]
+    },
+    "ErdosProblems.Erdos140.BohrStopping": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BohrStopping.lean",
+      "sha256": "080630b9cb31f0ab09f2349fdfb326f05b8f7306cbd5af148f1c8c2fe4dceba5",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrBasic"
+      ]
+    },
+    "ErdosProblems.Erdos140.BalancedRestriction": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BalancedRestriction.lean",
+      "sha256": "45c797138ab93977d7af4fd841fd79295f9d1d33acd59a93b8e43beba90c9286",
+      "requires": [
+        "ErdosProblems.Erdos140.Unbalancing",
+        "ErdosProblems.Erdos140.BohrStopping"
+      ]
+    },
+    "ErdosProblems.Erdos140.FiniteConvolution": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/FiniteConvolution.lean",
+      "sha256": "4925fd53b1ef3281ac6ba2d730f3ab7dd08b3c5094c8075a128de756b8f5b62d",
+      "requires": [
+        "ErdosProblems.Erdos140.Counting"
+      ]
+    },
+    "ErdosProblems.Erdos140.RegularBohr": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RegularBohr.lean",
+      "sha256": "849f8ecea7f2e37bcb6985512d7cfe3b76030fc2c6778c95bad4591fc33cab14",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrBasic",
+        "ErdosProblems.Erdos140.FiniteConvolution"
+      ]
+    },
+    "ErdosProblems.Erdos140.BohrEstimates": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BohrEstimates.lean",
+      "sha256": "6ac9f2c5fb1172bf50e8a570f238956dd72effbf64a7e50ed6c8ba978318ce4c",
+      "requires": [
+        "ErdosProblems.Erdos140.RegularBohr"
+      ]
+    },
+    "ErdosProblems.Erdos140.BourgainRegular": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BourgainRegular.lean",
+      "sha256": "76c3d5c5ec48e5ba3ebb11209afa58ca462532d8ead35a22d8a5cceebea307f7",
+      "requires": [
+        "ErdosProblems.Erdos140.RegularBohr"
+      ]
+    },
+    "AddCombi.Mathlib.Algebra.BigOperators.Ring.Finset": {
+      "repo": "leanprover-community/add-combi",
+      "path": "AddCombi/Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+      "sha256": "f9c1c4d39b87fccdc5609d4246b17b8b473951572f680605b9a0193b14f5df18",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "AddCombi.Mathlib.Algebra.Order.GroupWithZero.Indicator": {
+      "repo": "leanprover-community/add-combi",
+      "path": "AddCombi/Mathlib/Algebra/Order/GroupWithZero/Indicator.lean",
+      "sha256": "b7ff0ddd842e94e30bfd0aebb126596e9828577b06bf412669ccd44624f022dd",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "APAP.Mathlib.Algebra.BigOperators.Pi": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/BigOperators/Pi.lean",
+      "sha256": "ff323f6758f39eba40226cbc59c2ef8a8971c6d18a02d2fbcca8294c656f9124",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "APAP.Mathlib.Algebra.Group.Action.Pointwise.Set.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/Group/Action/Pointwise/Set/Basic.lean",
+      "sha256": "e18ca0cd5cae1e3a1c33ddd821b9aaa361219cc36ffdb9420d601bd7c24b12fa",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "APAP.Mathlib.Algebra.Group.Translate": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/Group/Translate.lean",
+      "sha256": "9e0987fe784098a30ce9f93173519515b4ee23fec989035d9f556fb8ef62028d",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.GroupWithZero.Indicator"
+      ]
+    },
+    "APAP.Mathlib.Algebra.Star.Conjneg": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/Star/Conjneg.lean",
+      "sha256": "59adb2c009be720a9606a4dd43dac741464655f29d40a10768628f7f5bc4c6e0",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator"
+      ]
+    },
+    "APAP.Prereqs.Convolution.Discrete.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Convolution/Discrete/Basic.lean",
+      "sha256": "f188e8da4abda40cd0cce894c53141c24de8355e7b140d5c7eb8612d5675e33a",
+      "requires": [
+        "APAP.Mathlib.Algebra.Star.Conjneg",
+        "APAP.Prereqs.Mu",
+        "APAP.Prereqs.Convolution.Discrete.Defs"
+      ]
+    },
+    "APAP.Prereqs.LpNorm.Compact": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/LpNorm/Compact.lean",
+      "sha256": "5cbce58fc6c094f3e88bfe4362dd73237ce03868b66545d6e1bd719967aaa2a5",
+      "requires": [
+        "AddCombi.Mathlib.Algebra.Notation.Indicator",
+        "APAP.Mathlib.Analysis.RCLike.Basic",
+        "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+        "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp"
+      ]
+    },
+    "APAP.Prereqs.LpNorm.Discrete.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/LpNorm/Discrete/Basic.lean",
+      "sha256": "a5ed71c750be6f0d2448882d376cd78ccc9e96ce4629f8605908ff9c1aad4c8f",
+      "requires": [
+        "APAP.Prereqs.LpNorm.Compact",
+        "APAP.Prereqs.LpNorm.Discrete.Defs",
+        "APAP.Prereqs.Mu"
+      ]
+    },
+    "APAP.Prereqs.Convolution.Norm": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Convolution/Norm.lean",
+      "sha256": "17431ea9a0ffc143e36a3335f63c7c5bc24c30f68a65026fc767604f57de2ed1",
+      "requires": [
+        "APAP.Prereqs.Convolution.Discrete.Defs",
+        "APAP.Prereqs.LpNorm.Discrete.Defs",
+        "APAP.Prereqs.LpNorm.Discrete.Basic"
+      ]
+    },
+    "APAP.Prereqs.Convolution.Order": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Convolution/Order.lean",
+      "sha256": "e6226bfb1a4b5f37e646f5a614c7d692e7b19348f84e55edd52c5389858d101e",
+      "requires": [
+        "APAP.Prereqs.Convolution.Discrete.Defs"
+      ],
+      "built_sha256": "b54f689e3f1a121bb077187099e7e5081e094268e1257c38f9c08a4b605f3df2"
+    },
+    "APAP.Physics.DRC": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Physics/DRC.lean",
+      "sha256": "337f708fd05f6491be7d2c6dc92fee7d8ca4c3acade4c5be78ad56b77fd7d93e",
+      "requires": [
+        "APAP.Prereqs.Convolution.Discrete.Defs",
+        "APAP.Prereqs.LpNorm.Weighted",
+        "APAP.Prereqs.Mu",
+        "AddCombi.Mathlib.Algebra.BigOperators.Ring.Finset",
+        "AddCombi.Mathlib.Algebra.GroupWithZero.Indicator",
+        "AddCombi.Mathlib.Algebra.Order.GroupWithZero.Indicator",
+        "APAP.Mathlib.Algebra.BigOperators.Pi",
+        "APAP.Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+        "APAP.Mathlib.Algebra.Group.Translate",
+        "APAP.Prereqs.Convolution.Discrete.Basic",
+        "APAP.Prereqs.Convolution.Norm",
+        "APAP.Prereqs.Convolution.Order",
+        "APAP.Prereqs.LpNorm.Discrete.Basic"
+      ]
+    },
+    "ErdosProblems.Erdos140.Sifting": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Sifting.lean",
+      "sha256": "ebdc3b645d06eab8f3f81953f95a699574d6ddeb8b1cdcfd3278e09bcdf74cdb",
+      "requires": [
+        "APAP.Physics.DRC"
+      ]
+    },
+    "APAP.Mathlib.Algebra.Module.AddChar": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/Module/AddChar.lean",
+      "sha256": "05a63f8bc891754905f48ce7fc542842e7d84ec0ad3931c5e3e1ef2e28562b50",
+      "requires": []
+    },
+    "APAP.Mathlib.Data.ZMod.Basic": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Data/ZMod/Basic.lean",
+      "sha256": "7b82c7f1281752f41365549aba7aeda15ba6d5e762dd4ab9dd7cb8c2c6101388",
+      "requires": []
+    },
+    "APAP.Mathlib.Algebra.Module.ZMod": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Algebra/Module/ZMod.lean",
+      "sha256": "ca22e715f024dc42498b4d529cf4f46fa8c16429a9d704deaa22bd99c5db8c57",
+      "requires": [
+        "APAP.Mathlib.Data.ZMod.Basic"
+      ]
+    },
+    "APAP.Mathlib.LinearAlgebra.Dimension.Finrank": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/LinearAlgebra/Dimension/Finrank.lean",
+      "sha256": "11a0f82a3f05f762989a55259fb3bcca7e647a073428ad45393440d269de1f8b",
+      "requires": []
+    },
+    "APAP.Mathlib.LinearAlgebra.FiniteDimensional.Lemmas": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+      "sha256": "719088865fa5863f0bbae8eda47e32cea9021cb1f9b117bd31fe15984f9ec03e",
+      "requires": [
+        "APAP.Mathlib.LinearAlgebra.Dimension.Finrank"
+      ]
+    },
+    "APAP.Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Mathlib/Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean",
+      "sha256": "e2782ae27c826c1ece1989766e8e316eaa633c53142d14fe10a6cd349282ad80",
+      "requires": [
+        "APAP.Mathlib.Algebra.Module.AddChar",
+        "APAP.Mathlib.Algebra.Module.ZMod",
+        "APAP.Mathlib.LinearAlgebra.Dimension.Finrank",
+        "APAP.Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    "APAP.Prereqs.Inner.Hoelder.Discrete": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Inner/Hoelder/Discrete.lean",
+      "sha256": "ec271a5c5fbbfcc4af27a10223936fbdb02884c66e477bf7460aec20e6bd5b35",
+      "requires": [
+        "APAP.Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp",
+        "APAP.Prereqs.LpNorm.Discrete.Defs"
+      ]
+    },
+    "APAP.Prereqs.Inner.Hoelder.Compact": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/Inner/Hoelder/Compact.lean",
+      "sha256": "9c112b64f64003becef4ffda559fe2a1373772783b053c6b01934a69d7992f6c",
+      "requires": [
+        "APAP.Prereqs.LpNorm.Compact",
+        "APAP.Prereqs.Inner.Hoelder.Discrete"
+      ]
+    },
+    "APAP.Prereqs.FourierTransform.Discrete": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/FourierTransform/Discrete.lean",
+      "sha256": "07de5a319c8f77f42e4b004cd6dbb45e342ab174fc3696a0dc285c83bb4aa15d",
+      "requires": [
+        "APAP.Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+        "APAP.Prereqs.Convolution.Discrete.Defs",
+        "APAP.Prereqs.LpNorm.Compact",
+        "APAP.Prereqs.LpNorm.Discrete.Defs",
+        "AddCombi.Mathlib.Algebra.BigOperators.Ring.Finset",
+        "APAP.Prereqs.Inner.Hoelder.Compact",
+        "APAP.Prereqs.Inner.Hoelder.Discrete"
+      ]
+    },
+    "APAP.Prereqs.MarcinkiewiczZygmund": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Prereqs/MarcinkiewiczZygmund.lean",
+      "sha256": "6be4dc5151a382e4b7823e88aef4da5cddfc370f4aea4c616347756345c461a8",
+      "requires": []
+    },
+    "APAP.Physics.AlmostPeriodicity": {
+      "repo": "YaelDillies/apap",
+      "path": "APAP/Physics/AlmostPeriodicity.lean",
+      "sha256": "8f5e2acfaef8f525133c354ace7dc19c001515caba26e0a004e1ebbbc6ac4239",
+      "requires": [
+        "APAP.Prereqs.Convolution.Discrete.Defs",
+        "APAP.Prereqs.LpNorm.Discrete.Defs",
+        "APAP.Prereqs.Mu",
+        "APAP.Prereqs.Convolution.Discrete.Basic",
+        "APAP.Prereqs.Convolution.Norm",
+        "APAP.Prereqs.Inner.Hoelder.Discrete",
+        "APAP.Prereqs.LpNorm.Discrete.Basic",
+        "APAP.Prereqs.MarcinkiewiczZygmund"
+      ]
+    },
+    "ErdosProblems.Erdos140.MarcinkiewiczZygmund": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/MarcinkiewiczZygmund.lean",
+      "sha256": "05e8a503d1771a6f6159c65c1a150929282491d15ad74c3833198d817d2e935e",
+      "requires": []
+    },
+    "ErdosProblems.Erdos140.CrootSisask": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/CrootSisask.lean",
+      "sha256": "ace029de8ab232d87ba49826f30f386175d4100f1093cf4eaa9b5db49abe8aa2",
+      "requires": [
+        "APAP.Physics.AlmostPeriodicity",
+        "ErdosProblems.Erdos140.MarcinkiewiczZygmund"
+      ]
+    },
+    "ErdosProblems.Erdos140.FiniteFourier": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/FiniteFourier.lean",
+      "sha256": "0adb09969a694c216e8ecd24177552ad745bad236086fee9c96a9404233caa56",
+      "requires": []
+    },
+    "ErdosProblems.Erdos140.Chang": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Chang.lean",
+      "sha256": "000956d955f28e158729d2d15fc96be4e07ca09ea0fe1e4f648f346887e6c855",
+      "requires": [],
+      "built_sha256": "53e93e065f8dcc337ab3b23ad7e54f170c4500f72c17b4bf2cec4bc323b0b093"
+    },
+    "ErdosProblems.Erdos140.RegularSpectrumPhase": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RegularSpectrumPhase.lean",
+      "sha256": "8f64264db48bdd077b67f9b4c751635ca2ed4ac7c096fe7a12fa9211554f0383",
+      "requires": [
+        "ErdosProblems.Erdos140.Chang",
+        "ErdosProblems.Erdos140.RegularBohr"
+      ]
+    },
+    "ErdosProblems.Erdos140.RelativeChangDefinitions": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RelativeChangDefinitions.lean",
+      "sha256": "1e20fa59ee780a9fda5f2e7d608250cc0356d076012c916dbc036f0ca106e7e1",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrEstimates",
+        "ErdosProblems.Erdos140.Chang"
+      ]
+    },
+    "ErdosProblems.Erdos140.RelativeSpectrumBridge": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RelativeSpectrumBridge.lean",
+      "sha256": "f2a7821fa3a541cac96478af503b1b2a6ddd026241aa0d7d63657526c2fd4bf2",
+      "requires": [
+        "ErdosProblems.Erdos140.RelativeChangDefinitions",
+        "ErdosProblems.Erdos140.BohrEstimates"
+      ]
+    },
+    "ErdosProblems.Erdos140.BohrSmoothingMeasure": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BohrSmoothingMeasure.lean",
+      "sha256": "7eab2f87b9f138d108509908cf0465265e7fbd6b0a4d78494c028fc3df2925ed",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrEstimates",
+        "ErdosProblems.Erdos140.Chang"
+      ]
+    },
+    "ErdosProblems.Erdos140.RelativeDissociation": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RelativeDissociation.lean",
+      "sha256": "67e86149c6ac12812d6fa02f27b8d3ad9547633fb8f7936a7ae8e076f1bb791c",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrSmoothingMeasure",
+        "ErdosProblems.Erdos140.RelativeChangDefinitions"
+      ],
+      "built_sha256": "b1043bb95e14d7c622be7f7c48e61ff4409ebc2d8117ecba1b467d0537b5ae4b"
+    },
+    "ErdosProblems.Erdos140.RelativeChangSanders": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RelativeChangSanders.lean",
+      "sha256": "1850534e4e7fc8d486b5d97fe517d25a505ed9383be717a340e3cbe58a34b8b1",
+      "requires": [
+        "ErdosProblems.Erdos140.RelativeChangDefinitions",
+        "ErdosProblems.Erdos140.RelativeSpectrumBridge",
+        "ErdosProblems.Erdos140.RelativeDissociation",
+        "ErdosProblems.Erdos140.BourgainRegular"
+      ]
+    },
+    "ErdosProblems.Erdos140.LocalSpectrum": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/LocalSpectrum.lean",
+      "sha256": "8aaf4630c3340cfaa6f7a7da73f7a02538484890633137d2b4b27e0acff97262",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrBasic",
+        "ErdosProblems.Erdos140.Chang",
+        "ErdosProblems.Erdos140.RegularSpectrumPhase",
+        "ErdosProblems.Erdos140.RelativeChangSanders"
+      ]
+    },
+    "ErdosProblems.Erdos140.RelativeBohrVolume": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RelativeBohrVolume.lean",
+      "sha256": "b29693143827935d7758cac0be2248e2a3765783c51de7272b41a8e741122288",
+      "requires": [
+        "ErdosProblems.Erdos140.BourgainRegular",
+        "ErdosProblems.Erdos140.LocalSpectrum"
+      ]
+    },
+    "ErdosProblems.Erdos140.LocalizedAlmostPeriodicity": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/LocalizedAlmostPeriodicity.lean",
+      "sha256": "8f3c7c31e7a886bcd80802ae2b91f829ab867aafb995355c13215ff00d184a59",
+      "requires": [
+        "APAP.Prereqs.FourierTransform.Discrete",
+        "APAP.Prereqs.Inner.Hoelder.Compact",
+        "APAP.Prereqs.LpNorm.Compact",
+        "APAP.Prereqs.LpNorm.Discrete.Basic",
+        "APAP.Physics.AlmostPeriodicity",
+        "ErdosProblems.Erdos140.BohrBasic",
+        "ErdosProblems.Erdos140.CrootSisask",
+        "ErdosProblems.Erdos140.FiniteFourier",
+        "ErdosProblems.Erdos140.LocalSpectrum",
+        "ErdosProblems.Erdos140.RelativeChangSanders",
+        "ErdosProblems.Erdos140.RelativeBohrVolume"
+      ]
+    },
+    "ErdosProblems.Erdos140.LocalizedUnbalancing": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/LocalizedUnbalancing.lean",
+      "sha256": "51cac0a42d07dcdac00f2b0fc593d0a513382410266a9c4822fc780c0d893174",
+      "requires": [
+        "APAP.Physics.Unbalancing",
+        "ErdosProblems.Erdos140.BalancedRestriction",
+        "ErdosProblems.Erdos140.RegularBohr"
+      ]
+    },
+    "ErdosProblems.Erdos140.DensityStep": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/DensityStep.lean",
+      "sha256": "c393d25e4e9e2a9077e8139ec5443f59d6ad3b29f001ecfdb3d2336b1ca33df1",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrStopping",
+        "ErdosProblems.Erdos140.BohrEstimates",
+        "ErdosProblems.Erdos140.BourgainRegular",
+        "ErdosProblems.Erdos140.Counting",
+        "ErdosProblems.Erdos140.Sifting",
+        "ErdosProblems.Erdos140.LocalizedAlmostPeriodicity",
+        "ErdosProblems.Erdos140.LocalizedUnbalancing",
+        "APAP.Prereqs.Convolution.Norm"
+      ]
+    },
+    "ErdosProblems.Erdos140.HolderLifting": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/HolderLifting.lean",
+      "sha256": "b5676cd7da61f301405b525e556d64c5fdbd1cd368444230adb0d55f26eb2fe1",
+      "requires": []
+    },
+    "ErdosProblems.Erdos140.GroupCount": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/GroupCount.lean",
+      "sha256": "f28aa45dc05697567026d43ec400a457b610373c5d7beb9fcea1a989ef6c638b",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrBasic",
+        "ErdosProblems.Erdos140.BalancedRestriction",
+        "ErdosProblems.Erdos140.DensityStep",
+        "ErdosProblems.Erdos140.FiniteConvolution",
+        "ErdosProblems.Erdos140.HolderLifting"
+      ]
+    },
+    "ErdosProblems.Erdos140.KelleyMekaCount": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/KelleyMekaCount.lean",
+      "sha256": "b4cdcb41ca6d2417d917a6244f3159f08c50f5fba7e0bed453a2486ce62d56de",
+      "requires": [
+        "ErdosProblems.Erdos140.Quantitative",
+        "ErdosProblems.Erdos140.ReachableIteration",
+        "ErdosProblems.Erdos140.GroupCount"
+      ]
+    },
+    "ErdosProblems.Erdos140.LpOrthogonality": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/LpOrthogonality.lean",
+      "sha256": "b8edab5eb1409e0d2b11ea6320a03e005cef694a9efae6dcfbbe87b61a04fe4b",
+      "requires": [
+        "ErdosProblems.Erdos140.FiniteFourier",
+        "ErdosProblems.Erdos140.FiniteConvolution"
+      ]
+    },
+    "ErdosProblems.Erdos140.ConvolutionComparison": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/ConvolutionComparison.lean",
+      "sha256": "1a2803a6990457c80cb4418fa3221004c1dda12fc274cfc02795a606b935335d",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrEstimates",
+        "ErdosProblems.Erdos140.LpOrthogonality"
+      ]
+    },
+    "ErdosProblems.Erdos140.BalancedRestrictionAssembly": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BalancedRestrictionAssembly.lean",
+      "sha256": "557c49f6776f66b118c1305d1a3990eda6ba78df562b3252802c561aa6db5de0",
+      "requires": [
+        "ErdosProblems.Erdos140.BalancedRestriction",
+        "ErdosProblems.Erdos140.LocalizedUnbalancing",
+        "ErdosProblems.Erdos140.ConvolutionComparison",
+        "ErdosProblems.Erdos140.DensityStep"
+      ]
+    },
+    "ErdosProblems.Erdos140.Bookkeeping": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/Bookkeeping.lean",
+      "sha256": "576b7f4e6d6100b51d4eea548a94782d54497b6f73020f63a0e3c82e657bcb69",
+      "requires": [
+        "ErdosProblems.Erdos140.BourgainRegular",
+        "ErdosProblems.Erdos140.RelativeChangSanders"
+      ]
+    },
+    "ErdosProblems.Erdos140.FinalAssembly": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/FinalAssembly.lean",
+      "sha256": "a0e5aaaace66d4cb3f8284bfbd2a2267ad38e85853be3ee3a8466e1121c6327e",
+      "requires": [
+        "ErdosProblems.Erdos140.KelleyMekaCount",
+        "ErdosProblems.Erdos140.BalancedRestrictionAssembly",
+        "ErdosProblems.Erdos140.Bookkeeping"
+      ]
+    },
+    "ErdosProblems.Erdos140.BohrScaleVolume": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/BohrScaleVolume.lean",
+      "sha256": "61634b385be6a2e13af5908e5a1a017aeee30f125ab7146088ad84a9556e45cb",
+      "requires": [
+        "ErdosProblems.Erdos140.BourgainRegular"
+      ]
+    },
+    "ErdosProblems.Erdos140.TwoBohrBalanced": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/TwoBohrBalanced.lean",
+      "sha256": "fcf9c37197d6c905a1a82e4f3c396c0a314d94c020377c84aacdc0f0132ec363",
+      "requires": [
+        "ErdosProblems.Erdos140.BalancedRestrictionAssembly"
+      ]
+    },
+    "ErdosProblems.Erdos140.HolderApproximation": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/HolderApproximation.lean",
+      "sha256": "abc114359dbb219e1751695a9f6d50d7df3cc5b66cf0da404dcc631b5a5a3f1d",
+      "requires": [
+        "ErdosProblems.Erdos140.BohrEstimates",
+        "ErdosProblems.Erdos140.GroupCount"
+      ]
+    },
+    "ErdosProblems.Erdos140.ConcreteNumerics": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/ConcreteNumerics.lean",
+      "sha256": "1d97336f3267b36d971ba9a6f5f7a5a39fa515754e2ecc9cec06dce1b660a18b",
+      "requires": [
+        "ErdosProblems.Erdos140.Bookkeeping"
+      ]
+    },
+    "ErdosProblems.Erdos140.RawSupplyNumerics": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/RawSupplyNumerics.lean",
+      "sha256": "3ab8e4e7ff260b79ab423cf296f96144e35f7ede99cebfb6bf738f94f83422c2",
+      "requires": [
+        "ErdosProblems.Erdos140.ConcreteNumerics",
+        "ErdosProblems.Erdos140.CrootSisask",
+        "ErdosProblems.Erdos140.DensityStep",
+        "ErdosProblems.Erdos140.BohrScaleVolume"
+      ]
+    },
+    "ErdosProblems.Erdos140.ConcreteSupply": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140/ConcreteSupply.lean",
+      "sha256": "2c7147af59fc464e1714ea9eaefa6c337c73201a8a8fce038721a1207c4f389e",
+      "requires": [
+        "ErdosProblems.Erdos140.DensityStep",
+        "ErdosProblems.Erdos140.BohrScaleVolume",
+        "ErdosProblems.Erdos140.Bookkeeping",
+        "ErdosProblems.Erdos140.GroupCount",
+        "ErdosProblems.Erdos140.TwoBohrBalanced",
+        "ErdosProblems.Erdos140.FinalAssembly",
+        "ErdosProblems.Erdos140.HolderApproximation",
+        "ErdosProblems.Erdos140.ConcreteNumerics",
+        "ErdosProblems.Erdos140.RawSupplyNumerics"
+      ]
+    },
+    "ErdosProblems.Erdos140": {
+      "repo": "plby/lean-proofs",
+      "path": "src/latest/ErdosProblems/Erdos140.lean",
+      "sha256": "d10a6824fe140591d361d58154bf4e5a41340ba41f83d0ef3c0fe9fd51977d88",
+      "requires": [
+        "ErdosProblems.Erdos140.Quantitative",
+        "ErdosProblems.Erdos140.KelleyMekaCount",
+        "ErdosProblems.Erdos140.FinalAssembly",
+        "ErdosProblems.Erdos140.ConcreteSupply"
+      ]
+    }
+  },
+  "adjacent": {
+    "Gap": "7959596fff6760a2b265482c6967f138a6e00a7bbb78d36aa6997c6bf8e9fbf4",
+    "Selection": "7b62836472f61a478177711831ebf1171f9c97448232490cb90d15c497c48c3d",
+    "Persistence": "09eee363bfb8c348963b286b229b63470dcc0aca0eb0c3da08253c223044fe45",
+    "Endpoint": "f6edba807310b43de07346e7a917a36283dbe28840ae0878693d312482054ed6",
+    "Consequence": "1036a0a183a6f1b668bd5ce337f8e836f6e8c52f051ae0c7f44383b728dd0592"
+  },
+  "standalone": "cdfee3cc8069165cc7ca7c71f6160ef91ee6f13672b1921a9404d1c5c68392f9"
+}

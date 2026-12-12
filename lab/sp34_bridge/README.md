@@ -31,3 +31,5 @@ The script copies the unmodified sources into a fresh temporary directory, check
 | `interval_growth/IntervalGrowth.lean` | `IntervalGrowth` |
 
 The eight new theorems use only `propext`, `Classical.choice` and `Quot.sound`. The intrinsic identifier of `Bridge.lean` is `swh:1:cnt:d377ed6afcd61ffff37593153ab77b4ee373cf45`. AI agents developed the proof, code and paper under the author's project direction. External peer review remains open.
+
+To build the standalone ZIP and LaTeX source archive, run `python -B lab/sp34_bridge/bundle.py` from the repository root. It writes both files in the current working directory and prints their SHA-256 digests.
