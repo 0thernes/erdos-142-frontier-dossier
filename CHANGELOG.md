@@ -1,5 +1,9 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## Unreleased
+
+- 11 December 2026 · The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The numerical application remains unverified.
+
 ## [2.1.0] - 2026-12-03
 
 ### Mathematical English, AMS-LaTeX Proof Depth, Companion Atlas `v0.19.6` Sync & Playbook v1.3 Completion
