@@ -1,8 +1,12 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**[Two-state volume bounds](lab/tower_envelope/README.md) · computer-assisted.** For the fixed displacement in [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6), the supremum of the per-coordinate volume over all depths lies in [0.58050965794, 0.58050965873]. The [paper](lab/tower_envelope/Envelope.pdf) derives a candidate base-two coefficient below 2.50536707966. [Lean](lab/tower_envelope/Certificate.lean) checks the band comparisons and induction under explicit analytic hypotheses. Erdős #142 remains open.
+
+**Two-state Behrend comparison · 12 December 2026 · computer-assisted.** For the fixed 555tery operator based on Deldor14’s geometry, [all 4,227,201 nodes](lab/two_state_audit/checks.txt) give a growth enclosure of **[0.580509634454, 0.580509669844]** using the written interpolation estimate. [Paper](lab/two_state_audit/Enclosure.pdf) · [Proof scope](lab/two_state_audit/README.md) · [Issue 6 comparison](lab/two_state_audit/comparison.md). The integer coefficient below 2.505367173 remains conditional on the geometric transfer. The [affine ceiling](lab/affine_ceiling/README.md) concerns a separate recurrence. Erdős #142 remains open.
+
 **Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
 
-**Open problem · GitHub working version [2.5.0](CHANGELOG.md) · Unrefereed**
+**Open problem · GitHub working version [2.5.1](CHANGELOG.md) · Unrefereed**
 
 For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. [Erdős #142](https://www.erdosproblems.com/142) asks for an explicit $g_k$ such that $r_k(N)/g_k(N)\to 1$.
 
@@ -56,7 +60,7 @@ Erdős #142 asks for an asymptotic formula for the largest size of a progression
 
 The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
 
-[Research guide](docs/RESEARCH_GUIDE.md) · [Prefix and gap guide](PREFIX_AND_GAP.md) · [Nine interval bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
+[Research guide](docs/RESEARCH_GUIDE.md) · [Prefix and gap guide](PREFIX_AND_GAP.md) · [Interval growth bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf) or [the slow variation criterion](lab/scale_stability/Stability.pdf). The [proof directory](lab/scale_stability/README.md) separates Lean theorems from the asymptotic estimates derived in the papers. The historical 132-theorem audit counts the original core. Each additional study has its own evidence and dependencies. The asymptotic formula for Erdős #142 remains open.
 
