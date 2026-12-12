@@ -18,6 +18,8 @@
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md). The numerical asymptotic formula remains open.
 
+**Item 26 · exchange bounds, 12 December 2026.** A single replacement saves one progression and improves the corrected lower bound. It also reduces the actual count from 125 to 124 and the number of maximum sets from seven to four. [Proof, repeated construction and limits](notes/ENTROPY_TRANSFER.md#when-fewer-progressions-give-fewer-independent-sets).
+
 **Item 26 · proof-checked finite theorem.** The [sharp avoidance bound and equality cases](notes/ENTROPY_TRANSFER.md#sharp-avoidance-and-equality) give a factor of 50/49 per required vertex deletion for triples at sampling probability one half. The general Lean bound depends on the sampling probability. SP-43 and Erdős #142 remain open.
 
 **Angle 26 · 11 December 2026 · paper-only.** [SP-42 and SP-43](notes/ENTROPY_TRANSFER.md) connect random sampling with sharp counting. For triples the draft improves the relative error of the degree restriction from an inverse cube root to an inverse square root, up to subpolynomial factors. The exact test through length 20 leaves SP-43 and Erdős #142 open.
