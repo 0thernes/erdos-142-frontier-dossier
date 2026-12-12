@@ -1,5 +1,7 @@
 # Clean-Machine Replication Protocol
 
+The uniform prefix study has a separate standard-library Lean 4.35.0 replay. From this repository run `python -B lab/uniform_prefix/replay.py`. The [arithmetic review](lab/issue6_review/README.md) gives the independent C++ and Python commands for the external certificate.
+
 For the individual studies in source version 2.4.0, see the [research guide and replay commands](docs/RESEARCH_GUIDE.md). The original core has its own verification procedure below.
 
 The commands below cover the standalone Lean core and repository verification suite. Install the toolchains and fetch required dependencies first. Individual studies in the lab have their own builds.
