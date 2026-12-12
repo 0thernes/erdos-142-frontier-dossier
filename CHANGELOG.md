@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added [continuous verification](.github/workflows/sharp-growth.yml) for the sharp doubling result, interval growth above 55/34 and the three real limits. The [interval guide](lab/SP34.md) now isolates the remaining triple case of Atlas issue 7.
+
 - Added the [exact five-strip calculation](lab/strip6/README.md), two integer integration checks, the [paper](lab/strip6/Strips.pdf) and a separate Lean verification of the interpolation step. [Issue 4](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) tracks the unresolved fibre profile.
 
 - [Uniform prefix replay](docs/UNIFORM_PREFIX.md) now checks all nine Lean modules and the independent [issue 6 arithmetic](lab/issue6_review/README.md) in separate [GitHub Actions jobs](.github/workflows/uniform-prefix.yml).
