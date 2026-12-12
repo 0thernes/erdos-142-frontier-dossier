@@ -1,0 +1,58 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Closing the two analytic inputs in the adjacent-gap theorem},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\title[Verification of the adjacent-gap theorem]{Closing the two analytic inputs in the adjacent-gap theorem}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05D10, 68V15}
+\begin{document}
+\begin{abstract}
+This verification addendum supplies the two analytic bounds used in the existential SP-35 argument for arithmetic-progression-free intervals. A quantitative intermediate theorem in the formalization of Erd\H{o}s problem 140 supplies the upper estimate. An iterated digital construction supplies the lower estimate. A comparison of finite maxima transports the resulting theorem to two independent interval conventions in Lean 4.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Write $r_j(n)$ for the largest size of a subset of the first $n$ nonnegative integers containing no arithmetic progression of length $j$ and positive integer step. The separated-block argument in \cite{earlier} reduces an adjacent-gap question to two growth estimates. The related proof in \cite{main} verifies the lower estimate internally. Here we connect the remaining input to a previously formalized progression count \cite{formal}. We do not identify an index or obtain the asymptotic equivalent sought in Erd\H{o}s problem 142.
+
+\begin{theorem}
+There exists a single $k\in\{3,\ldots,4096\}$ such that for every integer $b\ge0$ there is $n_0$ with
+\[
+ r_k(n)+b\le r_{k+1}(n)\quad\text{for all }n\ge n_0 .
+\]
+The index can be chosen so that for all nonnegative integers $t,M$ there exists $L>M$ with $t\,r_{k+1}(L)\le(t+1)(r_{k+1}(n)-r_k(n))$ at every $n\ge L$.
+\end{theorem}
+
+\section{Preliminaries}
+The list and finite-set formulations in \cite{earlier,main} agree for each $j\ge3$ and every $n$, including zero. Indeed a list witness has no duplicates, so conversion to a finite set preserves its size. Conversely enumerating a finite set gives a list without duplicates. Both formulations quantify over the same positive differences. For triples the midpoint relation $x+z=2y$ is equivalent to a positive-step progression after ordering the two distinct endpoints. This identifies the maximum with Mathlib's \texttt{rothNumberNat}.
+
+\section{Formal proof}
+\begin{proof}
+In \cite{formal}, the concrete supply theorem and the assembly of H\"older certificates give an ordered count with some positive constant $K'$ and a finite threshold. The quantitative endpoint theorem gives, with natural logarithms,
+\[
+ c=\frac{\log 2}{2(K')^{1/12}}>0,\qquad
+ r_3(n)\le n\exp\bigl(-c(\log n)^{1/12}\bigr)
+\]
+eventually. This uses an intermediate statement of the formal proof. The public qualitative conclusion about all fixed logarithmic powers would be insufficient. The lower estimate of \cite{main} gives some $C>0$ with $r_{4097}(n)\ge n\exp(-C(\log n)^{1/13})$ eventually. Pointwise equality of the maxima preserves the constants and the existential thresholds.
+
+The ratio of these two endpoints is unbounded since $1/12>1/13$. A product of finitely many bounded adjacent ratios would bound the endpoint ratio. Thus one fixed adjacent ratio is unbounded. The inequality
+\[
+ r_{k+1}(n)-r_k(n)\ge r_{k+1}(L)-2r_k(L)\qquad(n\ge L)
+\]
+from \cite{main} now proves both assertions. For the second choose $L>M$ at which the adjacent ratio exceeds $2(t+1)$. For the first choose a witness with ratio exceeding $b+2$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The terminal declarations \texttt{Splice.sp35\_complete} and \texttt{Adjacent.sp35\_complete} have no remaining analytic hypotheses. The former includes the stronger tail statement. The latter applies the original two-input theorem of \cite{earlier} after transporting the estimates. The companion replay pins 79 external modules and five original interval files. It removes an unused positivity extension, omits its supporting dummy module and adapts two product inequality names to Mathlib 4.35.0. The axiom checks allow only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These are formal verification results. They do not establish priority or peer review. Codex assisted in the work.
+
+\begin{thebibliography}{9}
+\bibitem{earlier} A. S. Donahue, \emph{Persistent additive gaps between adjacent progression-free maxima}, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/603acbf1dab2ce51d70fb4808ca4731c76f4a136/lab/adjacent_persistence}{Frontier Dossier, revision 603acbf1} (2026).
+\bibitem{main} A. S. Donahue, \emph{Adjacent ratios, persistent gaps and infinite progression-free prefixes}, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/f7d1bf47d3b31ed94dadca839a4349916b8b737e/lab/persistent_gap}{Frontier Dossier, revision f7d1bf47} (2026).
+\bibitem{formal} Codex and GPT-5.6 Sol, \emph{Formalization of Erd\H{o}s problem 140}, \href{https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos140.lean}{plby/lean-proofs, revision 8822f7dd}. The upstream file credits Z. Kelley and R. Meka for the informal argument.
+\bibitem{km} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, \href{https://arxiv.org/abs/2302.07211}{arXiv:2302.07211}, Theorem 1.
+\end{thebibliography}
+\end{document}

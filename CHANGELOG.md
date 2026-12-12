@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **[SP-35 verified end to end](lab/persistent_gap_km/README.md) · 12 December 2026.** For one fixed integer $3\le k\le4096$, the additive gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. [Both Lean statements](lab/persistent_gap_km/Complete.lean) now have no analytic hypotheses. The [verification addendum](lab/persistent_gap_km/Verification.pdf) credits the external three-term proof and explains the lower construction. Identifying the index and solving Erdős #142 remain open.
+
 - [Three-part interval bounds](lab/three_part_splits/README.md) reduce the upper estimate for the sum of split losses from 8 + 14Δ to 9/5 + 7Δ. The optimal constant in [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open.
 
 - **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison. Added [automated numerical replays](.github/workflows/size-and-tower.yml) for the tower and exact cardinality studies.

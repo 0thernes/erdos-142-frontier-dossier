@@ -1,0 +1,7 @@
+'Adjacent.r_eq_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.r_three_eq_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.lower_4097' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.sp35_of_roth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'explicit_kelley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.sp35_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.sp35_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
