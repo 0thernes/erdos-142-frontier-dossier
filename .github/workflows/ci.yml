@@ -36,6 +36,14 @@ jobs:
             echo "PASS: NegativeTamperTest correctly rejected by kernel."
           fi
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay joint defect profiles and test the strict endpoint
+        run: python3 -B lab/power_profiles/replay.py
+      - name: Replay the least future gap and fixed-label frequency supplement
+        run: python3 -B lab/profile_supplement/replay.py
+
   rust-verify:
     name: Zero-Unsafe Rust Verifiers, D-Flow Replay & ASan/UBSan Native Check
     runs-on: ubuntu-latest
