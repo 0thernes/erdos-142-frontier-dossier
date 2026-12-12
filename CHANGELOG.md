@@ -4,6 +4,16 @@
 
 - Added an [independent algebraic replay](lab/behrend_issue6_exact/README.md) of 555tery’s two-state witness and the [signed affine kernel proof](lab/behrend_signed_radius/README.md). Their integer applications remain under review.
 
+- **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
+
+## [2.5.0] · GitHub working version · 12 December 2026
+
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). Both limits and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+
+The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from the earlier study. Its 34 [dependency reports](lab/order_criterion/axioms.txt) include 22 from the new proofs. This version identifies the working files on main. For a reproducible citation, include the commit.
+
+- **12 December 2026.** **Sharp density variation · proof-checked.** As $k\to\infty$, the worst relative loss at doubling over all interval lengths is asymptotic to $1/k$. [The revised paper](lab/scale_limits/GrowthII.pdf) and [Lean proof](lab/scale_limits/Sharp.lean) cover the prime number theorem input, real suprema and limits. The fixed-$k$ formula in Erdős #142 remains open. [Replay and dependencies](lab/scale_limits/README.md) · [Audit of items 8–28](lab/scale_growth/ROADMAP_08_28.md).
+
 - Added [exact moment separation](lab/edge_moments/README.md). Seven Lean modules verify the general signed witness, its first failure of positivity and the exact unnormalized violation. [Paper](lab/edge_moments/ExactOrder.pdf) · [Replay](lab/edge_moments/replay.txt).
 
 - **12 December 2026.** **Sharp doubling for $k\ge4$ · proof-checked.** For every positive $n$, $2r_k(2n)\ge3r_k(n)$, with equality at $k=4,n=2$. This reduces [the proposed $5/4$ bound](https://github.com/0thernes/erdos-142-atlas/issues/7) to triples. For all $k\ge3$ a five-block construction gives a uniform positive gain at every fixed dilation above $55/34$. [Paper](lab/five_blocks/Five.pdf) · [Lean proof](lab/five_blocks/Lower.lean) · [Examples and replay](lab/five_blocks/README.md).
@@ -31,16 +41,16 @@
 
 **[A power residual for progression-free sets](lab/power_residual/README.md) · proof-checked.** For fixed k ≥ 3 and d ≥ 0, put F(n) = log(n/rₖ(n)) + d log log n. The limit 12F(n) − 3F(n⁴) − 2F(n⁹) → L is equivalent to rₖ(n) ∼ n (log n)ᵈ exp(−C√(log n) − L/7) for some C ≥ 0. Convergence of the signed averages also suffices. A tail error of e in the first statement costs at most e/7 in log scale. The [Lean proof](lab/power_residual/MeanCriterion.lean) starts with the finite interval definition. The [paper](lab/power_residual/Residual.pdf) uses published estimates to exclude this shape for k ≥ 5. Convergence for k = 3, 4 and Erdős #142 remain open.
 
-## Unreleased · 12 December 2026 · Exact cardinality
+### Exact cardinality and core replay
 
 - **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 - Added a [pinned core replay](notes/CORE_REPLAY_2026_12_12.md) and distinguished stored SAT evidence from the full regeneration.
 
-## Unreleased · 12 December 2026
+### Prefix profiles
 
 - Added [prescribed prefix counts](lab/prefix_profiles/README.md), a five-page paper, ten Lean modules and independent enumeration.
 
-## Joint profiles · 12 December 2026
+### Joint profiles · 12 December 2026
 
 - [Joint profiles and adjacent ratios](lab/power_profiles/README.md) · Countable selection, two simultaneous ratios or eventual decay, and the 7/26611 upper double logarithmic density bound. [Article](lab/power_profiles/Profiles.pdf) · [Research audit](lab/power_profiles/ROADMAP.md)
 

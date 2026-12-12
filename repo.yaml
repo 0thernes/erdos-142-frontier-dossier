@@ -1,7 +1,7 @@
 # Project manifest for the Build Standard for LLMs v1.2.0.
 standard: "1.2.0"
 name: "erdos-142-frontier-dossier"
-description: "Research on Erdős Problem #142 and progression-free sets. Includes a 132-theorem Lean 4.35.0 core without Mathlib, SAT/LRAT records, exact bounded-difference and Sherali-Adams certificates, and separate Mathlib studies of Behrend towers, growth and regularity. The asymptotic formula remains open."
+description: "Research on progression-free sets for the open Erdős problem 142. The verification core includes 132 Lean theorems without Mathlib, 110 SAT records, 45 stored proof pairs, Rust certificate checkers and 14 exact Sherali–Adams certificates. Research packages document separate Lean and Mathlib dependencies, including prefix profiles and persistent adjacent gaps."
 owner: "0thernes"
 year: "2026"
 project_type: research
