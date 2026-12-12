@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
+
 **Open problem · GitHub working version [2.5.0](CHANGELOG.md) · Unrefereed**
 
 For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. [Erdős #142](https://www.erdosproblems.com/142) asks for an explicit $g_k$ such that $r_k(N)/g_k(N)\to 1$.

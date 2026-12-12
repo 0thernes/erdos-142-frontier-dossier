@@ -10,6 +10,8 @@
 - Linked [triangular weights](lab/triangle_criterion/README.md), [uniform variation](lab/uniform_variation/README.md) and the [21-item evidence audit](lab/dyadic_splits/STATUS.md). Separated the Mathlib replay from the 132-theorem core.
 - Tracked the [optimal additive constant](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) with a reproducible lower witness.
 
+**Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
+
 **[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). Both limits and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
 
 The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from the earlier study. Its 34 [dependency reports](lab/order_criterion/axioms.txt) include 22 from the new proofs. This version identifies the working files on main. For a reproducible citation, include the commit.
