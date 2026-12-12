@@ -30,7 +30,7 @@ Erdős #142 asks for an asymptotic formula for the largest size of a progression
 
 The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
 
-[Research guide](docs/RESEARCH_GUIDE.md) · [Nine interval bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
+[Research guide](docs/RESEARCH_GUIDE.md) · [Prefix and gap guide](PREFIX_AND_GAP.md) · [Nine interval bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf) or [the slow variation criterion](lab/scale_stability/Stability.pdf). The [proof directory](lab/scale_stability/README.md) separates Lean theorems from the asymptotic estimates derived in the papers. The historical 132-theorem audit counts the original core. Each additional study has its own evidence and dependencies. The asymptotic formula for Erdős #142 remains open.
 
@@ -202,7 +202,7 @@ Additional figures in `lab/figures/`:
 
 - `paper/` — Standalone multi-format White Paper **`v2.1.0`** (`NEON4_ERDOS142_WHITE_PAPER.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`, `render_paper.py`, and errata notes).
 - `lean/` — Zero-Mathlib Lean 4.35.0 library (`Neon4Erdos142`: **`132` audited theorems across `24` modules**, `0 sorry`, `0` custom axioms, **`51/132` zero-`Classical.choice`**, `lake build --wfail` + `leanchecker` verified, plus `NegativeTamperTest.lean`).
-- `sat/` — **6-family Verified-LRAT SAT proof suite** (110 SAT records, 45 stored proof pairs, pure-Python `lrat_checker.py`, compact `.cnf`/`.lrat` certificates, SHA-256 receipts, and `test_sat_lrat.py` with `6/6` `SB38` negative-control tamper tests).
+- `sat/` — **6-family Verified-LRAT SAT proof suite** (110 SAT records, 45 stored proof pairs, pure-Python `lrat_checker.py`, 45 stored `.cnf`/`.lrat` pairs and 110 receipt rows, SHA-256 receipts, and `test_sat_lrat.py` with `6/6` `SB38` negative-control tamper tests).
 - `rust/` — Zero-`unsafe` Rust 1.94.1 engines (`beta_exact.rs`, `verify_beta_independent.rs`, `verify_dflow_cert.rs`, `entropy_sat.rs`, `wave3_sat4_games.rs`, `wave4_transcript_probes.rs`).
 - `tsotchke-bridge/` — GCC 16 C++20/OpenMP/BMI2 ASM solvers & Zig 0.17 `ReleaseSafe` verifiers (`cutoff52`/`65`/`69`/`27` compressed binary certificates, `N=58..104` double-verified exact top-tail log-concavity, `G7` blindspots), 5-kernel Lean audit receipts, compiled Eshkol Elsholtz–Roth 2026 AD, native `libquantumsim.dll` (`k=3..6` QGTL), 480-trial Intel `RDSEED` + Moonlab RCT, and pure-C SpinNN RBM.
 - `lab/` — Exact Python probes, `SA_R2` zero-float certificate verifier (`14/14` certificates `N=16..19` & `N=26..30,32,34,36,38,40`), differential verifier (`verify_all_probes.py`), Lean generators (`gen_k6_roth_escape_lean.py`, `gen_sa2_lean_certs.py`, `hunt_roth_escapes_sat.py`), JSON/JSONL certificates (`lab/results/`), and **6** visually verified figures (`lab/figures/`).
@@ -214,7 +214,7 @@ Additional figures in `lab/figures/`:
 
 ## Usage & Examples
 
-Run individual verification engines or reproduce the entire repository end-to-end with `just`:
+Run the verification core with `just`. The [prefix and gap studies](PREFIX_AND_GAP.md) have separate replay commands.
 
 ```bash
 # Full clean-clone reproduction (Lean 4.35.0 + Safe Rust + SAT/LRAT + Python + SHA-256)
