@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Angle 26 · 11 December 2026 · paper-only.** [SP-42 and SP-43](notes/ENTROPY_TRANSFER.md) connect random sampling with sharp counting. For triples the draft improves the relative error of the degree restriction from an inverse cube root to an inverse square root, up to subpolynomial factors. The exact test through length 20 leaves SP-43 and Erdős #142 open.
+
 **Roadmap 28 · Doubling losses.** The [countermodel and three-scale test](lab/angle28/README.md) separate a leading constant from a relative formula. Lean verifies the full interval of limiting log losses for the rounded model and an exact local criterion under uniform growth. The [paper](lab/angle28/Doubling.pdf) gives a separate Fekete counterexample. The local inequality for `r_k` remains open.
 
 **11 December 2026 · Bounded differences.** [Angle 17](lab/dflow17/README.md) gives the exact six-term density $58/89$ at cutoff 11, the unique periodic orbit and the sharp all-length bound $89m\le58n+464$. The next cutoff has upper bound $154/237$. For three, four and five terms the unrestricted ranges remain open. [Working paper](lab/dflow17/cutoff89.pdf) · [Lean reduction](lab/dflow17/DFlow17.lean) · [Replay](lab/dflow17/replay.py). The enumeration is computer-assisted and separate from the original 132-theorem count. Erdős #142 remains open.
