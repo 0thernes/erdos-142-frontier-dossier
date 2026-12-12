@@ -6,6 +6,10 @@
 
 ---
 
+## 11 December 2026 update · derived
+
+[Roadmap 27](../lab/adjacent_windows/README.md) strengthens all three upper-density bounds below to **one**, also for upper logarithmic density and a shrinking threshold. The proof takes the first length whose normalized defect has limit inferior zero, then transfers small defect backwards by partitioning intervals. [Paper](../lab/adjacent_windows/paper.pdf) · [Lean reduction](../lab/adjacent_windows/Windows.lean). The original table records the weaker counting proof. Its 3–64 range still relies on the Raghavan preprint. The index and the all-length limit remain open.
+
 ## 1. Statement (Three Evidential Tiers)
 
 Let $r_k(N)$ denote the maximum size of a subset of $\{1, \dots, N\}$ containing no non-trivial $k$-term arithmetic progression. Erdős and Szemerédi (Er75b, Er76g, Er80 p. 92) noted that even $\lim_{N \to \infty} r_k(N)/r_{k+1}(N) = 0$ is unproved for any fixed $k \ge 3$.

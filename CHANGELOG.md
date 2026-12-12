@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).
+
 - 11 December 2026 · [Attack 25](lab/exceptional_cutoffs/README.md) gives a sharp finite dilation bound for triples, a natural-density test and a weighted comparison estimate. The [table](lab/exceptional_cutoffs/ratios.tsv) records 42 exact ratios and three enclosures from prior data.
 
 - 11 December 2026 · The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The numerical application remains unverified.
