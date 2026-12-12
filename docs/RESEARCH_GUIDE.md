@@ -1,5 +1,7 @@
 # From the extremal question to the proof files
 
+[One infinite set for every prefix](UNIFORM_PREFIX.md) · [Proof and finite checks](../lab/uniform_prefix/README.md) · [Behrend arithmetic review](../lab/issue6_review/README.md)
+
 **Dossier 2.4.0 · 12 December 2026** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.

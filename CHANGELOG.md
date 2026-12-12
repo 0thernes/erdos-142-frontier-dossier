@@ -10,11 +10,16 @@
 
 ## 2.4.0 · 12 December 2026
 
+- **One infinite set for all prefixes · 12 December 2026.** For long progressions, one infinite set attains at least $1-(4+o(1))/k$ of the finite optimum at every prefix length. When $k=6t+3$ and $t\ge1$, the best worst relative loss at the two lengths $2k-1$ and $3k-1$ is exactly $1/(3k-4)$. The [finite theorems](lab/uniform_prefix/README.md) are proof-checked. The [paper](lab/uniform_prefix/Paper.pdf) derives the limit bounds. The fixed-$k$ formula in Erdős #142 remains open.
+- **Behrend comparison · computer-assisted.** The [independent check of Atlas issue 6](lab/issue6_review/README.md) reconstructs the witness reported by 555tery, checks all 4,227,201 node inequalities and brackets the base-two coefficient. The geometric and asymptotic transfer remains a separate review task.
+
 - **12 December 2026 · Reducible sets.** Added the [torus preprint and replay](lab/torus7/README.md), an exact 7-grid theorem, two searches on three fibres and a classification of the possible equality profiles at 163. The asymptotic problem remains open.
 
 - Added the [research guide](docs/RESEARCH_GUIDE.md), with direct links to individual results, prerequisites, checked scopes and replay commands.
 - Integrated work on [fixed and growing forbidden lengths](lab/uniform_variation/README.md), [triangular weights](lab/triangle_criterion/README.md), [step budgets](lab/sa2_step_budget/README.md) and [signed kernels](lab/behrend_signed_radius/README.md).
 - Distinguished the historical core audit and paper edition from subsequent lab studies. The asymptotic question remains open.
+
+- Added [a uniform affine volume ceiling](lab/affine_ceiling/README.md), the eight-page paper, 15 Lean modules and exact scalar, profile and notch checks. The bound controls a construction for roadmap items 8 and 9.
 
 - Added [persistent additive gaps](lab/adjacent_persistence/README.md), a four-page derivation, five Lean modules and a finite checker.
 
