@@ -1,5 +1,9 @@
 # Changelog — `erdos-142-frontier-dossier`
 
+## Unreleased · 11 December 2026
+
+- Added [three power lower bounds for saturation](lab/saturation_powers/README.md), a five-page paper, six standalone Lean proofs and an independent finite check.
+
 ## [Unreleased]
 
 - **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.

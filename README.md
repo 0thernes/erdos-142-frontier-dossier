@@ -36,6 +36,8 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 ---
 
+**Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)
+
 ## Standalone Multi-Format White Paper (`paper/`)
 
 - **[`paper/NEON4_ERDOS142_WHITE_PAPER.pdf`](paper/NEON4_ERDOS142_WHITE_PAPER.pdf)** — Multi-format publication PDF (`v2.1.0`, Waves 1–11 + Tsotchke 27-Repo Bridge + **132-theorem Zero-Mathlib Lean** + **110-proof Verified-LRAT SAT** + tri-verified D-flow certificates + 14 zero-float `SA_R2` certificates + full errata closure) with all **6** embedded figures, `raw LaTeX leaks=0`, `0` base64 hits, and **132 verbatim `#print axioms` lines**.

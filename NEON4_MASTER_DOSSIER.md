@@ -29,6 +29,12 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 
 ---
 
+## Item 20 · Power lower bounds for saturation
+
+**Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)
+
+The proof uses a missing point’s position in a short progression. Two types suffice for a four-term window. Five and six terms provide extra occupied positions that improve the exponent. The six standalone modules are separate from the original 132-theorem audit. See [the collaborative Atlas](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/saturation_powers).
+
 ## 0. Corecursive Deduplication Map (Multi-Agent Boundary Ledger)
 
 Because four independent model ecosystems are attacking Erdős #142 in this shared workspace simultaneously (Nov 29, 2026), **corecursive deduplication** requires an explicit non-overlapping boundary so we never repeat sibling work, never launder sibling errors, and only audit, falsify, sharpen, or leapfrog orthogonally beyond them:
