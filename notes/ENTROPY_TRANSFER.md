@@ -46,7 +46,7 @@ $$
 
 The proof finds $t$ intersecting pairs without reusing an edge and applies [Harris’s inequality](https://doi.org/10.1017/S0305004100034241) to the groups. Equality holds precisely for disjoint components that are single edges or pairs sharing one vertex, with isolated vertices allowed. For every $k\ge3$ the first $k$ nonnegative integers and their multiples by $2k$ induce exactly two such progressions, so the factor is sharp even in the arithmetic setting.
 
-For triples the gain over the product lower bound is at least $(50/49)^t$. The five sites 0, 1, 2, 6 and 12 have exactly 25 independent subsets. The Lean theorem `Rigidity.classification` verifies the general inequality and the equality criterion. `Rigidity.triples_test` gives a finite integer test for excess. The standalone file imports only `Std`. This result leaves SP-43 and Erdős #142 open and does not change the historical Neon theorem count.
+For triples at sampling probability $q=1/2$ the gain over the product lower bound is at least $(50/49)^t$. For general $0<q<1$, the multiplier per deletion is $1+q^5(1-q)/(1-q^3)^2$. At $q=1/3$ it is $339/338$. The five sites 0, 1, 2, 6 and 12 have exactly 25 independent subsets. The Lean theorem `Rigidity.classification` verifies the general inequality and the equality criterion. `Rigidity.triples_test` gives a finite integer test for excess. The standalone file imports only `Std`. This result leaves SP-43 and Erdős #142 open and does not change the historical Neon theorem count.
 
 ## Verification boundary
 

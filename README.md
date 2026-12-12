@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Sharp density variation · 12 December 2026.** As $k\to\infty$, the worst relative loss at doubling over all interval lengths is asymptotic to $1/k$. The [two-prime comparison](lab/scale_growth/Mesh.lean) is proof-checked. The [paper](lab/scale_growth/Growth.pdf) uses the prime number theorem to obtain the asymptotic. The fixed-$k$ formula in Erdős #142 remains open. [Proof scope](lab/scale_growth/README.md) · [Audit of items 8–28](lab/scale_growth/ROADMAP_08_28.md).
+
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
 [Core reproduction report](notes/CORE_REPLAY_2026_12_12.md) · 132 audited Lean declarations, 45 stored LRAT proofs replayed, 110 regenerated and compared. The nine Mathlib modules in the new package have a separate replay.
@@ -14,7 +16,7 @@
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md). The numerical asymptotic formula remains open.
 
-**Item 26 · proof-checked finite theorem.** The [sharp avoidance bound and equality cases](notes/ENTROPY_TRANSFER.md#sharp-avoidance-and-equality) give a factor of 50/49 per required vertex deletion for triples. A standalone Lean proof covers all positive rational sampling probabilities below one. SP-43 and Erdős #142 remain open.
+**Item 26 · proof-checked finite theorem.** The [sharp avoidance bound and equality cases](notes/ENTROPY_TRANSFER.md#sharp-avoidance-and-equality) give a factor of 50/49 per required vertex deletion for triples at sampling probability one half. The general Lean bound depends on the sampling probability. SP-43 and Erdős #142 remain open.
 
 **Angle 26 · 11 December 2026 · paper-only.** [SP-42 and SP-43](notes/ENTROPY_TRANSFER.md) connect random sampling with sharp counting. For triples the draft improves the relative error of the degree restriction from an inverse cube root to an inverse square root, up to subpolynomial factors. The exact test through length 20 leaves SP-43 and Erdős #142 open.
 
