@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,68,94}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={A single analytic input for persistent adjacent gaps},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries A single analytic input for\\persistent adjacent gaps}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}\quad
+\href{https://github.com/0thernes}{GitHub 0thernes}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify two formal definitions of the interval extremal function for arithmetic progressions. This lets us use a verified Rankin construction in a quantitative adjacent-gap argument. For every fixed $K>4096$ and every prescribed unbounded set of lengths, one index $3\le k<K$ has arbitrarily late witnesses $L$ in that set at which an explicit lower bound for the gap persists for every $N\ge 2L$. The combined Lean proof requires only the published three-term upper estimate as analytic input.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B25. Secondary 05D05.\\
+\textbf{Keywords.} Arithmetic progressions, extremal functions, Lean verification.
+
+\section{Introduction}
+An adjacent-gap argument \cite{gaps} compares an upper estimate at length three with a lower estimate at a much larger forbidden progression length. A parallel development \cite{rankin} proves the latter estimate directly. To apply it to the quantitative selection theorem of \cite{gaps}, we must identify the two extremal functions, including their conventions at the empty interval. We do so without changing either source. The resulting proof uses the upper estimate in \cite{bs}. It leaves the asymptotic formula in Erd\H{o}s problem 142 open.
+
+\section{Preliminaries}
+Let $I_n=\{0,\ldots,n-1\}$, with $I_0=\varnothing$. A subset of $I_n$ is $k$-free if it contains no sequence $a+id$ with $0\le i<k$ and $d>0$. For $k>0$ let $r_k(n)$ be its maximum possible cardinality. The two formalizations maximize respectively the length of a list with distinct entries and the cardinality of a finite set. They assign zero to $r_0(n)$ by convention.
+
+\begin{lemma}
+The list and finite-set definitions of $r_k(n)$ agree for all natural $k,n$.
+\end{lemma}
+\begin{proof}
+For $k>0$, convert an optimal list to its finite set of entries. Distinctness preserves the cardinality, and membership is equivalent at each $a+id$. This bounds the list optimum by the set optimum. Conversely list the elements of an optimal finite set without repetition. The same membership test proves the reverse inequality. Both arguments include $n=0$. The case $k=0$ follows from the convention.
+\end{proof}
+
+\newpage
+\section{Formal proof}
+\begin{theorem}
+Suppose $r_3(n)\le n\exp(-c(\log n)^{1/12})$ eventually for some $c>0$. Fix an integer $K>4096$ and an unbounded $E\subseteq\N$. There exists $3\le k<K$ such that for arbitrarily large $L\in E$,
+\[
+ r_{k+1}(N)-r_k(N)\ \ge\
+ \left\lfloor\frac{r_K(L)}{2^{K-2}}\right\rfloor
+ \qquad\text{for every }N\ge 2L .
+\]
+For this same $k$ the gap tends to infinity.
+\end{theorem}
+\begin{proof}
+By \code{Rankin.lower} in \cite{rankin} and the lemma, some $C>0$ gives $r_K(L)\ge L\exp(-C(\log L)^{1/13})$ eventually. Therefore $r_K(L)$ tends to infinity and $r_3(L)/r_K(L)$ tends to zero. Writing $u_j=r_{j+1}(L)-2r_j(L)$ gives
+\[
+ r_K(L)=2^{K-3}r_3(L)+\sum_{j=3}^{K-1}2^{K-1-j}u_j .
+\]
+For large $L$ the first term is at most $r_K(L)/2$, and the sum of the weights is $2^{K-3}-1$. Thus some $u_j$ exceeds $r_K(L)/2^{K-2}$. One index occurs for arbitrarily large $L$ in $E$, since there are only finitely many indices. The transfer inequality of \cite{gaps} bounds the gap at that index from below by $u_j$ at every $N\ge2L$. For any prescribed threshold take a single sufficiently large witness. The bound then holds on the entire remaining tail.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+\code{Agreement.lean} imports \code{Consequence} and \code{PersistentGap}. The declaration \code{Adjacent.eq\_splice} proves the lemma, and \code{rankin\_input} supplies the lower input at 4097. The declarations \code{sp35\_of\_triple\_upper} and \code{cofinal\_of\_triple\_upper} check the two consequences. The triple estimate remains an explicit premise. Codex assisted with the formalization, verification and writing. This note records an integration of the cited arguments.
+
+\begin{thebibliography}{3}\small
+\bibitem{bs} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, Essential Number Theory 2 (2023), 15--44, \href{https://arxiv.org/abs/2302.07211}{arXiv:2302.07211}.
+\bibitem{gaps} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/603acbf1dab2ce51d70fb4808ca4731c76f4a136/lab/adjacent_persistence}{\emph{Persistent additive gaps between adjacent progression-free maxima}}, research manuscript, 2026.
+\bibitem{rankin} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/f7d1bf47d3b31ed94dadca839a4349916b8b737e/lab/persistent_gap}{\emph{Adjacent ratios, persistent gaps and infinite progression-free prefixes}}, research manuscript, 2026.
+\end{thebibliography}
+\end{document}

@@ -31,7 +31,9 @@ $$
 
 One large surplus at $L$ therefore persists at all later lengths starting at $2L-1$. Selection over a finite chain of indices supplies a recurring index.
 
-Lean verifies the transfer and selection and takes the [Kelley–Meka bound as presented by Bloom and Sisask](https://msp.org/ent/2023/2-1/ent-v2-n1-p02-p.pdf#page=4) and [O'Bryant's Corollary 1](https://arxiv.org/pdf/0811.3057#page=2) as hypotheses. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) tracks formalizing those inputs. The additive conclusion alone does not give a diverging ratio.
+Lean verifies the transfer and selection and takes the [Kelley–Meka bound as presented by Bloom and Sisask](https://msp.org/ent/2023/2-1/ent-v2-n1-p02-p.pdf#page=4) and [O'Bryant's Corollary 1](https://arxiv.org/pdf/0811.3057#page=2) as hypotheses. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) tracks the remaining triple upper estimate. [Combined proof](lab/adjacent_agreement/README.md) · **Update.** The separate [Rankin construction](lab/persistent_gap/README.md) supplies the long-progression estimate in Lean. The [interface proof](lab/adjacent_agreement/Agreement.lean) verifies equality of the two interval maxima and recovers the quantitative result with only the triple upper bound as an analytic premise. The [supplement](lab/adjacent_agreement/Agreement.pdf) explains the deduction.
+
+The additive conclusion alone does not give a diverging ratio.
 
 [Proof map and reproduction](lab/adjacent_persistence/README.md) · [TeX source](lab/adjacent_persistence/Gaps.tex) · [Later supplement on the least future gap](https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f970d437f958778b02d3eefa665bd441f723370/lab/profile_supplement)
 

@@ -1,0 +1,4 @@
+'Adjacent.cofinal_of_triple_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.eq_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.rankin_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.sp35_of_triple_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
