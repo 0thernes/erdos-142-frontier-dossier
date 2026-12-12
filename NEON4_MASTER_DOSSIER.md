@@ -71,6 +71,14 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 
 Lean 4.35.0 checks the all-length lower bound with the standard library. The profile and sharpness proofs use pinned Mathlib proofs of Roth and Behrend. The ten modules are separate from the original 132-theorem audit. See the [Atlas entry](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/prefix_profiles).
 
+## Progression saturation and dyadic losses
+
+**12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md) · [DOI](https://doi.org/10.5281/zenodo.25120482)
+
+The minimum size under inclusion-maximality and the maximum size answer different questions. At lengths k ≥ 12, 24 and 48 the minimum satisfies N + (q − 1)m ≤ q m^(1/p) with (q,p) equal to (4,7/12), (8,24/41) and (16,41/70), respectively. The [fixed-position proof](lab/scale_windows/Thin.lean) excludes multiples of three during recursion. At k ≥ 14, 30 and 62, [two offsets](lab/scale_windows/Two.lean) suffice at the corresponding exponent. At k ≥ 20, 44 and 92, [one offset](lab/scale_windows/One.lean) removes the constant. These are the first three stages of infinite families.
+
+For the maximum, [the inverse test](lab/scale_windows/Inverse.lean) starts with a subset of an interval and an explicit upper bound on its number of progressions. The [scalar estimates](lab/scale_windows/Curvature.lean) locate a large downward step of the dyadic log loss when a short block loses substantial density. The rate hypothesis for sharp counting is open. The [Lean reports](lab/scale_windows/axioms.txt) cover this separate package.
+
 ## Item 20 · Power lower bounds for saturation
 
 **Item 20 · proof-checked.** For the minimum size $s_k(N)$ of a maximal progression-free set, the lower exponents are $12/23$ for $k=4$, $10/19$ for $k=5$, and $4/7$ for all $k\ge6$. Lean 4.35.0 checks all three exponents. The sharper constants in the entropy proof are paper-only. Matching upper bounds and the asymptotic formula for $r_k(N)$ remain open. [Paper](lab/saturation_powers/Saturation.pdf) · [Lean proofs and replay](lab/saturation_powers/README.md)
