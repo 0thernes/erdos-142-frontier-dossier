@@ -1,5 +1,17 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Open problem · GitHub working version [2.5.0](CHANGELOG.md) · Unrefereed**
+
+For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. [Erdős #142](https://www.erdosproblems.com/142) asks for an explicit $g_k$ such that $r_k(N)/g_k(N)\to 1$.
+
+[Master dossier](NEON4_MASTER_DOSSIER.md) · [Reproduce](REPLICATION.md) · [Roadmap](ROADMAP.md) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
+
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). Both limits and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+
+The [core audit](notes/CORE_REPLAY_2026_12_12.md) covers 132 Lean declarations. Default SAT tests check 110 records and replay 45 stored proofs. The report also documents a separate run that regenerated all 110. The [Mathlib studies](REPLICATION.md#two-power-studies) have their own replay commands.
+
+## Research updates
+
 **Sharp doubling for $k\ge4$ · proof-checked.** For every positive $n$, $2r_k(2n)\ge3r_k(n)$, with equality at $k=4,n=2$. This reduces [the proposed $5/4$ bound](https://github.com/0thernes/erdos-142-atlas/issues/7) to triples. For all $k\ge3$ a five-block construction gives a uniform positive gain at every fixed dilation above $55/34$. [Paper](lab/five_blocks/Five.pdf) · [Lean proof](lab/five_blocks/Lower.lean) · [Examples and replay](lab/five_blocks/README.md).
 
 **Affine Behrend towers · 12 December 2026 · proof-checked.** A [uniform volume ceiling](lab/affine_ceiling/README.md) of 1151/2000 holds across arbitrary depths and real affine cuts in the stated recurrence. The terminal score has a strict deficit even at equality. [Paper](lab/affine_ceiling/paper.pdf) · [Lean statements](lab/affine_ceiling/Ceiling.lean) · [Exact checks](lab/affine_ceiling/checks.txt). Two-state displacement towers are outside this family. Erdős #142 remains open.
@@ -12,13 +24,11 @@
 
 **[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The triple-versus-four gap and Erdős #142 remain open.
 
-**[Version 2.4.0](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
+**[Version 2.5.0](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
 
 Erdős #142 asks for an asymptotic formula for the largest size of a progression-free subset of an interval. The question remains open. The [seven-grid theorem](lab/torus7/Main.lean) gives an exact finite maximum of 19. Two separate searches and a translation argument give the torus area bound $163/441$. See the [paper](lab/torus7/Torus.pdf) and the [21-angle audit](lab/torus7/Roadmap.md).
 
 The standalone Lean core has 132 audited theorems in 24 modules. The torus project uses Mathlib and a compiled LRAT checker. Its separate dependency reports and C++ calculations are outside that core count.
-
-**Source version 2.4.0 · 12 December 2026 · Open problem**
 
 [Research guide](docs/RESEARCH_GUIDE.md) · [Nine interval bounds](lab/SP34.md) · [Sharpness question](https://github.com/0thernes/erdos-142-atlas/issues/7) · [Replication](REPLICATION.md) · [Latest published release](https://github.com/0thernes/erdos-142-frontier-dossier/releases/latest) · [Atlas](https://github.com/0thernes/erdos-142-atlas)
 
@@ -41,7 +51,7 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
-[Core reproduction report](notes/CORE_REPLAY_2026_12_12.md) · 132 audited Lean declarations, 45 stored LRAT proofs replayed, 110 regenerated and compared. The nine Mathlib modules in the new package have a separate replay.
+[Core reproduction report](notes/CORE_REPLAY_2026_12_12.md) · 132 audited Lean declarations, 45 stored LRAT proofs replayed, 110 regenerated and compared. The nine Mathlib modules in the [exact cardinality package](lab/exact_cardinality/README.md) have a separate replay.
 
 **Interval growth · 12 December 2026 · proof-checked.** For every $k\ge3$, $137r_k(2N)\ge160r_k(N)$. A [second bound](lab/interval_growth/paper.pdf) gives uniform positive relative growth at an explicit dilation just below the golden ratio. [Standalone Lean proof](lab/interval_growth/IntervalGrowth.lean) · [Reproduction](lab/interval_growth/README.md) · [Evidence and remaining work for angles 8–28](lab/interval_growth/ROADMAP-08-28.md). The asymptotic formula remains open.
 
@@ -158,7 +168,7 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
   - **Gap-Free Multi-Language Top-Tail Log-Concavity Through $N=100$ + Bit-for-Bit Double-Verified 4th Failure at $N=104$ (`C60`):** Clean-room Zig 0.17 `ReleaseSafe` (ascending LTR `u128`) matches GCC 16 OpenMP (descending RTL) bit-for-bit across `N=87..100` (`PASS`) AND at the unique-extremizer palindromic crystal **$N=104$** ($r_3(104)=28$, `(76618, 268, 1)`, $268^2 = 71{,}824 < 76{,}618$, ratio **`0.937430`**, `FAIL_TOP`).
   - **Compiled Eshkol Elsholtz–Roth 2026 AD, Native C11 Moonlab `k=3..6` QGTL, & 480-Trial Controlled Intel `RDSEED` + Moonlab Null Study (`C61`, `C64`):** Native LLVM-compiled Eshkol exact AD across 8 Behrend-family landmarks (residuals $\le 2.05\times 10^{-16}$); native 16-qubit `libquantumsim.dll` (`max_diag_err <= 2.22e-16`) mapping orthogonal $d_{\mathrm{FS}}=\pi/2$ phase jumps across $k=3..6$; and pre-registered 480-trial RCT (`7.68M` SA steps, `18.65M` hardware `RDSEED` retries) yielding **`NULL_HELD_NO_ENTROPY_ADVANTAGE`** on both `[0, 64)` 3-AP (`KW p = 0.1631`) and `AG(3,5)` 4-AP (`KW p = 0.3763`).
 - **Wave 9 (`v1.6.0`): `SaturationAsymptotics.lean` (`T5.17`/`E21`), `LratSoundness.lean` (6 live CaDiCaL replays + zero-TCB $W(2;3)\le 9$), `RothEscape.lean` (`P5.7`, `cap_3(Z_13..Z_19)`, higher-$k$ escapes), & `110/110` 6-Family Verified-LRAT SAT Suite (`C46`–`C49`):**
-  - `110/110` CaDiCaL 2.1.2 UNSAT + SAT proofs across all 6 families (`64` dual-encoder $r_3..r_6$ up to `r_3(47), r_4(32), r_5(36), r_6(34)`, `17` saturation, `14` cyclic `A304884`, `2` van der Waerden, `4` finite-field/Heisenberg, `9` bounded-diff $f_{k,D}(n)$) + `6/6` `SB38` tamper controls (`sat/test_sat_lrat.py` `10/10` PASS).
+  - 110 separately regenerated CaDiCaL 2.1.2 proof and witness pairs across all 6 families (`64` dual-encoder $r_3..r_6$ up to `r_3(47), r_4(32), r_5(36), r_6(34)`, `17` saturation, `14` cyclic `A304884`, `2` van der Waerden, `4` finite-field/Heisenberg, `9` bounded-diff $f_{k,D}(n)$) + `6/6` `SB38` tamper controls (`sat/test_sat_lrat.py` `10/10` PASS).
 - **Waves 7–8 (`v1.5.0`): 5-Kernel Lean (`T5.11` exact PSD onset $N=15$, `T5.10` dual, `INF1` totalizer soundness, `HigherCutoffs`), Exact $\beta_5(7..24)=16/25$, $\beta_6(5)=11/15$ (hidden period-30 Roth escape), $\beta_6(6)=5/7$, & `G7` Blindspots (`C41`–`C46`).**
 - **Waves 5–6 (`v1.3.0`–`v1.4.0`): Exact $\beta_4(1..21)$ + two hidden $k=4$ Roth escapes ($27/56$, $33/70$), pure-linear $\mathrm{SA}_{R2}$ half-barrier break ($N \ge 17$, `< 0.480613` at $N=19$), compiled Eshkol AD, native `libquantumsim.dll`, QGTL/MBL GOE chaos, & pure-C SpinNN RBM (`C31`–`C40`).**
 - **Waves 1–4 (`v1.0.0`–`v1.2.0`): Dual-certified $\beta_3(19..26)=8/27$ (`14.27M` states), Universal State Identity $|V(k,D)|=I_k((k-1)D)$, Opposite Erdős #142 ($k=3$ $\Theta(\sqrt{N})$ & $k=4$ $[N^{1/2}, N^{\log_5 3}]$), Three-Tier Polytope/SDP Blindness (`SoSBarrier.lean`), Exact Positional Games (Avoider–Enforcer & Waiter–Client), Formalization Audits & `Erdos142Patched.lean` Refutation, and Wave 4 External Transcript Forensic Audit (`12` errors + `12` zero-`Classical.choice` theorems on 10 unstudied variants) (`C01`–`C30`).**

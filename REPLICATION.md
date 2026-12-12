@@ -46,6 +46,16 @@ sha256sum -c CHECKSUMS.sha256
 
 Or run `just reproduce` if [`just`](https://github.com/casey/just) is installed.
 
+## Two-power studies
+
+Use Python 3.10 or later, Lean 4.35.0 and a clean, built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) with its Lake dependencies. Set MATHLIB to its absolute path. Keep both study directories in the same clone. Run from the repository root.
+
+    python lab/power_residual/replay.py --mathlib "$MATHLIB"
+    python lab/order_criterion/replay.py --mathlib "$MATHLIB"
+    python lab/order_criterion/stress.py
+
+The [first replay](lab/power_residual/README.md) checks the square-root test. The [second replay](lab/order_criterion/README.md) compiles 19 modules in a fresh directory and compares 34 reports with [axioms.txt](lab/order_criterion/axioms.txt). It reads six sources from the sibling power_residual directory. The finite stress tests exercise constructions and examples. The two signed limits remain open.
+
 ## Independent Replication Ledger (`B44`)
 
 | Date (UTC) | Replicator / Environment | Scope Verified | Commit / Tag | Outcome |

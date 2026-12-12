@@ -2,7 +2,7 @@
 
 [One infinite set for every prefix](UNIFORM_PREFIX.md) · [Proof and finite checks](../lab/uniform_prefix/README.md) · [Behrend arithmetic review](../lab/issue6_review/README.md)
 
-**Dossier 2.4.0 · 12 December 2026** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
+**Dossier 2.5.0 · 12 December 2026** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.
 
@@ -15,6 +15,12 @@ One signed functional satisfies every monomial bound and violates a localizing i
 [Nine comparisons](../lab/SP34.md) connect the dilation hypotheses to their Lean theorems, including the uniform doubling factor of 160/137 and a gain of 133/132 at five thirds. The [21-target audit](../lab/uniform_doubling/coverage8-28.md) records exactly which questions the pinned evidence addresses.
 
 Run `python -B scripts/check_sp34.py` from the repository root with Lean 4.35.0 and Python 3.10 or newer. This checks the two standalone papers, their dependency reports and the finite example behind [the open 5/4 question](https://github.com/0thernes/erdos-142-atlas/issues/7). The parallel 54-part argument has [a separate replay](../lab/interval_growth/README.md).
+
+## How can one recover an unknown exponent?
+
+[Paper](../lab/order_criterion/Order.pdf) · [Lean criterion](../lab/order_criterion/Signed.lean) · [Two signed means](../lab/order_criterion/Corollary.lean) · [Reproduction](../lab/order_criterion/README.md)
+
+Fix the power of the logarithmic prefactor and the constant offset. The two-power comparison recovers the remaining exponent and leading coefficient if its hypotheses hold. For three-term progressions the [Kelley–Meka estimate](https://arxiv.org/abs/2302.05537v6) supplies the growth hypothesis. Both signed limits still require proof. The [square-root study](../lab/power_residual/README.md) instead fixes the exponent and recovers the offset from a single limit.
 
 ## Can we construct larger sets?
 

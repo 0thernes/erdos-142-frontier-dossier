@@ -119,6 +119,8 @@ For the maximum, [the inverse test](lab/scale_windows/Inverse.lean) starts with 
 
 The proof uses a missing point’s position in a short progression. Two types suffice for a four-term window. Five and six terms provide extra occupied positions that improve the exponent. The six standalone modules are separate from the original 132-theorem audit. See [the collaborative Atlas](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/saturation_powers).
 
+**[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). Both limits and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
+
 ## 0. Corecursive Deduplication Map (Multi-Agent Boundary Ledger)
 
 Because four independent model ecosystems are attacking Erdős #142 in this shared workspace simultaneously (Nov 29, 2026), **corecursive deduplication** requires an explicit non-overlapping boundary so we never repeat sibling work, never launder sibling errors, and only audit, falsify, sharpen, or leapfrog orthogonally beyond them:
