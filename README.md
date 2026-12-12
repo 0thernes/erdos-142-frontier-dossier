@@ -22,6 +22,8 @@
 
 **Angle 14 · 11 December 2026.** For the three-term progression relaxation on intervals, [two exact lower checks and a Lean upper certificate](lab/sa3-angle14/README.md) give **952/2475 ≤ lim SA₃(H₃(N))/N ≤ 7776/20165**. The proposed interval value 8/21 is refuted. The remaining gap is about 0.000972182. The exact limit and Erdős #142 remain open. [Paper](lab/sa3-angle14/paper.pdf)
 
+**SP-34 · Uniform doubling (12 December 2026, proof-checked).** For all k ≥ 3 and N ≥ 1, the maximum size of a progression-free set grows by a factor of at least 15/14 from N to 2N. The [paper](lab/uniform_doubling/Doubling.pdf) and [Lean proof](lab/uniform_doubling/Doubling.lean) give [seven dilation bounds](lab/uniform_doubling/README.md) with no minimum scale. The [audit of targets 8–28](lab/uniform_doubling/coverage8-28.md) separates closed finite questions from the open asymptotic problem.
+
 **Attack 25 · Slow variation and exceptional cutoffs.** The [working paper](lab/exceptional_cutoffs/cutoffs.pdf) proves `β₃(3D+2) ≥ (2/3)β₃(D)` for every positive cutoff, with equality at D = 2. A persistent doubling loss would require long intervals of exceptional cutoffs. [Lean checks and 45 comparisons](lab/exceptional_cutoffs/README.md) accompany the argument. Slow variation and pointwise comparison remain open.
 
 **Adjacent ratios · 11 December 2026.** For one fixed $3\le j\le4096$, the ratio $r_j(n)/r_{j+1}(n)$ tends to zero on a set of upper natural and upper logarithmic density one. The range $3\le j\le64$ uses Raghavan’s preprint. The numerical index and the all-length limit remain open. [Proof and scope](lab/adjacent_windows/README.md) · [Paper](lab/adjacent_windows/paper.pdf) · [Lean](lab/adjacent_windows/Windows.lean)
