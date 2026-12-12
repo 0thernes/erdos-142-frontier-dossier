@@ -16,6 +16,8 @@
 
 **Interval Lasserre · 11 December 2026.** The [angle 13 certificates](lab/interval_l2_13/README.md) give L₂(H₃(17)) = 8 and identify the optimal face as the simplex on 43 eight-sets. The [paper](lab/interval_l2_13/interval.pdf) proves 384/2687 ≤ lim L₂(H₃(N))/N < 0.27624251. These computer-assisted results leave the exact limit and Erdős #142 open.
 
+**Attack 18 · Finite exclusions (computer-assisted).** Any progression-free 44-set in [212] must have at most 19 unordered pairs of distinct points at each sum. Any progression-free 65-set in [365] must meet the 64-point ternary seed in at most 51 points. Both existence questions remain open here. [Searches and replay](lab/attack18/README.md) · [Paper](lab/attack18/Attack18.pdf)
+
 **Behrend 4c · 11 December 2026.** The [five-stage certificate](lab/behrend_depth5/README.md) verifies λ = 0.5603029833 for a continuous tower recurrence. The [paper](lab/behrend_depth5/depth-five.pdf) derives a base-two coefficient below 2.585685086402 conditional on the geometric lifts. The exponent remains 1/2 and Erdős #142 remains open.
 
 The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a lower witness at λ = 0.5603029834 and an upper witness for Kawane’s specific cuts. The numerical application remains unverified.
