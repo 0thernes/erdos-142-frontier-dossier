@@ -9,6 +9,8 @@
 
 **Cap-set constant 4a · 11 December 2026.** The [32-step rule](lab/capacity32/README.md) gives a candidate Λ > 2.22965686417 under Lu’s filling hypotheses. The [paper](lab/capacity32/paper.pdf) and [exact verifier](lab/capacity32/verify_walk.py) separate the finite checks from the asymptotic argument. This is a result in 𝔽₃ⁿ. Erdős #142 remains open.
 
+**Item 12 · Fourier mixtures, December 11, 2026 (paper-only).** The [proof draft](lab/lasserre_fourier/FourierLasserre.pdf) argues that the order-three Boolean moment relaxation for three-term progressions has linear value, with a bound for every fixed order. [Five Lean modules and an exact finite test](lab/lasserre_fourier/README.md) cover parts of the proof. The full construction awaits formalization and external review. Erdős #142 remains open.
+
 **Behrend 4c · 11 December 2026.** The [five-stage certificate](lab/behrend_depth5/README.md) verifies λ = 0.5603029833 for a continuous tower recurrence. The [paper](lab/behrend_depth5/depth-five.pdf) derives a base-two coefficient below 2.585685086402 conditional on the geometric lifts. The exponent remains 1/2 and Erdős #142 remains open.
 
 ---
