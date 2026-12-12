@@ -2,7 +2,7 @@
 
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · [GitHub 0thernes](https://github.com/0thernes)
 
-[Package DOI 10.5281/zenodo.25120482](https://doi.org/10.5281/zenodo.25120482) · [Source identifiers](IDENTIFIERS.md) · [Roadmap audit, items 8–28](AUDIT.md) · [Lean reports](axioms.txt)
+[Atlas](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/scale_windows) · [Dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/main/lab/scale_windows) · [Source identifiers](IDENTIFIERS.md) · [Roadmap audit, items 8–28](AUDIT.md) · [Lean reports](axioms.txt)
 
 **12 December 2026 · Two unrefereed preprints.** Erdős 142 asks for an asymptotic formula for the largest progression-free subset of an interval. The formula remains open. These papers address two different questions about that problem.
 
@@ -53,7 +53,7 @@ tectonic Slots.tex
 tectonic Windows.tex
 ```
 
-The replay copies sources into a temporary directory, compiles with warnings as errors and compares the printed axiom reports. The allowed dependencies are `propext`, `Quot.sound` and `Classical.choice`. This package is separate from the Dossier's historical 132-theorem suite.
+The 21 modules have 72 printed dependency reports. The replay copies sources into a temporary directory, compiles with warnings as errors and compares the printed axiom reports. The allowed dependencies are `propext`, `Quot.sound` and `Classical.choice`. This package is separate from the Dossier's historical 132-theorem suite.
 
 | Independent integer check | Observed coverage |
 | --- | --- |

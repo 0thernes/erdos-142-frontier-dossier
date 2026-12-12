@@ -1,0 +1,48 @@
+name: Uniform prefixes and Behrend grid
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/uniform_prefix/**'
+      - 'lab/issue6_review/**'
+      - '.github/workflows/uniform-prefix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prefixes:
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the study and install the pinned toolchain
+        working-directory: lab/uniform_prefix
+        run: |
+          sha256sum -c SHA256SUMS
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          dirname "$(elan which lean)" >> "$GITHUB_PATH"
+      - name: Replay the enumeration and each Lean module from source
+        run: python3 -B lab/uniform_prefix/replay.py
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Reconstruct the 555tery witness and check the node margins
+        working-directory: lab/issue6_review
+        run: |
+          g++ -std=c++17 -O3 -ftrapv witness.cpp -o "$RUNNER_TEMP/witness"
+          "$RUNNER_TEMP/witness"
+          python3 -B verify.py > "$RUNNER_TEMP/observed.txt"
+          diff -u results.txt "$RUNNER_TEMP/observed.txt"

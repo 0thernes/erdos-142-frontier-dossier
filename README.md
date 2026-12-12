@@ -14,6 +14,30 @@ For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,
 
 The [core audit](notes/CORE_REPLAY_2026_12_12.md) covers 132 Lean declarations. Default SAT tests check 110 records and replay 45 stored proofs. The report also documents a separate run that regenerated all 110. The [Mathlib studies](REPLICATION.md#two-power-studies) have their own replay commands.
 
+## What a cut can cost
+
+For triples, each half of a ten-point interval can hold four points. The full interval holds only five. Optimizing the halves separately overestimates the answer by **three points**, or **60%**. Yet the maximum doubles exactly from length 8 to 16. The [finite replay](lab/dyadic_splits/replay.txt) shows both effects in the same range.
+
+**Proof-checked.** Let $L_j$ be the worst relative overestimate across all cuts of intervals with length between $2^j$ and $2^{j+1}$. For $F_j=r_k(2^j)$, any starting scale $a$ and any block of $H$ scales,
+
+$$
+\Delta \le \sum_{j=a}^{a+H-1} L_j \le 8+14\Delta,
+\qquad \Delta=\log\frac{2^H F_a}{F_{a+H}}.
+$$
+
+For each fixed positive tolerance, the proportion of scales exceeding it tends to zero uniformly in the starting scale. Infinitely many isolated exceptions could survive. [Atlas issue #9](https://github.com/0thernes/erdos-142-atlas/issues/9) asks whether they occur. [Dossier issue #2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) asks how far the constant 8 can fall.
+
+| Question | Evidence | Scope |
+|---|---|---|
+| How large can a single cut loss be? | [Finite inequality](lab/dyadic_splits/Cuts.lean) · [Equality cases](lab/dyadic_splits/Sharp.lean) | Sharp coefficients for monotone subadditive functions. Sharpness for the actual maxima remains open. |
+| How many scales can have a large loss? | [Block bound](lab/dyadic_splits/Energy.lean) · [Exception count](lab/dyadic_splits/EverySplit.lean) | Every block, every cut and every fixed $k\ge3$. |
+| Does doubling approach a factor of two? | [Dyadic criterion](lab/dyadic_splits/Interval.lean) · [Triangular weights](lab/triangle_criterion/README.md) | Equivalent tests. The pointwise limit remains open. |
+| Which other targets have evidence? | [Roadmap items 8–28](lab/dyadic_splits/STATUS.md) · [Shell oscillation](lab/dyadic_regularity/README.md) · [Power residual](lab/power_residual/README.md) | The roadmap is a dated audit. Each study states its own assumptions and verification status. |
+
+[Read the six-page paper](lab/dyadic_splits/paper.pdf) · [LaTeX](lab/dyadic_splits/paper.tex) · [Rebuild all 13 Lean modules](lab/dyadic_splits/README.md#replay) · [44 dependency reports](lab/dyadic_splits/replay.txt)
+
+To reproduce the finite example and stress tests from the repository root, run `python -B lab/dyadic_splits/Finite.py` with Python 3.10 or newer. The [full replay](lab/dyadic_splits/verify.py) also needs Lean 4.35.0 and the pinned Mathlib revision. The preprint is AI-assisted and unrefereed.
+
 ## Research updates
 
 **Sharp doubling for $k\ge4$ · proof-checked.** For every positive $n$, $2r_k(2n)\ge3r_k(n)$, with equality at $k=4,n=2$. This reduces [the proposed $5/4$ bound](https://github.com/0thernes/erdos-142-atlas/issues/7) to triples. For all $k\ge3$ a five-block construction gives a uniform positive gain at every fixed dilation above $55/34$. [Paper](lab/five_blocks/Five.pdf) · [Lean proof](lab/five_blocks/Lower.lean) · [Examples and replay](lab/five_blocks/README.md).
@@ -28,7 +52,7 @@ The [core audit](notes/CORE_REPLAY_2026_12_12.md) covers 132 Lean declarations. 
 
 **[Adjacent gaps and infinite prefixes](lab/persistent_gap/README.md) · study 1.0.0 · proof-checked.** If the gap between the three-term and four-term maxima stays bounded along a subsequence, one infinite three-free set achieves a lower limit of at least half the running maximum. The [paper](lab/persistent_gap/PersistentGap.pdf) and [Lean proof](lab/persistent_gap/PersistentGap.lean) connect SP-35 and SP-46, prove the shortest universal buffer and give an all-length lower estimate for every $k>4096$. The triple-versus-four gap and Erdős #142 remain open.
 
-**[Version 2.5.1](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
+**[Source version](VERSION) · 12 December 2026** · [What changed](CHANGELOG.md) · [Claims and evidence](CLAIMS.md) · [Core replication](REPLICATION.md) · [Torus replay](docs/TORUS_REPLAY.md)
 
 Erdős #142 asks for an asymptotic formula for the largest size of a progression-free subset of an interval. The question remains open. The [seven-grid theorem](lab/torus7/Main.lean) gives an exact finite maximum of 19. Two separate searches and a translation argument give the torus area bound $163/441$. See the [paper](lab/torus7/Torus.pdf) and the [21-angle audit](lab/torus7/Roadmap.md).
 
@@ -140,7 +164,7 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` modules, `lake build --wfail` + `leanchecker`-verified, **`51/132` completely free of `Classical.choice`**, `0` forbidden axioms, with Waves 1–8 `67/67` and Waves 10–11 chained modules additionally 5-independent-kernel certified), **6-family Verified-LRAT SAT proof suite** (110 SAT records, 45 stored proof pairs + zero-dependency pure-Python RUP/RAT checker + `6/6` `SB38` negative-control tamper rejections), tri-verified `#![forbid(unsafe_code)]` Rust 1.94.1, GCC 16 C++20/OpenMP/BMI2 ASM & Zig 0.17 `ReleaseSafe` bounded-difference density certificates ($k=3$ through $D=84$ and $k=4$ for $27\le D\le34$), **14/14 zero-float $\mathrm{SA}_{R2}$ certificates** ($N=16..19$ & $N=26..30,32,34,36,38,40$ down to `94,340,413/200,000,000 = 0.471702065`), gap-free double-verified $N=1..100$ top-tail log-concavity map + **bit-for-bit double-verified 4th failure at $N=104$** (C++20/OpenMP RTL vs. Zig `ReleaseSafe` LTR), Tsotchke 27-repository bridge (compiled `eshkol` Elsholtz–Roth 2026 AD, native 16-qubit `libquantumsim.dll`, QGTL/MBL, pre-registered 480-trial Intel `RDSEED` + Moonlab vs. PRNG null study, SpinNN RBM), multi-format White Paper **`v2.1.0`** (`.md`, Tectonic-clean AMS-LaTeX `.tex`, `.html`, `.pdf`), and exhaustive forensic audits for **Erdős Problem #142** (\$10,000 open prize: prove an asymptotic formula for $r_k(N)$).
 
 **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), GitHub handle `0thernes`)  
-**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository (source v2.4.0) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)
+**Maintenance Status:** Active (`repostatus.org/badges/latest/active`) · Standalone research repository ([current version](VERSION)) · **Not peer reviewed** · Erdős #142 remains **OPEN** (`0` grand conjectures retired)
 **Standards:** Build Standard for LLMs v1.2.0 (`R1`–`R8`, 10-class R7 taxonomy) & Defensible Independent AI Research Playbook v1.3
 
 ---
@@ -149,7 +173,7 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 
 **SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
 
-**12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md) · [DOI](https://doi.org/10.5281/zenodo.25120482)
+**12 December 2026 · Progression saturation and dyadic losses.** For every inclusion-maximal k-AP-free set of size m in an interval of length N, Lean proves **m ≥ N^(7/12) for k ≥ 20**, with further exponents 24/41 at k ≥ 44 and 41/70 at k ≥ 92. [The saturation paper](lab/scale_windows/Slots.pdf) gives bounds starting at k = 12. The [finite inverse theorem](lab/scale_windows/Product.lean) connects progression counts to losses of extremal density. Its [counting consequences](lab/scale_windows/Windows.pdf) are paper arguments. The asymptotic formula for the maximum remains open. [Proofs and tests](lab/scale_windows/README.md) · [21-item evidence audit](lab/scale_windows/AUDIT.md)
 
 **SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
 
@@ -182,6 +206,8 @@ Zero-Mathlib Lean 4.35.0 formalizations (**`132` audited theorems** across `24` 
 ## Round-two interval limits and sparse steps
 
 **Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
+
+**Exact endpoints for a two-state tower.** The [strip calculation](lab/strip6/README.md) evaluates 4,227,201 nodes of Pokulevskii’s witness for Deldor14’s displacement construction. The lower endpoint exceeds $0.580509644353653$. The [paper](lab/strip6/Strips.pdf) separates that calculation from the conditional integer coefficient $C<2.505367133564$ in base two.
 
 [Reducible sets on the torus](lab/torus7/README.md) · The [preprint](lab/torus7/Torus.pdf) proves $M(7,2)=19$ with a compiler-backed Lean check. Two exhaustive C++ searches exclude the fibre sizes $(18,19,19)$. This gives $M(21,2)\le163$ and the area bound $v_2\le163/441$. The area argument is on paper. [Replay guide](docs/TORUS_REPLAY.md) · [Audit of roadmap angles 8–28](lab/torus7/Roadmap.md).
 

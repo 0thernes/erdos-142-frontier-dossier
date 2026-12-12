@@ -10,6 +10,19 @@ For the ten Lean files and three C++ programs in the torus study, use the [separ
 
 See the [core replay](notes/CORE_REPLAY_2026_12_12.md) for the additional 110-proof regeneration using CaDiCaL. The [exact cardinality package](lab/exact_cardinality/README.md) uses its own Lean 4.35.0 and Mathlib replay. The core commands below do not build the separate Mathlib packages.
 
+## Interval splits and dyadic sampling
+
+The [study instructions](lab/dyadic_splits/README.md#replay) pin the exact Mathlib revision. For the independent finite tests, run the first command from the repository root. For the full rebuild, replace the path in the second command with a prepared Mathlib checkout.
+
+~~~sh
+python -B lab/dyadic_splits/Finite.py
+python -B lab/dyadic_splits/verify.py --mathlib /path/to/mathlib4
+~~~
+
+Compare the [recorded run](lab/dyadic_splits/replay.txt) and [source hashes](lab/dyadic_splits/IDENTIFIERS.md). The 13 modules are separate from the zero-Mathlib core below.
+
+The [fixed-witness replay](lab/strip6/README.md) supplies a separate exact-endpoint checker, a witness hash, a pinned generator and a two-lemma dependency report. Follow those commands for the tower comparison.
+
 ## Prerequisites
 - **Lean 4.35.0** via `elan` (pinned automatically by `lean/lean-toolchain`)
 - **Rust** (`rustc` $\ge 1.75$, zero external crates)

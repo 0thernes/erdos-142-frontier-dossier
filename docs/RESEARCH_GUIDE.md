@@ -26,7 +26,15 @@ Run `python -B scripts/check_sp34.py` from the repository root with Lean 4.35.0 
 
 Fix the power of the logarithmic prefactor and the constant offset. The two-power comparison recovers the remaining exponent and leading coefficient if its hypotheses hold. For three-term progressions the [Kelley–Meka estimate](https://arxiv.org/abs/2302.05537v6) supplies the growth hypothesis. Both signed limits still require proof. The [square-root study](../lab/power_residual/README.md) instead fixes the exponent and recovers the offset from a single limit.
 
+## How small can a maximal set be?
+
+A set is inclusion-maximal if adding any missing integer creates a progression. For k ≥ 20 every such set in an interval of length N has at least N^(7/12) elements. The [saturation paper](../lab/scale_windows/Slots.pdf) and [Lean proofs](../lab/scale_windows/README.md) give higher exponents as k increases. The [second paper](../lab/scale_windows/Windows.pdf) studies the maximum and explains the extra hypothesis needed for sharp counting.
+
+The [GitHub workflow](../.github/workflows/scale-windows.yml) checks both papers' file identifiers, the 16 core Lean modules and four finite experiments. The [full local replay](../lab/scale_windows/README.md#reproduce-the-checks) includes the five Mathlib modules. The [evidence audit](../lab/scale_windows/AUDIT.md) reviews questions 8–28 at a fixed Atlas revision.
+
 ## Can we construct larger sets?
+
+The [two-state reflection review](../lab/reflection_transfer/README.md) derives explicit height constants and checks the transfer to integer sets conditional on a spectral inequality. [Atlas issue 6](https://github.com/0thernes/erdos-142-atlas/issues/6) tracks review of the external construction.
 
 [Five-term construction](../lab/scale_stability/FiveTerms.pdf) · [Lean bound](../lab/scale_stability/Bound.lean) · [Proof package](../lab/scale_stability/README.md)
 
@@ -74,3 +82,11 @@ This checks a separate suite with [48 dependency reports](../lab/sa2_step_budget
 ## Cite the evidence you used
 
 Record the output of `git rev-parse HEAD`, the study directory and the paper title or Lean declaration. The [citation file](../CITATION.cff) identifies the Dossier source version. The [original white paper](../paper/NEON4_ERDOS142_WHITE_PAPER.pdf) keeps its own edition. The root [checksum list](../CHECKSUMS.sha256) authenticates file contents relative to the chosen commit. It cannot determine whether a mathematical claim is true.
+
+## How much do separate interval optima overcount?
+
+[Preprint](../lab/dyadic_splits/paper.pdf) · [Sharp finite inequality](../lab/dyadic_splits/Cuts.lean) · [Block sum](../lab/dyadic_splits/Energy.lean) · [Replication](../REPLICATION.md#interval-splits-and-dyadic-sampling)
+
+The finite estimate controls the absolute cost of a cut. The block theorem controls the sum of the worst relative costs, even if every scale chooses a different length and cut. The [dyadic criterion](../lab/dyadic_splits/Interval.lean) reduces pointwise doubling to one sequence of ratios. The criterion is proved and the limit remains open.
+
+The [archived study directory](https://archive.softwareheritage.org/browse/directory/8c92699efcf6544042e2996a213162bfa48e6267/) contains the same 22 files as the [Atlas study](https://github.com/0thernes/erdos-142-atlas/tree/ba69754c1a39661bc345faae7703cf5b9047afa2/lab/dyadic_splits). [Issue #2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) records a lower witness for the optimal additive constant.

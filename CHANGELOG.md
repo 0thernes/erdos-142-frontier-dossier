@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## [2.5.1] · GitHub working version · 12 December 2026
+## [2.5.1]· GitHub working version · 12 December 2026
 
 - [Two-state growth enclosure](lab/two_state_audit/README.md) · [Claim comparison](lab/two_state_audit/comparison.md) · [Paper](lab/two_state_audit/Enclosure.pdf) · [Lean statement](lab/two_state_audit/TwoState.lean)
 
@@ -10,7 +10,17 @@ The new comparison uses a fixed displacement and witness. The [scalar affine bou
 
 - **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
 
+- Added the [exact five-strip calculation](lab/strip6/README.md), two integer integration checks, the [paper](lab/strip6/Strips.pdf) and a separate Lean verification of the interpolation step. [Issue 4](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4) tracks the unresolved fibre profile.
+
+- [Uniform prefix replay](docs/UNIFORM_PREFIX.md) now checks all nine Lean modules and the independent [issue 6 arithmetic](lab/issue6_review/README.md) in separate [GitHub Actions jobs](.github/workflows/uniform-prefix.yml).
+
+- **Distribution across progressions · 12 December 2026.** Among all interval lengths, all extremizers and partitions into at most $H$ arithmetic progressions, the worst total variation between the two cell distributions is asymptotic to $1/k$ for $2\le H=o(k/\log k)$. The [finite bounds](lab/uniform_variation/UniformVariation.lean) are proof-checked. The [paper](lab/uniform_variation/variation.pdf) derives the limit as $k$ grows using the prime number theorem. [Tests and proof scope](lab/uniform_variation/README.md).
+
 ## [2.5.0] · GitHub working version · 12 December 2026
+
+- Added [dyadic sampling and interval splits](lab/dyadic_splits/README.md), a six-page preprint, 13 Lean modules, 44 dependency reports and an independent exact enumeration. The study proves a block bound and equivalent pointwise tests. Erdős #142 remains open.
+- Linked [triangular weights](lab/triangle_criterion/README.md), [uniform variation](lab/uniform_variation/README.md) and the [21-item evidence audit](lab/dyadic_splits/STATUS.md). Separated the Mathlib replay from the 132-theorem core.
+- Tracked the [optimal additive constant](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) with a reproducible lower witness.
 
 **Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
 

@@ -22,3 +22,11 @@ python -B lab/uniform_prefix/replay.py
 ~~~
 
 The [21-target audit](../lab/dyadic_regularity/ROADMAP.md) distinguishes the exact finite answers, refutations and conditional or open cases. The preprints are AI-assisted and unrefereed. The [Atlas](https://github.com/0thernes/erdos-142-atlas) and [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier) share these study files.
+
+## Independent replay in GitHub Actions
+
+The [workflow](../.github/workflows/uniform-prefix.yml) runs separate jobs for the nine Lean modules and for the finite arithmetic in Atlas issue 6. It checks the study hashes, compiles the Lean sources with warnings promoted to errors, replays the kernel, builds the C++ witness generator with signed overflow traps, and compares the Python results with the recorded margins. [View runs](https://github.com/0thernes/erdos-142-frontier-dossier/actions/workflows/uniform-prefix.yml).
+
+For the same two-state construction see the [exact endpoint check](https://github.com/0thernes/erdos-142-atlas/tree/22761ad793fe50fea969b69373eda9d3f25d2b8a/lab/behrend_issue6_exact) and [analytic review](https://github.com/0thernes/erdos-142-atlas/tree/c94c01bd081488fee1f607f4fe1169db1a5713dd/lab/reflection_transfer). Exact endpoint integration combines the two branches before comparison. The present checker rounds the endpoints inward and rounds each integral down separately. This explains why the two minimum margins differ.
+
+Open questions on [infinite sets avoiding triples](https://github.com/0thernes/erdos-142-atlas/issues/8) and [pointwise regularity](https://github.com/0thernes/erdos-142-atlas/issues/9) are tracked separately.
