@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Checks .zenodo.json and CITATION.cff before a GitHub release can be archived.
+name: Release metadata
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zenodo-citation:
+    name: Zenodo and citation metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release metadata against the tag when this event is a tag
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          python3 -B scripts/check_release_metadata.py
+          python3 -B -m unittest scripts/test_check_release_metadata.py

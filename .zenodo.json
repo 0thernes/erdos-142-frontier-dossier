@@ -1,7 +1,7 @@
 {
-  "title": "Erdős #142 Frontier Dossier with a power residual for progression-free sets",
+  "title": "Erdős #142 Frontier Dossier — constructions, stability and verification",
   "upload_type": "software",
-  "description": "Research software, papers and exact verification materials for Erdős problem 142. Version 2.3.0 adds A power residual for progression-free sets by Alexander Stephen Donahue. The study proves a two-power criterion for a relative asymptotic and equivalent tests using signed averages and geometric means. It includes fourteen Lean 4.35.0 modules built against pinned Mathlib, a replay script, tests, LaTeX and a PDF. The collection retains the earlier dyadic regularity study, the audit of roadmap items 8 through 28 and the separate 132-theorem Lean core. The asymptotic formula for progression-free sets remains open. AI tools assisted with research, proof engineering and writing. These research notes have not been independently refereed.",
+  "description": "Research software, papers, and exact verification materials for Erdős problem 142, which asks for an asymptotic formula for the largest progression-free subset of an interval. The repository holds a 132-theorem zero-Mathlib Lean 4.35.0 core, Rust certificate verifiers, exact datasets, and later laboratory studies. The asymptotic formula remains open. This work has not been independently refereed. AI tools assisted with research, proof engineering, and writing.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -11,18 +11,26 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "2.3.0",
   "language": "eng",
   "keywords": [
     "Erdos problem 142",
     "Szemeredi theorem",
     "Roth theorem",
     "arithmetic progressions",
+    "bounded differences",
+    "saturation number",
     "Heisenberg group",
-    "Lean 4",
-    "formal verification",
+    "finite abelian groups",
+    "extraspecial 2-groups",
+    "sum of squares",
+    "Sherali-Adams",
+    "semidefinite programming",
+    "SAT",
     "LRAT",
-    "sum of squares"
+    "positional games",
+    "Erdos-Selfridge",
+    "Lean 4",
+    "formal verification"
   ],
-  "notes": "The software DOI identifies this complete release of the Dossier. The power residual paper and proofs are in lab/power_residual. The release contains concurrent research from other projects in the Dossier. Individual papers and the original Lean core retain their historical versions."
+  "notes": "The Zenodo version of a GitHub release is the release tag. This file describes the repository rather than one study. Individual papers and the original Lean core keep their own historical versions."
 }

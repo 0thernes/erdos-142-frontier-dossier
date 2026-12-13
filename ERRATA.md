@@ -22,6 +22,22 @@ This register records every post-release correction, retraction, and prior-art u
 | `GR123` | Universal automaton state count | Early atlas text wrote $|V(k,D)| = I_k(2D)$ for general $k$. | **Closed**: proved exact $|V(k,D)| = I_k((k-1)D)$ (`C20`). |
 | `ED-200` | `v1.9.1` `.tex` internal `Q6` contradiction & prose hype | `.tex` lines 109/143 still called `Q6` open despite abstract citing `6/13`; `.md` L445/L474 contained `"breakthroughs"`. | **Closed** in `v2.1.0`: synchronized with companion atlas `v0.19.6` exact `Q6 = 6/13`, removed hype phrasing, and eliminated all 18 Tectonic badness-10000 warnings. |
 
+## 13 December 2026 · Zenodo release labels
+
+GitHub releases published on 12 December 2026 after `v2.3.0` were archived on Zenodo as version `2.3.0` with the title "Erdős #142 Frontier Dossier with a power residual for progression-free sets". The root `.zenodo.json` at those tags still contained that version and title. Zenodo copies each key in `.zenodo.json` over the GitHub release metadata and ignores `CITATION.cff` when `.zenodo.json` is present, so the zip name kept the real tag while the record version did not.
+
+| GitHub tag | Zenodo version DOI | Archived version label |
+|---|---|---|
+| `strict-growth-v1.0.0` | [10.5281/zenodo.25122848](https://doi.org/10.5281/zenodo.25122848) | `2.3.0` |
+| `sp34-v1.0.0` | [10.5281/zenodo.25122901](https://doi.org/10.5281/zenodo.25122901) | `2.3.0` |
+| `v2.6.0` | [10.5281/zenodo.25122942](https://doi.org/10.5281/zenodo.25122942) | `2.3.0` |
+| `v2.5.1` | [10.5281/zenodo.25122950](https://doi.org/10.5281/zenodo.25122950) | `2.3.0` |
+| `sp34-comparisons-v1.0.0` | [10.5281/zenodo.25122978](https://doi.org/10.5281/zenodo.25122978) | `2.3.0` |
+| `interval-studies-v1.0.0` | [10.5281/zenodo.25122988](https://doi.org/10.5281/zenodo.25122988) | `2.3.0` |
+| `tower-and-chords-v1.0.0` | [10.5281/zenodo.25122993](https://doi.org/10.5281/zenodo.25122993) | `2.3.0` |
+
+Those published records are unchanged by the metadata correction in this repository. [v2.3.0](https://doi.org/10.5281/zenodo.25120975) and [v2.2.0](https://doi.org/10.5281/zenodo.25120448) were archived with version labels that match their tags. The concept DOI [10.5281/zenodo.24851291](https://doi.org/10.5281/zenodo.24851291) resolves to the latest archived release. `.zenodo.json` no longer contains a `version` key, so a later GitHub release keeps its tag. A new release is required before Zenodo will mint a record under that rule. This does not change any mathematical claim, and Erdős #142 remains open.
+
 ## 11 December 2026 · P9, external preprint statement
 
 In [Raghavan v3](https://arxiv.org/pdf/2603.27045v3#page=19), the smoothing assertion in Theorem 4.9 fails for a singleton translated away from zero. [P9](lab/p9/README.md) gives the exact example, a difference-kernel repair and a proposed numerical estimate. The objection is local to the stated lemma. The status of the unrefereed analytic proof is paper-only. Kıral S28 was withdrawn on 2 December 2026 and is excluded from the active bounds.

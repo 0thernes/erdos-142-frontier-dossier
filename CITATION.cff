@@ -9,7 +9,13 @@ repository-code: "https://github.com/0thernes/erdos-142-frontier-dossier"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25120448"
-    description: "Zenodo release v2.2.0"
+    description: "Zenodo version DOI for GitHub release v2.2.0. This is not the DOI of the version field above."
+  - type: doi
+    value: "10.5281/zenodo.25120975"
+    description: "Zenodo version DOI for GitHub release v2.3.0, the last release whose Zenodo version label matches its tag."
+  - type: doi
+    value: "10.5281/zenodo.24851291"
+    description: "Zenodo concept DOI for all GitHub releases of this repository. It resolves to the latest archived release."
   - type: swh
     value: "swh:1:rev:badc36d0be4ee3a590c1d4efc1f894f90d756c3f"
     description: "Release v2.2.0 in Software Heritage"
