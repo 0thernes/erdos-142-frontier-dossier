@@ -50,5 +50,7 @@ paper:
 
 # Run static checks and Build Standard v1.2.0 self-audit
 lint:
-    python3 -m py_compile lab/*.py sat/*.py paper/render_paper.py scripts/audit_build_standard.py
+    python3 -m py_compile lab/*.py sat/*.py paper/render_paper.py scripts/audit_build_standard.py scripts/check_release_metadata.py scripts/test_check_release_metadata.py
     python3 scripts/audit_build_standard.py
+    python3 -B scripts/check_release_metadata.py
+    python3 -B -m unittest scripts/test_check_release_metadata.py

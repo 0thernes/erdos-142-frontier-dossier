@@ -13,5 +13,9 @@ git bundle create ../erdos-142-frontier-dossier-backup.bundle --all
 git bundle verify ../erdos-142-frontier-dossier-backup.bundle
 ```
 
+## Zenodo GitHub releases
+
+Zenodo archives each GitHub release of this repository. When `.zenodo.json` is present, Zenodo uses that file and ignores `CITATION.cff`. Each key in `.zenodo.json` replaces the corresponding release field. The `version` key is omitted so the GitHub tag remains the Zenodo version. `scripts/check_release_metadata.py` checks the file on pull requests, on `main`, and on every tag. Releases published on 12 December 2026 after `v2.3.0` were archived as version `2.3.0` before this omission. Those records are listed in `ERRATA.md`. A commit does not rewrite a record Zenodo has already published.
+
 ## Binary Certificate Handling
 Compressed binary D-flow certificates (`*.ap3`, `*.ap3w`, `*.ap4`) are marked `binary` in `.gitattributes` to prevent CRLF corruption across Windows and Linux checkouts; text artifacts enforce LF line endings so `sha256sum -c CHECKSUMS.sha256` and `sha256sum -c data/MANIFEST.sha256` match identically across platforms.

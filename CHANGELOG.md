@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Zenodo release labels.** Root `.zenodo.json` no longer pins version `2.3.0` or the power-residual title. Zenodo applies that file over the GitHub release tag and ignores `CITATION.cff` while the file is present, which labeled the 12 December 2026 releases after `v2.3.0` as version `2.3.0`. The version field is omitted so the release tag stays the Zenodo version. `scripts/check_release_metadata.py` rejects a hardcoded version. The published records are unchanged; see `ERRATA.md`.
+
 - **[Complete blocks v1.1.0](lab/short_blocks/README.md) · proof-checked.** [Corollary 4](lab/short_blocks/ExactLimit.lean) now proves the exact real lower limit using Mathlib. Arbitrarily late common prefix lengths give an upper bound for every set with the same gaps. [Kernel replay](lab/short_blocks/limit-axioms.txt).
 
 - **[Complete dyadic blocks](lab/short_blocks/README.md) · proof-checked.** One infinite progression-free set retains at least a third of every finite maximum for $k\ge5$, two fifths for $k\ge6$, half for $k\ge7$ and two thirds for $k\ge11$. The [paper](lab/short_blocks/ShortBlocks.pdf) gives the construction. [Lean](lab/short_blocks/ShortLimit.lean) also relates convergence at the ends of its gaps to the open doubling question.
