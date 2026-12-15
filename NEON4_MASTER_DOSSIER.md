@@ -358,7 +358,7 @@ Every tunnel below specifies both the **exact mathematical transfer** AND its **
 
 ## Round-two interval limits and sparse steps
 
-**Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [DOI](https://doi.org/10.5281/zenodo.25120443) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
+**Three-term step budgets · proof-checked.** For the second Sherali–Adams relaxation, one fixed set of steps meets a budget at every cutoff and attains the limiting density $6/13$ if and only if the budget tends to infinity. A bounded subsequence fails even with adaptive choices. [Proof and replay](lab/sa2_step_budget/README.md) · [Paper](lab/sa2_step_budget/StepBudget.pdf) · [Roadmap audit](lab/sa2_step_budget/Roadmap.md)
 
 For at most $m$ step sizes through $N$, the normalized optimum on $[0,N]$ is at least
 
