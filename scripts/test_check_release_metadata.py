@@ -71,7 +71,7 @@ class ReleaseMetadataTest(unittest.TestCase):
         self.assertEqual(CHECK.check_tree(ROOT), [])
 
     def test_repository_matches_the_current_dossier_tag(self) -> None:
-        self.assertEqual(CHECK.check_tree(ROOT, "v2.6.0"), [])
+        self.assertEqual(CHECK.check_tree(ROOT, "v2.7.0"), [])
 
     def test_study_tag_does_not_have_to_match_version(self) -> None:
         self.assertEqual(CHECK.check_tree(ROOT, "strict-growth-v1.0.0"), [])
