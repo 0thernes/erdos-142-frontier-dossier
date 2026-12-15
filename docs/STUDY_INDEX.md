@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **75 study guides** and **71 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **79 study guides** and **76 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -125,6 +125,10 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 
 | Study and evidence | Papers | Files |
 | --- | --- | --- |
+| [`lab/ag3q_farkas_records` — Universal Asymptotic & Finite World Records for Line-Free Sets in $\mathrm{AG}(3, q)$](../lab/ag3q_farkas_records/README.md) | [PDF](../lab/ag3q_farkas_records/AG3QFarkasRecords.pdf) | [Source](../lab/ag3q_farkas_records/) |
+| [Ternary Cap-Set Growth Constant World Record (`C_4 > 2.2297163214` 1D Lean Kernel / `2.2297163382` 2D Exact)](../lab/capset_world_record/README.md) | [PDF](../lab/capset_world_record/CapSetWorldRecord.pdf) | [Source](../lab/capset_world_record/) |
+| [Multi-Band Constant-Weight Prefix Lifts (`k = 5, 6, 7, 8`)](../lab/multiband_lifts/README.md) | [PDF](../lab/multiband_lifts/MultiBandLifts.pdf) | [Source](../lab/multiband_lifts/) |
+| [Planar Notch Exponential Blowup & Distinct-Endpoint (`x ≠ z`) Resolution](../lab/planar_notch_blowup/README.md) | [PlanarNotchBlowup](../lab/planar_notch_blowup/PlanarNotchBlowup.pdf) · [paper](../lab/planar_notch_blowup/paper.pdf) | [Source](../lab/planar_notch_blowup/) |
 | [`erdos-142-planar-notch-obstruction`](../lab/planar_notch_obstruction/README.md) | See guide | [Source](../lab/planar_notch_obstruction/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |

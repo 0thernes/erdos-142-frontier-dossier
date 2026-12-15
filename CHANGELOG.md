@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Mirrored December 15, 2026 Beyond-the-Frontier Lean 4 Breakthroughs (`lab/`):** Mirrored all four sealed zero-Mathlib `leanchecker --fresh`-verified breakthrough packages (`lab/ag3q_farkas_records/` universal $+43.86\%$ all-$q$ asymptotic quartic record $\alpha^* = 0.595901\dots$ + 9 finite `AG(3,q)` Lean records + exact DP `r_19 ≤ 6125`; `lab/capset_world_record/` ternary cap-set world record $C_4 > 2.2297163214$ 1D / $2.2297163382$ 2D; `lab/multiband_lifts/` $C_5 = 5.3774170$ & $C_7 = C_8 = 5.1456556$; `lab/planar_notch_blowup/` `OrderedField` blow-up + Attack `#45` kernel closure) together with `lab/h5_five/OrbitCover5.lean` (`leanchecker --fresh` PASS closing `F-HOL-01`) and refreshed `docs/STUDY_INDEX.md`.
+
 ## 2.7.0 · 15 December 2026
 
 - **Breakthrough Suite 1 (`lab/uniform_doubling_k/`) · proof-checked.** Added Palomar-isolated zero-Mathlib Lean 4.35.0 formalization of 6 theorems + 4 higher Cantor corollaries (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, 3 negative controls rejected, exact rational Python verifier) and 7-page AMS-LaTeX preprint (`Donahue_2026_all_k_uniform_doubling.pdf`).
