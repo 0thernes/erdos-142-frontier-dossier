@@ -26,6 +26,10 @@ Let $0\le\beta\le1/4$ and $1/4\le\gamma\le1/2$. Bound all pairwise potential dif
 
 ## Audit boundary
 
-The three standalone sources were checked in Lean Web with Lean 4.37.0-rc2 and Mathlib. Ten dependency reports list only `propext`, `Classical.choice` and `Quot.sound`. These files sit outside the Dossier’s zero-Mathlib theorem count. Both manuscripts describe the AI assistance. Independent refereeing is outstanding.
+The three standalone sources were originally checked in Lean Web with Lean 4.37.0-rc2 and Mathlib, and subsequently replayed locally (2026-12-15) under pinned `leanprover/lean4:v4.37.0-rc1` with Mathlib commit `c47f9ad906c5ec32a953f99911b446cd26dcc123` (`lab/remark67/MATHLIB_PIN.txt` in `erdos-142-atlas`), exiting 0 with strictly `[propext, Classical.choice, Quot.sound]`. These files sit outside the Dossier’s zero-Mathlib theorem count. Both manuscripts describe the AI assistance. Independent refereeing is outstanding.
 
 The intrinsic source identifier is `swh:1:rev:e9980cffe3a20f61b65b420c5f532d7771f943a4`. It identifies the Git revision independently of any archive visit. [DOI 10.5281/zenodo.24851292](https://doi.org/10.5281/zenodo.24851292) covers the earlier Dossier v2.1.2.
+
+## Higher floors
+
+[One-sided potentials and adaptive cuts](ONE_SIDED_POTENTIALS.md) continues the first-floor argument. It separates the formal upper constructions from the paper-only lower bounds for arbitrary measurable deletions.

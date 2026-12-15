@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 2.7.0 · 15 December 2026
+
+- **Breakthrough Suite 1 (`lab/uniform_doubling_k/`) · proof-checked.** Added Palomar-isolated zero-Mathlib Lean 4.35.0 formalization of 6 theorems + 4 higher Cantor corollaries (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, 3 negative controls rejected, exact rational Python verifier) and 7-page AMS-LaTeX preprint (`Donahue_2026_all_k_uniform_doubling.pdf`).
+- **Breakthrough Suite 2 (`lab/planar_notch_obstruction/`) · proof-checked.** Added Palomar-isolated Lean 4.37.0-rc1 + Mathlib formalization of 4 theorems directly over $\mathbb{R} \times \mathbb{R}$ and 2D Lebesgue outer measure (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, 3 negative controls rejected, exact `Fraction` witness verifier) and 8-page AMS-LaTeX preprint (`Donahue_2026_planar_notch_obstruction.pdf`).
+- **Zero-TCB closure & forensic sync.** Mirrored pure-kernel `lab/torus7/Grid.lean` (zero `bv_decide`) and 2,155-line zero-Mathlib `lab/h5_five/AffineRealization.lean`; scrubbed four unpublished Zenodo 404 draft IDs (`25120419`, `25120443`, `25120511`, `25120734`) and rebuilt all four lab PDFs cleanly; merged cross-link sections from archived local branch `archive/local-59af3efa-pre-sync`. Erdős #142 remains open; preprints are not peer-reviewed.
+
 - **Zenodo release labels.** Root `.zenodo.json` no longer pins version `2.3.0` or the power-residual title. Zenodo applies that file over the GitHub release tag and ignores `CITATION.cff` while the file is present, which labeled the 12 December 2026 releases after `v2.3.0` as version `2.3.0`. The version field is omitted so the release tag stays the Zenodo version. `scripts/check_release_metadata.py` rejects a hardcoded version. The published records are unchanged; see `ERRATA.md`.
 
 - **[Complete blocks v1.1.0](lab/short_blocks/README.md) · proof-checked.** [Corollary 4](lab/short_blocks/ExactLimit.lean) now proves the exact real lower limit using Mathlib. Arbitrarily late common prefix lengths give an upper bound for every set with the same gaps. [Kernel replay](lab/short_blocks/limit-axioms.txt).

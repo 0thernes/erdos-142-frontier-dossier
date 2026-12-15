@@ -1,5 +1,11 @@
 # CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
 
+## Companion studies · 2.7.0 (15 December 2026)
+
+- **All-$k$ uniform interval doubling & binary-tree Cantor packing (`lab/uniform_doubling_k/`) · proof-checked.** Six Palomar-isolated zero-Mathlib Lean 4.35.0 theorems (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, 3 negative controls rejected) prove exact integer binary-tree Cantor packing matching $2 - 1/\lceil k/2\rceil$ to leading constant $2/k$ as $k \to \infty$ and establish 7 sharp all-$N$ dual-certified rational doubling bounds strictly surpassing $3/2$ for $k \ge 6, 7, 8, 9, 10, 12, 16$. [Paper](lab/uniform_doubling_k/paper/Donahue_2026_all_k_uniform_doubling.pdf) · [Solution](lab/uniform_doubling_k/PalomarSolution.lean).
+- **All-$\beta$ planar notched-domain midpoint-potential obstruction (`lab/planar_notch_obstruction/`) · proof-checked.** Four Palomar-isolated Lean 4.37.0-rc1 + Mathlib theorems directly over $\mathbb{R} \times \mathbb{R}$ and 2D Lebesgue outer measure (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, 3 negative controls rejected) prove full-domain impossibility and exponential oscillation blow-up $K \ge \exp(\Omega_\beta(\delta^{-1/2}))$ across all $\beta \in (1/12, 1/8]$ (including $\beta = 1/10$ and $\beta = 1/8$) with zero measurability assumption on $S$ or $f$. [Paper](lab/planar_notch_obstruction/paper/Donahue_2026_planar_notch_obstruction.pdf) · [Solution](lab/planar_notch_obstruction/PalomarSolution.lean).
+- **Zero-TCB closure.** `lab/torus7/Grid.lean` now uses a pure-kernel GMP proof (zero `bv_decide`), and `lab/h5_five/AffineRealization.lean` proves all 5 AG(3,5)/$H_5$ affine lemmas in zero-Mathlib Lean 4.35.0.
+
 ## Companion studies · 2.5.1
 
 **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.

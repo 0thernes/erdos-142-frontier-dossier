@@ -19,3 +19,7 @@ The older conditional natural-log coefficient below 2.15549 belongs to the Atlas
 The Atlas’s [Lean interval theorem](https://github.com/0thernes/erdos-142-atlas/blob/43d018d21d7704491c9089362ff3cfeacf595e7e/lab/behrend_4c/GreenWolfAsymptotic.lean) proves the asymptotic integer lower bound from a measurable torus block with a bounded potential. [TowerLimit](https://github.com/0thernes/erdos-142-atlas/blob/43d018d21d7704491c9089362ff3cfeacf595e7e/lab/behrend_4c/TowerLimit.lean) allows arbitrarily large dimensions at rates approaching the target. The formalization includes Haar measure, potential slicing, product amplification, integer rounding and an unconditional classical half-circle example.
 
 In the linked Atlas directory, run `python independent.py` for the frozen profiles or `node certify.cjs` to regenerate witnesses and test the signed inequalities. The second implementation uses quadratic extrema and a cubic primitive. Both were developed within this project. Outside review should examine the geometric induction and the link from the checked inequalities to the volume bound. No end-to-end Lean proof of the six-stage coefficient or claim of priority is made.
+
+## Quantitative two-state transfer
+
+The [issue 6 follow-up](ONE_SIDED_POTENTIALS.md) checks the same witness at a tighter rate and uses a weighted norm to control the depth dependence. Its operator lies outside the fixed affine comparison.

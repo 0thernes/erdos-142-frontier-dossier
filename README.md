@@ -1,5 +1,10 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
+- **Breakthrough Suite 1 — Sharp All-$k$ Uniform Interval Doubling & Binary-Tree Cantor Packing (`lab/uniform_doubling_k/`) · proof-checked.** Six Palomar-isolated theorems in zero-Mathlib Lean 4.35.0 (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, zero `sorry`) prove exact integer binary-tree Cantor packing matching the universal ceiling $2 - 1/\lceil k/2\rceil$ to the exact leading constant $2/k$ as $k \to \infty$ and establish 7 sharp all-$N$ dual-certified rational doubling bounds strictly surpassing $3/2$ for $k \ge 6, 7, 8, 9, 10, 12, 16$. [Paper](lab/uniform_doubling_k/paper/Donahue_2026_all_k_uniform_doubling.pdf) · [Solution](lab/uniform_doubling_k/PalomarSolution.lean) · [README](lab/uniform_doubling_k/README.md).
+- **Breakthrough Suite 2 — All-$\beta$ Planar Notched-Domain Midpoint-Potential Obstruction & Arbitrary-Deletion Exponential Lower Bounds (`lab/planar_notch_obstruction/`) · proof-checked.** Four Palomar-isolated theorems in Lean 4.37.0-rc1 + Mathlib directly over $\mathbb{R} \times \mathbb{R}$ and 2D Lebesgue outer measure (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, zero `sorry`) establish full-domain impossibility and exponential oscillation blow-up $K \ge \exp(\Omega_\beta(\delta^{-1/2}))$ across all $\beta \in (1/12, 1/8]$ (including $\beta = 1/10$ and $\beta = 1/8$) with zero measurability assumption on $S$ or $f$. [Paper](lab/planar_notch_obstruction/paper/Donahue_2026_planar_notch_obstruction.pdf) · [Solution](lab/planar_notch_obstruction/PalomarSolution.lean) · [README](lab/planar_notch_obstruction/README.md).
+- **Zero-TCB closure & forensic sync.** Mirrored pure-kernel `lab/torus7/Grid.lean` (zero `bv_decide`) and 2,155-line zero-Mathlib `lab/h5_five/AffineRealization.lean`; scrubbed four unpublished Zenodo 404 draft IDs (`25120419`, `25120443`, `25120511`, `25120734`) and rebuilt all four lab PDFs cleanly.
+
 [Study index](docs/STUDY_INDEX.md) · [Research guide](docs/RESEARCH_GUIDE.md) · [Evidence for items 8–28](lab/roadmap_review/ROADMAP-08-28.md) · [Reproduction instructions](REPLICATION.md)
 
 **[SP-35 verified end to end](lab/persistent_gap_km/README.md) · 12 December 2026.** For one fixed integer $3\le k\le4096$, the additive gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. [Both Lean statements](lab/persistent_gap_km/Complete.lean) now have no analytic hypotheses. The [verification addendum](lab/persistent_gap_km/Verification.pdf) credits the external three-term proof and explains the lower construction. Identifying the index and solving Erdős #142 remain open.
@@ -16,7 +21,7 @@
 
 **Finite interval witnesses.** The [paper](lab/finite_windows/Finite.pdf) and [Lean proof](lab/finite_windows/README.md) show that one sufficiently dense prefix forces an exact periodic optimizer. They extend the [window inequalities](lab/period_transfer/README.md) to asymptotic equality without assuming periodicity. The [projection supplement](lab/fibre_growth/README.md) strengthens [strict growth for reducible sets](lab/strict_cube/README.md). The unrestricted asymptotic remains open.
 
-**Open problem · GitHub working version [2.6.0](CHANGELOG.md) · Unrefereed**
+**Open problem · GitHub working version [2.7.0](CHANGELOG.md) · Unrefereed**
 
 For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. [Erdős #142](https://www.erdosproblems.com/142) asks for an explicit $g_k$ such that $r_k(N)/g_k(N)\to 1$.
 

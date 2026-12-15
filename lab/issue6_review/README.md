@@ -25,3 +25,7 @@ python -B verify.py
 ```
 
 The verifier checks positivity, the prescribed upper bound, both coordinate finite-difference maxima, the allowance computed with the published derivative constants, all node margins and the numerical coefficient. The continuous interpolation argument, derivative constants, geometry, trimming, probabilistic passage to the integers and limiting argument remain subject to mathematical review. The programs share the published parameters and formulas, so a common modeling error could survive. This is a finite arithmetic replay. It establishes neither a Lean proof of the external theorem nor the fixed-length asymptotic formula in [Erdős problem 142](https://www.erdosproblems.com/142).
+
+## Follow-up
+
+The [Atlas study](../../notes/ONE_SIDED_POTENTIALS.md) repeats the submitted test, tightens the interpolation allowance to 18, and gives a quantitative transfer argument. The original replay here retains its allowance of 20.
