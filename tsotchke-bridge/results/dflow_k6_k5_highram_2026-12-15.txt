@@ -1,0 +1,26 @@
+# High-RAM Bounded-Difference D-Flow Strike Results (k = 6, D = 7..13 & k = 5, D = 25..26)
+# Date: 2026-12-15 | Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+# Engine: tsotchke-bridge/dflow_k6_k5_highram.cpp (flat open-addressing 2^27 table, 93.95M-state budget, exact integer potential verification)
+# New Certified World Records (extending k = 6 upper ladder from D = 8 through D = 13):
+#   beta_6(9)  <= 17/25 (0.680000) [59,574 states, 59,819 verified edges; window [2/3, 17/25]]
+#   beta_6(10) == 17/26 (0.653846) EXACT [45,999,092 states, 51,115,562 verified edges; matches lower witness 01011011111000101110111101]
+#   beta_6(11) <= 15/23 (0.652174) [19,804,946 states, 20,860,561 verified edges; window [9/14, 15/23]]
+#   beta_6(12) <= 13/20 (0.650000) [25,088,193 states, 25,941,033 verified edges; window [9/14, 13/20]]
+#   beta_6(13) <= 13/20 (0.650000) [22,151,895 states, 22,725,676 verified edges; window [9/14, 13/20]]
+
+NEG_CONTROL: PASS
+UPPER k=6 D=7 frac=2/3 (0.666667) => MAX_STATES states=93952409 visits=159947756 max_surplus=17 verified_edges=0
+UPPER k=6 D=7 frac=17/25 (0.680000) => MAX_VISITS states=30596308 visits=120000000 max_surplus=121 verified_edges=0
+UPPER k=6 D=8 frac=2/3 (0.666667) => MAX_STATES states=93952410 visits=132485931 max_surplus=15 verified_edges=0
+UPPER k=6 D=9 frac=2/3 (0.666667) => MAX_STATES states=93952409 visits=123990612 max_surplus=15 verified_edges=0
+UPPER k=6 D=9 frac=17/25 (0.680000) => PROVED states=59574 visits=59899 max_surplus=108 verified_edges=59819
+UPPER k=6 D=10 frac=2/3 (0.666667) => PROVED states=265070 visits=265450 max_surplus=14 verified_edges=266668
+UPPER k=6 D=10 frac=17/26 (0.653846) => PROVED states=45999092 visits=65216259 max_surplus=131 verified_edges=51115562
+UPPER k=6 D=11 frac=15/23 (0.652174) => PROVED states=19804946 visits=22412733 max_surplus=119 verified_edges=20860561
+UPPER k=6 D=11 frac=13/20 (0.650000) => MAX_STATES states=93952409 visits=142570817 max_surplus=107 verified_edges=0
+UPPER k=6 D=12 frac=13/20 (0.650000) => PROVED states=25088193 visits=27141313 max_surplus=107 verified_edges=25941033
+UPPER k=6 D=13 frac=13/20 (0.650000) => PROVED states=22151895 visits=23273892 max_surplus=107 verified_edges=22725676
+UPPER k=6 D=12 frac=9/14 (0.642857) => MAX_STATES states=93952409 visits=90650961 max_surplus=74 verified_edges=0
+UPPER k=6 D=13 frac=9/14 (0.642857) => MAX_STATES states=93952410 visits=92836899 max_surplus=74 verified_edges=0
+UPPER k=5 D=25 frac=3/5 (0.600000) => MAX_STATES states=93952409 visits=70291024 max_surplus=33 verified_edges=0
+UPPER k=5 D=26 frac=3/5 (0.600000) => MAX_STATES states=93952409 visits=70291024 max_surplus=33 verified_edges=0
