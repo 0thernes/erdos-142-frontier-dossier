@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **104 study guides** and **100 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **105 study guides** and **101 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -19,6 +19,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | Study and evidence | Papers | Files |
 | --- | --- | --- |
 | [A common extremal function for the interval papers](../lab/growth_bridge/README.md) | [PDF](../lab/growth_bridge/GrowthBridge.pdf) | [Source](../lab/growth_bridge/) |
+| [Uniform doubling by separated prime blocks](../lab/prime_block_doubling/README.md) | [PDF](../lab/prime_block_doubling/PrimeBlocks.pdf) | [Source](../lab/prime_block_doubling/) |
 | [When do the four interval maxima agree?](../lab/interval_models/README.md) | See guide | [Source](../lab/interval_models/) |
 | [SP-34 · One extremum for three proofs](../lab/sp34_bridge/README.md) | [PDF](../lab/sp34_bridge/Bridge.pdf) | [Source](../lab/sp34_bridge/) |
 | [Uniform growth for progression-free intervals below the golden ratio](../lab/interval_growth/README.md) | [PDF](../lab/interval_growth/paper.pdf) | [Source](../lab/interval_growth/) |

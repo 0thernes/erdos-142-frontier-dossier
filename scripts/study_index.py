@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs" / "STUDY_INDEX.md"
 SECTIONS = {
     "Dilation, sampling and asymptotic tests": (
-        "growth_bridge interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits growing_windows scale_stability "
+        "growth_bridge prime_block_doubling interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits growing_windows scale_stability "
         "angle28 dyadic_regularity dyadic_sampling dyadic_splits rounded_cuts triangle_criterion half_triangle "
         "power_residual order_criterion cube_orbits exceptional_cutoffs"
     ),
