@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counting pair completions for the consecutive progression cutoff},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{\vspace{-1.2em}Counting pair completions for the\\consecutive progression cutoff}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a consecutive forbidden progression, we compare the largest degree of a
+test requiring the full sum-of-squares transfer cost with the maximum
+cardinality of a progression-free set. Counting unordered pairs and averaging
+the neighbourhood removed at each starting position improves the upper
+bound on the limiting reciprocal-density error from $2k$ to $3k/2$.
+For triples a further argument on spacing and parity gives $341/100$.
+The question of convergence to zero stays open.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D05, 90C22.
+
+\section{The finite comparison}
+For $n\ge k\ge3$, let $\mathcal F$ be the subsets of $[0,n)\cap\mathbb Z$
+containing no $k$-term arithmetic progression with positive step.
+Write $b=r_k(n)=\max_{S\in\mathcal F}|S|$. For a consecutive block $E$
+of $k$ sites let $\ell_E=k-1-\sum_{i\in E}x_i$, with $x_i$ the site indicators.
+A transfer at $(t,r)$ expresses $\ell_E f^2$ on $\mathcal F$ as a sum
+of squares of polynomials of degree at most $r$, for every polynomial $f$
+of degree at most $t$. Let $T=T_k(n)$ be the largest $t$ for which this
+fails for some block at $r=t+\ceil{k/2}-1$.
+
+We use two finite results of \cite{edge}. First, $T+\ceil{k/2}\le b$.
+Second, if $Y$ is disjoint from $E$ and the only forbidden progression
+in $Y\cup E$ is $E$, then $T\ge |Y|$. Indeed restriction to this set
+leaves all subsets missing at least one site of $E$, and the monomial
+on $Y$ forces the full cost by the difference argument in \cite{edge}.
+This supplies a lower bound on $T$ without a characterization of all
+witnesses.
+
+\begin{theorem}\label{th:finite}
+For every $n\ge k\ge3$,
+\[
+ T+\ceil{k/2}\le b\le T+
+ \floor{\frac{3k\binom b2+(3k-1)b}{n-k+1}}.
+\]
+For each fixed $k$ with $b/n\to0$ the resulting upper bound is
+\[
+ \limsup_{n\to\infty}\left(\frac{n}{T_k(n)}-\frac{n}{r_k(n)}\right)
+ \le \frac{3k}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a maximizing $B$. For $0\le a\le n-k$, insert the block
+$E=[a,a+k)$ of integers. Remove every old site $x$ with
+$a-k+1\le x\le a+2k-1$. Each site is charged at most $3k-1$ times over
+all starts. For each $x<y$ in $B$, remove $x$ if the block contains any of
+\[
+ 2x-y,\qquad 2y-x,\qquad (x+y)/2\quad\text{when integral}.
+\]
+Each completion costs at most $k$ starts. Count a removed site only once
+per start. There is a start with at most the displayed floor in deletions.
+
+Write $Y$ for the surviving sites. A three-term progression with two
+sites in the block and one in $Y$ would put the third inside the deleted
+neighbourhood. A triple with two sites in $Y$ and one in the block
+would have triggered a pair deletion. Every mixed progression of length
+$k$ has three consecutive terms that are mixed, since some adjacent pair
+changes membership and $k\ge3$. Thus every remaining progression is
+monochromatic with respect to $E$ and $Y$. None lies in $Y\subseteq B$.
+Only $E$ can fit in the block. Apply the restriction result.
+
+For the limit use $b\to\infty$ and $T/b\to1$ from \cite{edge}, the latter
+with the stated density hypothesis, available from \cite{sz}. For all
+large $n$, $T>0$ and
+\[
+ 0\le\frac nT-\frac nb
+ =\frac bT\frac{n}{n-k+1}\frac{(b-T)(n-k+1)}{b^2}
+ \le\frac bT\frac{n}{n-k+1}\left(\frac{3k}{2}+\frac{3k}{b}\right).
+\]
+\end{proof}
+
+\section{Using only genuine completions}
+The next estimates are separate pencil-and-paper refinements. Let $A$
+count the completions of unordered pairs in $B$ that are integral and
+in $[0,n)$. Count multiplicity over pairs and completion types.
+The first proof permits replacing $3\binom b2$ by $A$.
+
+\begin{lemma}\label{lem:spacing}
+At least $\binom{\ceil{b/2}}2$ pairs $x<y$ of $B$ satisfy
+$3(y-x)>n-1$. Consequently
+\[
+ A\le3\binom b2-\binom{\ceil{b/2}}2-eo,
+\]
+where $e,o$ are the numbers of even and odd sites of $B$.
+\end{lemma}
+\begin{proof}
+Put $m=\floor{n/3}$. Translate the points of $B$ from any $m$ consecutive
+sites into $[0,m)$. Together with their translates by $2m$ they form a
+free set in $[0,n)$. Indeed, two sites of $[0,m)$ extrapolate to the
+right at most to $2m-2$, while two sites of $[2m,3m)$ extrapolate left
+at least to $m+1$. Thus there is no mixed triple, and each copy is free.
+Maximal cardinality bounds the number of points in the original window
+by $\floor{b/2}$.
+
+A window of $m+1$ sites therefore holds at most $\floor{b/2}+1$ points.
+Pairs whose ranks differ by at least $\floor{b/2}+1$ must have distance
+at least $m+1$. Summing over rank differences gives
+$\binom{\ceil{b/2}}2$ such pairs. Their two extrapolations differ by more
+than $n-1$, so at least one is lost. Independently each pair of opposite
+parity loses its midpoint. These are different completion types even
+when the same pair incurs both losses.
+\end{proof}
+
+\begin{theorem}\label{th:parity}
+For fixed $k\ge3$ the reciprocal-density limsup in Theorem~\ref{th:finite}
+is at most $11k/8$. For $k=3$ it is at most $341/100$.
+\end{theorem}
+\begin{proof}
+Write $q=\min(e,o)/b$ and $p=1-q$. Lemma~\ref{lem:spacing} gives
+$A/b^2\le11/8-pq+O(1/b)$, proving the general assertion by averaging.
+For triples fix a minority parity, breaking ties arbitrarily. Write $W$
+for the number of completions of this parity. An extrapolation $2x-y$
+of minority parity requires $y$ of that parity. There are at most
+$qb(b-1)$ ordered choices. A midpoint from two majority sites has minority
+parity only when the sites differ modulo four. Their two residue classes
+supply at most $(pb)^2/4$ cross pairs. Counting all minority pairs gives
+\[
+ W/b^2\le q+p^2/4+q^2/2.
+\]
+Restrict the starting sites to the minority parity. Each completion of
+that parity occurs in at most two blocks and each other completion in at
+most one. There are $(n-2)/2+O(1)$ starts and the total neighbourhood
+charge is at most $8b$. The unrestricted and restricted averages give,
+respectively, uniformly for $0\le q\le1/2$,
+\[
+ \frac nT-\frac nb\le
+ \min\left\{\frac{33}8-3q+3q^2,\;
+             \frac{13}4-q+\frac72 q^2\right\}+o(1).
+\]
+The first polynomial decreases on $[2/5,1/2]$ and is $681/200$ at $2/5$.
+The second is convex on $[0,2/5]$ and has endpoint values $13/4$ and
+$341/100$. The choice of bound is made before taking the limsup,
+so no limiting parity proportion is needed.
+\end{proof}
+
+\section{Verification and scope}
+The Lean sources \texttt{PairCharge.lean} and \texttt{PairLimit.lean}
+address Theorem~\ref{th:finite}. The finite code may round a half-integer
+midpoint down or truncate a negative start to zero. These operations
+preserve every genuine charge and respect the same upper count.
+The sharper Theorem~\ref{th:parity} uses only genuine completions and
+is paper-only. The independent integer checker tests 25,842 free hosts
+and 249,334 block positions. It checks the extra spacing and parity
+counts on maximizers. Neither the finite enumeration nor the estimates
+determine whether the error vanishes \cite{issue}. An asymptotic formula
+for $r_k(n)$ remains open. This AI-assisted note makes no priority or
+peer-review claim.
+
+\begin{thebibliography}{9}
+\bibitem{edge} A. S. Donahue, \emph{Sharp localizing degrees for
+progression-free sets}, 12 December 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/90a4e8de791a17561820e4a7f4c626e304d1cede/lab/edge_transfer}{Paper and Lean sources}.
+\bibitem{sz} E. Szemer\'edi, \emph{On sets of integers containing no $k$
+elements in arithmetic progression}, Acta Arith. 27 (1975), 199--245.
+\bibitem{issue} Erd\H os 142 Atlas,
+\href{https://github.com/0thernes/erdos-142-atlas/issues/10}{Issue 10, inverse-density error of the triple cutoff}.
+\end{thebibliography}
+\end{document}

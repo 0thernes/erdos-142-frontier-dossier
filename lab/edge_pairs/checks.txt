@@ -1,0 +1,5 @@
+k=3 N=3..16 hosts=11569 starts=142184 maximizers=130
+k=4 N=4..13 hosts=8869 starts=78216 maximizers=66
+k=5 N=5..11 hosts=3500 starts=21029 maximizers=30
+k=6 N=6..10 hosts=1904 starts=7905 maximizers=20
+PASS hosts, starts, maximizers 25842 249334 246

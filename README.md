@@ -133,6 +133,8 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **12 December 2026 · Arithmetic partitions.** The [quadratic concentration theorem](notes/ARITHMETIC_PARTITIONS.md) gives a uniform sum over whole ranges of lengths. It leaves the pointwise asymptotic for Erdős #142 open.
 
+**Consecutive progression cutoff · 17 December 2026.** Averaging over unordered pairs gives a [Lean-checked finite bound](lab/edge_pairs/PairCharge.lean). With the density hypothesis, the upper bound for the limiting triple error falls from 6 to 4.5. A [paper-only refinement](lab/edge_pairs/PairCharges.pdf) gives 3.41. [Proof and replay](lab/edge_pairs/README.md) · [Open zero-limit question](https://github.com/0thernes/erdos-142-atlas/issues/10).
+
 **Exact positivity order · proof-checked.** One signed functional respects every monomial bound and every identity of progression-free sets. It violates a localizing inequality and passes the square test exactly at orders below t + ⌈k/2⌉. The general construction now has a [Lean proof and replay](lab/edge_moments/README.md) and a [three-page supplement](lab/edge_moments/ExactOrder.pdf). The optimal cardinality comparison remains open.
 
 **Sharp localizing degrees · 12 December 2026.** For a forbidden progression of length k, a test of degree t can require row degree t + ⌈k/2⌉. One consecutive progression realizes the full cost through an explicit range asymptotic to the maximum size of a progression-free set. [Paper and Lean proofs](lab/edge_transfer/README.md) · [Audit of items 8–28](lab/edge_transfer/Roadmap.md) · [Verified Dossier DOI and study SWHID](docs/EDGE_TRANSFER_CITATION.md). The numerical asymptotic formula remains open.

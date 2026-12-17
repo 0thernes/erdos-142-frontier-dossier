@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **93 study guides** and **89 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **94 study guides** and **90 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -82,6 +82,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Angle 16 · The shortest Lasserre separation on an interval](../lab/angle16/README.md) | [PDF](../lab/angle16/angle16.pdf) | [Source](../lab/angle16/) |
 | [Sharp localizing degrees for progression-free sets](../lab/edge_transfer/README.md) | [PDF](../lab/edge_transfer/EdgeTransfer.pdf) | [Source](../lab/edge_transfer/) |
 | [The exact positivity order of an isolated progression witness](../lab/edge_moments/README.md) | [PDF](../lab/edge_moments/ExactOrder.pdf) | [Source](../lab/edge_moments/) |
+| [Counting pair completions for the consecutive progression cutoff](../lab/edge_pairs/README.md) | [PDF](../lab/edge_pairs/PairCharges.pdf) | [Source](../lab/edge_pairs/) |
 | [Exact cardinality in Boolean moment relaxations for progression-free sets](../lab/exact_cardinality/README.md) | [PDF](../lab/exact_cardinality/ExactSize.pdf) | [Source](../lab/exact_cardinality/) |
 
 ## Constructions, upper bounds and transfer to intervals

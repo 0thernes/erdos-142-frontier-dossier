@@ -22,7 +22,7 @@ SECTIONS = {
     ),
     "Optimization and moment relaxations": (
         "lasserre_fourier interval_l2_13 sa3-angle14 sa2_sparse_steps "
-        "sa2_step_budget angle16 edge_transfer edge_moments exact_cardinality"
+        "sa2_step_budget angle16 edge_transfer edge_moments edge_pairs exact_cardinality"
     ),
     "Constructions, upper bounds and transfer to intervals": (
         "p9 behrend_depth5 behrend_depth_limit behrend_signed_radius affine_ceiling "
