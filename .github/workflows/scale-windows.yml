@@ -5,6 +5,7 @@ on:
     tags: ['v*']
     paths:
       - 'lab/scale_windows/**'
+      - 'lab/signed_slots/**'
       - '.github/workflows/scale-windows.yml'
       - 'lab/verify_scale_package.py'
   workflow_dispatch:
@@ -40,3 +41,7 @@ jobs:
           python -B saturation_test.py
           python -B flexible_test.py
           python -B one_test.py
+      - name: Check signed projections and replay the kernel proof
+        run: |
+          python -B lab/signed_slots/test_signed.py
+          python -B lab/signed_slots/replay.py

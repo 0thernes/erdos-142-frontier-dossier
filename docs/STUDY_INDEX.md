@@ -67,6 +67,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Exposed coefficients and local limits for progression-free sets](../lab/stride_centers/README.md) | [PDF](../lab/stride_centers/Exposed.pdf) | [Source](../lab/stride_centers/) |
 | [Power lower bounds for progression saturation](../lab/saturation_powers/README.md) | [PDF](../lab/saturation_powers/Saturation.pdf) | [Source](../lab/saturation_powers/) |
 | [Dyadic density losses and maximal progression-free sets in intervals](../lab/scale_windows/README.md) | [Slots](../lab/scale_windows/Slots.pdf) · [Windows](../lab/scale_windows/Windows.pdf) | [Source](../lab/scale_windows/) |
+| [Signed projections for small maximal sets](../lab/signed_slots/README.md) | [PDF](../lab/signed_slots/Signed.pdf) · [TeX](../lab/signed_slots/Signed.tex) | [Lean](../lab/signed_slots/Signed.lean) · [Replay](../lab/signed_slots/replay.py) |
 | [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [ProjectedCounts](../lab/prime_thresholds/ProjectedCounts.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
 | [Three second moves suffice and two fail on 31 cells](../lab/mb5_boundary/README.md) | See guide | [Source](../lab/mb5_boundary/) |
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Signed projections v1.0.0](lab/signed_slots) · 17 December 2026 · proof-checked. For inclusion-maximal progression-free sets the first length threshold drops from 12 to 10 with three classes, and from 20 to 16 with one. The paper and Lean proof cover all stages. The maximum-size asymptotic remains open.
+
 - **Two missing fibres and real cutoff densities · 17 December 2026 · proof-checked.** The [two-fibre theorem](lab/two_fibres/README.md) gives the full bonus from any two missing projected values, even when both mixed projections are occupied. The [density proof](lab/limsup/README.md) identifies the finite-prefix criterion with real limsup equality, proves convergence and gives an explicit gap below the window bound. [Product paper](lab/two_fibres/TwoFibres.pdf) · [Density paper](lab/limsup/Limsup.pdf). These are finite-group and bounded-step results. Erdős #142 remains open.
 
 - Added the integer Behrend transfer, Lu cap-set transfer, signed-circle obstruction and uniform prefix wall to the study index. CI now verifies both the index and checksum coverage for every tracked file except the checksum list itself.

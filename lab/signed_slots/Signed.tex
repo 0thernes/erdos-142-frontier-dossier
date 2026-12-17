@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Signed projections for small maximal progression-free sets in intervals},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Signed projections for small maximal\\progression-free sets in intervals}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A projection used in counting saturated arithmetic progressions gives two
+occupied values per pair. Retaining both allows the first recursive step
+to use a strip of radius four. If $A$ is inclusion-maximal among sets
+without a $k$-term progression in an interval of size $N$, and $m=\abs A$,
+we obtain $(N+2m)^{14}\le 3^{14}m^{24}$ for $k\ge10$ and
+$N^{14}\le m^{24}$ for $k\ge16$. A recursion modulo five lowers the
+length thresholds at every subsequent stage. The integer bounds,
+including their constants, are checked in Lean 4.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 11B30, 05D05.
+
+\section{Introduction}
+Write $I_N=\{0,\ldots,N-1\}$. A set $A\subseteq I_N$ is saturated
+if it contains no arithmetic progression of length $k$ with positive
+integer step, but adjoining any point of $I_N\setminus A$ produces one.
+Our question is how small such an $A$ can be. Erd\H os problem
+\#142 asks for an asymptotic formula for the \emph{largest} progression-free
+set~\cite{EP}. The present argument leaves that question open.
+
+\begin{theorem}\label{main}
+Set $(E_0,F_0)=(14,24)$ and
+$(E_{n+1},F_{n+1})=(2F_n,4F_n-E_n)$. For $n\ge0$, put
+$r=2^n$, $R=5r-1$, $q=3r$. Every saturated set of size $m$ satisfies
+\begin{align}
+ (N+(q-1)m)^{E_n}&\le q^{E_n}m^{F_n} &&(k\ge10r),\label{many}\\
+ N^{E_n}&\le m^{F_n} &&(k\ge4R).\label{single}
+\end{align}
+\end{theorem}
+The exponents follow the preliminary sum-difference iteration
+of Katz and Tao~\cite{KT}. The comparison below is with the explicit
+thresholds for these two forms in~\cite{Slots}. We claim no optimality.
+
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $E_n/F_n$ & Earlier $(k,q)$ & Here $(k,q)$ &
+ Earlier $k$ for $q=1$ & Here $k$ for $q=1$\\
+\midrule
+0 & $7/12$ & $(12,4)$ & $(10,3)$ & 20 & 16\\
+1 & $24/41$ & $(24,8)$ & $(20,6)$ & 44 & 36\\
+2 & $41/70$ & $(48,16)$ & $(40,12)$ & 92 & 76\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Preliminaries}
+A witness for a target $x$ at slot $h$ consists of integers $a,b$ with
+$x=a+hb$. The step $b$ may be negative or zero. An occupied index $i$
+means $a+ib\in A$. A row of length $L$ occupies $1,\ldots,L$ except
+possibly $h$. A strip of radius $L$ occupies all of $[-L,L]\cap\Z$
+except possibly $h$, where $1\le h\le L$. A signed row requires only the
+indices $\pm i$ with $1\le i\le L$ and $i\ne h$. For a finite set $X$ of
+distinct targets we always choose one witness per target. Its pivot and
+step are thus fixed by the target. All data and target sets are finite
+sets of nonnegative integers. Repeating an occupied value in a list only
+increases the allowed data size.
+
+\section{Formal proof}
+\begin{lemma}\label{four}
+If the targets have signed rows of radius four at the same $h$, then
+$\abs X^4\le 2^9 m^7$.
+\end{lemma}
+\begin{proof}
+Recenter each row at index $p$ according to the table. Denote the
+new pivot by $a$, its step by $b$, and the target by $a+Hb$.
+The sites $p,p+t,p+s,p+u,p+w$ all belong to the required signed indices.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$h$ & $p$ & $H=h-p$ & $t$ & $s$ & $u$ & $w$\\
+\midrule
+1 & $-4$ & 5 & 1 & 2 & 7 & 6\\
+2 & $-3$ & 5 & 2 & $-1$ & 4 & 2\\
+3 & $-2$ & 5 & 3 & 1 & 6 & 3\\
+4 & $-2$ & 6 & 1 & $-1$ & 5 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Assume $X$ is nonempty. Cauchy--Schwarz gives at least
+$\abs X^2/m$ ordered pairs of targets with a common pivot. Record such
+a pair as $(a,b,c)$ and group by $(a+ub,a+uc)\in A^2$.
+A second application gives at least $\abs X^4/m^4$ pairs of pairs
+$(a,b,c),(d,e,f)$ with
+\[
+ a+ub=d+ue,\qquad a+uc=d+uf .
+\]
+The three entries $(a+tb,a+sc,d+wf)\in A^3$ determine both pairs.
+Indeed, write $\Delta$ for the difference of two solutions with the same
+three entries. Then
+\[
+ (1-u/s)\Delta a=(1-u/w)\Delta d,\qquad
+ \Delta(d+He)=(1-H/u)\Delta d+(H/u)(1-u/t)\Delta a .
+\]
+Each table row has $ustw(w-u)\ne0$ and satisfies
+\[
+ (u-H)(s-u)wt+H(t-u)s(w-u)=0 .
+\]
+Thus $\Delta(d+He)=0$. The common target fixes $d,e$. Since $s\ne u$,
+the first identity fixes $a$, and the recorded entries fix $b,c,f$.
+Consequently $\abs X^4\le m^7$. We retain the weaker stated constant
+to match the degree-trimming argument of the formalization.
+\end{proof}
+
+\begin{lemma}\label{lift}
+Suppose signed rows at $h$ of radius $L\ge2$ over any nonempty data
+set of size $m$ satisfy $\abs X^e\le C m^f$ for fixed $1\le e\le f$.
+For strips at this same offset and radius,
+$\abs X^{2f}\le m^{4f-e}$. The conclusion also holds if the hypothesis
+is available for ordinary rows of length $L$.
+\end{lemma}
+\begin{proof}
+Assume $\abs X>0$. As before take all ordered pairs $(x,y)$ with
+the same pivot $a$. Their number $v$ is at least $\abs X^2/m$.
+Group them by $d=b_x+b_y$. Independently assign each
+$(i,u,z)\in\{1,\ldots,L\}\times A^2$ to $\lfloor(u-z)/i\rfloor$.
+There is a group $d$ with $w>0$ pairs and $t$ triples satisfying
+$vt\le Lm^2w$, by summation over the groups having pairs.
+The first target determines the pair since it determines $a,b_x$
+and hence $b_y$. Also $x-hd=a-hb_y\in A$, so $w\le m$.
+
+Let $B$ contain \emph{both} data entries of every triple in this
+group. For $i\ne h$ in $\{1,\ldots,L\}$ the two triples
+\[
+ (i,a+ib_x,a-ib_y),\qquad (i,a+ib_y,a-ib_x)
+\]
+belong to the group. The first entry after $i$ in the first triple
+and the last entry in the second supply the signed row for $x$.
+There is at least one such $i$, so $B$ is nonempty and
+$w^e\le C(2t)^f$. An ordinary row just uses the positive sites.
+Multiplication by $v^f$ gives
+\[
+ v^f\le C(2L)^f m^{2f}w^{f-e}\le C(2L)^f m^{3f-e}.
+\]
+Thus $\abs X^{2f}\le C(2L)^f m^{4f-e}$.
+To remove the constant, encode $D$-tuples from $A$ and $X$ as
+base-$M$ integers with $M$ exceeding every element of both sets
+and at least two. The encoding is injective on those tuples. Encode
+the pivots and signed steps by the same linear combination, so all
+strip relations persist with the same $h$. Apply the last estimate to
+the encoded sets of sizes $m^D,\abs X^D$ and take $D$th roots as
+$D\to\infty$. Lean uses the equivalent integer power comparison.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $R=5\cdot2^n-1$ and every $h\in[1,R]$ with $5\nmid h$,
+strips at $h$ satisfy $\abs X^{E_n}\le m^{F_n}$. The base case follows
+from Lemmas~\ref{four} and~\ref{lift}. At the next stage the radius
+is $2R+1$. In an ordinary row of this length with a hole at
+$j$ not divisible by five, the pivot $R+1$ is occupied. The distance
+$\abs{j-(R+1)}$ lies in $[1,R]$ and is not divisible by five.
+Reversing the step if needed gives the preceding strip estimate.
+Lemma~\ref{lift} now proves the induction, since $1\le E_n\le F_n$.
+
+If $N=0$ the result is immediate. Otherwise $m>0$. Each point outside
+$A$ has a blocking progression with the point at a unique slot
+$j\in[1,k]$. Put $P=R+1=5r$. For $k\ge2P$ the pivots $P,P+1$
+both admit radius $R$. For $j\in[1,2P]$ the two distances to
+these pivots are consecutive. They lie between $0$ and $R+1$.
+One lies in $[1,R]$ with residue $1,3$ or $4$ modulo five,
+since both excluded endpoints have residue zero and the excluded
+residues $0,2$ are never consecutive. For $j>2P$ use $j-R$ as pivot.
+This gives $q=3r$ possible positive offsets after reversal.
+At least $(N-m)/q$ outside points share one offset, and the $m$
+members admit constant strips there. Applying the strip estimate to
+their union proves~\eqref{many}. If $k\ge4R$, use $j+R$ for
+$j\le2R$ and $j-R$ otherwise. All targets now use $h=R$,
+which proves~\eqref{single}.
+\end{proof}
+
+\newpage
+\section{Lean 4 verification architecture}
+The file \texttt{Signed.lean} uses Lean 4.35.0 with the standard-library
+modules of~\cite{Slots}. The namespace is \texttt{SlotBound.Lift.Signed}.
+The proof of \texttt{fourRows} uses two degree-trimming estimates
+and the four integer identities in \texttt{Config.decode}.
+The theorem \texttt{signedLift} keeps both projections as lists, with
+multiplicities. The imported \texttt{Fixed.tensor} removes all fixed
+losses. Then \texttt{strips} carries out the induction and
+\texttt{cover} checks the three residue classes. The final statements
+are \texttt{signedTower} and \texttt{singleTower}.
+The Lean representation of a set is a duplicate-free list.
+The sharper intermediate counting constant in the written proof of
+Lemma~\ref{four} is unnecessary for these formal conclusions.
+
+\setlength{\emergencystretch}{2em}
+\begingroup\raggedright\paragraph{Reproduction.}
+Run \texttt{python -B replay.py} in the study directory with the sibling
+\texttt{scale\_windows} sources present. The script rebuilds the imports,
+checks the nine dependency reports and invokes \texttt{leanchecker}.
+All nine reports list only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Run \texttt{python -B test\_signed.py} for
+independent finite diagnostics.\par\endgroup
+
+\paragraph{Finite checks.}
+Exact rational elimination verifies the four decoding identities.
+Increasing each target offset by one invalidates each corresponding
+identity. Enumerating the three holes, four occupied pivots and $3^4$
+ordered choices of the other sites at radius three gives 972 candidates.
+None passes both decoding tests. This excludes only the specific
+three-coordinate encoding used here. The program also checks 71,620
+slot positions at ten stages. Exhaustion of all subsets for
+$0\le N\le17$ and $10\le k\le17$ gives 678 saturated sets, counting
+each parameter pair separately. For $N=19$ and $k=10$, where a
+progression of step two first fits, it finds another 85. These finite
+tests do not enter the proof.
+
+\paragraph{Status.}
+This is an unrefereed study. OpenAI Codex assisted with the search,
+formalization, tests and typesetting. No claim of priority is made.
+\begin{thebibliography}{9}
+\bibitem{EP} T. F. Bloom, \emph{Erd\H os problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{KT} N. H. Katz and T. Tao, \emph{New bounds on Kakeya problems},
+J. Anal. Math. \textbf{87} (2002), 231--263.
+\href{https://arxiv.org/abs/math/0102135}{arXiv:math/0102135}.
+\bibitem{Slots} A. S. Donahue, \emph{Iterating projection bounds for maximal progression-free sets},
+12 December 2026 edition, \href{https://github.com/0thernes/erdos-142-atlas/tree/360ab6daf498a83194f5fc0029b0dacbc1b952b2/lab/scale_windows}{paper and Lean sources}.
+\end{thebibliography}
+\end{document}
