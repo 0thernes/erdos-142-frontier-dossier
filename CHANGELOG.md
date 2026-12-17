@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Proof-checked · 17 December.** [Item 26](notes/entropy-distance.md) links the Atlas proof of the exact real endpoint, including the triple factor $(2+\sqrt{22})/7$.
+
 - Added the [four-length asymptotic criterion](lab/cube_orbits/README.md) with Lean sources, a paper, an exact control and a replay that checks 36 dependency reports. The earlier five-length study remains unchanged.
 
 - **[Sharp copy threshold](lab/sharp_copies/README.md) · 17 December 2026.** For the quarter-size product inequality, $B\delta\ge128r/9$ suffices and the uniform coefficient is sharp. Lean checks the block estimates and limiting obstruction. The [paper](lab/sharp_copies/SharpCopies.pdf) connects them to Boolean moments and derives the conditional $pN/9$ bound on the original domain.

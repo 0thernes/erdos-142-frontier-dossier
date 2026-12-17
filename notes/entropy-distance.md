@@ -26,14 +26,15 @@ $$
 
 The right side comes from two full edges sharing one point. For $k=3$, $95577/100000$ fails this test and $47789/50000$ passes. `triple_bound` applies the latter to every finite 3-uniform hypergraph. Failure of the test alone gives no counterexample to a counting inequality.
 
-**Paper-only real extension.** The [supplement](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/threshold.pdf) ([LaTeX](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/threshold.tex)) passes to a decreasing sequence of rational factors. The limiting factor is $(1+\sqrt{1+8a^2})/(4q_k)$, equal to $(2+\sqrt{22})/7$ for triples. This is the threshold for the branching proof. The optimal factor for all hypergraphs may be smaller.
+**Proof-checked · 17 December 2026.** [`RealEndpoint.lean`](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/RealEndpoint.lean) now proves the limit step in the [real endpoint paper](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/real_endpoint.pdf) ([TeX](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/real_endpoint.tex), [kernel replay](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/entropy_distance/endpoint-axioms.txt)). For rational trial factors, `endpoint_iff` proves the threshold criterion. The theorem `uniform_endpoint` applies the bound at $(1+\sqrt{1+8a^2})/(4q_k)$ to every finite $k$-uniform hypergraph for $k\ge3$. For triples `triple_endpoint` evaluates this as $(2+\sqrt{22})/7$. This is the smallest factor for this branching test. A different argument could improve it.
 
 ## Which factor belongs to which parameter
 
 | Comparison for triples | Exponent | Baseline for $I/2^v$ |
 |---|---|---|
 | [Earlier upper factor](entropy-e1.md) $46/49$ | Maximum number of overlapping pairs with pairwise disjoint supports | $(7/8)^\tau$ |
-| Upper factor $47789/50000$ | Minimum deletions $t$ | $(7/8)^\tau$ |
+| Exact upper factor $(2+\sqrt{22})/7$ | Minimum deletions $t$ | $(7/8)^\tau$ |
+| Earlier rational upper factor $47789/50000$ | Minimum deletions $t$ | $(7/8)^\tau$ |
 | [Lower factor](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/entropy_stability) $50/49$ | Minimum deletions $t$ | $(7/8)^e$ for $e$ progressions |
 
 **Refuted proposal.** The set $\{0,1,2,3,7,9,11,18\}$ has five triples. The three points $0,1,7$ hit them all, and deleting $0,3$ leaves disjoint triples. Both choices are minimum. Lean checks that $I=152$. Applying $46/49$ twice would give $I\le1058/7$, which fails. This leaves the earlier packing theorem intact.
