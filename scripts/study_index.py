@@ -18,7 +18,7 @@ SECTIONS = {
     ),
     "Counting, maximal sets and games": (
         "local_curvature interval_shape adjacent_coefficients stride_centers rank_concentration saturation_powers "
-        "scale_windows signed_slots prime_thresholds mb5_boundary"
+        "scale_windows signed_slots nine_slots prime_thresholds mb5_boundary"
     ),
     "Optimization and moment relaxations": (
         "lasserre_fourier interval_l2_13 sa3-angle14 sa2_sparse_steps "
@@ -101,6 +101,9 @@ def render() -> str:
                 stem = {"signed_slots": "Signed", "rank_concentration": "Ranks", "tower_rounded": "Rounded"}[name]
                 papers += f" · [TeX](../{base}{stem}.tex)"
                 files += f" · [Lean](../{base}{stem}.lean) · [Replay](../{base}replay.py)"
+            if name == "nine_slots":
+                papers += f" · [TeX](../{base}Nine.tex)"
+                files += f" · [Lean](../{base}Finish.lean) · [Replay](../{base}replay.py)"
             lines.append(f"| [{title}](../{base}README.md) | {papers} | {files} |")
         lines.append("")
     lines.extend(["---", "", "Run `python3 scripts/study_index.py --check` "

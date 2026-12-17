@@ -6,6 +6,7 @@ on:
     paths:
       - 'lab/scale_windows/**'
       - 'lab/signed_slots/**'
+      - 'lab/nine_slots/**'
       - '.github/workflows/scale-windows.yml'
       - 'lab/verify_scale_package.py'
   workflow_dispatch:
@@ -45,3 +46,5 @@ jobs:
         run: |
           python -B lab/signed_slots/test_signed.py
           python -B lab/signed_slots/replay.py
+      - name: Verify the seven-pair decoder and nine-term saturation theorem
+        run: python -B lab/nine_slots/replay.py

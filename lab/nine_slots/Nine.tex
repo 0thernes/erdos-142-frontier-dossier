@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={A seven-pair bound for nine-term progression saturation},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\m}{\mathcal M}
+\title{A seven-pair bound for nine-term\\progression saturation}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, WA, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a bound for a central hole in a nine-term arithmetic progression.
+The argument encodes a walk of seven pairs by eight occupied values.
+Its application to the signed projection iteration yields
+$(N+4m)^{27}\le 5^{27}m^{47}$ for every inclusion-maximal nine-term
+progression-free subset of size $m$ in an interval of $N$ integers.
+The exact inequality has a Lean 4 proof. The exponent $27/47$ improves
+the $4/7$ estimate in the earlier argument and leaves a gap to $7/12$.
+\end{abstract}
+
+\section{The middle position}
+Put $I_N=\{0,\ldots,N-1\}$. A progression has positive integer step.
+An inclusion-maximal nine-term progression-free set $A\subseteq I_N$
+contains no such progression and gains one when any missing point is
+adjoined. Write $m=|A|$. We study the minimum possible size of a maximal
+set. The asymptotic maximum asked for by Erd\H os~\cite{EP} remains open.
+
+\begin{theorem}\label{main}
+Let $A$ be a finite set of nonnegative integers, $m=|A|$, and $X$ a
+finite set of nonnegative integers such that for each $x\in X$ there is
+an integer $b_x$ with
+\[
+ x+i b_x\in A\qquad(1\le |i|\le4).
+\]
+Then $|X|^{27}\le m^{47}$. In particular, for every inclusion-maximal
+nine-term progression-free $A\subseteq I_N$,
+\[
+ \boxed{\ (N+4m)^{27}\le 5^{27}m^{47}.\ }
+\]
+\end{theorem}
+
+The centre is the only missing position that prevents the use of the
+occupied midpoint as a pivot for a strip of radius four~\cite{Signed}.
+Moving one step from the centre leaves radius three. The four smaller
+projections in the resulting counting problem have offsets
+$-3,-2,2,3$. Our estimate uses all four. The reduction also retains
+injectivity at \emph{two} output sites, a fact available for further work.
+The decoder below uses just one of them.
+
+\newpage
+\section{A walk on pairs}
+\begin{lemma}\label{inner}
+Let $w$ distinct rows $(r,b)$ of integers have distinct outputs $r+b$.
+Suppose that $r+ib\in B$ for $i\in\{-3,-2,2,3\}$, where $|B|=t$.
+Then $w^{14}\le 2^{54}t^{27}$.
+\end{lemma}
+\begin{proof}
+Assume $w>0$. Take all ordered pairs of rows with the same value at
+index $2$, allowing repetitions. A pair has coordinates $(a,b,c)$,
+where $a$ is this common value and $b,c$ are the two steps. The rows
+are recovered from these coordinates. Write $V$ for the resulting set,
+$v=|V|$. Cauchy--Schwarz gives $w^2\le tv$.
+The seven expressions $a,a-5b,a-5c,a-4b,a-4c,a+b,a+c$ lie in $B$.
+For a link of type $(u,v')$ require equality of
+$(a+ub,a+v'c)$ at the two incident vertices. Our walk has vertices
+$z_0,\ldots,z_6$ in $V$, with repetitions allowed. The table records
+the outgoing link and the stored entries at each vertex.
+\begin{center}
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+Vertex & Link & Stored entries & $500\Delta a/D$ & $500\Delta b/D$ & $500\Delta c/D$\\
+\midrule
+0 & $(-5,-5)$ & $a-4b,\ a-4c$ &500&125&125\\
+1 & $(1,-4)$  & $a$ &0&25&25\\
+2 & $(-5,1)$  & $a-4b$ &20&5&30\\
+3 & $(-5,-4)$ & $a$ &0&1&50\\
+4 & $(-4,-5)$ & $a+c$ &$-40$&$-7$&40\\
+5 & $(-5,-5)$ & $a$ &0&3&48\\
+6 & none & $a-4b$ &60&15&60\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last columns denote coefficients multiplying $D=\Delta a_0$,
+with no division by $D$ required. Indeed, subtract two walks with
+identical stored entries. At each link both differences
+$\Delta a+u\Delta b$ and $\Delta a+v'\Delta c$ are carried forward.
+The next stored difference is zero. These three equations give
+the next row of the table. Thus $\Delta(a_6-c_6)=0$. The quantity
+$a_6-c_6$ is the output of the second original row at vertex six.
+Output injectivity fixes that row, so $\Delta a_6=0$. Hence
+$60D=0$, and all differences vanish. There are at most $t^8$ walks.
+
+For the reverse estimate start with $V$ and process link types in
+order $0,\ldots,5$. At stage $i$ remove vertices in label classes
+smaller than $v/(2^{i+2}t^2)$ in the current set. There are at most
+$t^2$ classes. At least $v/2^{i+1}$ vertices survive by induction,
+and a retained class remains intact. Start a walk at vertex six in
+the last surviving set and prepend vertices in reverse order using
+the corresponding sets. This gives at least
+$v^7/(2^{33}t^{12})$ walks. Consequently $v^7\le 2^{33}t^{20}$.
+The formalization uses the weaker first estimate $w^2\le8tv$ from
+degree trimming, which gives the stated constant.
+\end{proof}
+
+\newpage
+\section{Returning to the nine sites}
+The following specialization of the projection step of Katz and
+Tao~\cite{KT} makes explicit the second injective output. All arguments
+use finite sets. Empty target families are immediate.
+
+\begin{lemma}\label{lift}
+Suppose families as in Lemma~\ref{inner} with both $r+b$ and $r-b$
+injective satisfy $w^e\le C t^f$ for fixed positive integers
+$e\le f$ and an absolute constant $C$. For the central targets of
+Theorem~\ref{main} one has $|X|^{2f}\le m^{4f-e}$.
+\end{lemma}
+\begin{proof}
+Fix a witness for every $x$. Recenter at $r_x=x-b_x$. The entries
+$r_x+i b_x$ are in $A$ for $-3\le i\le3$, $i\ne1$.
+There are $v\ge |X|^2/m$ ordered pairs $(x,y)$ with $r_x=r_y$.
+Group them by $d=b_x+b_y$. Separately group
+$(i,u,z)\in\{1,2,3\}\times A^2$ by $\lfloor(u-z)/i\rfloor$.
+By summation there is a group with $w>0$ pairs and $s$ triples
+satisfying $vs\le3m^2w$. Either component of a pair in this group
+determines both. Indeed it fixes its step and pivot, and $d$ then
+fixes the other step. As $x-d=r_y-b_y\in A$, we have $w\le m$.
+
+Take the rows $(r_x,b_x)$ from this group. Their outputs $r_x+b_x=x$
+and $r_x-b_x=y-d$ are each injective. For $i=2,3$ the group of
+triples includes
+\[
+ (i,r_x+i b_x,r_y-i b_y),\qquad (i,r_y+i b_y,r_x-i b_x).
+\]
+Their endpoints supply all four required values from a set of at most
+$2s$ data. Hence
+\[
+ v^f w^e\le C(2vs)^f\le C6^f m^{2f}w^f,\qquad
+ |X|^{2f}\le C6^f m^{4f-e}.
+\]
+Remove the constant by applying this to Cartesian powers. Encode the
+coordinates in an integer base larger than all elements of $A$ and $X$,
+at least two. Encode the steps with the same linear combination.
+The identities persist, and the encoded target and data sets have the
+product cardinalities. Taking roots gives the lemma. The Lean argument
+uses integer power comparison and allows the factor $8$ in the first
+pair count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $(e,f)=(14,27)$ in Lemma~\ref{lift}. This gives $|X|^{54}\le m^{94}$.
+For saturation, assign each missing point one blocking progression.
+Group the points by absolute distance from its midpoint, in slots
+$0,1,2,3,4$. Reverse steps if necessary. Include the $m$ occupied
+points in each class by giving them step zero. For a noncentral class
+of size $z$, the radius-four estimate~\cite{Signed} gives
+$z^{14}\le m^{24}$, implying $z^{54}\le m^{94}$ since
+$24\cdot54\le94\cdot14$ and $m\ge1$ for $N>0$.
+The largest class has size at least $(N+4m)/5$. Take square roots.
+The case $N=0$ is immediate.
+\end{proof}
+
+\newpage
+\section{Verification and the remaining gap}
+\noindent The formal result is
+\texttt{SlotBound.Lift.Nine.nine} in \texttt{Finish.lean}.
+The underlying definition \texttt{Maximal 9 N A} requires a list with
+no duplicates, every entry less than $N$, the absence of positive-step
+nine-term progressions and a blocking progression for every excluded
+point. No restriction on the step of a blocking progression was added.
+
+\begin{center}
+\begin{tabular}{@{}lp{3.85in}@{}}
+\toprule
+File & Role\\
+\midrule
+\texttt{Count.lean} & The lower bound for walks, for any six maps into a common label set.\\
+\texttt{Seven.lean} & Six integer transitions, output recovery and the estimate with exponents $14,27$.\\
+\texttt{Double.lean} & The slice argument and the sufficient two-output estimate for $7/12$.\\
+\texttt{NineCover.lean} & Tensorization and the five classes for the proposed endpoint.\\
+\texttt{Finish.lean} & Unconditional central and saturation bounds for $27/47$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python -B replay.py} in the package with Python 3.10 or
+later and the elan toolchain \texttt{leanprover/lean4:v4.35.0}.
+The replay compiles the imports from source, checks the reported
+dependencies and runs \texttt{leanchecker}. The separate
+\texttt{test\_seven.py} computes the rational ranks, tests changes to
+the decoder and examines every subset for $0\le N\le19$.
+These checks are independent of the formal proof.
+
+\paragraph{What would suffice.}
+Lemma~\ref{lift} with $e=4$, $f=7$ would give $|X|^{14}\le m^{24}$
+and hence $N^7\le5^7m^{12}$. The hypothesis in that application
+is unresolved. In particular, the seven-pair estimate has
+$t$-exponent $27/14$, larger than the required $7/4$.
+The present exponent gains $1/329$ over $4/7$ and falls
+$5/564$ short of $7/12$.
+The two-output reduction is sufficient. Its failure would not by
+itself disprove the original nine-term inequality.
+
+\paragraph{Status.}
+Unrefereed research note. The comparisons concern prior project
+bounds. No claim of priority is made. OpenAI Codex assisted with
+the search, proof, formalization, verification and writing.
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{EP} T. F. Bloom, \emph{Erd\H os problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{KT} N. H. Katz and T. Tao, \emph{New bounds on Kakeya problems},
+J. Anal. Math. \textbf{87} (2002), 231--263,
+\href{https://arxiv.org/abs/math/0102135}{arXiv:math/0102135}.
+\bibitem{Signed} A. S. Donahue, \emph{Signed projections for small maximal
+progression-free sets in intervals}, 17 December 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/signed-slots-v1.0.1}{signed-slots-v1.0.1}.
+\end{thebibliography}
+\endgroup
+\end{document}

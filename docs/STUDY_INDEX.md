@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **115 study guides** and **111 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **116 study guides** and **112 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -79,6 +79,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Power lower bounds for progression saturation](../lab/saturation_powers/README.md) | [PDF](../lab/saturation_powers/Saturation.pdf) | [Source](../lab/saturation_powers/) |
 | [Dyadic density losses and maximal progression-free sets in intervals](../lab/scale_windows/README.md) | [Slots](../lab/scale_windows/Slots.pdf) · [Windows](../lab/scale_windows/Windows.pdf) | [Source](../lab/scale_windows/) |
 | [Signed projections for small maximal progression-free sets](../lab/signed_slots/README.md) | [PDF](../lab/signed_slots/Signed.pdf) · [TeX](../lab/signed_slots/Signed.tex) | [Source](../lab/signed_slots/) · [Lean](../lab/signed_slots/Signed.lean) · [Replay](../lab/signed_slots/replay.py) |
+| [A seven-pair bound for nine-term progression saturation](../lab/nine_slots/README.md) | [PDF](../lab/nine_slots/Nine.pdf) · [TeX](../lab/nine_slots/Nine.tex) | [Source](../lab/nine_slots/) · [Lean](../lab/nine_slots/Finish.lean) · [Replay](../lab/nine_slots/replay.py) |
 | [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [ProjectedCounts](../lab/prime_thresholds/ProjectedCounts.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
 | [Three second moves suffice and two fail on 31 cells](../lab/mb5_boundary/README.md) | See guide | [Source](../lab/mb5_boundary/) |
 
