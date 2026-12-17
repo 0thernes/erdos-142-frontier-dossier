@@ -1,0 +1,51 @@
+name: Signed Boolean product
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/sharp_copies_product/**'
+      - 'lab/exact_cardinality/*.lean'
+      - 'lab/sharp_copies/SharpCopies.lean'
+      - '.github/workflows/signed-product.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Verify 42 dependency reports and the exact-layer construction
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+      MATHLIB_REV: 56a005855ea17e0b0958f73ec801ae140b0a1679
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the study inventory
+        run: cd lab/sharp_copies_product && sha256sum -c SHA256SUMS
+      - name: Select the proof toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          dirname "$(elan which lean)" >> "$GITHUB_PATH"
+      - name: Fetch only the pinned Mathlib imports and their dependencies
+        working-directory: ${{ runner.temp }}
+        run: |
+          git init -q mathlib
+          git -C mathlib fetch -q --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git -C mathlib checkout -q --detach FETCH_HEAD
+          cd mathlib
+          lake exe cache get \
+            Mathlib.Analysis.Matrix.Order Mathlib.Tactic.Convert \
+            Mathlib.Tactic.Linarith Mathlib.Tactic.Ring \
+            Mathlib.Algebra.BigOperators.Field Mathlib.Algebra.BigOperators.Group.Finset.Powerset \
+            Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.Order.BigOperators.Group.Finset \
+            Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Prod \
+            Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Nat.Choose.Basic Mathlib.Basic.Real.Basic
+      - name: Rebuild the signed product from source
+        run: python3 -I -B lab/sharp_copies_product/verify.py --mathlib "$RUNNER_TEMP/mathlib"

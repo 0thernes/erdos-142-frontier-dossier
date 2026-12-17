@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Signed product transfer · 17 December 2026 · proof-checked.** [The formal construction](lab/sharp_copies_product/README.md) derives the centered energy bound and both local forms from signed block weights. The proof ends at an exact-size moment witness for disjoint copies. The single-domain Fourier estimate remains separate.
+
 - **Uniform moment criterion · 17 December 2026 · proof-checked.** The [new study](lab/interior_moments/README.md) proves the doubling test for any sequence of cardinalities uniformly separated from zero and full rank. The fraction may oscillate. Under doubling, convergence is uniform up to full rank. The limit itself remains open.
 
 - Linked the [five-placement proof and replay](https://github.com/0thernes/erdos-142-atlas/releases/tag/h5-encoding-v1.0.0) and distinguished the Lean results from the computer-assisted upper bound of 70. The [formal verification of all concrete exclusions](https://github.com/0thernes/erdos-142-atlas/issues/15) remains open.

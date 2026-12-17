@@ -139,6 +139,8 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **[Sharp copy threshold](lab/sharp_copies/README.md) · 17 December 2026.** For the quarter-size product inequality, $B\delta\ge128r/9$ suffices and the uniform coefficient is sharp. Lean checks the block estimates and limiting obstruction. The [paper](lab/sharp_copies/SharpCopies.pdf) connects them to Boolean moments and derives the conditional $pN/9$ bound on the original domain.
 
+**[Signed products and exact layers](lab/sharp_copies_product/README.md) · proof-checked.** For a normalized signed Boolean weight positive on squares through degree $2r$, the [product proof](lab/sharp_copies_product/ProductLayer.pdf) now derives the block estimates, including zero-norm cases, and gives an exact-size order-$r$ witness on the disjoint union when $9B\delta\ge128r$ and $2r\le m\le B\delta n/4$.
+
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
 [Core reproduction report](notes/CORE_REPLAY_2026_12_12.md) · 132 audited Lean declarations, 45 stored LRAT proofs replayed, 110 regenerated and compared. The nine Mathlib modules in the [exact cardinality package](lab/exact_cardinality/README.md) have a separate replay.

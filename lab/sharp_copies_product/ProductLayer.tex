@@ -1,0 +1,119 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Exact layers for signed products]{Exact layers for products of signed Boolean weights}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted formalization. Independent review is pending.}
+\date{December 17, 2026}
+\begin{abstract}
+We give a Lean formalization of the sufficient product inequality
+for the quarter-size test. Starting with a normalized signed weight on
+a finite Boolean cube, we construct the centered decomposition, prove its
+energy bound and obtain an exact-cardinality moment witness on the
+disjoint union. The proof allows degenerate quadratic forms.
+\end{abstract}
+\maketitle
+
+\section{The formal statement}
+Let $V$ have $n\ge1$ elements and let $I$ have $B$ elements.
+For $w:2^V\to\R$ put $E f=\sum_{A\subseteq V}w(A)f(A)$.
+Degree refers to Boolean polynomials in the membership indicators.
+Let $\mathcal B$ be any family of forbidden subsets of $V$.
+Call $S\subseteq I\times V$ forbidden if some section $S_i$ belongs
+to $\mathcal B$. For a hypergraph take $\mathcal B$ to consist of
+all sets containing an edge.
+\begin{theorem}\label{t}
+Suppose $r,m$ are integers, $r\ge1$, $E1=1$, $E|A|=pn$,
+$0\le p\le1$, and $Ef^2\ge0$ whenever $\deg f\le2r$.
+Suppose $w(A)=0$ whenever $A$ contains a member of $\mathcal B$.
+If
+\[
+ 9Bp\ge128r,\qquad 2r\le m\le Bpn/4,
+\]
+then there exists a function $y$ on subsets of $I\times V$
+with $y_\varnothing=1$ and $y_S=0$ on forbidden sets. Furthermore,
+\[
+ y_S\ge0\quad (|S|\le2r),\qquad
+ \sum_{j\in I\times V}y_{S\cup\{j\}}=my_S\quad (|S|<2r),
+\]
+and the matrix $(y_{S\cup T})_{|S|,|T|\le r}$ is positive semidefinite.
+\end{theorem}
+The exact-size equation at the empty set gives singleton sum $m$.
+The theorem concerns the moment relaxation on $B$ disjoint copies.
+It gives no assertion of an independent set of cardinality $m$.
+
+\section{Product and decomposition}
+Write $x=(A_i)_{i\in I}$, $X_i=|A_i|$ and $X=\sum_i X_i$.
+Push the weight $\prod_i w(A_i)$ forward by
+$x\mapsto\{(i,v):v\in A_i\}$. Its expectation $\E$ has mass one.
+A tuple containing a forbidden section has a zero factor.
+For each finite list of tensors $\prod_i f_{ji}(A_i)$ with individual
+degrees at most $2r$, its product Gram matrix is the entrywise
+product of the positive semidefinite matrices
+$(E(f_{ji}f_{ki}))_{j,k}$. The Schur product theorem gives positivity
+on their linear span. This step uses no pointwise sign condition on $w$.
+
+\newpage
+For $\deg g\le d=2r-1$, write $g=\sum_{S\subseteq I}g_S$.
+Each $g_S$ is a sum of tensors with mean-zero factors on $S$
+and factors one elsewhere. Multiplication by a bit in block $i$
+replaces the affected factor by its mean plus its centered remainder.
+The new supports are $S\setminus\{i\}$ and $S\cup\{i\}$.
+Thus $g_S=0$ for $|S|>d$, even for repeated bits. Distinct supports
+are orthogonal by integration in a block of their symmetric difference.
+
+Let $u_i$ sum the terms omitting $i$ and $v_i$ the other terms.
+Set $Q=\E g^2$, $a_i=\E u_i^2$, $b_i=\E v_i^2$. Orthogonality gives
+\[
+ a_i+b_i=Q,\qquad
+ \sum_i b_i=\sum_S |S|\E g_S^2\le dQ .
+\]
+The proof remains valid when one or more norms vanish.
+Since $u_i$ omits block $i$, $\E[X_i u_i^2]=pn a_i$.
+
+\section{The two forms and the transfer}
+Put $T_i=\E[X_i u_i v_i]/n$ and $C_i=\E[X_i v_i^2]/n$.
+For $h=su_i+tv_i$ and any indicator $z$ in block $i$,
+$zh^2=(zh)^2$ and $(1-z)h^2=((1-z)h)^2$.
+The multiplied factors have degree at most $d+1$. Averaging
+their nonnegative energies proves nonnegativity of both forms
+\[
+ pa_i s^2+2T_i st+C_i t^2,\qquad
+ (1-p)a_i s^2-2T_i st+(b_i-C_i)t^2.
+\]
+The complementary-form estimate of \cite{sharp} now gives
+\[
+ \E[Xg^2]\ \ge\ n\left(\frac58Bp-\frac53(2r-1)\right)Q
+ \ \ge\ (m+2r)Q.
+\]
+Indeed, after subtracting $m+2r$, the scalar margin is at least
+$2r(n-1)+5n/3$. This proves the lower localizing inequality.
+The pushforward also has positivity through degree $2r$ by the
+same tensor construction. Applying the exact-layer transfer
+of \cite{transfer} proves Theorem~\ref{t}.
+
+\paragraph{Formal scope.}
+The namespace \texttt{CopyProduct} contains both endpoints,
+\texttt{product\_localized} and \texttt{product\_layer}. The input is the
+signed weight itself. Recovering that weight from truncated moments,
+sharpness of the coefficient and the separate Fourier argument
+are outside this proof. The fixed-length asymptotic question in
+Erd\H{o}s problem 142 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{sharp} A. S. Donahue, \emph{A sharp copy threshold for the
+product cardinality inequality and a Fourier application}, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/9f046ac2bd70c343a09213cb053a36d20f1a606f/lab/sharp_copies}{Section 2 and SharpCopies.lean}.
+\bibitem{transfer} A. S. Donahue, \emph{Exact cardinality study}, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/9f046ac2bd70c343a09213cb053a36d20f1a606f/lab/exact_cardinality}{Theorem 1 and Transfer.lean}.
+\end{thebibliography}
+\end{document}
