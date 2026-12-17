@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **122 study guides** and **119 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **123 study guides** and **120 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -31,6 +31,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Sharp density variation for progression-free sets as the progression length grows](../lab/scale_limits/README.md) | [PDF](../lab/scale_limits/GrowthII.pdf) | [Source](../lab/scale_limits/) |
 | [Sharp density loss on growing intervals](../lab/growing_windows/README.md) | [PDF](../lab/growing_windows/Growing.pdf) | [Source](../lab/growing_windows/) |
 | [Sharp density loss for wider growing intervals](../lab/wide_windows/README.md) | [PDF](../lab/wide_windows/Wide.pdf) | [Source](../lab/wide_windows/) |
+| [Sharp variation with a real window multiplier](../lab/real_windows/README.md) | [PDF](../lab/real_windows/Wide.pdf) | [Source](../lab/real_windows/) |
 | [Five-term constructions and density stability](../lab/scale_stability/README.md) | [FiveTerms](../lab/scale_stability/FiveTerms.pdf) · [Stability](../lab/scale_stability/Stability.pdf) | [Source](../lab/scale_stability/) |
 | [Doubling losses in the Atlas countermodel](../lab/angle28/README.md) | [PDF](../lab/angle28/Doubling.pdf) | [Source](../lab/angle28/) |
 | [Dyadic oscillation and simultaneous regularity of progression-free sets](../lab/dyadic_regularity/README.md) | [PDF](../lab/dyadic_regularity/paper.pdf) | [Source](../lab/dyadic_regularity/) |

@@ -1,0 +1,7 @@
+'ScaleGrowth.Wide.coin_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.Wide.grid_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.Wide.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.Wide.interval_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.Wide.uniform_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.Wide.sharp_real_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleGrowth.Wide.sharp_linear_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
