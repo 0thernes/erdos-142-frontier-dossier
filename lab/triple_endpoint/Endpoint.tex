@@ -1,0 +1,116 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Endpoint averaging for the consecutive triple cutoff},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\vspace{-1.6em}Endpoint averaging for the\\consecutive triple cutoff}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The upper limit of the reciprocal-density discrepancy for the triple
+cutoff is at most $17/8$ by an earlier pair-extension argument.
+Here we bound the lower limit by one. Restricting insertions to an
+initial interval controls extrapolations by a smaller extremal number.
+Behrend's construction supplies arbitrarily large scales at which
+the resulting estimate is effective. All steps are checked in Lean.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D05, 90C22.
+
+\section{A bound at two lengths}
+Let $I_n=\{0,\ldots,n-1\}$. Call a subset free if it contains no triple
+$x,x+d,x+2d$ with $d>0$. Put $b(n)=r_3(n)$, the largest size of a free
+subset of $I_n$. Write $T(n)$ for the largest test degree $t$ at
+which some consecutive triple $E$ and polynomial $f$ of degree at most
+$t$ admit no representation of $(2-\sum_{i\in E}x_i)f^2$ by a sum of
+squares of polynomials of degree at most $t+1$ on the free sets.
+Here $x_i$ is the membership indicator. We use the exact characterization
+from \cite{pairs}: $T(n)+2$ is the largest, over consecutive triples,
+of the smallest of the three maximum sizes of free sets extending
+their respective pairs. The extensions can differ.
+
+\begin{theorem}\label{main}
+For integers $K\ge4$, $m\ge2$ and $n=Km$, one has
+\[
+  (b(n)-T(n))m \le b(n)b(m)+16 b(m)^2+20n.
+\]
+Consequently
+\[
+  \liminf_{n\to\infty}
+    \left(\frac{n}{T(n)}-\frac{n}{b(n)}\right)\le 1.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the finite estimate]
+Take a maximum free set $B$ in $I_n$. For each potential new point
+$z<2m$ mark the old points within distance two. For each $x,y\in B$
+with $z=2x-y$, mark $x$. For $x<y$ in $B$ with $2z=x+y$, mark $x$.
+Count a mark once per point and site. The code may also mark at zero
+when a neighborhood position would be negative. Write $c_z$ for the
+resulting number of marks and $C=\sum_{z<2m}c_z$.
+The neighborhood rule contributes at most $5b(n)$.
+\newpage
+For fixed $y$, the extrapolation rule requires $y\le 2x<y+2m$.
+These $x$ lie in a window of length $m$ and give at most $b(m)$
+choices. Both endpoints of any contributing midpoint lie in $I_{4m}$,
+which splits into four windows of length $m$. Thus
+\[
+ C\le b(n)b(m)+16 b(m)^2+5b(n).
+\]
+In any four-site window $[a,a+4)$ there are perfect matchings of
+distances one and two. For either distance, deleting the marks of the
+cheaper pair and inserting it costs at most half the window sum.
+A triple involving exactly one new point would have triggered an
+extrapolation or midpoint mark. With two new points the third lies
+within distance two of a new point. Translating the chosen pair to
+the required pair of $[a,a+3)$ costs at most two further points at
+the boundary of $I_n$. By the exact criterion, as in \cite{pairs},
+$2(b(n)-T(n))\le9+\sum_{i=0}^3 c_{a+i}$.
+Sum over $0\le a\le2m-4$ to obtain
+\[
+  2(b(n)-T(n))(2m-3)\le4C+9(2m-3).
+\]
+The claimed bound follows using $0\le b(n)-T(n)\le b(n)\le n$ and
+$4m\le n$.
+\end{proof}
+
+\section{Finding the lengths}
+Fix $K\ge4$ and real $c>1$. There are arbitrarily large $m$ satisfying
+$Kb(m)\le c b(Km)$. Otherwise, for some $N$ and every $j\ge0$,
+iteration from $K^N$ gives $c^j b(K^{N+j})\le K^{N+j}$.
+The Mathlib form of Behrend's bound \cite{behrend} gives
+$b(v)\ge v\exp(-4\sqrt{\log v})$ for positive integers $v$. Thus
+$j\log c\le4\sqrt{(N+j)\log K}$, impossible as soon as
+$j>\max(N,32\log K/(\log c)^2)$.
+
+\begin{proof}[Proof of the lower-limit estimate]
+Write $b=b(n)$, $T=T(n)$. For these lengths $n=Km$ the finite estimate
+yields, when $T>0$,
+\[
+ \frac nT-\frac nb
+ \le\frac bT\left(c+\frac{16c^2}K+20K\frac{n}{b^2}\right).
+\]
+By \cite{pairs}, $T/b\to1$ using Roth's theorem, and $n/b^2\to0$ by
+the ternary construction. The lower limit is at most $c+16c^2/K$
+for each fixed $K,c$. First let $K\to\infty$ and then $c\downarrow1$.
+\end{proof}
+
+\noindent\textbf{Scope.}
+The Lean files \texttt{EndFinite}, \texttt{GoodPowers}, \texttt{EndLimit}
+and \texttt{Endpoint} verify Theorem~\ref{main}. This leaves convergence to
+zero and the asymptotic formula for $r_3(n)$ open. AI assisted with the
+study. No priority or peer review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{pairs} A. S. Donahue, \emph{Separate pair extensions for the consecutive triple cutoff},
+17 December 2026. \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/2e000fc3bb3f241022e93abcb3cade3bcc5bcbc5/lab/triple_cutoff}{Paper and Lean proof}.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, Proc. Natl. Acad. Sci. USA 32 (1946), 331--332.
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean}{Explicit Mathlib bound}.
+\end{thebibliography}
+\end{document}

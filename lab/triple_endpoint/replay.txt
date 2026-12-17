@@ -1,0 +1,10 @@
+41c833faf11285e123c8077572d221050040d9c92a413e1a7fe10a80090fa19a  EndFinite.lean
+dab9ea06bdaf88788d55ebcf9048b91cb3f8df49138c43ea2a6678699c64ca76  EndLimit.lean
+f7489efefd3662b4a88bc287b47d2e73b23aa48d3c3c0709f6b13af7815fcb73  GoodPowers.lean
+c623170d3e7d1531d88b295b107e70deeef69f31e4d3b43e4226689fc01390db  Endpoint.lean
+early_cap [propext, Classical.choice, Quot.sound]
+near_cost [propext, Classical.choice, Quot.sound]
+end_finite [propext, Classical.choice, Quot.sound]
+end_liminf [propext, Classical.choice, Quot.sound]
+good_powers [propext, Classical.choice, Quot.sound]
+triple_liminf [propext, Classical.choice, Quot.sound]
