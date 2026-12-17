@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Linked the [five-placement proof and replay](https://github.com/0thernes/erdos-142-atlas/releases/tag/h5-encoding-v1.0.0) and distinguished the Lean results from the computer-assisted upper bound of 70. The [formal verification of all concrete exclusions](https://github.com/0thernes/erdos-142-atlas/issues/15) remains open.
+
+- Corrected three [local checksums](lab/h5_five/SHA256SUMS) for the LF bytes of the committed orbit data and two logs. The old values hashed CRLF copies. The data, Lean files and logs are unchanged.
+
 - **Prescribed prefixes and eventual gaps · 17 December 2026 · proof-checked.** Every admissible finite prefix extends to an infinite progression-free set attaining the sharp lower limit under the stated eventual gaps. For k = 9, the same set keeps 16 of 16 and 22 of 23 points at lengths 17 and 26 and has lower limit 1/2. [Paper](lab/prescribed_prefixes/PrescribedPrefixes.pdf) · [Proof and replay](lab/prescribed_prefixes/README.md)
 
 - **17 December 2026.** **Growing intervals.** For integer $C(k)\ge2$ with $C(k)^2\log k=o(k)$, the worst relative density loss over $X\le C(k)N$ is asymptotic to $1/k$. A two-prime argument verifies the growing range in Lean. [Paper](lab/growing_windows/Growing.pdf) · [Theorem](lab/growing_windows/Growing.lean) · [Range, prior work and replay](lab/growing_windows/README.md).
