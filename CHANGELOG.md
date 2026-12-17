@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Linked the [five-question study](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/README.md) and separated the verified five-term results from the conditional three-term calculations. The existing edition and earlier receipts retain their original scope.
+
 - **Roadmap 18, 25 and 26 · Study 1.0.0 · 17 December 2026.** The [new evidence review](notes/THREE_QUESTIONS.md) links four papers and the exact Atlas revision. It separates computer-assisted exclusions on 212 and 365 sites from the Lean reductions, and identifies the remaining steps for slow variation and sharp counting. All three questions remain open.
 
 - [Nine-term saturation](lab/nine_slots) · 17 December 2026. Prove the exponent 27/47 for a central hole and for inclusion-maximal sets. Add the four-page paper, Lean replay, exact rank tests and finite enumeration. The endpoint in issue 10 remains open.
