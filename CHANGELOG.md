@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Sharp concentration for arbitrary sets of sizes · 17 December 2026.** The [rank comparison](lab/rank_concentration/README.md) bounds the weight of any collection of sizes, including separated ones. Lean checks both finite inequalities. The [paper](lab/rank_concentration/Ranks.pdf) derives the Gaussian bound on the earlier good lengths. Whether the uniform law attains it remains open.
+
 - [Fixed-cardinality moment test](lab/half_triangle/README.md) adds a sharp finite inequality and a Lean proof of the half-size doubling equivalence. The extension to all fixed interior proportions is paper-only. Doubling and Erdős #142 remain open.
 
 - [Signed projections v1.0.0](lab/signed_slots) · 17 December 2026 · proof-checked. For inclusion-maximal progression-free sets the first length threshold drops from 12 to 10 with three classes, and from 20 to 16 with one. The paper and Lean proof cover all stages. The maximum-size asymptotic remains open.

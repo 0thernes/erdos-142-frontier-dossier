@@ -1,0 +1,5 @@
+'RankConcentration.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankConcentration.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 78125 exhaustive rows, 47982 eligible jumps
+PASS 1000 seeded envelopes, 40397 eligible jumps
+PASS 128 exact sharpness cases, 2 negative controls, 399 prefixes

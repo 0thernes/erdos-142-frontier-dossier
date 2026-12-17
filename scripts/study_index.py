@@ -17,8 +17,8 @@ SECTIONS = {
         "uniform_variation period_transfer prefix_profiles partition_law uniform_prefix short_blocks uniform_prefix_k3_wall"
     ),
     "Counting, maximal sets and games": (
-        "local_curvature interval_shape adjacent_coefficients stride_centers saturation_powers "
-        "scale_windows prime_thresholds mb5_boundary"
+        "local_curvature interval_shape adjacent_coefficients stride_centers rank_concentration saturation_powers "
+        "scale_windows signed_slots prime_thresholds mb5_boundary"
     ),
     "Optimization and moment relaxations": (
         "lasserre_fourier interval_l2_13 sa3-angle14 sa2_sparse_steps "
@@ -96,7 +96,12 @@ def render() -> str:
             docs = sorted(p for p in pdfs if p.startswith(base))
             papers = " · ".join(f"[{Path(p).stem if len(docs) > 1 else 'PDF'}](../{p})"
                                 for p in docs) or "See guide"
-            lines.append(f"| [{title}](../{base}README.md) | {papers} | [Source](../{base}) |")
+            files = f"[Source](../{base})"
+            if name in {"signed_slots", "rank_concentration"}:
+                stem = {"signed_slots": "Signed", "rank_concentration": "Ranks"}[name]
+                papers += f" · [TeX](../{base}{stem}.tex)"
+                files += f" · [Lean](../{base}{stem}.lean) · [Replay](../{base}replay.py)"
+            lines.append(f"| [{title}](../{base}README.md) | {papers} | {files} |")
         lines.append("")
     lines.extend(["---", "", "Run `python3 scripts/study_index.py --check` "
                   "from the repository root to compare this index with the tracked "

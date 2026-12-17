@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **96 study guides** and **92 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **97 study guides** and **93 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -66,8 +66,10 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Problem 22 · Coefficients of the 3-AP-free triangle](../lab/interval_shape/README.md) | [PDF](../lab/interval_shape/shape.pdf) | [Source](../lab/interval_shape/) |
 | [Adjacent coefficients of progression-free sets](../lab/adjacent_coefficients/README.md) | [PDF](../lab/adjacent_coefficients/Bulk.pdf) | [Source](../lab/adjacent_coefficients/) |
 | [Exposed coefficients and local limits for progression-free sets](../lab/stride_centers/README.md) | [PDF](../lab/stride_centers/Exposed.pdf) | [Source](../lab/stride_centers/) |
+| [How much mass can the most likely sizes carry?](../lab/rank_concentration/README.md) | [PDF](../lab/rank_concentration/Ranks.pdf) · [TeX](../lab/rank_concentration/Ranks.tex) | [Source](../lab/rank_concentration/) · [Lean](../lab/rank_concentration/Ranks.lean) · [Replay](../lab/rank_concentration/replay.py) |
 | [Power lower bounds for progression saturation](../lab/saturation_powers/README.md) | [PDF](../lab/saturation_powers/Saturation.pdf) | [Source](../lab/saturation_powers/) |
 | [Dyadic density losses and maximal progression-free sets in intervals](../lab/scale_windows/README.md) | [Slots](../lab/scale_windows/Slots.pdf) · [Windows](../lab/scale_windows/Windows.pdf) | [Source](../lab/scale_windows/) |
+| [Signed projections for small maximal progression-free sets](../lab/signed_slots/README.md) | [PDF](../lab/signed_slots/Signed.pdf) · [TeX](../lab/signed_slots/Signed.tex) | [Source](../lab/signed_slots/) · [Lean](../lab/signed_slots/Signed.lean) · [Replay](../lab/signed_slots/replay.py) |
 | [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [ProjectedCounts](../lab/prime_thresholds/ProjectedCounts.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
 | [Three second moves suffice and two fail on 31 cells](../lab/mb5_boundary/README.md) | See guide | [Source](../lab/mb5_boundary/) |
 
@@ -142,7 +144,6 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [`erdos-142-planar-notch-obstruction`](../lab/planar_notch_obstruction/README.md) | See guide | [Source](../lab/planar_notch_obstruction/) |
 | [The Universal Post-Szekeres Echo `1, 4, 14, 41, 99, 260 (+2)` & All-$m \ge 6$ Bridge Obstruction](../lab/post_szekeres_echo/README.md) | [PDF](../lab/post_szekeres_echo/paper.pdf) | [Source](../lab/post_szekeres_echo/) |
 | [SA3Refutes8Over21 — 11-Integer 50/131 Round-3 Sherali–Adams Witness & Lean 4 Foundations (Dossier Point 26)](../lab/sa3_refutes_8_over_21/README.md) | [PDF](../lab/sa3_refutes_8_over_21/paper.pdf) | [Source](../lab/sa3_refutes_8_over_21/) |
-| [Signed projections for small maximal progression-free sets](../lab/signed_slots/README.md) | [PDF](../lab/signed_slots/Signed.pdf) | [Source](../lab/signed_slots/) |
 | [Zero-Mathlib Pure-Kernel Ellenberg–Gijswijt Slice-Rank Theorem & All-$d$, All-$m$ Midpoint-Reducible Torus Volume Decay](../lab/slice_rank_torus_decay/README.md) | [PDF](../lab/slice_rank_torus_decay/paper.pdf) | [Source](../lab/slice_rank_torus_decay/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |

@@ -1,0 +1,286 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp two-rank bounds for lattice laws and sizes of progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Top}{\mathcal L}
+\title[Sharp two-rank bounds]{Sharp two-rank bounds for lattice laws\\ and sizes of progression-free sets}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Independent Researcher, Spokane, Washington.}
+\date{17 December 2026}
+\subjclass[2020]{Primary 60E15, 05A20. Secondary 11B25, 60F05, 68V15}
+\keywords{Lattice laws, decreasing rearrangement, arithmetic progressions, local limits, Lean}
+\begin{document}
+\begin{abstract}
+Given positive weights on integer sites, write $b_k$ for their
+$k$th largest value. A local lower bound $-C$ on the second difference
+of the logarithm implies $b_{k+2}\ge b_k\exp(-C(k+1)/2)$ under an
+explicit interior condition. Equality is possible at every rank.
+Pairing consecutive ranks gives a Gaussian comparison for arbitrary
+collections of sites. Using earlier curvature and localization estimates
+for progression-free sets, we obtain the Gaussian concentration bound
+for every compact range of positive activities along the same good
+lengths. Saturation at a single positive scale forces a local Gaussian
+limit about every mode. The finite rank argument is formalized in Lean.
+The asymptotic application is a written argument.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Suppose one may name $m$ possible outcomes of an integer-valued
+random variable before observing it. What is the largest success
+probability? For a unimodal law one can use an interval. When the
+shape is unknown, the optimal set might consist of many separated
+pieces. Multiplying a bound on the most likely outcome by $m$ loses a
+fixed amount on the scale of the standard deviation of a Gaussian.
+
+We give a finite comparison that permits ties and several peaks.
+The argument uses the two outside neighbors of a set of large weights.
+In the continuous setting, the generalized Caffarelli contraction
+theorem in \cite[Theorem 1 and the following paragraph]{fgp} gives
+a related comparison. In dimension one a probability of the form
+$\e^V\gamma$ with $V$ convex and finite second moment admits a
+$1$-Lipschitz transport to the standard Gaussian $\gamma$.
+The image of a compact set has at most its length. A centered interval
+maximizes Gaussian measure among sets of that length. Here we work on a
+finite lattice, with curvature assumed only near the ranks used.
+
+For the application, fix $h\ge3$ and exclude arithmetic progressions
+of length $h$ and positive step from subsets of $\{1,\ldots,n\}$.
+The input scale $r=r_h(n)$ is the largest permitted size. Determining
+an asymptotic formula for $r$ in terms of $n$, as requested by
+Erd\H{o}s problem 142 \cite{erdos}, remains open.
+
+\section{Preliminaries}
+Let $U\subset\Z$ be finite. For real log weights $F$ put
+$w(x)=\exp F(x)$ and order the values with multiplicities as
+$b_1\ge\cdots\ge b_{|U|}$. Set
+$\Top(m)=\sum_{i=1}^{m} b_i$ and $\Top(0)=0$.
+Given $C\ge0$, say rank $k$ is interior at curvature $C$ when
+for every $x$ with $w(x)\ge b_k$ the integer interval $[x-k,x+k]$
+lies in $U$ and
+\begin{equation}\label{cur}
+ F(z-1)-2F(z)+F(z+1)\ge-C\qquad (|z-x|<k).
+\end{equation}
+The full radius is convenient. At the leftmost site of a chosen
+top-$k$ set the proof uses one step to the left and $k$ to the right.
+
+\begin{theorem}\label{jump}
+For $1\le k\le |U|-2$ interior at curvature $C$,
+\begin{equation}\label{step}
+ b_{k+2}\ge b_k\exp\bigl(-C(k+1)/2\bigr).
+\end{equation}
+For each $k$ and each $C>0$ equality can occur.
+\end{theorem}
+
+\begin{corollary}\label{prefix}
+Suppose $2M\le |U|$ and ranks $1,\ldots,2M-2$ are interior at
+the same curvature $C$. For $1\le m\le M$,
+\begin{equation}\label{ratio}
+ \frac{\Top(2m)}{\Top(2M)}
+ \le\frac{\sum_{j=1}^{m}\exp(-Cj^2/2)}
+          {\sum_{j=1}^{M}\exp(-Cj^2/2)} .
+\end{equation}
+Every set of at most $2m$ sites has weight at most $\Top(2m)$.
+\end{corollary}
+
+\section{Formal proof of the finite comparison}
+\begin{proof}[Proof of Theorem~\ref{jump}]
+Choose any $k$ top sites and let $x$ be the leftmost. Write
+$D=F(x)-F(x-1)$. Summing \eqref{cur} once gives
+$F(x+i)-F(x+i-1)\ge D-iC$ for $1\le i\le k$.
+A second summation gives
+\[
+ F(x+d)-F(x)\ge dD-Cd(d+1)/2\qquad (1\le d\le k).
+\]
+If $D>C(k+1)/2$, all $k$ sites $x+1,\ldots,x+k$ have
+log weight strictly larger than $F(x)$, since $Cd(k-d)/2\ge0$.
+This contradicts $w(x)\ge b_k$, even with ties. Thus
+$w(x-1)\ge b_k\exp(-C(k+1)/2)$. Reflecting the argument at
+the rightmost chosen site supplies a second, distinct outside site.
+All $k+2$ weights meet the stated bound.
+
+For sharpness take $F(x)=-C(x-a)^2/2$ on the integers from
+$-2k-2$ to $2k+2$. For even $k$ take $a=0$, for odd $k$
+take $a=1/2$. In each case the distances at ranks $k$ and $k+2$
+are $k/2$ and $k/2+1$. All required intervals fit.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{prefix}]
+Put $B_j=b_{2j-1}+b_{2j}$ and $g_j=\exp(-Cj^2/2)$.
+Applying \eqref{step} at $2j-1$ and $2j$ gives
+$B_{j+1}\ge \exp(-C(j+1/2))B_j$. Thus $B_j/g_j$
+is nondecreasing. Its weighted average with weights $g_j$ on a
+prefix is at most its average on the full range. This is \eqref{ratio}.
+\end{proof}
+
+Dropping the interior condition fails for $F(x)=-x$ on
+$\{0,1,2\}$ with $C=0$. Dropping curvature fails for log weights
+$(-3,0,-3)$ at the same $C$. Both failures are at rank one.
+
+\section{Application to progression-free sets}
+Let $t_i$ count permitted $i$-sets and sample each permitted set $A$
+with probability proportional to $\exp(s|A|)$. Write $K=|A|$,
+$P_j=\prob_s(K=j)$, $p=\e^s/(1+\e^s)$ and $\sigma^2=rp(1-p)$.
+Let $\phi$ and $\Phi$ be the standard Gaussian density and distribution
+function and put $G(t)=2\Phi(t)-1$. Here $\Top$ uses the weights $P_j$.
+
+\paragraph{Inputs from the earlier study.}
+Use the good lengths of \cite{exp}, on which the band error
+$e=B/r$ tends to zero. The exceptional lengths have logarithmic
+density zero both in $n$ and in the jump ranks
+$\ell$ with $n=\min\{m:r_h(m)=\ell\}$.
+For clarity we state exactly which estimates the argument needs.
+Throughout, $s$ can vary in a fixed compact real interval and
+$r\to\infty$.
+\begin{enumerate}
+\item For every fixed $\epsilon>0$ the mass outside
+$|j/r-p|\le\epsilon$ is at most $\exp(-c_\epsilon r)$ for large $r$.
+Indeed the earlier cover gives $t_j\le M_0\binom{R}{j}$,
+$\log M_0=o(r)$ and $R/r\to1$, while the partition function is
+at least $(1+\e^s)^r$. A binomial tail absorbs the factor
+$M_0(1+\e^s)^{R-r}$.
+\item On every fixed closed subinterval of $(0,1)$ for $j/r$,
+the one-sided estimate of the local variation lemma in \cite{exp}
+gives
+\[
+ \Delta^2\log P_j\ge
+ -\frac{1}{r(j/r)(1-j/r)}-O(e/r).
+\]
+Tilting adds an affine function to the logarithm.
+\end{enumerate}
+Thus on any shrinking relative neighborhood of $rp$ one can use
+$C=(1+o(1))/\sigma^2$. These are analytic inputs. The following
+argument applies to any sequence of positive lattice laws on
+$\{0,\ldots,r\}$ satisfying them with $p$ bounded away from $0$ and $1$.
+
+\begin{theorem}\label{ap}
+Uniformly in the above activities and all integers $0\le m\le r+1$,
+\[
+ \Top(m)\le G\bigl(m/(2\sigma)\bigr)+o(1).
+\]
+Along any such sequence the following are equivalent.
+\begin{enumerate}
+\item For some $A\in(0,\infty)$,
+$\Top(\lfloor2A\sigma\rfloor)\to G(A)$.
+\item $\sigma\max_j P_j\to\phi(0)$.
+\item For every choice of modes $c$, with $P_j=0$ outside the support,
+\[
+ \sup_{j\in\Z}|\sigma P_j-\phi((j-c)/\sigma)|\longrightarrow0,\qquad
+ \sum_{j\in\Z}|P_j-\sigma^{-1}\phi((j-c)/\sigma)|\longrightarrow0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every mode $c$ has mass at least $1/(r+1)$, so $c/r=p+o(1)$.
+At a mode both outward first differences of the log weights are
+nonpositive and their sum is at least $-C$. Summing lower bounds
+on the subsequent differences gives, for each fixed $D$,
+\begin{equation}\label{mode}
+ P_{c+j}\ge P_c\exp(-C|j|(|j|+1)/2),\quad |j|\le D\sigma,
+ \qquad C=(1+o(1))/\sigma^2 .
+\end{equation}
+Summing and sending $D$ to infinity proves
+$\sigma P_c\le\phi(0)+o(1)$.
+
+Take a subsequence with $m/(2\sigma)\to A$ in $[0,\infty]$.
+The end cases follow from the peak bound and total mass.
+For $0<A<\infty$ we may restrict to a subsequence on which
+$\Top(m)$ is bounded below by a positive constant, since otherwise
+any positive violation can be tested on such a subsequence.
+Then $P_c\gg1/\sigma$. Fix $R>A$ and put $M=\lfloor R\sigma\rfloor$.
+By \eqref{mode} with $D=R+2$ at least $2M$ sites have weight
+$\gg_R1/\sigma$. The first input therefore puts \emph{every} site
+of weight at least $b_{2M}$ within $o(r)$ of $rp$.
+Even after extending each such site by $2M$ in both directions,
+we are still in a shrinking relative neighborhood. Hence all ranks
+required in Corollary~\ref{prefix} are interior with a common
+$C=(1+o(1))/\sigma^2$.
+Apply \eqref{ratio} with prefix $\lceil m/2\rceil$ and
+$\Top(2M)\le1$. The Riemann sums give a limsup at most
+$G(A)/G(R)$. Send $R$ to infinity. The subsequence argument allows
+arbitrary choices of $s$ and $m$, proving uniformity.
+
+Assume (1). Rounding to even ranks costs $O(1/\sigma)$.
+For $0<t<A<R$ write $L(u)=\Top(2\lfloor u\sigma\rfloor)$.
+The same increasing ratios used in \eqref{ratio} compare the average
+on the block from $t$ to $A$ with the average from $A$ to $R$.
+After the Riemann sums this gives
+\[
+ \limsup \frac{L(A)-L(t)}{G(A)-G(t)}
+ \le\frac{1-G(A)}{G(R)-G(A)} .
+\]
+Letting $R\to\infty$ and using the upper bound proves
+$L(t)\to G(t)$. Thus $\liminf\sigma P_c\ge G(t)/(2t)$.
+Let $t\downarrow0$ to obtain (2).
+
+Under (2), \eqref{mode} gives a uniform lower approximation
+$\sigma P_{c+j}\ge\phi(j/\sigma)-o(1)$ on every fixed scaled
+compact interval. The sum of the negative discrepancies in unscaled
+mass tends to zero by taking large compacts. Both total masses tend to
+one, proving the second limit in (3).
+
+For the first limit, set $u_j=\sigma P_j\le H$ for a constant $H$.
+In a fixed bulk interval containing every allowed $p$ in its interior,
+the second input bounds log curvature below by $-H_1/\sigma^2$
+on a slightly wider interval. If $d=\log(u_{j+1}/u_j)>0$, sum the
+next $m_0=\lfloor\sigma\rfloor$ log increments starting at $j+1$.
+Then $m_0d\le\log(H/u_{j+1})+O(1)$. Since
+$u_{j+1}-u_j\le u_{j+1}d$ and $x\log(H/x)$ is bounded on $(0,H]$,
+the difference is $O(1/\sigma)$. Reverse the direction for $d<0$.
+Pairs outside the bulk are covered by exponential localization,
+including the endpoints after zero extension.
+A discrepancy of fixed positive height would therefore persist
+over a positive multiple of $\sigma$ consecutive sites, contradicting
+the sum limit. Finally (3) gives (1) by using the interval of
+$\lfloor2A\sigma\rfloor$ sites closest to a mode and the upper bound.
+\end{proof}
+
+\paragraph{At unit activity.}
+With $s=0$ one has $2\sigma=\sqrt r$. Even a selection of
+$\lfloor\sqrt r\rfloor$ sizes made after seeing all the counts
+captures at most $2\Phi(1)-1+o(1)$ of the uniform law.
+The theorem does not establish saturation for this particular law.
+It does not imply convergence of unbounded moments from total variation.
+
+\section{Lean 4 verification architecture}
+The file \texttt{Ranks.lean} models log weights on a finite set of
+integers. Its predicate \texttt{Rank} states that some $k$ sites meet
+the threshold and every $k$ sites contain one at or below it.
+The definition handles arbitrary ties. The predicates
+\texttt{Curve} and \texttt{Interior} encode both oriented rays.
+The lemmas \texttt{slope} and \texttt{growth} sum the curvature
+inequality. The lemma \texttt{neighbor} uses $k$ distinct forward
+images, and \texttt{jump} inserts the two new sites. The logarithmic
+form of \eqref{step} avoids any numerical approximation.
+The theorem \texttt{prefixBound} proves \eqref{ratio} by pairing
+the two ranks, comparing the cross products of positive weights and
+summing. Its parameters $m,M$ count pairs, starting at pair index zero.
+The sharpness examples and the limiting argument are written proofs.
+The companion integer tests exercise exact inequalities and deliberate
+failures of the hypotheses. They are ancillary to the proof.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T.~F.~Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+\bibitem{exp} A.~S.~Donahue,
+\emph{Exposed coefficients and local limits for progression-free sets},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/tower-and-chords-v1.0.0}
+{tower-and-chords-v1.0.0}, file \texttt{Exposed.pdf},
+December 2026, research note. See the section on curvature and local limits.
+\bibitem{fgp} M.~Fathi, N.~Gozlan and M.~Prod'homme,
+\href{https://www.normalesup.org/~mfathi/docs/Caffarelli\%20CT.pdf}
+{\emph{A proof of the Caffarelli contraction theorem via entropic regularization}},
+Theorem 1.
+\end{thebibliography}
+\end{document}
