@@ -127,6 +127,8 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **Sharp density variation · proof-checked.** As $k\to\infty$, the worst relative loss at doubling over all interval lengths is asymptotic to $1/k$. [The revised paper](lab/scale_limits/GrowthII.pdf) and [Lean proof](lab/scale_limits/Sharp.lean) cover the prime number theorem input, real suprema and limits. The fixed-$k$ formula in Erdős #142 remains open. [Replay and dependencies](lab/scale_limits/README.md) · [Audit of items 8–28](lab/scale_growth/ROADMAP_08_28.md).
 
+**Growing intervals.** For integer $C(k)\ge2$ with $C(k)^2\log k=o(k)$, the worst relative density loss over $X\le C(k)N$ is asymptotic to $1/k$. A two-prime argument verifies the growing range in Lean. [Paper](lab/growing_windows/Growing.pdf) · [Theorem](lab/growing_windows/Growing.lean) · [Range, prior work and replay](lab/growing_windows/README.md).
+
 **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison.
 
 **[Sharp copy threshold](lab/sharp_copies/README.md) · 17 December 2026.** For the quarter-size product inequality, $B\delta\ge128r/9$ suffices and the uniform coefficient is sharp. Lean checks the block estimates and limiting obstruction. The [paper](lab/sharp_copies/SharpCopies.pdf) connects them to Boolean moments and derives the conditional $pN/9$ bound on the original domain.

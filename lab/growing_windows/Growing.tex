@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp density loss on growing intervals\\with two prime moduli}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the maximum density of a set avoiding a $k$-term arithmetic
+progression. We give a two-prime proof that the largest relative density
+loss is asymptotic to $1/k$ when interval length increases by a factor at
+most $C(k)$, with $C(k)\ge2$ and $C(k)^2\log k=o(k)$. The estimate also covers
+all decreases in length. The prime number theorem at two fixed multiples
+suffices. A partition into bins and residue classes gives the spacing
+needed for coverage and precision. This extends a fixed-range
+formalization. An earlier multiple-prime argument gives a wider range on paper.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 11N05, 03B35.
+
+\section{Introduction}
+Write $r_k(n)$ for the maximum cardinality of a subset of
+$\{0,\ldots,n-1\}$ containing no arithmetic progression of $k$ terms with positive
+integer step. For positive lengths put $\delta_k(n)=r_k(n)/n$ and
+\[
+ W_k(c)=\sup_{\substack{N,X\ge 1\\X\le cN}}
+ \left(\frac{\delta_k(N)}{\delta_k(X)}-1\right).
+\]
+The lengths are positive integers and $X$ may be smaller than $N$.
+A singleton assures positivity for $k\ge3$. Covering the first interval
+by $\lceil N/X\rceil$ intervals of length at most $X$ bounds the density
+quotient by $1+X/N$, so the supremum is finite.
+\begin{theorem}\label{thm}
+Let $C\colon\mathbb N\to\mathbb N$ have $C(k)\ge2$ eventually and
+$C(k)^2\log k/k\to0$. Then $kW_k(C(k))\to1$ as $k\to\infty$.
+\end{theorem}
+An example is $C(k)=\max(2,\lfloor k^{1/3}\rfloor)$.
+A fixed-$c$ limit \cite{fixed} alone does not justify substituting a growing
+argument. The earlier grid comparison \cite{variation} gives a stronger
+range $C=o(k/\log k)$ on paper. Its comparison yields the upper
+bound $(1+(F/P)C)/(q-1)$ with $F/P=O_\epsilon(\log k/k)$ and
+$q\ge(1-\epsilon)k$ for fixed $\epsilon>0$. Here we supply the primes
+within the two-modulus argument. Theorem~\ref{thm} leaves the fixed-$k$
+asymptotic formula in Erd\H{o}s problem \#142 open.
+
+\section{Preliminaries}
+We use the following finite implication from the two-prime comparison
+\cite{fixed}. For primes $q\le p\le k$ and positive integers $N,X,t$, suppose
+\[
+ X\le(p-q)N,\quad (2t+1)k\le(2t+2)(q-1),\quad
+ (2t+2)(p-q)X\le pN.
+\]
+Then
+\begin{equation}\label{paid}
+ tkX r_k(N)\le(tk+t+1)N r_k(X).
+\end{equation}
+This is the integer statement \texttt{ScaleGrowth.error\_bound}. Its proof
+uses cyclic lifting modulo each prime and a final, possibly incomplete,
+block. The underlying comparison bounds $(q-1)pXr_k(N)$ by
+$(pqN+(p-q)X)r_k(X)$. We use the same extremal function throughout.
+
+\begin{lemma}\label{bins}
+If $S$ is a set of more than $C^2$ integers in $(a,a+y]$, where $a$ is
+a nonnegative integer and $y,C$ are positive integers, then $S$ contains
+$q<p$ with $C\le p-q$ and $C(p-q)\le y$.
+\end{lemma}
+\begin{proof}
+Assign to $s$ the pair
+\[
+ \left(\left\lfloor\frac{(s-a-1)C}{y}\right\rfloor,\ s\bmod C\right).
+\]
+Both entries lie in $\{0,\ldots,C-1\}$. Two values agree. Equality of
+residues gives the minimum separation, and equality of the first entries
+gives $C(p-q)<y$.
+\end{proof}
+
+\section{Formal proof of Theorem~\ref{thm}}
+Fix a positive integer $t$ and put $d=4t+2$, $y=\lfloor k/(d+1)\rfloor$,
+and $C=C(k)$. For all large $k$ we have $y\ge d+1$ and
+\[
+ (d+1)y\le k\le(d+2)y,\qquad C^2\log k\le y/2.
+\]
+The second inequality follows by multiplying the assumed small ratio by
+$k\le(d+2)y$. For $\vartheta(x)=\sum_{p\le x}\log p$, summed over primes,
+the prime number theorem \cite{pnt} gives
+\[
+ \frac{\vartheta((d+1)y)-\vartheta(dy)}{y}\longrightarrow1.
+\]
+In particular the sum of logarithms over primes in $(dy,(d+1)y]$ exceeds
+$y/2$. Each summand is at most $\log k$, so there are more than $C^2$
+such primes. The parameter $d$ was fixed before this limit.
+
+Lemma~\ref{bins} supplies primes $q<p$ in this interval. For every
+$X\le CN$ we have $X\le(p-q)N$ and
+\[
+ (2t+2)(p-q)X\le (2t+2)yN\le dyN\le pN.
+\]
+Also $(2t+1)(d+2)\le(2t+2)d$ and $q-1\ge dy$, giving the remaining
+hypothesis of \eqref{paid}. Dividing by the positive denominator gives
+\[
+ k\left(\frac{\delta_k(N)}{\delta_k(X)}-1\right)\le 1+1/t.
+\]
+This holds simultaneously for every allowed pair once $k$ is large
+enough for the chosen $t$. Taking the supremum and then allowing $t$
+to grow gives the upper limit. For the reverse inequality use $N=k-1$
+and $X=k$. Both maxima equal $k-1$ and $X\le 2N$. The resulting
+scaled loss is $k/(k-1)$, which tends to one. \qed
+
+\section{Lean 4 verification architecture}
+The file \texttt{Growing.lean} imports \texttt{Sharp} from the fixed-range
+study. Its definition \texttt{SlowWindow} records both hypotheses of
+Theorem~\ref{thm}. The auxiliary lemmas \texttt{close\_pair} and
+\texttt{enough\_primes} give the two counting steps. The theorem
+\texttt{growing\_comparison} applies the integer bound uniformly, and
+\texttt{sharp\_growing\_windows} takes the real supremum and proves the limit.
+The Chebyshev asymptotic comes from PNT+ at the revision in \cite{pnt}.
+This dependency chain uses Mathlib. The formal statement concerns only
+the two-prime range. The comparison with the wider grid is explanatory.
+AI assistance was used for derivation, formalization and exposition.
+This preprint carries no claim of priority or independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{fixed} A. S. Donahue,
+\emph{Sharp density variation for progression-free sets as the progression length grows},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/040233e8226314ef4a6c9590ff99333e1ed53d73/lab/scale_limits}{paper and formalization}, 2026.
+See also \href{https://github.com/0thernes/erdos-142-atlas/blob/040233e8226314ef4a6c9590ff99333e1ed53d73/lab/scale_growth/Mesh.lean}{the finite comparison}.
+\bibitem{variation} A. S. Donahue,
+\emph{How evenly do extremizers meet arithmetic progressions?},
+\href{https://github.com/0thernes/erdos-142-atlas/tree/90a4e8de791a17561820e4a7f4c626e304d1cede/lab/uniform_variation}{UV5, grid comparison and manuscript}, 2026.
+\bibitem{pnt} Prime Number Theorem and project contributors,
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/a4fb6989b07e9c76b511807ae93e33e25b820e9b/PrimeNumberTheoremAnd/Consequences.lean}{\emph{PrimeNumberTheoremAnd}, Consequences},
+Lean declaration \texttt{chebyshev\_asymptotic}.
+\end{thebibliography}
+\end{document}

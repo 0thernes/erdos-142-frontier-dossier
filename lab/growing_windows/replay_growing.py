@@ -1,0 +1,59 @@
+"""Extend the pinned scale_limits build with the growing-range theorem."""
+from pathlib import Path
+import argparse
+import sys
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lab", type=Path, default=HERE.parent)
+    parser.add_argument("--mathlib", type=Path, required=True)
+    parser.add_argument("--pnt", type=Path, required=True)
+    parser.add_argument("--arch", type=Path, required=True)
+    parser.add_argument("--lean", default="lean")
+    parser.add_argument("--scratch", type=Path)
+    parser.add_argument("--cache-overlay", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cache-targets", action="store_true")
+    mode.add_argument("--check-only", action="store_true")
+    args = parser.parse_args()
+    args.growth_dir = args.lab.resolve() / "scale_growth"
+    args.limits_dir = args.lab.resolve() / "scale_limits"
+    sys.path.insert(0, str(args.limits_dir))
+    import replay as base
+
+    # Keep the original six-source study byte-stable. Reuse its validation,
+    # scratch directory, compiler flags and dependency ordering in this process.
+    get_sources = base.sources
+
+    def with_growing(options):
+        modules, targets = get_sources(options)
+        if list(modules)[-1] != "Sharp":
+            raise RuntimeError("Review the upstream module order before extending it.")
+        modules["Growing"] = HERE / "Growing.lean"
+        return modules, targets
+
+    base.sources = with_growing
+    base.THEOREMS += ("ScaleGrowth.growing_comparison", "ScaleGrowth.sharp_growing_windows")
+    # The base audit imports Sharp in a new process. Load the new declarations
+    # too and still let the original exact-name and axiom-set checks run.
+    run = base.run
+
+    def with_audit(cmd, cwd, env=None):
+        if cmd[-1] == "Audit.lean":
+            audit = Path(cwd) / "Audit.lean"
+            source = audit.read_text(encoding="utf8")
+            if not source.startswith("import Sharp\n"):
+                raise RuntimeError("Unexpected audit template.")
+            audit.write_text("import Growing\n" + source, encoding="utf8")
+        return run(cmd, cwd, env)
+
+    base.run = with_audit
+    base.replay(args)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf8")
+    main()
