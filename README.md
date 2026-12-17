@@ -155,7 +155,7 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **12 December 2026 · Arithmetic partitions.** The [quadratic concentration theorem](notes/ARITHMETIC_PARTITIONS.md) gives a uniform sum over whole ranges of lengths. It leaves the pointwise asymptotic for Erdős #142 open.
 
-**Consecutive progression cutoff · 17 December 2026.** Averaging over unordered pairs gives a [Lean-checked finite bound](lab/edge_pairs/PairCharge.lean). With the density hypothesis, the upper bound for the limiting triple error falls from 6 to 4.5. A [paper-only refinement](lab/edge_pairs/PairCharges.pdf) gives 3.41. [Proof and replay](lab/edge_pairs/README.md) · [Open zero-limit question](https://github.com/0thernes/erdos-142-atlas/issues/10).
+**Exact triple cutoff · 17 December 2026.** Three separate pair extensions [determine the full-cost degrees](lab/triple_cutoff/Matching.lean). The [Lean proof](lab/triple_cutoff/TripleCutoff.lean) bounds the limiting reciprocal-density error by 17/8 with Roth's theorem included. This strengthens the [earlier comparison](lab/edge_pairs/README.md). [Paper and checks](lab/triple_cutoff/README.md) · [Open zero-limit question](https://github.com/0thernes/erdos-142-atlas/issues/10).
 
 **Exact positivity order · proof-checked.** One signed functional respects every monomial bound and every identity of progression-free sets. It violates a localizing inequality and passes the square test exactly at orders below t + ⌈k/2⌉. The general construction now has a [Lean proof and replay](lab/edge_moments/README.md) and a [three-page supplement](lab/edge_moments/ExactOrder.pdf). The optimal cardinality comparison remains open.
 

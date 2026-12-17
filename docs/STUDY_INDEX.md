@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **109 study guides** and **105 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **110 study guides** and **106 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -93,6 +93,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Sharp localizing degrees for progression-free sets](../lab/edge_transfer/README.md) | [PDF](../lab/edge_transfer/EdgeTransfer.pdf) | [Source](../lab/edge_transfer/) |
 | [The exact positivity order of an isolated progression witness](../lab/edge_moments/README.md) | [PDF](../lab/edge_moments/ExactOrder.pdf) | [Source](../lab/edge_moments/) |
 | [Counting pair completions for the consecutive progression cutoff](../lab/edge_pairs/README.md) | [PDF](../lab/edge_pairs/PairCharges.pdf) | [Source](../lab/edge_pairs/) |
+| [Separate pair extensions for the consecutive triple cutoff](../lab/triple_cutoff/README.md) | [PDF](../lab/triple_cutoff/TripleCutoff.pdf) | [Source](../lab/triple_cutoff/) |
 | [Exact cardinality in Boolean moment relaxations for progression-free sets](../lab/exact_cardinality/README.md) | [PDF](../lab/exact_cardinality/ExactSize.pdf) | [Source](../lab/exact_cardinality/) |
 | [A sharp threshold for the product cardinality inequality](../lab/sharp_copies/README.md) | [PDF](../lab/sharp_copies/SharpCopies.pdf) | [Source](../lab/sharp_copies/) |
 | [Exact layers for products of signed Boolean weights](../lab/sharp_copies_product/README.md) | [PDF](../lab/sharp_copies_product/ProductLayer.pdf) | [Source](../lab/sharp_copies_product/) |

@@ -1,0 +1,79 @@
+43cec1d2a3b74da174c8405fabaca396a9d5c74af3e69fb7566d890a7de21d82 Context.lean
+936d75693d7db58d67b4463802be6e3a8fc903379370b08ce7cc8318e73d903c Collision.lean
+454f41d5da18802a580ffbe3f1e3411e05ece6b13a489bbcb8f2453f4cbe92d8 Degree.lean
+13c15bfdf2f4133d3d8eae0437b1fea42966d78854732843585d8c8ba16411f8 Obstruction.lean
+9158b8d1d30be4aad2a9bc1d4acfce7d113029da16dd1f8153a96f4455e0f83e RankBound.lean
+4f004f425c4f5eafef1e615189011ea27259a9bdde2f109ce46da5727045af8f Interp.lean
+964a8ed57127e5320cec7819246b045915828c9eb7622032aa9a29a1903f7a70 TwoSquares.lean
+15bfb629a2e56815ee02bbf209e4ec26e662a5998b20bd711c75b9fb4e5cdca3 Compose.lean
+4087381db92acd99945c8818928d1d0612a34dfce22b4e600fc43371022cb45e Threshold.lean
+3087c8e52fc03eda861fbae7c2f6be957f92f1051d38832ad3ce53b43bb36218 Frontier.lean
+a4e1eeca6194b35f69f58f771eb3d0e2017936a555ee48ee2fe3edb967487ef9 Limit.lean
+1ad37a6a03dbd0b44143147a633ed95e9afc73b3741eef53beea69fba8f84f7b EdgeTransfer.lean
+bf3532dc3f4593c3f5107598fc0370f5a10bf139833d8f22a3a96f56ef71e8f8 Squared.lean
+09607c6d9b594731bc711a07ea68e1176ab7e394ddc4276a714de7921a19d7ac PairMarks.lean
+401e7487767ac5ae55dfe8de637de88eb6dfbddca3a5031854334eb68df569d8 Spacing.lean
+082317c9eb0407e3b8db8f0131375369a1c1602124aac360686b78253605dd8d Bill.lean
+4f15588cda99601731647f288a71611d20d5edf557b6b70a3cde40b17b0b7c39 PairUpper.lean
+a4ad23473d6157da6b77d77694815663edb1745027f5cc5d5895e6ecfaf90e38 FaceTransfer.lean
+3d0fc84f5b2cd88389ebcb7cb43d2a01e1d0e165dc1494f78ed001a95fe3927c Matching.lean
+e8f57dbfdd90e449be849b43a901eee1cc8bfcd244307477fbd4f075a06716b2 RothBridge.lean
+558ab553f84cce3540e7cf4ec65b30fa120cc4f242e5cad11e5586d25e839b0c MatchLimit.lean
+2dac85a3af65ae1bd3baf641363f7d2f5f545af297ca9d5935e94b36d1e6d29d TripleCutoff.lean
+face_lower_general [propext, Classical.choice, Quot.sound]
+face_lower [propext, Classical.choice, Quot.sound]
+face_upper [propext, Classical.choice, Quot.sound]
+Parity.exact_triple [propext, Classical.choice, Quot.sound]
+Parity.cutoff_iff [propext, Classical.choice, Quot.sound]
+Parity.match_cost [propext, Classical.choice, Quot.sound]
+Parity.bill [propext, Classical.choice, Quot.sound]
+Parity.spacing [propext, Classical.choice, Quot.sound]
+Parity.triple_density [propext, Classical.choice, Quot.sound]
+Parity.finite [propext, Classical.choice, Quot.sound]
+Parity.triple_limsup [propext, Classical.choice, Quot.sound]
+Parity.requested_bound [propext, Classical.choice, Quot.sound]
+n b maxima isolated cutoff b-cutoff
+3 2 3 0 0 2
+4 3 2 0 0 3
+5 4 1 0 1 3
+6 4 4 1 2 2
+7 4 10 2 2 2
+8 4 25 2 2 2
+9 5 4 2 2 3
+10 5 24 3 3 2
+11 6 7 3 3 3
+12 6 25 4 4 2
+13 7 6 4 4 3
+14 8 1 4 5 3
+15 8 4 4 6 2
+block 0 1 2
+pair 0 1 extension 0 1 3 4 9 10 12 13
+pair 0 2 extension 0 2 3 5 9 11 12 14
+pair 1 2 extension 1 2 4 5 10 11 13 14
+16 8 14 5 6 2
+17 8 43 5 6 2
+18 8 97 6 6 2
+19 8 220 6 6 2
+20 9 2 6 6 3
+21 9 18 6 7 2
+22 9 62 6 7 2
+23 9 232 7 7 2
+24 10 2 7 7 3
+25 10 33 8 8 2
+26 11 2 8 8 3
+27 11 12 9 9 2
+28 11 36 9 9 2
+29 11 106 9 9 2
+30 12 1 9 9 3
+31 12 11 9 10 2
+32 13 2 9 10 3
+33 13 4 10 11 2
+34 13 14 10 11 2
+35 13 40 10 11 2
+36 14 2 10 11 3
+37 14 4 11 11 3
+38 14 86 11 12 2
+strict gains over isolation 15 5 6 14 15 16 17 21 22 31 32 33 34 35 36 38
+deficit exceeds two 13 4 5 9 11 13 14 20 24 26 30 32 36 37
+direct subset comparison for every block, n=3..16 passed
+PASS 22 Lean modules and 12 headline dependency reports
