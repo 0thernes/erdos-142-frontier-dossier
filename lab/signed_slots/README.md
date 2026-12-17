@@ -1,6 +1,6 @@
 # Signed projections for small maximal progression-free sets
 
-**Study version 1.0.0 · 17 December 2026 · proof-checked · unrefereed**
+**Study version 1.0.1 · 17 December 2026 · proof-checked · unrefereed**
 
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 

@@ -38,9 +38,11 @@ def main():
     visit('Signed')
     reports = []
     with TemporaryDirectory() as tmp:
-        env = dict(os.environ, LEAN_PATH=tmp, LEAN_NUM_THREADS='1')
-        lean = sp.check_output(['elan', 'which', 'lean'], env=dict(env, ELAN_TOOLCHAIN=VERSION),
+        env = dict(os.environ, LEAN_PATH=tmp, ELAN_TOOLCHAIN=VERSION, LEAN_NUM_THREADS='1')
+        lean = sp.check_output(['elan', 'which', 'lean'], env=env,
                                text=True).strip()
+        # leanchecker launches lean again in the empty build directory.
+        env.update(PATH=str(Path(lean).parent) + os.pathsep + env.get('PATH', ''))
         for name, source in modules.items():
             shutil.copyfile(source, Path(tmp) / source.name)
             run = sp.run([lean, '-j1', '-DwarningAsError=true', '-o', name+'.olean', source.name],
