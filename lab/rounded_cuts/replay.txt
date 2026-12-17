@@ -1,0 +1,39 @@
+Rounded cuts 1.0.0 | 17 December 2026
+Lean 4.35.0 (-j1 -s65536 -DwarningAsError=true) | Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Incremental local replay from source. Resumed after interruption at the same revision.
+The public verifier uses a fresh temporary directory. Digests refer to LF sources.
+Exact rational certificate check | 6 cells | 143 rows | maximum factor 43/25
+
+Extremal 3640077fe7f42216443dbf378804cbcb54440a9416b1aa88451b2334607f17b3 6
+RampCriterion 7a085a674e864f508a23f8c8f27a1bb93aaf5dd5be80d355a917b63f1e3c20cd 9
+Cuts d22c7320ee05124d201f7d994874658380796cc0c7aa0a9b61b0d4b3a332a5ef 4
+Sharp 98e7698161e08c5bfe7e1f87e95d1f47a0a65ee13e04d2ace2794749c5079094 2
+Curvature bbd2cc8992f52a86787166f74e18548f5be0792819c1132188f27512270c95cf 2
+Envelopes bc252293fe3b35d428050570f5529ae3c8b47ea76556846d295273db56d30223 2
+Sampling c377e3f59d07e22355acd4eaff0c9313003ccdf56b84d07d13329208f8131071 4
+Blocks e86068954dfc395c6c31b220a255135c242a8e399e570e43feb06c3d3ddd7ce5 1
+Interval 60dfd880f6bed8c36dd0473f4504cbc8dd67acdcd953801986230d3e42aeaaff 6
+LogBudget aaa16a41001feb6448a56cb5f388b9ff51401c8a73cfc022d128818bb14a22bd 1
+Moment f9216d0b4a5081d28c242ce64e399f05a6190fa4ecdfd99b9df3c2647fc50997 1
+EverySplit f09b13e4143681d0da996d4fe706cb663dd5c7cf0521ef3e62958a281fa8e96e 2
+Energy 93967e226f5e12a4db0bf2476b3f2fdc1c59041d93eabdceadf1669c530fd9ca 4
+Gluing 636243e435635020d471ca8d710204f0e197812ccd006e20a4a87067780b3cfb 2
+Three 4104437df8d2d073cac3792c832f47b02584be301c2647cc02b832ebe8d4a16d 4
+LogStep 517c67514ed6f529a80d3d47bbe03aba7cee1519d36280ec248bc2e11aacafdf 1
+Charge ed28e66f8605bed1f10745a2fde62bd7292beb7bd5a891029d67c0e6666e7448 1
+Ratios e01ad4b9ee5501b779af722a3c5f7a9ec4f2038e27309e483f9b1e1506dbf75c 3
+BlockSeven 5d071ba268cf1b79473a69ea7d5ccc3126b1650957c68e8b84503dbbc7a8f0eb 5
+SmallSide 3ba5201586c50bdb646ffd5a757fc1dda835994bb2921e9ab3828c8a3b360912 4
+Pair b385e5a9e15f90ce3f7dd5a5656280862582eca355f762bc523a5596d85e7579 2
+Endpoint 734d865123687df5be2e9feda0f22f2d801da349be5de21771640228b14906f3 3
+MeshCut 0f153f82865a205ff9405f0ed4aa403a352c3472c27ef30354f46d895a20b07d 1
+'MeshCut.cut' depends on axioms: [propext, Quot.sound]
+IntervalCut e8b0c0ee0684fb7a95eff2e5d2a3d372370795e0feb403c77469fe956f579c46 5
+'TwoCuts.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.slope14' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+75 dependency reports checked
+PASS | 24 modules rebuilt

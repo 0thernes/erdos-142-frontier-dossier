@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **100 study guides** and **96 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **101 study guides** and **97 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -32,6 +32,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Dyadic oscillation and simultaneous regularity of progression-free sets](../lab/dyadic_regularity/README.md) | [PDF](../lab/dyadic_regularity/paper.pdf) | [Source](../lab/dyadic_regularity/) |
 | [Sharp dyadic sampling of logarithmic deficits for progression-free sets](../lab/dyadic_sampling/README.md) | [PDF](../lab/dyadic_sampling/Sampling.pdf) | [Source](../lab/dyadic_sampling/) |
 | [Dyadic sampling and sharp bounds for interval splits in progression-free sets](../lab/dyadic_splits/README.md) | [PDF](../lab/dyadic_splits/paper.pdf) | [Source](../lab/dyadic_splits/) |
+| [Simultaneous rounded cuts for progression-free intervals](../lab/rounded_cuts/README.md) | [PDF](../lab/rounded_cuts/RoundedCuts.pdf) | [Source](../lab/rounded_cuts/) |
 | [A triangular weight test for doubling of progression-free sets](../lab/triangle_criterion/README.md) | [PDF](../lab/triangle_criterion/paper.pdf) | [Source](../lab/triangle_criterion/) |
 | [A fixed-cardinality moment criterion for doubling of progression-free sets](../lab/half_triangle/README.md) | [PDF](../lab/half_triangle/paper.pdf) | [Source](../lab/half_triangle/) |
 | [A power residual for progression-free sets](../lab/power_residual/README.md) | [PDF](../lab/power_residual/Residual.pdf) | [Source](../lab/power_residual/) |

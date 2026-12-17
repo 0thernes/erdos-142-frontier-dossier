@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{Simultaneous rounded cuts for progression-free intervals}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \quad Version 1.0.0 \quad Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the maximum size $r_k(n)$ of a $k$-term progression-free subset of an
+interval, we prove $25(r_k(x)+r_k(y))\le43r_k(x+y)$ for all nonnegative
+integer lengths and all $k\ge3$. Six certificates combine cuts of both
+pieces with separated placements on a common rounded grid. This lowers
+the upper bound on the relative loss of a cut from $31/40$ to $18/25$.
+A linear potential bounds the total of the worst losses in a block of
+dyadic shells by $43/25+(168/25)\Delta$, where $\Delta$ is the logarithmic
+density loss across the block.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 05D10, 90C05.
+
+\section{Introduction}
+If a cut divides an interval into lengths $x$ and $y$, a maximum
+progression-free set restricts to admissible sets on both sides.
+Optimizing the two sides independently can give too high a total.
+For example, $r_3(5)=4$ and $r_3(10)=5$, so equal halves already give
+a relative excess of $3/5$. We bound this excess uniformly in the
+progression length and the position of the cut. The result concerns
+finite intervals and the aggregate loss over scales. An asymptotic
+formula as requested by Erd\H os problem 142 \cite{problem} remains open.
+
+\section{Preliminaries}
+Write $r(n)=r_k(n)$, using the sites $\{0,\ldots,n-1\}$ and excluding
+progressions with positive step. Monotonicity and subadditivity are
+immediate by inclusion and restriction. We also use the gluing lemma of
+\cite{three}. For $b\le a$ and $2a+b\le n+1$,
+\begin{equation}\label{glue}
+ r(a)+r(b)\le r(n).
+\end{equation}
+Indeed, the two sets may be separated by $n-a-b$ unused sites.
+A progression meeting both must have step at least $n-a-b+1\ge a$,
+whereas two of its first three terms are in the same piece and have
+distance less than $a$. Empty pieces cause no difficulty.
+
+\begin{theorem}\label{cut}
+For every nondecreasing, subadditive $r:\N\to\N$ satisfying
+\eqref{glue}, and every $x,y\in\N$,
+\[
+                 25(r(x)+r(y))\le43r(x+y).
+\]
+\end{theorem}
+
+\section{Formal proof of the cut bound}
+Put $N=x+y$, $X=r(x)$ and $Y=r(y)$. We may take $x\le y$.
+Gluing at zero gives $r(0)=0$. When $3x\le N$, gluing two copies of
+the short piece gives $2X\le r(N)$ and $Y\le r(N)$, proving the result.
+This also covers $N=0$.
+
+For $N>0$ fix a grid denominator $n>0$ and put
+\[
+ m_t=\left\lfloor \frac{tN}{n}+\frac12\right\rfloor,\qquad f_t=r(m_t).
+\]
+If $a+b=i$ and $nx\le iN$, then $m_a+m_b>x-1$, so $x\le m_a+m_b$.
+If $b\le a$, then $2m_a+m_b-m_{2a+b}<2$, hence that integer is at most
+one. These two rounding facts give three types of inequalities
+\[
+\begin{array}{lll}
+ X\le f_a+f_b & (a+b=i), & nx\le iN,\\
+ Y\le f_a+f_b & (a+b=j), & ny\le jN,\\
+ f_a+f_b\le f_{2a+b} & (b\le a), & 2a+b\le n .
+\end{array}
+\]
+Each row of the table specifies a certificate on the closed interval
+$1-j/n\le x/N\le i/n$. Its factor $B$ is an upper bound on
+$(X+Y)/r(N)$ when $r(N)>0$. The inequalities themselves require no division
+by $r(N)$.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Cell & $n$ & $i$ & $j$ & Right end & Rows & $B$\\
+\midrule
+1&24&10&16&$5/12$&9&$12/7$\\
+2&120&54&70&$9/20$&21&$43/25$\\
+3&120&57&66&$19/40$&23&$141/82$\\
+4&198&97&104&$97/198$&18&$151/88$\\
+5&396&197&202&$197/396$&52&$893/520$\\
+6&162&81&82&$1/2$&20&$55/32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, in cell 1 use weights $5,4,5$ on the $X$ cuts
+$(0,10),(1,9),(4,6)$ and weight $14$ on the $Y$ cut $(8,8)$.
+Use weights $2,1,14,5,5$ on the gluing pairs $(1,1),(3,3),(8,8),
+(9,6),(10,4)$. On addition the intermediate terms cancel,
+giving $14(X+Y)\le24f_{24}$ since $f_0=0$.
+The accompanying \texttt{MeshCut.lean} lists all integer combinations.
+The independent rational check in \texttt{verify.py} uses the same row
+convention on \texttt{cover43.json}. In every cell the coefficient of
+each intermediate $f_t$ remaining on the left is nonnegative, the
+coefficients of $X,Y$ are at least one after normalization, and the
+right side is $Bf_n$. The six intervals cover $[1/3,1/2]$ and every
+$B\le43/25$. This proves Theorem~\ref{cut}.
+
+\section{Loss over a block of shells}
+Let $k\ge3$, $F_j=r_k(2^j)$, $d_j=2-F_{j+1}/F_j$, and set
+\[
+ L_j=\max_{2^j\le x+y\le2^{j+1}}
+       \left(\frac{r_k(x)+r_k(y)}{r_k(x+y)}-1\right),
+ \qquad
+ \Delta=\log\frac{2^H F_a}{F_{a+H}} .
+\]
+All logarithms are natural. Empty pieces and both shell endpoints are
+included.
+\begin{theorem}\label{block}
+For all $a,H\ge0$ we have
+\[
+ L_a\le\frac{18}{25},\qquad
+ \Delta\le\sum_{j=a}^{a+H-1}L_j\le
+ \frac{43}{25}+\frac{168}{25}\Delta .
+\]
+\end{theorem}
+\begin{proof}
+The cap is immediate from Theorem~\ref{cut}. The midpoint cut gives
+$L_j\ge 2F_j/F_{j+1}-1\ge \ell_j=\log(2F_j/F_{j+1})$ and
+$\sum\ell_j=\Delta$ on the block.
+
+Use the three-part allowance of \cite{three}. For $m=2^j$ take the least
+nonnegative integer $u$ for which every partition into three nonnegative
+lengths of $m$ or $2m$ has total of the three maxima at most $r(m)+u$
+or $2r(m)+u$, respectively. Set $b_j=u/F_j$. The previously proved
+recurrence and envelope in \texttt{Ratios.lean}, with
+$(b,c,d,l)=(b_j,b_{j+1},d_j,L_j)$, give
+\[
+ 0\le b,c\le1,\quad 0\le d<2,\quad
+ (2-d)c\le b+2d,\quad l\le b+d .
+\]
+Let $p=18/25$, $C=6+p$ and $T=l-2(b-c)$. If $d\le 16/25$, the
+recurrence, $l\le p$ and $l\le b+d$ give
+$(2-d)T\le (C-2d)d$. Indeed the last two inequalities enter with
+weights $d$ and $2(1-d)$. The remaining slack after clearing denominators is
+\[
+ 2Cd(2-d)-(C-2d)d(4-d)=d^2(32/25-2d)\ge0.
+\]
+If $d\ge16/25$, the recurrence and $c\le1$ give $T\le4d$,
+and $4(4-d)\le2C$. In both cases
+\[
+ l\le 2(b-c)+C\frac{2d}{4-d}\le 2(b-c)+C\ell_j .
+\]
+The last inequality is the standard logarithm lower bound
+$\log t\ge 2(t-1)/(t+1)$ for $t\ge1$.
+
+For $H>0$ use the cap on the first shell. The recurrence also gives
+$2b_{a+1}\le1+3d_a\le1+C\ell_a$. Sum the preceding potential
+inequality over the other shells, discard $-2b_{a+H}\le0$, and obtain
+$p+1+C\Delta$. The empty block is immediate.
+\end{proof}
+
+\section{Lean 4 verification architecture and scope}
+The solver searches for nonnegative weights. The Lean proof checks
+integer arithmetic independently of its output format and its numerical
+tolerances. \texttt{MeshCut.cut} needs only Lean 4.35.0.
+\texttt{IntervalCut.lean} imports the interval and three-part results
+\cite{dyadic,three} with Mathlib. The theorems \texttt{TwoCuts.interval},
+\texttt{TwoCuts.shell}, \texttt{TwoCuts.block} and \texttt{TwoCuts.slope14}
+apply to the actual maximum. Replay instructions accompany the sources.
+
+Compared with the $31/40$ cap in \cite{prior}, the decrease is $11/200$.
+The slope $168/25$ is $1/50$ below $337/50$. The scalar hypotheses
+change with the cap. There is no contradiction with a lower bound proved
+for a larger feasible region. At slope 14 the least additive constant
+lies in $[3/5,43/25]$ by the one-shell example of \cite{three} and
+Theorem~\ref{block}. Optimality, priority and the pointwise doubling
+limit remain unsettled. AI assistance was used for the search, proof
+engineering and exposition. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T. F. Bloom, \href{https://www.erdosproblems.com/142}{Erd\H os problem 142}.
+\bibitem{dyadic} A. S. Donahue, \href{https://doi.org/10.5281/zenodo.25120419}{Dyadic sampling and sharp bounds for interval splits in progression-free sets}, 2026.
+\bibitem{three} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/df84e4ea960eb9f05430ab5d1220aeb875602659/lab/three_part_splits}{Three-part splits, interval laws and endpoint estimates}, 2026.
+\bibitem{prior} A. S. Donahue, \href{https://github.com/0thernes/erdos142-universal-cut-split-sa3}{Universal cut and dyadic slope certificates}, 2026.
+\end{thebibliography}
+\end{document}
