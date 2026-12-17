@@ -1,0 +1,6 @@
+'EndpointCharge.right_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointCharge.cross_injective' depends on axioms: [propext, Quot.sound]
+'EndpointCharge.cross_forces' depends on axioms: [propext, Quot.sound]
+'EndpointCharge.no_double' depends on axioms: [propext, Quot.sound]
+'EndpointCharge.endpoint_charge' depends on axioms: [propext, Quot.sound]
+'EndpointCharge.prune' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,1 @@
+PASS 19929000 pair-site tests, 5370 singleton cases, 62914560 table cells

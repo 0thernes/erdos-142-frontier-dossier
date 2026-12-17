@@ -34,7 +34,7 @@ SECTIONS = {
         "tower_envelope tower_envelope_record tower_rounded two_sided_tower two_state_audit strip6"
     ),
     "Finite restrictions, groups and bounded differences": (
-        "finite_windows limsup attack18 h5_five capacity32 angle23 dflow17"
+        "finite_windows limsup attack18 ternary365 h5_five capacity32 angle23 dflow17"
     ),
 }
 

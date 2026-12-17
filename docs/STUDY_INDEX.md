@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **121 study guides** and **118 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **122 study guides** and **119 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -146,6 +146,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Periodic witnesses from finite window counts](../lab/finite_windows/README.md) | [PDF](../lab/finite_windows/Finite.pdf) | [Source](../lab/finite_windows/) |
 | [From integer prefix tests to real extremal densities](../lab/limsup/README.md) | [PDF](../lab/limsup/Limsup.pdf) | [Source](../lab/limsup/) |
 | [Attack 18 · Two finite restrictions for three-term progression-free sets](../lab/attack18/README.md) | [PDF](../lab/attack18/Attack18.pdf) | [Source](../lab/attack18/) |
+| [Endpoint charges near the 64-point ternary set](../lab/ternary365/README.md) | [PDF](../lab/ternary365/EndpointCharge.pdf) | [Source](../lab/ternary365/) |
 | [Five-term right progressions in H₅](../lab/h5_five/README.md) | [PDF](../lab/h5_five/paper.pdf) | [Source](../lab/h5_five/) |
 | [Frontier 4a · Two scores for ternary cap sets](../lab/capacity32/README.md) | [PDF](../lab/capacity32/paper.pdf) | [Source](../lab/capacity32/) |
 | [Cutoff doubling and exact interval maxima](../lab/angle23/README.md) | [PDF](../lab/angle23/angle23.pdf) | [Source](../lab/angle23/) |

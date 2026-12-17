@@ -1,0 +1,148 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Charging forced omissions]{Charging forced omissions near the six-digit ternary set}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 05C70}
+\keywords{Three-term arithmetic progressions, ternary construction, finite search}
+\begin{document}
+\begin{abstract}
+We give an exact deletion cost for adding a single left-hand point to
+a partially retained ternary set. The cost combines a matching and
+forced right endpoints, accounting for their intersection. We use
+the corresponding lower bound during a finite search on 365 sites.
+Lean checks the structural charging inequality. The enumerations
+are computer-assisted and concern a restricted neighborhood of one
+construction.
+\end{abstract}
+\maketitle
+\section{The finite question}
+Call a set free if it has no distinct terms $a<b<c$ with $a+c=2b$.
+Write $I_n=\{0,\ldots,n-1\}$. Let
+\[
+  L=\left\{\sum_{j=0}^4\epsilon_j3^j:\epsilon_j\in\{0,1\}\right\},
+  \qquad R=243+L,\qquad T=L\cup R .
+\]
+Then $T$ is a 64-point free subset of $I_{365}$. Indeed a progression
+would force all three low digits equal modulo three, and induction on
+the digits concludes the proof. Reflection $s\mapsto364-s$ preserves $T$.
+We study how much of $T$ a free 65-point set could retain. This is one
+finite question in the setting of Erd\H{o}s problem 142~\cite{erdos}.
+It does not determine the extremal asymptotic.
+\section{Single-point cost}
+Fix $K\subseteq L$ and $x\in I_{182}\setminus L$ with $K\cup\{x\}$
+free. Define
+\[
+  F=\{r\in R: 2x-r\in K\},\quad
+  E=\{\{y,z\}\subset R:y<z,\ x+z=2y\},\quad
+  V=\bigcup_{e\in E}e .
+\]
+\begin{theorem}\label{cost}
+The smallest $|D|$ with $D\subseteq R$ for which
+$K\cup\{x\}\cup(R\setminus D)$ is free equals
+\[
+                      |E|+|F\setminus V|.
+\]
+\end{theorem}
+\begin{proof}
+As $x\le181$, any $x+z=2y$ with $y,z\in R$ has
+$y\le272$ and $z\ge305$. The two ranges are disjoint and each endpoint
+determines its partner. Thus $E$ is a matching. For a triple with
+$x$, a retained $\ell\in L$ and $r\in R$, the only possible equation is
+$\ell+r=2x$ since $2\ell\le242<r$ and $2r>\ell+x$.
+Consequently $D$ must contain $F$ and meet every edge of $E$,
+giving the displayed lower bound.
+
+An edge $\{y,z\}$ with $y<z$ cannot have both ends in $F$.
+Otherwise $m=2x-z$ and $\ell=2x-y$ belong to $K$, and
+$m<\ell<x$ with $m+x=2\ell$, impossible. Start with $D=F$ and
+add one endpoint of each edge missed by $F$. This has the stated size
+and eliminates all new progressions, proving equality.
+\end{proof}
+
+For example, $K=\{0\}$ and $x=122$ give $F=\{244\}$ and
+$E=\{\{243,364\}\}$. Either separate bound gives one deletion.
+The combined bound forces two. Conversely, $K=\{1\}$ and the same
+$x$ give $F=\{243\}$, so one deletion suffices.
+
+\section{Applying the bound during search}
+With multiple selected outsiders, let $B\subseteq R$ be any set
+already forced absent. For each selected $x$, its matching alone
+forces at least
+\[
+                     |E_x|+|B\setminus V_x|
+\]
+omissions. Matchings for distinct $x$ need not be disjoint, so we apply
+the test separately. In the implementation $B$ includes sites
+forced by pairs of selected left points. For the first candidate test
+the number $|F\setminus V|$ is a population count of the retained
+labels satisfying $2x-\ell\in R\setminus V$. The map $\ell\mapsto
+2x-\ell$ is injective. Splitting the 32-bit mask into two 16-bit words
+therefore permits an exact table lookup.
+
+\begin{proposition}\label{search}
+Suppose $A\subseteq I_{365}$ is free with $|A|=65$ and
+$|T\setminus A|\le d<32$. After reflection if necessary, put
+$k=|L\setminus A|$. Then $A$ contains a free left prefix of 33 sites
+made up of all $32-k$ retained left labels and $k+1$ other sites in
+$I_{182}$. Every right matching test above has cost at most $d-k$.
+\end{proposition}
+\begin{proof}
+Of the 32 disjoint pairs $\{s,364-s\}$ with $s\in L$, some pair
+survives. Its midpoint excludes 182. Thus one open half contains at
+least 33 points. Choose the other $k+1$ left sites arbitrarily within
+that half after orienting. All forced omissions are missing from $A$.
+\end{proof}
+
+For each possible $k$ the program enumerates retained left labels,
+discarding candidates already blocked by two retained labels.
+It partitions the remaining candidates into cliques of pair conflicts
+witnessed by a retained label. Each clique can supply at most one
+site. A shortfall rejects the state. An increasing list search
+enumerates the required outsiders, deleting every completion of
+a progression with two fixed sites and checking the right charges.
+
+Given 33 sites, the program branches on an uncovered right edge,
+omitting its first endpoint or retaining that endpoint and omitting
+the other. Forced omissions are applied first. All additional
+right omissions within the budget remain possible. For $q$ omitted
+right labels, the retained sites then number $33+32-q$. We seek
+$q$ further nonseed sites, allowing either half. A candidate blocked
+by two selected sites cannot be used. If fewer than $q$ survive at an
+intermediate right choice, further omissions can only increase this
+requirement while retaining more sites can only decrease the pool.
+These observations prove the coverage of the search procedure.
+A full witness would be checked for all triples before reporting.
+
+\section{Verification and scope}
+The standalone file \texttt{EndpointCharge.lean} uses Lean 4.35.0.
+It proves the right matching property, the crossing implication,
+the impossibility of two forced ends for a single point, and the
+lower bound with a list permutation witnessing disjoint charges.
+The existence construction in Theorem~\ref{cost} and the procedural
+coverage argument are mathematical proofs in this note.
+The code and its output have no status as Lean axioms.
+
+The direct controls check 19,929,000 pair--candidate cases,
+5,370 singleton masks, and 62,914,560 Boolean table entries.
+For every tested singleton the code also minimizes the deletion count
+by independently choosing one endpoint of each charged pair.
+It checks equality when the left selection is free of conflicts
+with that candidate. These tests check the enumeration machinery.
+Exhaustion requires the full row receipts.
+
+\IfFileExists{Exhaustion.tex}{\input{Exhaustion.tex}}{}
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, ed., \emph{Erd\H{o}s Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{original} A. S. Donahue, \emph{Attack 18, two finite restrictions
+for three-term progression-free sets}, collaborative Atlas,
+revision \texttt{bdea45d5}, \href{https://github.com/0thernes/erdos-142-atlas/tree/bdea45d548f2d526342dff329b92fcb0a1bcdc90/lab/attack18}{source and earlier searches}.
+\end{thebibliography}
+\end{document}

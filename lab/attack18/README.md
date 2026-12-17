@@ -2,6 +2,8 @@
 
 **Status — computer-assisted.** Both unrestricted existence questions remain open here. These results do not give the asymptotic formula in [Erdős problem 142](https://www.erdosproblems.com/142).
 
+**Depth 15 update.** The [endpoint charge study](../ternary365/README.md) extends the ternary exclusion to **at most 48 retained sites**. A 65-point set would require at least 16 deletions and 17 additions. The [paper](../ternary365/EndpointCharge.pdf) separates the Lean reduction from the C++ enumeration. The table below records the earlier depth-13 result.
+
 | Instance | What the enumerations exclude | Remaining search |
 |---|---|---|
 | 44 sites in [212] | Any 20 unordered pairs of distinct sites with a common sum, even when the other four points are unrestricted | At most 19 such pairs at each sum, hence at least six points unpaired at each sum |

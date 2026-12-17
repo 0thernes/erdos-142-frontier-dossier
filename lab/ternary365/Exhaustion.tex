@@ -1,0 +1,53 @@
+
+\section{Exhaustion at budget fifteen}
+The following is a computer-assisted result. For every free set $A$
+of 65 points in $I_{365}$ the enumeration gives
+\[
+  |T\setminus A|\ge 16,\qquad |A\cap T|\le48,\qquad |A\setminus T|\ge17.
+\]
+This leaves unrestricted existence open. The previous published
+search~\cite{original} covered thirteen deletions. A separate pair
+of C++ and Rust runs subsequently covered fourteen. The present run
+covers all budgets through fifteen using C++.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Left masks & Prefixes & Tail roots & Tail calls\\
+\midrule
+0 & 0 & 0 & 0 & 0\\
+1 & 8 & 0 & 0 & 0\\
+2 & 120 & 8 & 240 & 525\\
+3 & 1,528 & 177 & 4,582 & 10,993\\
+4 & 15,115 & 1,926 & 1,249 & 2,920\\
+5 & 108,718 & 11,444 & 551 & 1,322\\
+6 & 615,924 & 28,070 & 102 & 222\\
+7 & 2,742,498 & 29,956 & 2 & 4\\
+8 & 9,670,105 & 14,478 & 0 & 0\\
+9 & 27,410,348 & 2,859 & 0 & 0\\
+10 & 64,301,229 & 118 & 0 & 0\\
+11 & 129,002,718 & 0 & 0 & 0\\
+12 & 225,792,473 & 0 & 0 & 0\\
+13 & 347,373,600 & 0 & 0 & 0\\
+14 & 471,433,999 & 0 & 0 & 0\\
+15 & 537,783,600 & 0 & 0 & 0\\
+\midrule
+All & 1,816,251,983 & 89,036 & 6,726 & 15,986\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A left mask passes the initial candidate-count bound, before the
+crossing and packing tests. A prefix is a 33-site selection passed to
+the right-side cover search. A tail root has enough unblocked sites
+to attempt the final extension. Calls include the root. Counts
+refer to search states and can represent overlapping sets. No witness
+was found. For $k\ge10$ we used all 256 masks of the first eight
+left labels in each row, for a total of 1,536 disjoint tasks.
+For $0\le k\le9$ a second run with weaker pruning gave the same
+left-mask, tail-root and tail-call counts. The prefix counts can change
+when additional impossible prefixes are rejected earlier.
+The independent literal checks described above complement these
+comparisons. They do not constitute a second full enumeration at
+budget fifteen.
