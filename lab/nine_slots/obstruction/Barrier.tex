@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Two injective outputs do not suffice for the nine-term projection argument},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Two injective outputs do not suffice\\for the nine-term projection argument}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, WA, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove a proposed four-projection inequality arising from a
+nine-term arithmetic progression with a missing midpoint. The construction
+uses integer rows, two injective output maps and a common set of
+nonnegative data. Exact multinomial bounds give an exponential separation.
+This obstruction leaves the nine-term saturation question open.
+\end{abstract}
+
+\section{The auxiliary question}
+In the reduction of~\cite{walk}, a point outside a maximal set is blocked
+by a progression. When the point is the midpoint, one can move the pivot
+to its neighbour and pair witnesses with a common pivot. On a suitable
+slice, the four offsets $-3,-2,2,3$ use a small data set, and both
+projections at $1,-1$ are injective. The proposed improvement asked if
+these conditions alone imply $w^4\le C t^7$ for an absolute $C$,
+where $w$ counts rows and $t$ counts data values.
+
+\begin{theorem}
+For every positive integer $L$ there is a finite family of $w$ distinct
+integer rows $(a,b)$ such that each of $(a,b)\mapsto a+b$ and
+$(a,b)\mapsto a-b$ is injective and
+\[
+ T=\{a+ib:(a,b)\text{ a row},\ i\in\{-3,-2,2,3\}\}
+ \subseteq\Z_{\ge0},\qquad
+ \frac{w^4}{|T|^7}>2^{401L-67173}.
+\]
+In particular the proposed constant does not exist.
+\end{theorem}
+
+\noindent The example is a family of rows. Realizing them in sufficiently
+many slices of one saturated set would require additional information.
+The unconditional estimate $(N+4m)^{27}\le5^{27}m^{47}$ of~\cite{walk}
+continues to apply. The target $N^7\le C m^{12}$ for inclusion-maximal
+nine-term progression-free subsets is a separate, still open question.
+The maximum-size asymptotic in Erd\H os problem~\#142 is also separate.
+
+\newpage
+\section{A chain of prescribed digit counts}
+\begin{proof}
+Let $D=\{0,1,2,3,4\}$, $n=3003$ and
+\[
+ M=3\begin{pmatrix}
+ 1&3&18&35&25\\3&28&85&93&35\\18&85&143&85&18\\
+ 35&93&85&28&3\\25&35&18&3&1
+ \end{pmatrix}.
+\]
+The rows and columns are indexed by $D$. The marginal vector $r$ is
+the same for rows and columns. Let $h_s=\sum_{i+j=s}M_{ij}$. Thus
+\begin{align*}
+ r&=(246,732,1047,732,246),\\
+ h&=(3,18,192,720,1137,720,192,18,3).
+\end{align*}
+A vector in $D^n$ has type $r$ if it has $r_i$ occurrences of digit $i$.
+Fix any first vector of type $r$. Construct the chain
+\[
+ x_0,y_0,x_1,y_1,\ldots,x_{L-1},y_{L-1}
+\]
+starting at this $x_0$. Require each successive ordered pair of vectors
+to have exactly $M_{ij}$ coordinates with first digit $i$ and second
+digit $j$. For a given current vector of type $r$, the positions of
+each digit $i$ form a labelled set of size $r_i$. Partition it into
+five labelled subsets of sizes $M_{ij}$ to determine the next vector.
+The choices for different $i$ are independent. The new vector has type
+$r$ by the column sums, and the sum of the two vectors has type $h$.
+Consequently the number of chains is $K^{2L-1}$, where
+\[
+ K=\frac{\prod_i r_i!}{\prod_{i,j}M_{ij}!}>2^{5630}.
+\]
+There are respectively
+\[
+ A=\frac{n!}{\prod_i r_i!}<2^{6327},\qquad
+ B=\frac{n!}{\prod_s h_s!}<2^{6377}
+\]
+possible vectors of type $r$ and type $h$. The three displayed bounds
+are finite integer comparisons after clearing denominators. The
+accompanying certificate \texttt{NineBarrier.sizes} checks them in the
+Lean kernel.
+
+\paragraph{Encoding.}
+In each coordinate $k=0,\ldots,n-1$, write the digits of
+$x_0(k),\ldots,x_{L-1}(k)$ from low to high, followed by a zero.
+Use the analogous convention for the $y$ vectors. More explicitly, set
+\[
+ X=\sum_{k=0}^{n-1}\sum_{j=0}^{L-1} x_j(k)25^{(L+1)k+j},\qquad
+ Y=\sum_{k=0}^{n-1}\sum_{j=0}^{L-1} y_j(k)25^{(L+1)k+j}.
+\]
+Uniqueness of base-$25$ digits recovers the entire chain from $(X,Y)$.
+
+\newpage
+\paragraph{The two outputs.}
+For a common shift $s$, put $a=s+10Y-2X$ and $b=X+5Y$. Then
+\[
+ a+b=s+15Y-X,\qquad a-b=s+5Y-3X.
+\]
+Either expression determines both words. For the first, reduction
+modulo five gives the low digit of $X$. Cancel it and divide by five.
+The low digit of $Y$ now occurs with coefficient $3$ modulo five.
+For the second expression the coefficients in the two successive
+reductions are $-3$ and $1$. All coefficients are units modulo five.
+Since each digit belongs to $D$, both low digits are fixed. Subtract
+their contributions and divide by $25$ to repeat. This proves both
+injectivities, including across the guard positions, so $w=K^{2L-1}$.
+
+\paragraph{The data.}
+After subtracting the same shift, the projections have the following
+forms and upper bounds on the number of possible values.
+\begin{center}
+\begin{tabular}{@{}crl@{}}
+\toprule
+Offset & Expression & Upper bound\\
+\midrule
+$-3$ & $-5(X+Y)$ & $B^L$\\
+$-2$ & $-4X$ & $A^L$\\
+$2$ & $20Y$ & $A^L$\\
+$3$ & $X+25Y$ & $A^2 B^{L-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, the digits of $X+Y$ are the sums of the adjacent pairs
+$(x_j,y_j)$. In the shifted sum $X+25Y$, each coordinate block has
+digits $x_0(k)$, then $y_{j-1}(k)+x_j(k)$ for $1\le j<L$, then
+$y_{L-1}(k)$. There is no carry since $8<25$, and the guard separates
+successive blocks. Every internal sum uses adjacent vectors. The table
+therefore follows even without exploiting the fixed first vector.
+Take $s$ large enough to make every value nonnegative. Now
+\[
+ t=|T|\le 4\cdot 2^{6377(L+1)},\qquad
+ \frac{w^4}{t^7}>2^{4\cdot5630(2L-1)-7(6377(L+1)+2)}
+ =2^{401L-67173}.
+\]
+\end{proof}
+
+\noindent Already $L=168$ gives a ratio above $2^{195}$. The family as
+$L$ increases rules out every fixed $C$. The same calculation requires
+an exponent at least $11260/6377$ in any uniform estimate $w\ll t^\beta$
+under these hypotheses.
+
+\newpage
+\section{Scope and reproducibility}
+\paragraph{Earlier reduction.}
+In the earlier file \texttt{Double.lean}, the theorem
+\texttt{nineOfTwoOutputs} is a valid implication. Its premise at $(e,f)=(4,7)$
+is false for every constant. For a literal encoding in that definition,
+enumerate the rows by distinct pairs of natural numbers. Take the
+corresponding functions $a,b$ on those pairs, extended arbitrarily
+off the finite index list, and list the distinct elements of $T$ once.
+The conditions at $i=2,3$ give all four required sites. Hence an
+absolute bound in that definition would apply to this family.
+
+The unconditional theorem in \texttt{Finish.lean} uses the weaker,
+proved inner exponents $(14,27)$. There is no contradiction since
+\[
+  \frac74<\frac{11260}{6377}<\frac{27}{14}.
+\]
+The example makes no claim about the optimal exponent. It also does
+not prescribe a blocking progression for each missing point in an
+interval.
+
+\paragraph{A distinction for further work.}
+In a real slice labelled by $d=b_x+b_y$, the two output values are
+$x$ and $y-d$. The pair shares a pivot and arises from a fixed choice
+of a witness for each original target. Across slices these choices
+are correlated. One may try to exploit how many such pairs a single
+set can support across different $d$, instead of bounding every
+abstract row family by the proposed power.
+
+\paragraph{Verification boundary.}
+\texttt{Barrier.lean} checks the exact factorial bounds, injectivity
+of the two integer word maps, the six linear identities and the
+final exponent arithmetic with explicit size hypotheses. The
+combinatorial construction, multinomial counting, support bounds and
+assembly of the theorem are supplied in the written proof.
+\texttt{check.py} independently evaluates the factorial ratios using
+two algorithms and tests both digit maps at widths one through three.
+The finite tests are diagnostics. The general construction uses the
+argument on pages two and three.
+
+\paragraph{Status.}
+Unrefereed research note. OpenAI Codex assisted with the search,
+proof, tests, formalization and writing. No claim of priority is made.
+\begin{thebibliography}{9}
+\bibitem{walk} A. S. Donahue, \emph{A seven-pair bound for nine-term
+progression saturation}, 17 December 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/cb6b09936f9275368d11b5d59f021cbafc850ac1/lab/nine_slots}{Paper and Lean sources}.
+\bibitem{issue} \href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/10}{Dossier issue 10}, \emph{Can the $7/12$ exponent reach nine terms?}
+\end{thebibliography}
+\end{document}

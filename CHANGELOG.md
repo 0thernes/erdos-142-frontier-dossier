@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Two-output obstruction](lab/nine_slots/obstruction) · 17 December 2026. Disprove the proposed auxiliary inequality in a written construction. Lean checks the digit injections, site identities, factorial inequalities and exponent arithmetic. The nine-term saturation endpoint remains open.
+
 - **Two nearby gaps · Study 1.0.0 · 17 December 2026.** The [Lean equivalence](lab/triple_nearby/README.md) characterizes vanishing reciprocal-density error by two short gaps in near-maximum sets. The finite search covers lengths 3 through 38. The general existence question remains open.
 
 - Linked the [five-question study](https://github.com/0thernes/erdos-142-atlas/blob/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/five_fronts/README.md) and separated the verified five-term results from the conditional three-term calculations. The existing edition and earlier receipts retain their original scope.

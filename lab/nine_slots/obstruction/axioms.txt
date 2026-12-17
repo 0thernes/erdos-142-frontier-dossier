@@ -1,0 +1,4 @@
+'NineBarrier.sizes' does not depend on any axioms
+'NineBarrier.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBarrier.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBarrier.gap' depends on axioms: [propext, Quot.sound]

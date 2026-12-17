@@ -48,3 +48,5 @@ jobs:
           python -B lab/signed_slots/replay.py
       - name: Verify the seven-pair decoder and nine-term saturation theorem
         run: python -B lab/nine_slots/replay.py
+      - name: Check the two-output digit obstruction and exact factorial bounds
+        run: python -B lab/nine_slots/obstruction/replay.py
