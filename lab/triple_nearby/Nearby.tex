@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Two nearby gaps and the triple cutoff},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\vspace{-1.5em}Two nearby gaps and the triple cutoff}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a criterion for the reciprocal-density error of the consecutive
+triple cutoff to vanish. It suffices to find two nearly maximum
+progression-free sets, one with a pair at distance one and the other
+with a pair at distance two, whose starting positions differ by
+$O(r_3(n)^2/n)$. The criterion is necessary as well. Its universal
+validity remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D05, 90C22.
+
+\section{A finite comparison}
+Let $I_n=\{0,\ldots,n-1\}$ and call a subset free if it contains no
+three-term arithmetic progression of positive step. Write $b(n)=r_3(n)$
+for the maximum size. For $n\ge3$ let $T(n)$ be the largest $t$ for
+which some consecutive triple $E$ and polynomial $f$ of degree at most
+$t$ require row degree $t+2$ to express
+$(2-\sum_{i\in E}x_i)f^2$ as a sum of squares on free sets. We use
+the exact criterion of \cite{pairs}. The number $T(n)+2$ is the
+largest size threshold such that some consecutive triple has each
+of its three pairs contained in a free set of at least that size.
+
+Let $P(n,t,h)$ mean that some free subsets $X,Y$ of $I_n$, each of
+size at least $t$, satisfy
+\[
+ \{a,a+1\}\subseteq X,\qquad
+ \{u,u+2\}\subseteq Y,\qquad |a-u|\le h .
+\]
+The two sets may be different. Only the indicated distances matter.
+The pair in $Y$ need not be aligned with either target unit pair.
+
+\begin{theorem}\label{finite}
+For $n\ge3$ we have $P(n,T(n)+2,0)$. Conversely,
+for every nonnegative integer $g\ge\lfloor h/2\rfloor+1$,
+\[
+ P(n,t,h)\quad\Longrightarrow\quad
+ t\le T(n)+2+b(g).
+\]
+\end{theorem}
+\begin{proof}
+For the first assertion take the leftmost unit pair and the outside
+pair of a triple attaining the exact criterion. For the converse,
+translating a pair and its free extension by at most $g$ places,
+with the pair still inside $I_n$, costs at most $b(g)$ sites.
+Indeed the lost sites lie in one end interval of length at most $g$,
+and themselves form a free set. Restriction and translation preserve
+freeness.
+\newpage
+Put $v=\lfloor(a+u)/2\rfloor$. Since $a\le n-2$ and $u\le n-3$,
+$v\le n-3$. Each of $|a-v|$, $|a-v-1|$, $|u-v|$ is at most
+$\lfloor h/2\rfloor+1$. Translate $X$ separately to serve the two
+unit pairs starting at $v$ and $v+1$. Translate $Y$ to serve the
+pair starting at $v$ of distance two. All three extension sizes
+are at least $t-b(g)$. Apply the exact criterion.
+\end{proof}
+
+\section{The zero-limit question}
+Write $b=b(n)$, $T=T(n)$, and $L_n=b^2/n$. We have $L_n\to\infty$
+by the ternary digit construction, $b(n)/n\to0$ by Roth's theorem,
+and $T/b\to1$ by \cite{pairs}. In particular $T>0$ eventually.
+\begin{theorem}\label{criterion}
+The limit $n/T-n/b\to0$ holds if and only if there exist nonnegative
+integer sequences $h_n,w_n$ with $h_n=O(L_n)$, $w_n=o(L_n)$ such
+that for every sufficiently large $n$ the condition $P(n,t_n,h_n)$
+holds for some $t_n\ge b-w_n$.
+\end{theorem}
+\begin{proof}
+The discrepancy equals $(b/T)(b-T)/L_n$. If it tends to zero, use
+$h_n=0$, $w_n=b-T$ and $t_n=T+2$ in Theorem~\ref{finite}.
+Conversely, apply that theorem with $g=h_n+1$. It yields
+\[
+  0\le b-T\le w_n+2+b(h_n+1).
+\]
+For each $\varepsilon>0$, Roth's theorem supplies a constant $M$
+with $b(r)\le M+\varepsilon r$ for every integer $r\ge1$.
+Thus $b(h_n+1)/L_n\to0$, even if the widths repeatedly take small
+values. Divide by $L_n$ and use $b/T\to1$.
+\end{proof}
+
+\noindent\textbf{Finite test.}
+For every $4\le n\le38$, the enumeration found a single maximum
+set containing both pairs with starts one apart. Theorem~\ref{finite}
+then gives $b-T\le3$ in these cases. At $n=6$ a maximum set can
+also lack one of the two distances. A statement about every
+maximizer would impose an extra condition. Exhaustive direct
+enumeration cross-checked the maximizers through $n=16$.
+
+\smallskip
+\noindent\textbf{Verification.}
+\texttt{Nearby.lean} proves Theorem~\ref{finite}. The files
+\texttt{NearbyLimit.lean} and \texttt{gaps.py} address
+Theorem~\ref{criterion} and the finite search, respectively.
+The criterion leaves the general existence of nearby pairs and
+the fixed-length asymptotic in Erd\H os 142 open. AI assisted with
+this work. No priority or peer review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{pairs} A. S. Donahue, \emph{Separate pair extensions for the consecutive triple cutoff},
+17 December 2026. \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/2e000fc3bb3f241022e93abcb3cade3bcc5bcbc5/lab/triple_cutoff}{Paper, proof and Roth formalization}.
+\end{thebibliography}
+\end{document}

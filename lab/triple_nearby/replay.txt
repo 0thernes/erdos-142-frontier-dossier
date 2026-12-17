@@ -1,0 +1,9 @@
+a36ee1d201a925b169b8048dbe692160a609247a15b2492ac89fdab750483a94  Nearby.lean
+93d637f5b5fdee464f65de223a15a58ee80c1a6ddb2517b1dc5cb4a8db2c5d54  NearbyLimit.lean
+move_pair [propext, Classical.choice, Quot.sound]
+midpoint_bound [propext, Classical.choice, Quot.sound]
+nearby_upper [propext, Classical.choice, Quot.sound]
+nearby_attain [propext, Classical.choice, Quot.sound]
+strip_decay [propext, Classical.choice, Quot.sound]
+discrepancy_iff [propext, Classical.choice, Quot.sound]
+nearby_iff [propext, Classical.choice, Quot.sound]
