@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **90 study guides** and **85 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **93 study guides** and **89 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -67,7 +67,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Exposed coefficients and local limits for progression-free sets](../lab/stride_centers/README.md) | [PDF](../lab/stride_centers/Exposed.pdf) | [Source](../lab/stride_centers/) |
 | [Power lower bounds for progression saturation](../lab/saturation_powers/README.md) | [PDF](../lab/saturation_powers/Saturation.pdf) | [Source](../lab/saturation_powers/) |
 | [Dyadic density losses and maximal progression-free sets in intervals](../lab/scale_windows/README.md) | [Slots](../lab/scale_windows/Slots.pdf) · [Windows](../lab/scale_windows/Windows.pdf) | [Source](../lab/scale_windows/) |
-| [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
+| [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [ProjectedCounts](../lab/prime_thresholds/ProjectedCounts.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
 | [Three second moves suffice and two fail on 31 cells](../lab/mb5_boundary/README.md) | See guide | [Source](../lab/mb5_boundary/) |
 
 ## Optimization and moment relaxations
@@ -97,6 +97,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Strict growth for non-midpoint reducible sets](../lab/strict_cube/README.md) | [PDF](../lab/strict_cube/Cube.pdf) | [Source](../lab/strict_cube/) |
 | [A three-fibre obstruction for reducible sets on the two-dimensional torus](../lab/torus7/README.md) | [PDF](../lab/torus7/Torus.pdf) | [Source](../lab/torus7/) |
 | [Missing fibres in products of reducible sets](../lab/fibre_growth/README.md) | [PDF](../lab/fibre_growth/Fibres.pdf) | [Source](../lab/fibre_growth/) |
+| [Two missing fibres in a product of reducible sets](../lab/two_fibres/README.md) | [PDF](../lab/two_fibres/TwoFibres.pdf) | [Source](../lab/two_fibres/) |
 | [Machine-Checked End-to-End Integer Transfers for 3-AP-Free Sets (`behrend_integer_transfer`)](../lab/behrend_integer_transfer/README.md) | [PDF](../lab/behrend_integer_transfer/paper.pdf) | [Source](../lab/behrend_integer_transfer/) |
 | [Machine-Checked End-to-End Lu Cap-Set Transfer (`capset_lu_transfer`)](../lab/capset_lu_transfer/README.md) | [PDF](../lab/capset_lu_transfer/paper.pdf) | [Source](../lab/capset_lu_transfer/) |
 | [End-to-End Machine-Checked $k = 4$ Signed-Circle Obstruction (`four_ap_signed_circle`)](../lab/four_ap_signed_circle/README.md) | [PDF](../lab/four_ap_signed_circle/paper.pdf) | [Source](../lab/four_ap_signed_circle/) |
@@ -119,6 +120,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | Study and evidence | Papers | Files |
 | --- | --- | --- |
 | [Periodic witnesses from finite window counts](../lab/finite_windows/README.md) | [PDF](../lab/finite_windows/Finite.pdf) | [Source](../lab/finite_windows/) |
+| [From integer prefix tests to real extremal densities](../lab/limsup/README.md) | [PDF](../lab/limsup/Limsup.pdf) | [Source](../lab/limsup/) |
 | [Attack 18 · Two finite restrictions for three-term progression-free sets](../lab/attack18/README.md) | [PDF](../lab/attack18/Attack18.pdf) | [Source](../lab/attack18/) |
 | [Five-term right progressions in H₅](../lab/h5_five/README.md) | [PDF](../lab/h5_five/paper.pdf) | [Source](../lab/h5_five/) |
 | [Frontier 4a · Two scores for ternary cap sets](../lab/capacity32/README.md) | [PDF](../lab/capacity32/paper.pdf) | [Source](../lab/capacity32/) |
@@ -141,6 +143,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Zero-Mathlib Pure-Kernel Ellenberg–Gijswijt Slice-Rank Theorem & All-$d$, All-$m$ Midpoint-Reducible Torus Volume Decay](../lab/slice_rank_torus_decay/README.md) | [PDF](../lab/slice_rank_torus_decay/paper.pdf) | [Source](../lab/slice_rank_torus_decay/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |
+| [Sharp overlap tests for 163 points on the 21-grid](../lab/torus_overlap/README.md) | [PDF](../lab/torus_overlap/Overlap.pdf) | [Source](../lab/torus_overlap/) |
 | [Behrend Constant `4c` Record: Strict Separation Above Pokulevskii's Operator Ceiling](../lab/tower_envelope_record/README.md) | [PDF](../lab/tower_envelope_record/paper.pdf) | [Source](../lab/tower_envelope_record/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |
 

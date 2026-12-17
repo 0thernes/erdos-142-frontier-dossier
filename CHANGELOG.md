@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Two missing fibres and real cutoff densities · 17 December 2026 · proof-checked.** The [two-fibre theorem](lab/two_fibres/README.md) gives the full bonus from any two missing projected values, even when both mixed projections are occupied. The [density proof](lab/limsup/README.md) identifies the finite-prefix criterion with real limsup equality, proves convergence and gives an explicit gap below the window bound. [Product paper](lab/two_fibres/TwoFibres.pdf) · [Density paper](lab/limsup/Limsup.pdf). These are finite-group and bounded-step results. Erdős #142 remains open.
+
 - Added the integer Behrend transfer, Lu cap-set transfer, signed-circle obstruction and uniform prefix wall to the study index. CI now verifies both the index and checksum coverage for every tracked file except the checksum list itself.
 
 - **Mirrored Three Sealed Zero-Mathlib Pure-Kernel Lean 4.35.0 Packages (`lab/slice_rank_torus_decay/`, `lab/post_szekeres_echo/`, `lab/torus_cap_bridge/`):** Added standalone `leanchecker --fresh`-verified formalizations, exact Python negative-control verifiers, and zero-overfull AMS-LaTeX PDFs for (i) the Ellenberg–Gijswijt slice-rank cap-set theorem & universal all-$d$, all-$m$ discrete $d$-torus exponential decay ($|E|/(3m)^d \le 3 \cdot 0.918369^d$), (ii) the universal all-$m \ge 4$ Post-Szekeres Echo `1, 4, 14, 41, 99, 260 (+2)` with boundary-notched splits, $N=46, 127$ tri-residue bridges, and the all-$m \ge 6$ bridge-termination obstruction predicting $a(370)=260$, and (iii) the pure-kernel Pellegrino theorem $r_3(\mathbb{F}_3^4) = 20$ & 4D torus ceiling $v_4 \le 20/81$; refreshed `docs/STUDY_INDEX.md`.
