@@ -93,6 +93,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [The exact positivity order of an isolated progression witness](../lab/edge_moments/README.md) | [PDF](../lab/edge_moments/ExactOrder.pdf) | [Source](../lab/edge_moments/) |
 | [Counting pair completions for the consecutive progression cutoff](../lab/edge_pairs/README.md) | [PDF](../lab/edge_pairs/PairCharges.pdf) | [Source](../lab/edge_pairs/) |
 | [Exact cardinality in Boolean moment relaxations for progression-free sets](../lab/exact_cardinality/README.md) | [PDF](../lab/exact_cardinality/ExactSize.pdf) | [Source](../lab/exact_cardinality/) |
+| [A sharp threshold for the product cardinality inequality](../lab/sharp_copies/README.md) | [PDF](../lab/sharp_copies/SharpCopies.pdf) | [Source](../lab/sharp_copies/) |
 
 ## Constructions, upper bounds and transfer to intervals
 
@@ -152,7 +153,6 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [`erdos-142-planar-notch-obstruction`](../lab/planar_notch_obstruction/README.md) | See guide | [Source](../lab/planar_notch_obstruction/) |
 | [The Universal Post-Szekeres Echo `1, 4, 14, 41, 99, 260 (+2)` & All-$m \ge 6$ Bridge Obstruction](../lab/post_szekeres_echo/README.md) | [PDF](../lab/post_szekeres_echo/paper.pdf) | [Source](../lab/post_szekeres_echo/) |
 | [SA3Refutes8Over21 — 11-Integer 50/131 Round-3 Sherali–Adams Witness & Lean 4 Foundations (Dossier Point 26)](../lab/sa3_refutes_8_over_21/README.md) | [PDF](../lab/sa3_refutes_8_over_21/paper.pdf) | [Source](../lab/sa3_refutes_8_over_21/) |
-| [A sharp threshold for the product cardinality inequality](../lab/sharp_copies/README.md) | [PDF](../lab/sharp_copies/SharpCopies.pdf) | [Source](../lab/sharp_copies/) |
 | [Zero-Mathlib Pure-Kernel Ellenberg–Gijswijt Slice-Rank Theorem & All-$d$, All-$m$ Midpoint-Reducible Torus Volume Decay](../lab/slice_rank_torus_decay/README.md) | [PDF](../lab/slice_rank_torus_decay/paper.pdf) | [Source](../lab/slice_rank_torus_decay/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |

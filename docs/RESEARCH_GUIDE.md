@@ -63,6 +63,12 @@ Let $\delta_k(N)=r_k(N)/N$. A vanishing average loss across many scales still al
 | What happens at a specific dilation or when the forbidden length grows? | [Five thirds](../lab/five_thirds/README.md) treats a fixed dilation. [Uniform variation](../lab/uniform_variation/README.md) treats partitions as the forbidden length grows. |
 | How could one recognize a relative asymptotic? | [Power residual](../lab/power_residual/README.md) tests a candidate family using the fourth and ninth powers. Establishing the required limit for the actual maxima remains a separate task. |
 
+## What did order three settle in roadmap item 12?
+
+In the Boolean union-moment relaxation, $L_3(H_3(N))$ grows linearly. The [interval theorem](https://github.com/0thernes/erdos-142-atlas/blob/961b89fe1122cb024f45c682d0fd2b4b58e5863a/lab/omni_unconditional_lasserre/UnconditionalLasserre/MainBarrier.lean#L1662-L1679) at $r=k=3$ gives a feasible singleton sum $c_3N$. The [positive constant](https://github.com/0thernes/erdos-142-atlas/blob/961b89fe1122cb024f45c682d0fd2b4b58e5863a/lab/omni_unconditional_lasserre/UnconditionalLasserre/Constants.lean#L14-L86) is about $2.54\times10^{-109}$, independent of $N$. For the upper bound, each two-by-two principal minor on the empty set and a singleton gives $y_v^2\le y_v$. Summing gives at most $N$. This answers the relaxation question in the [earlier roadmap](../lab/roadmap_review/ROADMAP-08-28.md). It gives no positive-density construction of actual progression-free sets.
+
+The [exact-size transfer](../lab/exact_cardinality/README.md) imposes additional equations. For the quarter-size product test the [sharp threshold study](../lab/sharp_copies/README.md) proves that the uniform coefficient is $128/9$. Its [Lean checks](../lab/sharp_copies/SharpCopies.lean) take the block data as inputs. [Issue 11](https://github.com/0thernes/erdos-142-frontier-dossier/issues/11) tracks their formal construction. The separate $pN/9$ bound on the original domain assumes the two Fourier estimates in the paper.
+
 ## Which nearby problems change the question?
 
 - [Persistent additive gaps](../lab/adjacent_persistence/README.md) and [the least future gap](../lab/profile_supplement/README.md) compare adjacent forbidden lengths. Additive divergence does not establish ratio separation.
