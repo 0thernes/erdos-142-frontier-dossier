@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A uniform moment criterion for doubling of progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{2em}
+\title{A uniform moment criterion for doubling\\of progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $k\ge3$. Write $r(n)$ for the largest size of a subset of
+$[0,n)$ avoiding nonconstant arithmetic progressions of length $k$.
+At size $h$, minimize the sum of the first odd weights $2x+1$ over
+such sets. Asymptotic saturation of the resulting moment bound along
+any one prescribed sequence of sizes uniformly separated from zero
+and full rank is equivalent to $r(2n)\sim2r(n)$. The proportions may
+oscillate. A finite estimate obtained by cutting the interval at an
+adaptive block boundary gives uniformity. The converse uses local
+density comparisons. Both directions have proofs in Lean 4.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 05D05, 68V15.
+
+\section{Introduction}
+An asymptotic formula for $r(n)$ is the subject of Erd\H{o}s
+problem 142 \cite{E}. This paper concerns the weaker question of
+doubling. For an admissible $A\subseteq[0,n)$ of size $h$ define
+\[
+ \M_n(h)=\min_{|A|=h}\sum_{x\in A}(2x+1),
+ \qquad D_n(h)=\frac{r(n)\M_n(h)}{nh^2}.
+\]
+All sets in the minimum are admissible. The former half-size test
+\cite{H} includes a paper argument when the size proportion
+converges to an interior point. We remove the convergence hypothesis.
+
+\begin{theorem}\label{main}
+Let $C$ be a positive integer. Suppose $h_n$ is an integer sequence
+satisfying, for all sufficiently large $n$,
+\begin{equation}\label{fits}
+  1\le h_n\le r(n),\qquad r(n)\le C h_n,\qquad
+  C h_n+r(n)\le C r(n).
+\end{equation}
+Then
+\[
+   r(2n)\sim 2r(n)\quad\Longleftrightarrow\quad D_n(h_n)\to1.
+\]
+Under doubling, convergence is uniform over all
+$r(n)/C\le h\le r(n)$ with $h\ge1$.
+\end{theorem}
+
+\section{Preliminaries}
+Write $R=r(n)$. The triangular score on an interval of length $x$ is
+$\wt_x(A)=\sum_{i\in A\cap[0,x)}(2x-1-2i)$.
+On $[0,n)$ the sum of this score and the odd moment is $2nh$.
+Two earlier estimates are used below. First, for $a\le n$,
+\begin{equation}\label{inverse}
+  r(a)\M_n(h)\le ah^2 \qquad(1\le h\le r(a)).
+\end{equation}
+This is the inverse inequality of \cite{H}, proved by comparing the
+first and reflected last $h$ points of an extremal set with a shorter
+interval of rank $h$. In particular $D_n(h)\le1$.
+Second, splitting $tq$ sites into $t$ blocks of length $q$ gives
+$\wt_{tq}(A)\le t(t+1)q r(q)$ by bounding each block with its
+largest weight rounded up to the next even integer \cite{T}.
+Extending the interval by $n-tq$ increases the score by at most
+$2(n-tq)h$. Hence
+\begin{equation}\label{cut}
+  2tqh\le \M_n(h)+t(t+1)q r(q)\qquad(tq\le n).
+\end{equation}
+
+\section{A finite estimate uniform in the prescribed size}
+\begin{lemma}\label{finite}
+Let $m\ge1$, $n\ge m^2$, $q=\lfloor n/m\rfloor$.
+If $m^2r(q)\le (m+1)R$, then every feasible $h\ge1$ satisfies
+\[
+ mnh^2\le mR\M_n(h)+5nR^2.
+\]
+\end{lemma}
+\begin{proof}
+Take $t=\lfloor mh/R\rfloor$, $s=mh-tR$, and write $M=\M_n(h)$.
+Then $0\le t\le m$, $0\le s<R$. Multiplying \eqref{cut} by
+$m^2R$ and using the hypothesis gives
+\[
+  2m^2Rtqh\le m^2RM+t(t+1)q(m+1)R^2.
+\]
+Complete the square with $mh=tR+s$. The result is
+\[
+  m^3qh^2\le m^2RM+q\big[ms^2+(t^2+t(m+1))R^2\big]
+  \le m^2RM+4m^2qR^2.
+\]
+Write $d=n-mq<m$. Since $md\le n$ and $h\le R$, adding
+$m^2dh^2\le mnR^2$ and dividing by $m$ proves the estimate.
+\end{proof}
+
+\section{Proof of the criterion}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose doubling holds. Iteration gives $r(mq)\sim m r(q)$ at
+every fixed power of two $m$. Thus $m^2 r(q)\le(m+1)r(mq)\le(m+1)R$
+eventually for each such $m$. By Lemma~\ref{finite} and
+\eqref{inverse}, whenever $R\le Ch$,
+\[
+  1-\frac{5C^2}{m}\le D_n(h)\le1.
+\]
+Choosing $m$ first gives the asserted uniformity.
+
+Conversely, fix an integer $p\ge1$, let $m=C+4p+4$ and
+$c=m^2-1$. Take $n$ large so that $n\ge m^2$, \eqref{fits} holds
+at every $b\ge n$, and $D_b(h_b)\ge m^2/(m^2+1)$ there.
+Set $q=\lfloor n/m\rfloor$. For each $0\le i<m$ put
+$a=n+iq$, $b=a+q$. We claim
+\begin{equation}\label{step}
+ m^2 b r(a)\le (m^2+1)a r(b).
+\end{equation}
+If $h_b\le r(a)$, this follows from \eqref{inverse} at lengths
+$a,b$ by cancelling $h_b^2$. Otherwise $C r(a)\le(C-1)r(b)$.
+As $Cq\le a$, we have $(C-1)b\le Ca$, which even gives
+$b r(a)\le a r(b)$.
+
+For clarity, iteration of \eqref{step} gives
+\[
+ \frac{r(n)}n \le \left(1+\frac1{m^2}\right)^m
+       \frac{r(n+mq)}{n+mq}.
+\]
+Here $2n-(n+mq)<m$, so taking the upper limit as $n\to\infty$
+and then letting $p$ tend to infinity bounds the upper limit of
+$2r(n)/r(2n)$ by one. Splitting gives the reverse bound.
+\end{proof}
+
+\begin{corollary}
+The equivalence holds if $h_n/r(n)\to\alpha$ for any
+$0<\alpha<1$. It also holds, for example, if $h_n$ alternates
+between $\lfloor r(n)/3\rfloor$ and $\lfloor 2r(n)/3\rfloor$.
+\end{corollary}
+\begin{proof}
+Choose $C$ with $1/C<\min(\alpha,1-\alpha)$ in the first case.
+In the second case take $C=4$ and use $r(n)\to\infty$, which
+follows from $r(2n+1)\ge r(n)+1$ by adjoining the point $2n$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+The four modules use only Lean 4.35.0 with Std and the two pinned
+sources \cite{H,T}. In \texttt{Base}, the odd moment is the
+complement of the maximum triangular score at exact cardinality.
+The theorem \texttt{minimum} in \texttt{Interior} proves attainment
+and minimality for the explicit odd sum. \texttt{Forward} proves
+Lemma~\ref{finite} and the uniform estimate. The formal limit
+uses inequalities $pX\le(p+1)Y$ for each integer $p$ eventually,
+with $X=nh^2$ and $Y=r(n)\M_n(h)$.
+
+The formal converse in \texttt{Converse} replaces the limiting
+product proof by an integer estimate. Since
+$a(a+2q)\le(a+q)^2$, \eqref{step} implies
+$m^2(a+2q)r(a)\le(m^2+1)(a+q)r(a+q)$.
+The grid lemma \texttt{Triangle.finiteRectConverse} from \cite{T}
+then gives $2c r(n)\le c r(2n)+5m r(n)$.
+Using $5m(p+1)\le2c$ yields $2p r(n)\le(p+1)r(2n)$.
+The final equivalence is \texttt{Interior.criterion}. Interpreting
+the reciprocal inequalities as real limits and the two examples
+in the corollary are elementary paper deductions.
+
+Independent enumeration checks 408 feasible positive cardinalities
+at $3\le k\le6$ and $1\le n\le16$. None of the 1,961 tested
+density steps required the infeasible-size case. A separate
+16,411 abstract count comparisons exercise its arithmetic.
+The Lean proof covers both branches.
+
+This AI-assisted study is unrefereed. It establishes a criterion,
+leaving the truth of doubling and the asymptotic formula open.
+No claim of priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/142}{problem 142}.
+\bibitem{H} A. S. Donahue, \emph{A fixed-cardinality moment
+criterion for doubling of progression-free sets}, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/releases/tag/half-moment-v1.0.0}{version 1.0.0}.
+\bibitem{T} A. S. Donahue, \emph{A triangular weight test for
+doubling of progression-free sets}, 2026,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/ca65afda7535c1c9440fca720c8a6d1cc4879b2c/lab/triangle_criterion}{paper and Lean source}.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Uniform moment criterion · 17 December 2026 · proof-checked.** The [new study](lab/interior_moments/README.md) proves the doubling test for any sequence of cardinalities uniformly separated from zero and full rank. The fraction may oscillate. Under doubling, convergence is uniform up to full rank. The limit itself remains open.
+
 - Linked the [five-placement proof and replay](https://github.com/0thernes/erdos-142-atlas/releases/tag/h5-encoding-v1.0.0) and distinguished the Lean results from the computer-assisted upper bound of 70. The [formal verification of all concrete exclusions](https://github.com/0thernes/erdos-142-atlas/issues/15) remains open.
 
 - Corrected three [local checksums](lab/h5_five/SHA256SUMS) for the LF bytes of the committed orbit data and two logs. The old values hashed CRLF copies. The data, Lean files and logs are unchanged.
@@ -23,7 +25,7 @@
 
 - **Sharp concentration for arbitrary sets of sizes · 17 December 2026.** The [rank comparison](lab/rank_concentration/README.md) bounds the weight of any collection of sizes, including separated ones. Lean checks both finite inequalities. The [paper](lab/rank_concentration/Ranks.pdf) derives the Gaussian bound on the earlier good lengths. Whether the uniform law attains it remains open.
 
-- [Fixed-cardinality moment test](lab/half_triangle/README.md) adds a sharp finite inequality and a Lean proof of the half-size doubling equivalence. The extension to all fixed interior proportions is paper-only. Doubling and Erdős #142 remain open.
+- [Fixed-cardinality moment test](lab/half_triangle/README.md) adds a sharp finite inequality and a Lean proof of the half-size doubling equivalence. The [uniform extension](lab/interior_moments/README.md) now has a separate Lean proof. Doubling and Erdős #142 remain open.
 
 - [Signed projections v1.0.1](lab/signed_slots) · 17 December 2026 · proof-checked. For inclusion-maximal progression-free sets the first length threshold drops from 12 to 10 with three classes, and from 20 to 16 with one. The paper and Lean proof cover all stages. The maximum-size asymptotic remains open.
 

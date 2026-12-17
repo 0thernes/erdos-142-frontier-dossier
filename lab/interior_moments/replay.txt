@@ -1,0 +1,19 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiled Triangle
+Compiled Half
+Compiled Base
+Compiled Forward
+Compiled Converse
+Compiled Interior
+'Interior.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.finiteForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.densityStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rejected the false moment 3 for the two sites 0 and 1.
+408 feasible positive sizes, 4376 cuts, 1092 tile bounds, 1961 density steps
+0 infeasible shorter sizes, 16411 abstract infeasible-branch checks
+PASS

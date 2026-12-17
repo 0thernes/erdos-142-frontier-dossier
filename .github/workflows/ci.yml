@@ -41,6 +41,8 @@ jobs:
           python-version: "3.12"
       - name: Verify the half-size moment test and independent finite comparisons
         run: python3 -B lab/half_triangle/verify.py
+      - name: Verify the uniform moment criterion and odd-sum minimum
+        run: python3 -B lab/interior_moments/verify.py
       - name: Replay joint defect profiles and test the strict endpoint
         run: python3 -B lab/power_profiles/replay.py
       - name: Replay the least future gap and fixed-label frequency supplement
