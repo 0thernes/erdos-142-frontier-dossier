@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Affine interval estimate · 17 December 2026 · proof-checked.** The [paper](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/f267d5778b378dc10f18eca9d1e214e062be088c/interval/Affine.pdf) and [Lean proof](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/f267d5778b378dc10f18eca9d1e214e062be088c/interval/Affine.lean) improve the dyadic upper bound to 81/50 plus 1783/150 times the logarithmic drop. The [replay](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/f267d5778b378dc10f18eca9d1e214e062be088c/interval/README.md#rebuild) includes the earlier forward estimate.
+
 - [Two-output obstruction](lab/nine_slots/obstruction) · 17 December 2026. Disprove the proposed auxiliary inequality in a written construction. Lean checks the digit injections, site identities, factorial inequalities and exponent arithmetic. The nine-term saturation endpoint remains open.
 
 - **Two nearby gaps · Study 1.0.0 · 17 December 2026.** The [Lean equivalence](lab/triple_nearby/README.md) characterizes vanishing reciprocal-density error by two short gaps in near-maximum sets. The finite search covers lengths 3 through 38. The general existence question remains open.
