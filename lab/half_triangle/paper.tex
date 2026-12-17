@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A fixed-cardinality moment criterion for doubling of progression-free sets},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cost}{\mathcal M}
+\setlength{\emergencystretch}{2em}
+\title{A fixed-cardinality moment criterion for\\doubling of progression-free sets}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $r(N)$ for the maximum size of a subset of $[0,N)$ containing
+no nonconstant $k$-term arithmetic progression, where $k\ge3$ is fixed.
+Let $\cost_N(h)$ be the minimum of $\sum_{x\in A}(2x+1)$ over such
+sets of exactly $h$ elements. We prove
+$r(n)\cost_N(h)\le nh^2$ for every $n\le N$ and $1\le h\le r(n)$,
+with equality possible. For any fixed $0<\alpha<1$ and any integer
+sequence $h_N\sim\alpha r(N)$, asymptotic equality in the bound at
+$n=N$ is equivalent to $r(2n)\sim2r(n)$. At half cardinality, testing
+only even lengths suffices. The finite comparison and the half-size
+equivalence have Lean 4 proofs.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 05D05, 68V15.
+
+\section{Introduction}
+Erd\H{o}s problem 142 asks for an asymptotic formula for $r(N)$
+\cite{E}. One intermediate question is whether the relative loss in
+splitting an interval into two equal parts tends to zero. An earlier
+triangular criterion \cite{T} optimizes over all cardinalities.
+Restricting that optimization to maximum-cardinality sets can change
+its value. At $k=3$ and length nine the unrestricted optimum is 52,
+whereas the best five-point set scores 47.
+
+Here we prescribe one cardinality and calculate its own baseline.
+The inverse comparison is local. For the half-size test, one weighted
+optimization at length $2n$ already constrains the doubling loss at $n$.
+We neither settle doubling nor answer the full asymptotic question.
+
+\section{Preliminaries}
+Intervals contain integers and $[0,N)$ excludes $N$. An admissible set
+contains no progression $x,x+d,\ldots,x+(k-1)d$ with integer $d>0$.
+Subsets, translations and reflections preserve admissibility. Write
+\[
+ \wt_N(A)=\sum_{x\in A}(2N-1-2x),\qquad
+ H_N(h)=\max_{\substack{A\subset[0,N)\ {\rm admissible}\\ |A|=h}}\wt_N(A).
+\]
+For $0\le h\le r(N)$, the minimum moment in the abstract is
+$\cost_N(h)=2Nh-H_N(h)$. Write $W(N)=\max_h H_N(h)$.
+Reflecting a set inside $[0,b)$ pairs the two scores on this interval
+to give $2b|A|$. Appending $q$ vacant sites increases each point's
+weight by $2q$.
+
+\section{Formal proof of the finite comparison}
+\begin{theorem}\label{th}
+For $1\le h\le S=r(n)$ and $n\le N$ one has
+\begin{equation}\label{lower}
+ H_N(h)\ \ge\ (2N-n)h+\frac{nh(S-h)}{S},
+ \qquad S\cost_N(h)\le nh^2 .
+\end{equation}
+These are two formulations of the same inequality. The constant
+is sharp in this range of parameters.
+\end{theorem}
+\begin{proof}
+Set $d=S-h$. Since $r(0)=0$ and a single extra site adds at most one
+point, there is $b\le n$ with $r(b)=h$. Take an optimal $h$-set on
+that shorter interval, choosing the better orientation. It gives
+\begin{equation}\label{short}
+ H_N(h)-(2N-n)h\ge (n-b)h.
+\end{equation}
+For a second estimate, order an admissible $S$-set as
+$x_1<\cdots<x_S$ in $[0,n)$. Each pair of points $h$ steps apart
+satisfies $x_{j+h}-x_j\ge b$, since an interval of length $b$ cannot
+hold $h+1$ points. Let $F$ and $B$ consist respectively of the first
+and last $h$ points. They may overlap. By cancellation,
+\[
+ \wt_n(F)-\wt_n(B)
+ =2\sum_{j=1}^{d}(x_{j+h}-x_j)\ge 2bd.
+\]
+Take $F$ and the reflection of $B$ in $[0,n)$ as two candidates
+on the full interval. Their mean score is at least $(2N-n)h+bd$.
+Together with \eqref{short} this gives
+\begin{equation}\label{both}
+ H_N(h)-(2N-n)h\ge\max\{(n-b)h,bd\}.
+\end{equation}
+Multiply the first lower bound by $d$ and the second by $h$, add,
+and divide by $h+d=S$. This proves \eqref{lower}. When $n<k$,
+$S=n$ and the first $h$ sites attain the minimum possible moment
+$h^2$, even if $N$ is larger than $k$.
+\end{proof}
+
+\paragraph{A density estimate.}
+For every $1\le x\le N$ with $r(x)\ge h\ge1$, Theorem~\ref{th} gives
+\begin{equation}\label{density}
+ \frac{r(x)}{x}\le \frac{h^2}{\cost_N(h)}.
+\end{equation}
+The right-hand side involves a single optimization and is independent
+of $x$. The feasibility condition matters when $x$ is small.
+
+\section{A test on even intervals}
+\begin{theorem}\label{half}
+Put $S=r(n)$, $R=r(2n)$ and $h=\lceil R/2\rceil$. Then
+\begin{equation}\label{sandwich}
+ \frac{n}{2}(S-h)\le H_{2n}(h)-3nh\le W(n)-nh .
+\end{equation}
+In particular
+\[
+ r(2n)\sim2r(n)\quad\Longleftrightarrow\quad
+ H_{2n}(\lceil r(2n)/2\rceil)\sim3n\lceil r(2n)/2\rceil.
+\]
+\end{theorem}
+\begin{proof}
+Splitting and inclusion give $S\le R\le2S$, so $h\le S\le2h$.
+The lower bound follows from \eqref{lower}. For the upper bound,
+the restriction to the first $n$ sites has score at most $W(n)$
+there. The remaining contribution is at most $2n$ per point of
+the full set, including the increase in the old weights.
+
+If doubling holds, then $h\sim S$ and $W(n)\sim nS$ by the
+triangular criterion \cite{T}. Conversely, the lower estimate forces
+$S-h=o(h)$. The parity error in $2S-R=2(S-h)+(2h-R)$ is at most
+one, and $r(n)$ tends to infinity. Indeed adjoining $2n$ to a set
+in $[0,n)$ cannot create a progression, which proves
+$r(2n+1)\ge r(n)+1$.
+\end{proof}
+The finite estimate reads $2S-R\le 4(H_{2n}(h)-3nh)/n+1$.
+At $k=3,n=2$, one has $S=2,R=3,h=2,H_4(2)=12$. Hence
+the additive parity allowance cannot simply be dropped.
+
+\section{Extension to every fixed interior proportion}
+\begin{corollary}\label{general}
+Let $0<\alpha<1$, and take integers $1\le h_N\le r(N)$ with
+$h_N/r(N)\to\alpha$. Then doubling holds if and only if
+\begin{equation}\label{mom}
+ \frac{r(N)\cost_N(h_N)}{N h_N^2}\longrightarrow 1.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Under doubling, $r(\lfloor\alpha N\rfloor)\sim\alpha r(N)$.
+For completeness, for each fixed positive integer $j$ choose a
+power of two $D\ge j$. Iterated doubling and subadditivity give
+\[
+ Dr(m)-o(r(m))=r(Dm)\le r(jm)+(D-j)r(m)\le Dr(m).
+\]
+This proves integer scaling. For a rational fraction $j/l$ use
+$m=\lfloor N/l\rfloor$ and note that bounded changes of length
+change $r$ by a bounded amount. Rational approximation and
+monotonicity now prove the assertion for real $\alpha$.
+
+Put $x=\lfloor\alpha N\rfloor$. The same tail estimate as in
+Theorem~\ref{half} gives $H_N(h_N)\le W(x)+2(N-x)h_N$.
+Since $W(x)\sim xr(x)$, it follows that
+$\cost_N(h_N)\ge2xh_N-W(x)=(\alpha^2+o(1))Nr(N)$.
+The reverse estimate follows from \eqref{lower} with $n=N$.
+
+Conversely assume \eqref{mom}. Choose $\beta$ with
+$\alpha<\beta<1$. For $\beta N\le x\le N$ and $r(x)\ge h_N$,
+\eqref{density} implies
+$r(x)/x\le (1+o(1))r(N)/N$, uniformly in $x$. When $r(x)<h_N$
+the same estimate follows from
+$r(x)/x\le(\alpha+o(1))r(N)/(\beta N)$.
+Choose a fixed integer $m$ with $2^{-1/m}>\beta$ and put
+$x_j=\lfloor2^{1-j/m}n\rfloor$ for $0\le j\le m$. For all
+large $n$ every successive ratio exceeds $\beta$. Apply the uniform
+estimate with $N=x_{j-1}$ and $x=x_j$ and iterate to get
+$r(n)/n\le (1+o(1))r(2n)/(2n)$. Subadditivity finishes the proof.
+\end{proof}
+The proof requires a fixed interior proportion. It leaves the
+endpoint $h_N=r(N)$ unresolved.
+
+\section{Lean 4 verification architecture}
+The companion \texttt{Half.lean} imports the pinned standard-library
+module \texttt{Triangle} from \cite{T}. Boolean sequences encode
+admissible sets. Truncation and reflection give finite witnesses.
+The lemma \texttt{lag} compares prefix counts after discarding
+the first $h$ points, avoiding a sorting hypothesis. In detail,
+the number of remaining points in $[0,b+i)$ is at most the smaller
+of $d$ and the original count in $[0,i)$, since $[i,i+b)$ contains
+at most $h$ points. Summing these prefix inequalities gives the
+weighted displacement used in \eqref{both}.
+
+The theorem \texttt{inverse} bounds any common upper bound on the
+scores at the exact prescribed cardinality for $N=n+q$.
+\texttt{bestUpper}, \texttt{finite}, \texttt{grows} and
+\texttt{criterion} establish the half-size test with natural-number
+reciprocal tolerances. Nonnegative scores and the explicit
+witnesses in the proof ensure feasibility. The real-variable
+extension in Corollary~\ref{general} is a paper proof.
+A separate Python program checks 4,685 instances of \eqref{lower}
+for $3\le k\le6$ and $1\le n\le N\le20$, with 665 equalities,
+and generates 40 half-size examples. The program is independent
+of the kernel proof. This AI-assisted study is unrefereed.
+No assertion of historical priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{E} T. F. Bloom, \emph{Erd\H{o}s Problems},
+\href{https://www.erdosproblems.com/142}{problem 142}.
+\bibitem{T} A. S. Donahue, \emph{A triangular weight test for doubling
+of progression-free sets}, 12 December 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/a4f29df99679680709e3c37f0574bd0bee39430c/lab/triangle_criterion}{paper and Lean source}.
+\end{thebibliography}
+\end{document}

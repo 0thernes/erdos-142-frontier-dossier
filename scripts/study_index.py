@@ -9,7 +9,7 @@ GUIDE = ROOT / "docs" / "STUDY_INDEX.md"
 SECTIONS = {
     "Dilation, sampling and asymptotic tests": (
         "growth_bridge interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits scale_stability "
-        "angle28 dyadic_regularity dyadic_sampling dyadic_splits triangle_criterion "
+        "angle28 dyadic_regularity dyadic_sampling dyadic_splits triangle_criterion half_triangle "
         "power_residual order_criterion exceptional_cutoffs"
     ),
     "Adjacent lengths, distributions and prescribed prefixes": (

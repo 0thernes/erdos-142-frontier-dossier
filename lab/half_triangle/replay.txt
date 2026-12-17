@@ -1,0 +1,16 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Package hashes and the parent study match.
+'Triangle.finiteRectConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.reflectLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.finiteConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Half.lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Half.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Half.bestUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Half.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Half.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Half.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+False equality rejected at line 2.
+Inequalities 4685 strict 4020 equal 665
+Matched 40 half-cardinality rows. Direct predicate checked through length 12.
+PASS
