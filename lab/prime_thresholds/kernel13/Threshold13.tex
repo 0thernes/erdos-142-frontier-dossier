@@ -1,0 +1,121 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1.1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title{An exact interval threshold for thirteen-term arithmetic progressions}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.}
+\subjclass[2020]{11B25, 05D10, 68V15}
+\keywords{Arithmetic progressions, transversals, formal verification}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+Every set meeting every thirteen-term arithmetic progression in $[1,159]$
+has at least fifteen elements. Fourteen suffice at length $158$.
+We describe a finite Lean proof of the exclusion by partition into
+$91$ occupancy patterns and recursive enumeration of admissible singleton
+runs. It yields $r_{13}(n)=144$ at all four lengths $156\le n\le159$.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The prime-length mixed van der Waerden problem of Maran, Reddy, Sharma
+and Tripathi \cite{mrst} leads to small, precise questions about the
+interval extremal function in Erd\H{o}s problem 142.
+We check the previously computed $p=13$ case \cite{atlas}.
+Our contribution concerns the formal proof of the finite exclusion.
+No claim of first numerical discovery is made.
+
+\section{Preliminaries}
+A transversal of $[1,n]$ meets every set
+$\{a,a+d,\ldots,a+12d\}\subset[1,n]$ for positive integers $a,d$.
+Write $\tau(n)$ for the least cardinality of a transversal.
+Taking complements shows that $r_{13}(n)=n-\tau(n)$.
+The relevant threshold is the first $n$ for which $\tau(n)\ge15$.
+\begin{theorem}
+For $s=0,1,2,3$ we have
+$\tau(156+s)=12+s$ and $r_{13}(156+s)=144$.
+In particular the threshold is $159$.
+\end{theorem}
+
+\section{Formal proof}
+The twelve positive multiples of $13$ at most $156$, together with all
+$s$ remaining sites, give a transversal. A progression whose difference
+is prime to $13$ visits every residue. A progression whose positive
+difference is divisible by $13$ has span at least $156$ and therefore
+meets the tail if it fits at all.
+
+It suffices to exclude a transversal of size at most fourteen at length
+$159$. Indeed, adjoining the last $3-s$ sites to a transversal at length
+$156+s$ gives a transversal at length $159$. Thus the exclusion forces
+the reverse inequality at every stated length.
+For the exclusion, enlarge a putative transversal to exactly fourteen
+sites. Each of the twelve consecutive full blocks of length $13$ needs
+a site. Two surplus sites therefore determine a multiset of two indices
+from the twelve blocks and the three-site tail. The number of possibilities
+is $\binom{14}{2}=91$.
+
+A run of singly occupied full blocks is encoded by its offsets in
+$\{1,\ldots,13\}$. We use the necessary local conditions on these words
+proved in the finite checker \cite{source}. In particular, offsets
+$x$ and $y$ separated by $h$ blocks, in that order, must satisfy $y\le x$
+and $h\mid x-y$. We retain the additional divisibility tests of the
+checker. Valid words have valid tails. The proof in \code{WFWords.lean}
+shows that every possible first offset survives the corresponding prepend
+test when the resulting word is valid. Starting with the empty word and
+checking each extension against the next table therefore proves coverage
+by induction. No uniqueness of a word of a given length is assumed.
+
+For each occupancy pattern partition the interval into runs and individual
+exceptional blocks. Order the parts as specified in the row files.
+For a run use the finite table above. For a multiple occupancy or a
+positive tail occupancy try all subsets of the prescribed size.
+Represent an edge $(a,d)$ by bit $256d+a$. Here $1\le d\le13$ and
+$1\le a\le159-12d$. For a selected site $x$, shift the stencil with
+bits $256d-jd$ for $1\le d\le13$, $0\le j\le12$, by $x$.
+Whenever $x=a+jd$ this sets the required bit.
+
+At each node take the bitwise union of the selected sites' masks,
+the proposed option's mask and the mask of \emph{all} sites in all
+later parts. If a required bit is absent, no completion can meet its
+progression. Otherwise descend to the next part. An empty part list
+by itself never certifies rejection. Induction on the list shows that
+a rejecting search supplies a certificate for the original checker.
+Only the implication from incidence to a set bit is required.
+
+For each $0\le x\le y\le12$, Lean verifies that the parts have exactly
+the prescribed occupancies and that the search rejects. Row $x$
+accounts for $13-x$ cases. The resulting $91$ certificates and word
+coverage discharge the hypotheses of the checker's soundness theorem.
+Hence every transversal at length $159$ has at least fifteen sites.
+The claimed values follow by the endpoint argument and complementation.
+Monotonicity of $\tau$ under restriction proves minimality of the threshold.
+\hfill$\square$
+
+\section{Lean 4 verification architecture}
+\begingroup\raggedright
+The source uses Lean 4.35.0. The proof employs kernel reduction
+(\code{decide +kernel}) for the finite tests. The option order is
+untrusted. The module \code{WFMask13} justifies the bit test.
+The thirteen modules with prefix \code{WFRow13_} provide the individual
+certificates. The declaration \code{MRST.Wide.P13.upper} in
+\code{WFFinal13} proves the exclusion for arbitrary Boolean indicators
+of subsets. The endpoint and complement arguments are in
+\code{WFAggregate} and \code{WFJoint13}.
+This calculation leaves the corresponding exclusions for $17,19,23$
+as separate obligations. AI assistance was used in the research,
+formalization and writing. This is an unrefereed study.
+\par\endgroup
+\begin{thebibliography}{9}
+\bibitem{mrst} Maran, Reddy, Sharma and Tripathi,
+\href{https://doi.org/10.1216/RMJ-2018-48-3-885}{Conjecture 4.2},
+Rocky Mountain Journal of Mathematics, 48 (2018).
+\bibitem{atlas} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/250907b64780d6dceaee4e4ff238b8126fae35b9/lab/prime_thresholds}{Finite prime threshold calculations}, 2026.
+\bibitem{source} A. S. Donahue,
+\emph{MRST small-prime checker}, Lean module \code{MRST.SmallPrimesCore},
+revision \code{bc1decf57c303804575d6f3299f13d32f3135555}.
+\end{thebibliography}
+\end{document}

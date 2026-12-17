@@ -1,5 +1,11 @@
 # Prime-length progressions and exact mixed thresholds
 
+## A checked threshold at 13
+
+[Paper](kernel13/Threshold13.pdf) · [TeX](kernel13/Threshold13.tex) · [Lean](kernel13/WFJoint13.lean) · [Reproduction](kernel13/README.md)
+
+At 158 sites a 14-point transversal suffices. At 159 every transversal needs at least 15 points. Lean checks all 91 surplus allocations and proves $r_{13}(156+s)=144$ for $0\le s\le3$. The combined theorem leaves the upper exclusions for 17, 19 and 23 as hypotheses.
+
 ## A checked threshold at 11
 
 [Paper](kernel11/Threshold11.pdf) · [TeX](kernel11/Threshold11.tex) · [Lean](kernel11/Final11.lean) · [Reproduction](kernel11/README.md)

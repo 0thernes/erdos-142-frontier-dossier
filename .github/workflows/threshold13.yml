@@ -1,0 +1,34 @@
+name: Prime threshold at thirteen
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/prime_thresholds/kernel11/**'
+      - 'lab/prime_thresholds/kernel13/**'
+      - '.github/workflows/threshold13.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  threshold:
+    name: Verify all 91 cases and the prime reduction
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare Lean 4.35 and the pinned MRST source
+        run: |
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git init -q "$RUNNER_TEMP/mrst"
+          git -C "$RUNNER_TEMP/mrst" fetch --depth=1 https://github.com/0thernes/erdos142-mrst-all-prime.git bc1decf57c303804575d6f3299f13d32f3135555
+          git -C "$RUNNER_TEMP/mrst" checkout -q --detach FETCH_HEAD
+      - name: Replay the eleven and thirteen term proofs
+        run: python -B lab/prime_thresholds/kernel13/verify13.py --mrst "$RUNNER_TEMP/mrst"

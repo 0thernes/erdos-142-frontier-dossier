@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **17 December 2026.** The [13-term threshold](lab/prime_thresholds/kernel13/README.md) is 159. Lean checks all 91 cases and isolates the three remaining prime exclusions.
+
 - **17 December 2026.** **Wider growing intervals.** For every integer budget $C(k)$ eventually at least two with $C(k)\log k=o(k)$, the supremum of the relative density loss over $X\le C(k)N$ is asymptotic to $1/k$. Lean derives a reciprocal grid from a fixed-width prime count and includes incomplete blocks. [Paper](lab/wide_windows/Wide.pdf) · [Theorem](lab/wide_windows/Wide.lean) · [Reproduction](lab/wide_windows/README.md).
 
 - **Torus grid · 17 December 2026 · computer-assisted.** The [unrestricted search](lab/torus55/README.md) excludes reducible lines of sizes 19, 18, 18 across 104,137,121,424 fixed pairs. This gives $M(21,2)\le162$ and $v_2\le18/49$. Lean checks the projection and the conditional counting arguments. The enumeration uses C++ and the area step uses translation averaging.
