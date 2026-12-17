@@ -1,0 +1,199 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Common prefix cuts for progression-free sets on separated blocks},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\qr}{\tfrac14}
+\newcommand{\half}{\tfrac12}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\title[Common prefix cuts]{Common prefix cuts for progression-free sets\\ on separated blocks}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. AI-assisted research and formalization. This preprint has not undergone external peer review.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 11B25, Secondary 11B30}
+\keywords{Arithmetic progression, prefix count, Roth number, extremal set, formal verification}
+\begin{document}
+\begin{abstract}
+Write $r(n)$ for the largest size of a subset of $[0,n)$ with no nonconstant
+three-term arithmetic progression. We study sets supported on separated
+blocks with arbitrary, possibly unbounded, changes of scale. We prove that
+their lower prefix ratio is at most $1/4$. More strongly, over arbitrarily
+late multiplicative windows of any prescribed span, every scale $x$ admits
+a cut in $[x,4x]$ at which the ratio is at most $1/4+\varepsilon$
+simultaneously for every admissible filling of the blocks. The proof
+combines an interval cover with a consequence of Behrend's bound. The
+support restriction is essential to the scope of the result.
+\end{abstract}
+\maketitle
+\section{Introduction and statement}
+Let $\N$ include zero. A set is \emph{free} if it contains no triple
+$t,t+d,t+2d$ with $d>0$. Write $A(n)=|A\cap[0,n)|$ and let $r(n)$
+be the maximum of $A(n)$ over free sets. All intervals below contain
+integers. A question in the Erd\H{o}s 142 Atlas \cite{question} asks
+whether one infinite free set can have
+$\liminf_{n\to\infty} A(n)/r(n)>1/4$. This differs from finding an
+asymptotic formula for the finite extremal function \cite{erdos}.
+
+For a pair of sequences $a,b\colon\N\to\N$ impose
+\begin{equation}\label{rule}
+ b_0=1,\qquad 2b_i\le a_i<b_{i+1},\qquad b_{i+1}+b_i\le 2a_i .
+\end{equation}
+Set $U=\{0\}\cup\bigcup_{i\ge0}[a_i,b_{i+1})$.
+These inequalities allow one to assemble free sets from independent free
+blocks. Given old points below $b_i$, two old points cannot have a third
+successor at least $2b_i$. A progression with one old point and two new
+ones would end at or beyond $2a_i-b_i+1>b_{i+1}-1$.
+For example, $b_i=3^i$ and $a_i=2b_i$ give the ternary schedule used
+in the earlier all-prefix construction \cite{uniform}. The argument
+below permits completely different schedules at every step.
+
+The earlier pure-gap calculation \cite{wall} controls the number of
+available sites at the start of each block. That fraction alone need
+not bound the ratio to $r(n)$. We use a bounded number of covering
+intervals and first select scales where subdivision loses little.
+
+\begin{theorem}[Common cuts]\label{main}
+For each $\varepsilon>0$ there exists $h\in\N$ with the following
+property. For every integer $L\ge1$ there are arbitrarily large positive
+integers $X$ such that for \emph{every} schedule satisfying \eqref{rule}
+and every integer $x\in[X,LX]$ with $x\ge 2b_h$, some integer $n\in[x,4x]$
+satisfies
+\[
+ A(n)\le(\qr+\varepsilon)r(n)
+ \qquad\text{for every free } A\subseteq U .
+\]
+\end{theorem}
+
+The window start is chosen before the schedule. The cut may depend on
+the schedule and $x$. One can choose $n$ before deciding which permitted
+sites to fill. The threshold $2b_h$ matters because the initial scales
+have no uniform upper bound across schedules.
+
+\begin{corollary}\label{lim}
+Fix a schedule as in \eqref{rule}. For every free
+$A\subseteq U$ we have \[\liminf_{n\to\infty} A(n)/r(n)\le1/4.\]
+\end{corollary}
+\begin{proof}
+Choose $L=1$ and $X$ larger than both $2b_h$ and any prescribed
+threshold. Apply Theorem~\ref{main} at $x=X$ and let $\varepsilon$
+decrease to zero.
+\end{proof}
+
+\section{Preliminaries}
+Translation and subdivision give $r(s+t)\le r(s)+r(t)$. In particular,
+if a prefix can be covered by $q$ intervals of total length $w$, then
+for every integer $m\ge1$ the free points in that prefix number at most
+\begin{equation}\label{cost}
+ (w/m+q)r(m).
+\end{equation}
+Indeed an interval of length $v$ splits into at most $v/m+1$ pieces
+of length at most $m$. Overlaps can only increase this upper bound.
+
+\begin{lemma}[Geometry of a cut]\label{geometry}
+For $h\ge0$ and $x\ge2b_h$ there is an $n\in[x,4x]$ such that
+$U\cap[0,n)$ lies in at most $h+1$ intervals of total length at most
+$(\qr+2^{-h})n$.
+\end{lemma}
+\begin{proof}
+Take the first $i$ with $a_i\ge x$. Such an index exists by growth of
+$b_i$. For $j<h$ one has $a_j<b_{j+1}\le b_h$, so $i\ge h$.
+If $i>0$, then $b_i\le2a_{i-1}-b_{i-1}<2x$. Also $2b_0\le x$.
+Thus $n=\min(a_i,4x)$ satisfies $2b_i\le n$. The prefix of $U$ ends
+below $b_i$. Cover its early part by $[0,b_{i-h})$ and use the last $h$
+completed blocks individually. The second separation constraint gives
+$2(b_{j+1}-a_j)\le b_{j+1}-b_j$, whence the width satisfies
+\[
+ 2w \le 2b_{i-h}+\sum_{j=i-h}^{i-1}(b_{j+1}-b_j)
+ =b_i+b_{i-h}\le (1+2^{-h})b_i.
+\]
+Combining this with $2b_i\le n$ gives even $w\le (1+2^{-h})n/4$.
+\end{proof}
+
+\begin{lemma}[Slow loss over a fixed dilation]\label{flat}
+For an integer $T\ge2$ and $\eta>0$, arbitrarily large positive integers
+$m$ satisfy $r(Tm)\ge (1-\eta)T r(m)$.
+\end{lemma}
+\begin{proof}
+Otherwise, from some point on, iteration along $m=T^j$ would yield
+$r(T^j)\le C q^j$ with $q=\max(1,(1-\eta)T)<T$ and a fixed $C>0$.
+Behrend's lower bound \cite{behrend,mathlib} gives
+$r(T^j)\ge T^j\exp(-O(\sqrt{j\log T}))$. The positive linear term
+$j\log(T/q)$ dominates the square-root loss, a contradiction.
+\end{proof}
+
+\section{Proof of the common-cut theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $\eta=\min(1/4,\varepsilon/6)$. Choose $h$ and a positive integer
+$D$ so that $2^{-h}\le\eta$ and $h+1\le\eta D$. For the prescribed $L$,
+put $T=4LD^2$. Take $m$ from Lemma~\ref{flat} and put $X=Dm$. This
+choice is independent of the schedule.
+
+Now fix a schedule and an eligible $x$. Lemma~\ref{geometry} supplies
+a cut $n$ and a cover for the entire support. Since $n\ge Dm$,
+the cost of the $h+1$ pieces in \eqref{cost} is at most
+$\eta(n/m)r(m)$. Consequently every free filling satisfies
+\[
+ m A(n)\le (\qr+2\eta)n r(m).
+\]
+On the other hand $n\le4LDm\le \eta Tm$. Applying \eqref{cost}
+to the interval $[0,Tm)$ with pieces of length $n$ gives
+\[
+ (1-\eta)nT r(m)\le n r(Tm)\le (Tm+n)r(n)
+ \le (1+\eta)Tm r(n).
+\]
+Since $n>0$ we have $r(n)>0$. Combining the last two estimates yields
+\[
+ \frac{A(n)}{r(n)}
+ \le \frac{(\qr+2\eta)(1+\eta)}{1-\eta}
+ \le \qr+6\eta\le\qr+\varepsilon.
+\]
+For the middle inequality the difference after clearing $1-\eta$
+is $\eta(7/2-8\eta)\ge0$.
+\end{proof}
+
+\paragraph{Interpretation.}
+The ternary construction in \cite{uniform} starts with zero and
+places a translate of a length-$3^i$ optimizer at $2\cdot 3^i$.
+Its proved all-prefix lower bound gives $4A(n)\ge r(n)$.
+Together with Corollary~\ref{lim} this shows that the quarter is sharp
+in this class. The lower bound is a separate earlier result. A set
+beating the quarter must escape every such support. We make no claim
+that every free set admits one.
+
+\section{Formal proof and verification}
+\begingroup\raggedright The standalone Lean file \lean{QuarterWindows.lean} uses Lean 4.35.0
+and Mathlib at the revision in \cite{mathlib}. The definition of
+\lean{FreeSet} requires a positive step. The bridge
+\lean{r_three_eq_rothNumberNat} identifies the finite optimum with
+Mathlib's. The lemmas \lean{blocks_cover}, \lean{cover_bound} and
+\lean{flat} supply the geometric, counting and analytic inputs.
+The theorem \lean{Splice.quarter_windows} quantifies over all free
+fillings \emph{after} choosing the cut. The declarations
+\lean{variable_blocks_late} and \lean{variable_blocks_liminf} give
+the cofinal witnesses and the lower-limit statement. The positive
+witness excludes the zero denominator at the empty prefix.
+The replay checks axiom dependencies separately from the finite Python
+regression tests. These check explicit schedules and play no role in the proof.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no
+three terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci.
+USA} \textbf{32} (1946), 331--332.
+\bibitem{erdos} T. F. Bloom, \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problem 142}, problem statement.
+\bibitem{uniform} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/8498bff6216052112e8fa0d1671a5a2851ab3dda/lab/prefix_profiles/Uniform.lean}{Prefix profiles, \lean{Uniform.four} and \lean{Uniform.uniform_four}},
+Lean source, revision \lean{8498bff6}.
+\bibitem{wall} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/0a3a54518acc272ad6f3eaf95dc8ac03d8efed2e/lab/uniform_prefix_k3_wall}{Pure-gap schedules for three-term progressions},
+\lean{pure_gap_cumulative_bound} and \lean{pure_gap_quarter_wall}, Lean source.
+\bibitem{question} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-atlas/issues/8}{Can the best lower prefix ratio exceed one quarter?}
+Atlas question SP-46, issue 8.
+\bibitem{mathlib} The Mathlib Community,
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean}{\lean{Behrend.roth_lower_bound}},
+Mathlib revision \lean{56a00585}.
+\end{thebibliography}
+\end{document}

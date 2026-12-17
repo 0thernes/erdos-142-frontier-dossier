@@ -1,0 +1,14 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean source SHA-256 dcedfda3695008ccbcc806726fe1ca2e0a3d23697de376b0b5e7e2fb05a48ee9
+PASS 170586 valid cuts, 1000 rational tests, 1 rejected invalid schedule
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Splice.r_three_eq_rothNumberNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.geometric_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.blocks_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.quarter_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.variable_blocks_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splice.variable_blocks_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS three declarations and their axiom dependencies

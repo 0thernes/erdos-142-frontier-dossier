@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **97 study guides** and **93 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **99 study guides** and **95 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -53,6 +53,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [How evenly do extremizers meet arithmetic progressions?](../lab/uniform_variation/README.md) | [PDF](../lab/uniform_variation/variation.pdf) | [Source](../lab/uniform_variation/) |
 | [Window deficits and cyclic progression-free sets](../lab/period_transfer/README.md) | [PDF](../lab/period_transfer/PeriodTransfer.pdf) | [Source](../lab/period_transfer/) |
 | [Prescribed prefix counts in infinite sets without three-term progressions](../lab/prefix_profiles/README.md) | [PDF](../lab/prefix_profiles/Prefixes.pdf) | [Source](../lab/prefix_profiles/) |
+| [Common prefix cuts for separated blocks](../lab/quarter_windows/README.md) | [PDF](../lab/quarter_windows/QuarterWindows.pdf) | [Source](../lab/quarter_windows/) |
 | [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
 | [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
 | [Tracking finite progression-free maxima with complete dyadic blocks](../lab/short_blocks/README.md) | [PDF](../lab/short_blocks/ShortBlocks.pdf) | [Source](../lab/short_blocks/) |
@@ -144,6 +145,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [`erdos-142-planar-notch-obstruction`](../lab/planar_notch_obstruction/README.md) | See guide | [Source](../lab/planar_notch_obstruction/) |
 | [The Universal Post-Szekeres Echo `1, 4, 14, 41, 99, 260 (+2)` & All-$m \ge 6$ Bridge Obstruction](../lab/post_szekeres_echo/README.md) | [PDF](../lab/post_szekeres_echo/paper.pdf) | [Source](../lab/post_szekeres_echo/) |
 | [SA3Refutes8Over21 — 11-Integer 50/131 Round-3 Sherali–Adams Witness & Lean 4 Foundations (Dossier Point 26)](../lab/sa3_refutes_8_over_21/README.md) | [PDF](../lab/sa3_refutes_8_over_21/paper.pdf) | [Source](../lab/sa3_refutes_8_over_21/) |
+| [A sharp threshold for the product cardinality inequality](../lab/sharp_copies/README.md) | [PDF](../lab/sharp_copies/SharpCopies.pdf) | [Source](../lab/sharp_copies/) |
 | [Zero-Mathlib Pure-Kernel Ellenberg–Gijswijt Slice-Rank Theorem & All-$d$, All-$m$ Midpoint-Reducible Torus Volume Decay](../lab/slice_rank_torus_decay/README.md) | [PDF](../lab/slice_rank_torus_decay/paper.pdf) | [Source](../lab/slice_rank_torus_decay/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |

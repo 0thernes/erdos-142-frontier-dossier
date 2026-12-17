@@ -17,6 +17,8 @@ For example, fixing the first three membership bits to `101` prevents taking sit
 
 A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equals $1/4$. This gives a lower bound on the best possible liminf. [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) asks whether one can improve it.
 
+**Common cuts for separated blocks.** If $b_0=1$, $2b_i\le a_i<b_{i+1}$ and $b_i+b_{i+1}\le 2a_i$, no free subset of zero and the intervals $[a_i,b_{i+1})$ can have lower ratio above $1/4$. For every tolerance there are arbitrarily late windows of any prescribed multiplicative span. At each eligible scale $x$ in a window, a single cut in $[x,4x]$ works for all free fillings of that schedule. The unrestricted question remains open. [Quantifiers and replay](lab/quarter_windows/README.md) · [Proof](lab/quarter_windows/QuarterWindows.lean) · [Paper](lab/quarter_windows/QuarterWindows.pdf)
+
 [Proof map and reproduction](lab/prefix_profiles/README.md) · [TeX source](lab/prefix_profiles/Prefixes.tex)
 
 ## SP-35 · Fix the progression length

@@ -1,0 +1,8 @@
+swh:1:cnt:59f36a67c46dba2bf8c42619813c6853b0c31a95  QuarterWindows.lean
+swh:1:cnt:943603e681876f3a58a23d892f1b3af6462cb4ba  QuarterWindows.pdf
+swh:1:cnt:24166409b6c47bfe8a5f9e5856aa7f65e3797a34  QuarterWindows.tex
+swh:1:cnt:ea54077b6ec4b2f82a2ea8c6be979b6e8d8352e2  README.md
+swh:1:cnt:1f26724be5aa958237695290a68e136e37f3901b  finite.py
+swh:1:cnt:a6aff065db2882c535684f8c5bcd4f16e9a23915  lean-toolchain
+swh:1:cnt:edba28c4b56f45515e743bae3701ff36ad0afbc9  verification.txt
+swh:1:cnt:35423bcf472bf4d67d62befe5c72aa5f9a76830a  verify_windows.py
