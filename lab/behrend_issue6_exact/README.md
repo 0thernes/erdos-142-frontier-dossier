@@ -1,5 +1,7 @@
 # Atlas issue 6 · Independent check of the two-state certificate
 
+**17 December · Separate signed-memory construction.** The [v3 corrigendum](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/releases/tag/v1.0.2) addresses a later model. At negative memory its printed comparison fails at the cutoff. Using a strict indicator there preserves the integrals. The finite rate conversion constrains one witness. The integer transfer remains under review. The [two-regime paper by Lewis](https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03/two-regime-tower) separately reports 2.505331886. These later studies use different state spaces from the witness below.
+
 **Computer-assisted · gap · 12 December 2026** · Alexander Stephen Donahue and Codex agents
 
 [555tery’s update](https://github.com/0thernes/erdos-142-atlas/issues/6#issuecomment-7586066305) · [Pinned source](https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367) · [Original replay log](source.txt) · [Independent implementation](independent.py) · [Exact replay log](exact.txt)
