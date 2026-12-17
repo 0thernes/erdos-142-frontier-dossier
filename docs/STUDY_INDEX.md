@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **108 study guides** and **104 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **109 study guides** and **105 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -126,6 +126,8 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Atlas issue 6 · Independent check of the two-state certificate](../lab/behrend_issue6_exact/README.md) | See guide | [Source](../lab/behrend_issue6_exact/) |
 | [One-sided interpolation for a two-state progression-free construction](../lab/one_sided/README.md) | [PDF](../lab/one_sided/margin.pdf) | [Source](../lab/one_sided/) |
 | [How much volume can this reflection-doubling tower supply?](../lab/tower_envelope/README.md) | [PDF](../lab/tower_envelope/Envelope.pdf) | [Source](../lab/tower_envelope/) |
+| [Two volume bounds for the nine-step reflection-doubling tower](../lab/tower_envelope_record/README.md) | [PDF](../lab/tower_envelope_record/paper.pdf) | [Source](../lab/tower_envelope_record/) |
+| [A narrower interval for the five-strip reflection-doubling operator](../lab/tower_rounded/README.md) | [PDF](../lab/tower_rounded/Rounded.pdf) · [TeX](../lab/tower_rounded/Rounded.tex) | [Source](../lab/tower_rounded/) · [Lean](../lab/tower_rounded/Rounded.lean) · [Replay](../lab/tower_rounded/replay.py) |
 | [How much can the fixed two-state tower improve?](../lab/two_sided_tower/README.md) | [PDF](../lab/two_sided_tower/Enclosure.pdf) | [Source](../lab/two_sided_tower/) |
 | [A two-sided growth enclosure for a fixed two-state Behrend operator](../lab/two_state_audit/README.md) | [PDF](../lab/two_state_audit/Enclosure.pdf) | [Source](../lab/two_state_audit/) |
 | [Exact endpoint integration for a two-state Behrend tower](../lab/strip6/README.md) | [PDF](../lab/strip6/Strips.pdf) | [Source](../lab/strip6/) |
@@ -159,7 +161,6 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |
 | [Sharp overlap tests for 163 points on the 21-grid](../lab/torus_overlap/README.md) | [PDF](../lab/torus_overlap/Overlap.pdf) | [Source](../lab/torus_overlap/) |
-| [Two volume bounds for the nine-step reflection-doubling tower](../lab/tower_envelope_record/README.md) | [PDF](../lab/tower_envelope_record/paper.pdf) | [Source](../lab/tower_envelope_record/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |
 
 ---

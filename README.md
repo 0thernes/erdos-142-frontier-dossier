@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Five-strip volume comparison · 17 December 2026 · computer-assisted.** A [different integer test](lab/tower_rounded/README.md) narrows the interval for the same operator from 73 to 55 units of 10⁻¹¹. Lean checks the 514 rows and the two obstructions to tighter endpoints with this table. The [paper](lab/tower_rounded/Rounded.pdf) gives the analytic argument. The discrete transfer remains separate.
+
 **Uniform moment criterion · 17 December 2026 · proof-checked.** The [new study](lab/interior_moments/README.md) proves the doubling test for any sequence of cardinalities uniformly separated from zero and full rank. The fraction may oscillate. Under doubling, convergence is uniform up to full rank. The limit itself remains open.
 
 **Prescribed prefixes and eventual gaps · 17 December 2026 · proof-checked.** Every admissible finite prefix extends to an infinite progression-free set attaining the sharp lower limit under the stated eventual gaps. For k = 9, the same set keeps 16 of 16 and 22 of 23 points at lengths 17 and 26 and has lower limit 1/2. [Paper](lab/prescribed_prefixes/PrescribedPrefixes.pdf) · [Proof and replay](lab/prescribed_prefixes/README.md)

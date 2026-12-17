@@ -1,0 +1,43 @@
+PASS inputs, table arithmetic and both failed inward moves
+'RoundedTower.PowerEnvelope.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.PowerEnvelope.bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.PowerEnvelope.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.PowerEnvelope.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.PowerEnvelope.ratArch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.BandComparison.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.BandComparison.covered' depends on axioms: [propext, Quot.sound]
+'RoundedTower.BandComparison.sound' depends on axioms: [propext, Quot.sound]
+'RoundedTower.BandComparison.checked' does not depend on any axioms
+'RoundedTower.BandComparison.allRows' depends on axioms: [propext, Quot.sound]
+'RoundedTower.BandComparison.everyCell' depends on axioms: [propext, Quot.sound]
+'RoundedTower.BandComparison.testFunctions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.BandComparison.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.BandComparison.seedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.BandComparison.allDepths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedTower.BandComparison.lowerObstruction' depends on axioms: [propext]
+'RoundedTower.BandComparison.upperObstruction' depends on axioms: [propext]
+step 1 min 1666666665 max 10000000000
+step 2 min 1205079436 max 10000000000
+step 3 min 1169175056 max 10000000000
+step 4 min 1169698470 max 10000000000
+step 5 min 1169785212 max 10000000000
+step 6 min 1169784877 max 10000000000
+step 7 min 1169784347 max 10000000000
+step 8 min 1169784336 max 10000000000
+step 9 min 1169784337 max 10000000000
+PASS fab9ee77e4d573e609a192df8a5cd163abf9485d6402b02735f5df3334ef2d58
+PASS reconstructed witness 4a15feda8d085e2e1f78ac0b2d57bbe4471ef29417265f4a095e507c221f57b8
+lower 117458533603005367535574944728007/202336915033416028823680450560000 0.5805096592661159 limiting band 22
+upper 2908906792741181680503249527539/5010953295314004803104800768000 0.5805096598009499 limiting band 14
+PASS primary replay of all 514 rows
+Grid 32769 129 max neighbor difference 242817
+column 0
+column 8192
+column 16384
+column 24576
+column 32768
+lower minimum scaled slack 745150714902 in band 0
+upper minimum scaled slack 1080770501223 in band 0
+V3 minimum slack in thousandths 29154460883
+PASS 514 bands 4227201 nodes
+PASS full replay and Lean certificate

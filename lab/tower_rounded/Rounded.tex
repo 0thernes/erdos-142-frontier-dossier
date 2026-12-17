@@ -1,0 +1,171 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{RGB}{16,66,81}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Stephen Donahue},
+ pdftitle={A narrower interval for the five-strip reflection-doubling operator}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\color{ink}A. S. Donahue}\fancyhead[R]{\small\color{ink}Reflection-doubling towers}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\newcommand{\lo}{\lambda_-}\newcommand{\hi}{\lambda_+}
+\newcommand{\git}{https://github.com/0thernes/erdos-142-frontier-dossier/tree/e52dabbacd22782c5bf421cac292022013ad6ee9/lab}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A narrower interval for the five-strip\\[4pt] reflection-doubling operator}\\[10pt]
+Alexander Stephen Donahue\\
+{\small Independent Researcher, Spokane, WA, USA \quad
+\href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}%
+\end{center}
+\begin{center}\small 17 December 2026 \quad $\cdot$ \quad Computer-assisted comparison\end{center}
+
+\noindent\textbf{Result.} Keep the operator, interpolation mesh and 514 bands of the
+\href{\git/tower_envelope_record}{nine-step study}. Change the integer test array
+and recompute both step corrections. With $V_1=1/3$ and $V_{d+1}=TV_d$, we obtain
+\[
+\boxed{\quad 0.58050965926\ \le\ \sup_{d\ge1} V_d(0,0)^{1/d}
+                         \ \le\ 0.58050965981.\quad}
+\]
+The width drops by $18/73$ of the previous width. For the new fixed certificate,
+neither endpoint can be moved one unit further inward on the $10^{-11}$ grid
+by the same row inequalities. Different tests may improve the bounds.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Test array & Lower rate & Upper rate & Width in $10^{-11}$\\\midrule
+Nine integer iterations & 0.58050965917 & 0.58050965990 & 73\\
+Rounded array & 0.58050965926 & 0.58050965981 & 55\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Operator.}
+Write $I=[-3/8,5/8]$, $J=[-5/4,3/4]$, $K=I\times J$.
+For the five-strip version of the reflection-doubling construction of
+\href{https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window}{Deldor14}
+and \href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{D. Pokulevskii}, use the parameters
+\[
+ a=\frac{4207}{6250},\quad k=\frac{9359}{32768},\quad r=\frac{9402}{32768},
+ \qquad g=a\left(\frac{1}{2k}-2\right).
+\]
+Put $(e,h,c,d_0)=10^{-6}(-1722,1721,892,-22)$. Define
+\[
+ v(s,t)=et+\begin{cases}
+ gs & s\le 1/4,\\
+ (g+2a)s-a/2 & 1/4<s\le k,\\
+ (s-k)(ht+cr+d_0)/(r-k) & k<s\le r,\\
+ ht+cs+d_0 & s>r .
+ \end{cases}
+\]
+Let $A=v-a/3$, $B=A+a(1+2\min(0,s))$, $D=-2A$ and
+$E=D-4a\min(1/4,\max(0,s))$. On bounded Borel functions on $K$ set
+\[
+ Tf(s,t)=\frac{1}{2a}\int_A^B f(z,s)\,dz+
+          \frac{1}{4a}\int_E^D f(z,-2s)\,dz .
+\]
+The strip corners suffice to check $-3/8\le A\le B\le 5/8$ and
+$-3/8\le E\le D\le 5/8$ by separate affinity. The child coordinates lie
+in $J$. Thus $T$ preserves order and is positive and linear.
+
+\newpage
+\section*{From integers to pointwise tests}
+The archived array contains $32769\cdot129=4{,}227{,}201$ unsigned integers.
+A GPU search supplied a candidate. Its accuracy as an eigenfunction is
+irrelevant to the proof. We take the integers as data. Relative to the
+reference array, each entry changes by an integer from $-1$ to $4$.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}\toprule
+Change & $-1$ & 0 & 1 & 2 & 3 & 4\\\midrule
+Count & 3,076 & 552,767 & 1,911,890 & 1,488,038 & 268,983 & 2,447\\\bottomrule
+\end{tabular}
+\end{center}
+
+Let $f$ interpolate these data bilinearly at
+$s_i=-3/8+i/32768$, $t_j=-5/4+j/64$. Write $b=0.58050965$ and $R=Tf-bf$.
+Split the horizontal axis every 64 cells and at the strip boundaries.
+Use left-closed, right-open bands, including the final right endpoint in
+the last band. All enclosures of continuous functions hold up to both edges.
+
+\paragraph{Enclosures.}
+We use the \href{\git/tower_envelope}{two-sided envelope calculation},
+with the following details to specify the proof obligation. At a node the
+integrals of piecewise linear slices are sums of trapezoids with exact
+quadratic primitives on partial cells. Column extrema of $R$ are rounded
+outward on the $10^{-5}$ grid. For an endpoint $X$ and child coordinate
+$q=s$ or $-2s$, the primitive $\int_{-3/8}^{X} f(z,q)\,dz$ has pure
+second derivatives along the two axes
+\[
+ f_s(X,q)X_s^2+2f_t(X,q)X_sq',\qquad f_s(X,q)X_t^2 .
+\]
+Indeed the child row changes only at mesh lines. Within a cell the primitive
+is affine in $q$ for fixed $X$. At crossings of horizontal interpolation
+knots by $X$, one-sided expressions have matching first derivatives.
+We bound $f_s$ on all segments traversed by $X$ using adjacent differences,
+and $|f_t|$ by the largest vertical difference times 64. Separate affinity
+bounds the endpoint derivatives by corner differences.
+
+If $y''\le C$ on an interval of length $\ell$, its secant exceeds $y$ by
+at most $C\ell^2/8$ for $C\ge0$, by subtracting a quadratic. Apply this
+along both axes to each signed primitive and its negative, using weights
+$(-2,2,-1,1)/(4a)$ in the order $A,B,E,D$. The term $bf$ interpolates
+exactly. This bounds $R$ throughout the cell. A step correction has a
+piecewise linear primitive, whose extrema over each endpoint range occur
+among its endpoints and enclosed knots. This gives rigorous one-sided
+bounds on the images of both step corrections.
+
+\paragraph{Integer rows.}
+A row stores $m\le f\le M$, residual bounds $r_-/10^6\le R\le r_+/10^6$,
+shifts $u/1000,v'/1000$ and bounds $x/10^6\le T(u/1000)$ and
+$T(v'/1000)\le y/10^6$. Here $u,v'$ denote the full step functions when
+inside $T$. Denote the corrected tests by $G=f+u/1000$ and $H=f+v'/1000$.
+
+\newpage
+\section*{The comparison and its limits}
+Put $B_*=58050965000$, $L=58050965926$, $U=58050965981$ and
+$(\lo,\hi)=10^{-11}(L,U)$. The lower and upper row slacks are
+\begin{align*}
+ P(L)&=10^8(r_-+x)-1000(L-B_*)M-Lu,\\
+ Q(U)&=1000(U-B_*)m+Uv'-10^8(r_++y).
+\end{align*}
+Both minima are positive. As $L,U>B_*$, substitution of the bounds on the
+previous page gives $TG\ge\lo G$ and $TH\le\hi H$. Both tests are
+strictly positive by the row minima.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Minimum scaled slack & Horizontal cell indices\\\midrule
+$P(L)$ & 745,150,714,902 & $[0,64)$\\
+$Q(U)$ & 1,080,770,501,223 & $[0,64)$\\
+$P(L+1)$ & $-3,750,879,487,329$ & $[21568,21632)$\\
+$Q(U-1)$ & $-803,850,534,020$ & $[26816,26880)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{All depths.}
+Choose $\alpha>0$ with $\alpha G\le V_1$, possible since $G$ is bounded.
+Iteration gives $V_d(0,0)\ge\alpha\lo^{d-1}G(0,0)$. Taking $d$th roots
+gives the lower bound. For the upper bound, $V_1=1/3$ and
+$3V_2=1/2+\min(s,1/4)\le3/4$. Integrating the latter expression over
+the enlarged intervals $[\min A,\max B]$ and $[\min E,\max D]$ yields
+an upper bound for $V_3$ in each band. The last column stores this bound
+rounded upward in units of $10^{-9}$. The checked inequalities yield
+$60\cdot10^9 V_3\le H\le11\cdot10^9$. Consequently
+$V_{3+j}\le(11/60)\hi^j<\hi^{3+j}$ for $j\ge0$, and the first two
+depths satisfy the claimed bound directly.
+
+\paragraph{Why the last grid unit fails.}
+The displayed negative rows certify failure of the two stricter tests.
+As $1000M+u>0$ and $1000m+v'>0$, larger inward moves also fail.
+This argument concerns the fixed table, including its outward rounding.
+It imposes no obstruction to better corrections or a finer mesh.
+
+\paragraph{Reproduction and scope.}
+Run \texttt{python -I -B replay.py} with Python 3.10+ and Lean 4.35.0.
+The compressed differences reconstruct the array without a GPU. Two
+integer and rational implementations check the rows. Lean checks coverage,
+comparison under the stated hypotheses, and the two failed inward moves.
+The analytic interpolation argument and identification of $T$ with those
+hypotheses are given here. The computation establishes a bound for this
+operator only. It does not prove an optimized transfer to integers or the
+asymptotic formula in Erd\H{o}s problem 142. AI-assisted research and verification.
+\end{document}

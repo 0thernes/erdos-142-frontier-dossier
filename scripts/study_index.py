@@ -31,7 +31,7 @@ SECTIONS = {
     ),
     "Two-state constructions and independent checks": (
         "reflection_transfer issue6_review behrend_issue6_exact one_sided "
-        "tower_envelope two_sided_tower two_state_audit strip6"
+        "tower_envelope tower_envelope_record tower_rounded two_sided_tower two_state_audit strip6"
     ),
     "Finite restrictions, groups and bounded differences": (
         "finite_windows limsup attack18 h5_five capacity32 angle23 dflow17"
@@ -97,8 +97,8 @@ def render() -> str:
             papers = " · ".join(f"[{Path(p).stem if len(docs) > 1 else 'PDF'}](../{p})"
                                 for p in docs) or "See guide"
             files = f"[Source](../{base})"
-            if name in {"signed_slots", "rank_concentration"}:
-                stem = {"signed_slots": "Signed", "rank_concentration": "Ranks"}[name]
+            if name in {"signed_slots", "rank_concentration", "tower_rounded"}:
+                stem = {"signed_slots": "Signed", "rank_concentration": "Ranks", "tower_rounded": "Rounded"}[name]
                 papers += f" · [TeX](../{base}{stem}.tex)"
                 files += f" · [Lean](../{base}{stem}.lean) · [Replay](../{base}replay.py)"
             lines.append(f"| [{title}](../{base}README.md) | {papers} | {files} |")

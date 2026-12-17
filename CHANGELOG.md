@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Five-strip volume comparison · 17 December 2026 · computer-assisted.** A [different integer test](lab/tower_rounded/README.md) narrows the interval for the same operator from 73 to 55 units of 10⁻¹¹. Lean checks the 514 rows and the two obstructions to tighter endpoints with this table. The [paper](lab/tower_rounded/Rounded.pdf) gives the analytic argument. The discrete transfer remains separate.
+
 - **Signed product transfer · 17 December 2026 · proof-checked.** [The formal construction](lab/sharp_copies_product/README.md) derives the centered energy bound and both local forms from signed block weights. The proof ends at an exact-size moment witness for disjoint copies. The single-domain Fourier estimate remains separate.
 
 - **Uniform moment criterion · 17 December 2026 · proof-checked.** The [new study](lab/interior_moments/README.md) proves the doubling test for any sequence of cardinalities uniformly separated from zero and full rank. The fraction may oscillate. Under doubling, convergence is uniform up to full rank. The limit itself remains open.
