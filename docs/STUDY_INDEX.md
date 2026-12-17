@@ -158,7 +158,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |
 | [Sharp overlap tests for 163 points on the 21-grid](../lab/torus_overlap/README.md) | [PDF](../lab/torus_overlap/Overlap.pdf) | [Source](../lab/torus_overlap/) |
-| [Behrend Constant `4c` Record: Strict Separation Above Pokulevskii's Operator Ceiling](../lab/tower_envelope_record/README.md) | [PDF](../lab/tower_envelope_record/paper.pdf) | [Source](../lab/tower_envelope_record/) |
+| [Two volume bounds for the nine-step reflection-doubling tower](../lab/tower_envelope_record/README.md) | [PDF](../lab/tower_envelope_record/paper.pdf) | [Source](../lab/tower_envelope_record/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |
 
 ---
