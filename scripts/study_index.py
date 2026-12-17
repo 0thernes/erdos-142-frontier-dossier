@@ -14,7 +14,7 @@ SECTIONS = {
     ),
     "Adjacent lengths, distributions and prescribed prefixes": (
         "persistent_gap_km adjacent_agreement prime_windows adjacent_windows power_profiles adjacent_persistence profile_supplement persistent_gap "
-        "uniform_variation period_transfer prefix_profiles partition_law uniform_prefix short_blocks"
+        "uniform_variation period_transfer prefix_profiles partition_law uniform_prefix short_blocks uniform_prefix_k3_wall"
     ),
     "Counting, maximal sets and games": (
         "local_curvature interval_shape adjacent_coefficients stride_centers saturation_powers "
@@ -26,7 +26,8 @@ SECTIONS = {
     ),
     "Constructions, upper bounds and transfer to intervals": (
         "p9 behrend_depth5 behrend_depth_limit behrend_signed_radius affine_ceiling "
-        "p11_staircase strict_cube torus7 fibre_growth"
+        "p11_staircase strict_cube torus7 fibre_growth "
+        "behrend_integer_transfer capset_lu_transfer four_ap_signed_circle"
     ),
     "Two-state constructions and independent checks": (
         "reflection_transfer issue6_review behrend_issue6_exact one_sided "

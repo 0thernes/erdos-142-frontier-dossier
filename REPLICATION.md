@@ -58,10 +58,14 @@ python3 -B lab/verify_sa_round2_certs.py --require-below-half
 python3 -B -m unittest discover -s sat -p "test_*.py" -v
 python3 -B -m unittest lab/test_property_metamorphic_mutation.py -v
 
-# 4. Verify cryptographic integrity manifests
+# 4. Verify the study index, tracked file coverage and cryptographic integrity
+python3 -B scripts/study_index.py --check
+python3 -B scripts/checksum_inventory.py --check
 sha256sum -c data/MANIFEST.sha256
 sha256sum -c CHECKSUMS.sha256
 ```
+
+The two Python coverage checks require a Git checkout. For a release archive, run both `sha256sum` commands. When maintaining the repository, stage any new files first. Review the working files before refreshing the index with `python3 scripts/study_index.py --write` and then the checksums with `python3 scripts/checksum_inventory.py --write`. Both commands use the tracked path list and current working files.
 
 Or run `just reproduce` if [`just`](https://github.com/casey/just) is installed.
 

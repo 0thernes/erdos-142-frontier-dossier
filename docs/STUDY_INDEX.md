@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **86 study guides** and **82 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **90 study guides** and **85 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -55,6 +55,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
 | [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
 | [Tracking finite progression-free maxima with complete dyadic blocks](../lab/short_blocks/README.md) | [PDF](../lab/short_blocks/ShortBlocks.pdf) | [Source](../lab/short_blocks/) |
+| [Universal $k = 3$ Uniform Prefix $1/4$ Pure-Gap Wall & Pythagorean-Comma Obstruction](../lab/uniform_prefix_k3_wall/README.md) | See guide | [Source](../lab/uniform_prefix_k3_wall/) |
 
 ## Counting, maximal sets and games
 
@@ -96,6 +97,9 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Strict growth for non-midpoint reducible sets](../lab/strict_cube/README.md) | [PDF](../lab/strict_cube/Cube.pdf) | [Source](../lab/strict_cube/) |
 | [A three-fibre obstruction for reducible sets on the two-dimensional torus](../lab/torus7/README.md) | [PDF](../lab/torus7/Torus.pdf) | [Source](../lab/torus7/) |
 | [Missing fibres in products of reducible sets](../lab/fibre_growth/README.md) | [PDF](../lab/fibre_growth/Fibres.pdf) | [Source](../lab/fibre_growth/) |
+| [Machine-Checked End-to-End Integer Transfers for 3-AP-Free Sets (`behrend_integer_transfer`)](../lab/behrend_integer_transfer/README.md) | [PDF](../lab/behrend_integer_transfer/paper.pdf) | [Source](../lab/behrend_integer_transfer/) |
+| [Machine-Checked End-to-End Lu Cap-Set Transfer (`capset_lu_transfer`)](../lab/capset_lu_transfer/README.md) | [PDF](../lab/capset_lu_transfer/paper.pdf) | [Source](../lab/capset_lu_transfer/) |
+| [End-to-End Machine-Checked $k = 4$ Signed-Circle Obstruction (`four_ap_signed_circle`)](../lab/four_ap_signed_circle/README.md) | [PDF](../lab/four_ap_signed_circle/paper.pdf) | [Source](../lab/four_ap_signed_circle/) |
 
 ## Two-state constructions and independent checks
 
