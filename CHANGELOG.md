@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Triple counting · 17 December 2026 · paper-only.** The [Atlas manuscript](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Sharp.pdf) gives the sharp deletion factor $\sqrt{304/343}$ and classifies equality. [Lean](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Perfect.lean) proves the case of paired triples at maximum point degree two. The [general implication](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Accounting.lean) still assumes the decomposition for unmatched triples. The all-length counting question and Erdős #142 remain open.
+
 - **17 December 2026.** The [13-term threshold](lab/prime_thresholds/kernel13/README.md) is 159. Lean checks all 91 cases and isolates the three remaining prime exclusions.
 
 - **17 December 2026.** **Wider growing intervals.** For every integer budget $C(k)$ eventually at least two with $C(k)\log k=o(k)$, the supremum of the relative density loss over $X\le C(k)N$ is asymptotic to $1/k$. Lean derives a reciprocal grid from a fixed-width prime count and includes incomplete blocks. [Paper](lab/wide_windows/Wide.pdf) · [Theorem](lab/wide_windows/Wide.lean) · [Reproduction](lab/wide_windows/README.md).

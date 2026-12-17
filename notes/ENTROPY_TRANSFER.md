@@ -1,5 +1,9 @@
 # Random intervals and the degree cap in SP-43
 
+**Triple counting · 17 December 2026 · paper-only.** The [Atlas manuscript](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Sharp.pdf) gives the sharp deletion factor $\sqrt{304/343}$ and classifies equality. [Lean](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Perfect.lean) proves the case of paired triples at maximum point degree two. The [general implication](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Accounting.lean) still assumes the decomposition for unmatched triples. The all-length counting question and Erdős #142 remain open.
+
+The new factor increases the weight on the optimum for disjoint triples from approximately 0.06126 to 0.08009 in the deletion comparison. This strengthens the interpolation whenever that optimum is smaller than the cover-based bound. The earlier arguments and their scopes are preserved below.
+
 **11 December 2026 · Atlas companion note · unrefereed.** Alexander Stephen Donahue directs the Atlas collaboration. Codex and collaborating agents worked on the two questions from the Opus dossier. The linked proofs and code are pinned to [Atlas commit 9616abf7a](https://github.com/0thernes/erdos-142-atlas/commit/9616abf7acf72b5e4c375ecd53216afef3b3d9cb). This note leaves the Frontier Dossier’s own Lean inventory unchanged.
 
 ## What is being counted
