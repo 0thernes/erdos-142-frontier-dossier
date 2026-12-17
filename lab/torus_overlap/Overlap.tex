@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TT}{\mathcal T}
+\title{Sharp overlap tests for two extremal fibre profiles\\on the 21-grid}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study nine subsets of a 49-element set whose membership patterns are
+caps in the affine plane of order three. Two profiles of total size 163
+occur in a prior reduction of the midpoint deletion problem. In the
+single-maximum profile some line of sizes $19,18,18$ has union at most 41.
+In the double-maximum profile some such line has union at most 45.
+Both thresholds are optimal under the membership constraints alone.
+The tests restrict a search for a global extremizer. The existence of
+a reducible triple of these sizes remains open in this work.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+05B25, 05D05, 11B25.\\
+\textbf{Status.} AI-assisted technical note. No priority claim or peer review.
+
+\section{Introduction}
+A finite subset of an odd-order abelian group is reducible if one can
+delete its points successively, always deleting a point that is not the
+midpoint of two distinct remaining points. Write the 21-grid as
+$\F_7^2\times\F_3^2$ by the Chinese remainder theorem. For a fixed first
+coordinate $h$, the occupied labels in $\F_3^2$ cannot contain a line.
+Each of the three points on such a line would be the midpoint of the
+other two, preventing the first deletion among them.
+
+The earlier rigidity argument \cite{r} uses a single-fibre bound of 19
+and a computer-assisted exclusion of sizes $(19,19,18)$. It reduces
+a putative 163-point example to the two profiles below. We take those
+profiles as explicit inputs and isolate a further necessary condition
+that can be checked on just three masks. The earlier exclusion is not
+part of the formal verification here.
+
+\section{Preliminaries}
+Let $H$ have 49 elements. Label the points of $\F_3^2$ in row-major order
+by $a,b,c,d,e,f,g,h,i$. Write $A_j\subseteq H$ for each label $j$.
+For $x\in H$ suppose $P_x=\{j:x\in A_j\}$ contains no line. Call such
+a subset of labels a cap. Relabelling by an affine bijection puts a
+single maximum at $a$ or two maxima at $a,b$ with third collinear label
+$c$. A line is relevant if its sizes are $19,18,18$ in some order.
+Let $D_L$ count sites belonging to two fibres on $L$. Since no site
+belongs to all three, $D_L=55-|\bigcup_{j\in L}A_j|$ on a relevant line.
+
+\begin{theorem}\label{t}
+Under the cap condition the following lower bounds on
+$\max_{L\in\TT} D_L$ are sharp, where $\TT$ denotes the relevant lines.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Sizes in label order & $|\TT|$ & $\sum_{L\in\TT}D_L$ at least & Maximum at least\\\midrule
+$19,18,18,18,18,18,18,18,18$ & 4 & 54 & 14\\
+$19,19,17,18,18,18,18,18,18$ & 6 & 59 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\section{Formal proof}
+\begin{proof}
+For a cap $P$ set $p_j=1_{j\in P}$. Its score $s$ is the number of
+relevant lines containing exactly two of its points. In the first case
+the relevant lines are $abc,adg,aei,afh$. In the second case omit
+$abc$ and add $bdi,beh,bfg$. For each of the two corresponding scores
+we have
+\begin{align}
+3p_a+\sum_{j\ne a}p_j&\le 3+s_1,\\
+4(p_a+p_b)+2p_c+3\sum_{j\notin\{a,b,c\}}p_j&\le 8+2s_2.
+\end{align}
+Here is a finite proof of both local inequalities. Enumerate the 512
+binary strings of length nine. Reject a string if all entries on any
+of the seven lines just listed or on $cdh,ceg,cfi,def,ghi$ equal one.
+The table gives the minimum score for each feasible class of the 172
+surviving strings. In the first row $u=p_a$ and $v$ counts other labels.
+Below the first row $u=p_a+p_b$ and $v$ counts labels outside $abc$.
+A dash means the class is empty.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Class & $v=0$&1&2&3&4\\\midrule
+First case, $u=0$&0&0&0&0&1\\
+First case, $u=1$&0&1&2&3&--\\\midrule
+Second case, $(u,p_c)=(0,0)$&0&0&0&1&2\\
+$(0,1)$&0&0&1&2&--\\
+$(1,0)$&0&1&2&3&--\\
+$(1,1)$&0&1&2&--&--\\
+$(2,0)$&0&2&4&--&--\\\bottomrule
+\end{tabular}
+\end{center}
+For example, in the first case a cap containing $a$ has one scored
+line for each further point. Substituting each entry verifies (1) and
+(2). Summing over $H$ gives $3\cdot19+144-3\cdot49=54$ and
+$(4\cdot38+2\cdot17+3\cdot108-8\cdot49)/2=59$ respectively.
+The ceilings of the means give the claimed maxima.
+
+For sharpness the following multisets specify all 49 rows in each
+case. The nine binary digits indicate membership from $a$ to $i$ and
+the superscript is the multiplicity. Assign them to distinct sites in
+any order.
+\begin{align*}
+\text{First}\quad&
+000011110^6,\ 000101101^2,\ 001000101^1,\ 001110000^7,\\
+&010001001^7,\ 010100010^1,\ 011000110^6,\ 100011100^3,\\
+&100100001^8,\ 101000000^1,\ 101000010^1,\ 101010000^2,\ 110000010^4.\\
+\text{Second}\quad&
+000011101^4,\ 000101011^5,\ 000110110^9,\ 001000101^4,\\
+&001011000^3,\ 011011000^1,\ 011101000^4,\ 101000011^4,\\
+&101011000^1,\ 110000000^{13},\ 110000101^1.
+\end{align*}
+Each mask passes the twelve line tests. Summing the columns yields
+the specified profiles. Counting double hits gives maximum scores
+14 and 10, respectively.
+\end{proof}
+
+\section{Use in a search}
+The size of the union is an inexpensive first test on a triple in
+common coordinates. For the first profile it suffices to exclude all
+reducible relevant triples whose union has size at most 41. In the
+second case the corresponding cutoff is 45. These reductions use
+heredity of reducibility under taking subsets. They do not license
+discarding larger unions when deciding the stand-alone triple question
+\cite{q}. Nor do the examples certify a deletion order. In particular
+no improved bound on the 21-grid or asymptotic formula follows here.
+
+\section{Lean 4 verification architecture}
+The companion file \texttt{Overlap.lean} uses Lean 4.35.0 and
+\texttt{Init}. It encodes the twelve lines explicitly. The kernel checks
+both local inequalities on all Boolean masks. Induction on a weighted
+list of masks gives the two sum inequalities. Linear arithmetic proves
+the disjunctions \texttt{singleBound} and \texttt{doubleBound}.
+The declarations \texttt{singleSharp} and \texttt{doubleSharp} check
+the two displayed witnesses. The independent script \texttt{check.py}
+reconstructs lines by coordinate addition modulo three. The geometric
+interpretation, affine normalization and earlier profile reduction lie
+outside this Lean file.
+
+\begin{thebibliography}{2}
+\bibitem{r} A. S. Donahue, \emph{Three-fibre torus study},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/6c80767c0831aa3b48347e3eda83a9c0261ae8f3/lab/torus7/Rigidity.lean}{Rigidity.lean, profile163}, 2026.
+\bibitem{q} A. S. Donahue, \emph{The profile $(19,18,18)$},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/issues/4}{Frontier Dossier, issue 4}, 2026.
+\end{thebibliography}
+\end{document}
