@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1.12in]{geometry}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\grid}{\mathcal G}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\title[Progression-free density on growing intervals]{A recursive reciprocal grid for the density of progression-free sets on growing intervals}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.}
+\subjclass[2020]{11B25, 11B75, 11N05, 68V15}
+\keywords{Arithmetic progressions, extremal density, uniform variation, Lean}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+Let $r_k(n)$ be the largest size of a subset of an interval of $n$ integers
+avoiding a nonconstant arithmetic progression of length $k$.
+For every integer budget satisfying $C(k)\ge2$ eventually with $C(k)\log k=o(k)$,
+the supremum of the relative density loss over positive $N,X$ with $X\le C(k)N$
+is $(1+o(1))/k$. We give a Lean formalization of the wider range suggested by the
+uniform variation argument. Our finite lemma approximates real targets by
+sums of reciprocals of integers in $[k/2,k]$. Its proof bisects the set,
+charging each change of scale to a logarithm and the decrease in mean spacing.
+The prime number theorem is used only on intervals of fixed relative width.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $\delta_k(n)=r_k(n)/n$ for $n\ge1$. A scale comparison asks how much
+this density can decrease between two lengths. For $C>1$ put
+\[
+ W_k(C)=\sup_{\substack{N,X\ge1\\ X\le CN}}
+ \left(\frac{\delta_k(N)}{\delta_k(X)}-1\right),
+\]
+where the lengths are integers. The condition allows $X<N$.
+\begin{theorem}\label{main}
+For every function $C\colon\N\to\N$ such that eventually $C(k)\ge2$ and
+$C(k)\log k/k\to0$, we have $\lim_{k\to\infty}k W_k(C(k))=1$.
+\end{theorem}
+The earlier two-prime formalization \cite{two} requires
+$C(k)^2\log k=o(k)$. For example $C(k)=\lfloor k^{2/3}\rfloor$
+eventually meets the present hypotheses and fails that earlier growth test.
+The manuscript on uniform variation \cite{uv} already supplies a route to
+the wider range. We give an alternate finite argument for it and prove the
+limit for the interval maximum of \cite{two}. The fixed-$k$ question in
+Erd\H{o}s problem 142 has different quantifiers.
+
+\section{Preliminaries}
+Use $[0,n)\cap\mathbb Z$ as the interval, and put $r_k(0)=0$.
+Restriction to subintervals gives monotonicity, subadditivity, and
+$r_k(N)\le r_k(a)+N-a$ when $a\le N$. All logarithms are natural.
+For a set $A$ of reals containing zero and closed under addition, write
+$\grid(B,R,E)$ if each $z\in[B,B+R]$ admits $w\in A$ with $w\le z\le w+E$.
+Repetition is allowed.
+
+If $a,b\in A$ and $0<g=b-a\le R$, then for $T\ge0$,
+\[
+ \grid(B,R,E)\ \Longrightarrow\
+ \grid(B+ma,T,E),\qquad m=\lfloor T/g\rfloor.
+\]
+Indeed write the offset $x\in[0,T]$ as $jg+r$ with $0\le r<g$.
+Approximate $B+r$ and add $(m-j)a+jb$. If $0<a\le R$ belongs to $A$,
+the same division by $a$ extends the original grid to all $z\ge B$.
+
+\section{Formal proof}
+\begin{lemma}\label{grid}
+Let $K>0$ and let $S$ be a set of $n\ge2$ distinct integers in $[K/2,K]$.
+Suppose $K^2/p\in A$ for $p\in S$. For every
+\[
+ z\ge K\left(16\frac{\log K}{\log2}+40\frac K n\right)
+\]
+there exists $w\in A$ with $z\le w\le z+8K/n$.
+\end{lemma}
+\begin{proof}
+For endpoints $u<v$ of $S$, let $D=v-u$. Then $1\le D$ and $n\le2D$.
+Both endpoint weights are at most $2K$ and their difference is
+$K^2 D/(uv)\in[D,4D]$. Write
+$P(D,n)=16\log D/\log 2+32D/n$. We prove by induction on $n$ that
+$\grid(B,4D,8D/n)$ holds for some $B\le K P(D,n)$.
+For $n=2$ take $B=0$ and use $w=0$ throughout.
+
+For $n>2$ split at $(u+v)/2$, assigning a possible midpoint to the left.
+Retain a more populous half, with $s$ points and diameter $d$.
+Then $2\le s<n$, $n\le2s$, $s\le2d$ and $2d\le D$.
+Use its grid and its two endpoint weights in the extension above with
+$T=4D$. This raises the starting point by at most $2Km$ with $md\le4D$.
+To bound the total, let $h=D/n-d/s\ge0$. Since $D\le 2(D/n)s$,
+\[
+ D-2d\le2hs\le4hd,\qquad 2m\le 8D/d\le16+32h.
+\]
+As $\log D-\log d\ge\log2$, we obtain
+$P(d,s)+2m\le P(D,n)$. The error $8d/s$ is at most $8D/n$.
+This proves the induction.
+
+Now extend the resulting grid to width $2K$ using the original endpoints.
+This costs at most $2Km$ with $mD\le2K$, hence at most $8K^2/n$.
+Since $D\le K$, the new starting point meets the asserted bound.
+The weight $K^2/v$ now allows arbitrary further extension. Approximate
+$z+8K/n$ from below to get the stated approximation from above.
+\end{proof}
+
+\begin{lemma}\label{pay}
+Fix $k,X\ge1$, $q\ge2$ and put $f(n)=r_k(n)$. For any finite sum $w$
+of terms $k^2/p$ with primes $q\le p\le k$, if $k^2N\le wX$, then
+\[
+ (q-1)k^2 f(N)\le wq f(X).
+\]
+\end{lemma}
+\begin{proof}
+For each prime the lemma \code{budget} of \cite{finite} gives an integer
+$a\ge0$ satisfying both
+\[
+ (q-1)p f(a)\le q f(X),\qquad
+ (q-1)(p f(a)+X)\le q f(X)+(q-1)pa.
+\]
+Write $X=bp+s$ with $0\le s<p$. Replacing each selected site of an
+extremizer on $b$ sites by the first $p-1$ residues in its block preserves
+freedom from $k$-term progressions. Indeed, a step nonzero modulo $p$ would
+encounter the missing residue, and a multiple of $p$ would project to a
+forbidden progression. Thus $(p-1)f(b)\le f(X)$.
+If $f(b+1)=f(b)$ take $a=b+1$.
+Otherwise an extremizer on $b+1$ sites includes the last site and has
+$f(b)$ preceding sites. The same lift adds all $s$ available sites of
+the last block, so $(p-1)f(b)+s\le f(X)$ and one takes $a=b$.
+In both cases use $(q-1)p\le q(p-1)$. This includes $b=0$.
+
+Multiply the bounds by $k^2/p$ and sum, writing $a$ now for the
+sum of all the lengths. Subadditivity gives
+\[
+ (q-1)k^2 f(a)\le wq f(X),\quad
+ (q-1)(k^2 f(a)+wX)\le wq f(X)+(q-1)k^2a.
+\]
+Use the first bound for $N\le a$. For $N>a$ use the second bound,
+$f(N)\le f(a)+N-a$, and $k^2N\le wX$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a positive integer $t$ and put
+\[
+ d=4t+2,\quad y=\lfloor k/(d+1)\rfloor,\quad q=dy+1,\quad
+ A_0=2(d+2),\quad L_t=\frac{16}{\log2}+(40+32t)A_0 .
+\]
+For all sufficiently large $k$ we have $(d+1)y\le k\le(d+2)y$.
+For $S$ the primes in $(dy,(d+1)y]$, the Chebyshev asymptotic
+$\vartheta(x)\sim x$ in \cite{pnt} gives
+\[
+ n\log k\ \ge\sum_{p\in S}\log p
+ =\vartheta((d+1)y)-\vartheta(dy)> y/2,\qquad n=|S|.
+\]
+The two coefficients of $y$ are fixed while $y\to\infty$.
+Thus eventually $n\ge2$ and $H=k/n\le A_0\log k$.
+Writing $C=C(k)$, eventually $CL_t\log k<k$, so
+\[
+ \left(16\frac{\log k}{\log 2}+40H\right)C\le k,\qquad
+ 32tHC\le k .
+\]
+Each $p\in S$ satisfies $k/2\le p\le k$ and $p\ge q$.
+For every $N,X\ge1$ with $X\le CN$, apply Lemma~\ref{grid} with $K=k$,
+the additive set of all sums from $S$, and $z=k^2N/X$.
+It gives $k^2N\le wX\le k^2N+8HX$. Consequently
+\[
+ 4twX\le (4tk+1)kN,\qquad
+ (4tk+1)q\le4(tk+t+1)(q-1).
+\]
+The second inequality follows from $(2t+1)k\le(2t+2)(q-1)$
+and $q\le 2k$, since $(2t+1)(d+2)\le(2t+2)d$.
+Using Lemma~\ref{pay} we obtain
+\[
+ tkX r_k(N)\le(tk+t+1)N r_k(X).
+\]
+All denominators are positive for $k\ge3$. Taking the supremum gives
+$kW_k(C(k))\le1+1/t$ eventually for each fixed $t$.
+For the reverse bound, $N=k-1$, $X=k$ is allowed and both maxima
+equal $k-1$. The scaled loss is $k/(k-1)$.
+\end{proof}
+
+\section{Lean 4 verification architecture}
+\begingroup\raggedright
+The files use Lean 4.35.0. The namespace \code{WindowNet} inside \code{ScaleGrowth}
+contains the finite construction in \code{WindowNet.lean}. The predicate
+\code{ClosedSum} requires only zero and addition.
+In \code{WindowCost.lean}, \code{feasible} encodes the two summed inequalities.
+The theorem \code{net_comparison} evaluates the grid directly on that
+predicate. The definitions of $r_k$ and $W_k$ are imported unchanged from
+the earlier interval proof, so no identification of distinct extremal
+functions is assumed. The file \code{Wide.lean} obtains the prime count
+and the real limit \code{sharp_wide_windows}.
+The accompanying replay checks named declarations and their dependencies.
+The earlier grid comparison in \cite{uv} is background and is not a premise.
+AI assistance was used for mathematical development, verification and writing.
+This work carries no claim of priority or independent peer review.
+
+\par\endgroup
+\begin{thebibliography}{9}
+\bibitem{two} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/e4333101a050f077f9506c8bc6da0ad7572a9bb7/lab/growing_windows}{Growing intervals, two-prime proof and paper}, 2026.
+\bibitem{finite} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/e4333101a050f077f9506c8bc6da0ad7572a9bb7/lab/scale_growth/Mesh.lean}{Finite comparison for interval maxima}, 2026.
+\bibitem{uv} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/90a4e8de791a17561820e4a7f4c626e304d1cede/lab/uniform_variation}{How evenly do extremizers meet arithmetic progressions?}, 2026.
+\bibitem{pnt} Prime Number Theorem and project contributors,
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/a4fb6989b07e9c76b511807ae93e33e25b820e9b/PrimeNumberTheoremAnd/Consequences.lean}{PrimeNumberTheoremAnd, Consequences}, pinned Lean source.
+\end{thebibliography}
+\end{document}

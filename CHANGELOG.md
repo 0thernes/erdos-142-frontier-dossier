@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **17 December 2026.** **Wider growing intervals.** For every integer budget $C(k)$ eventually at least two with $C(k)\log k=o(k)$, the supremum of the relative density loss over $X\le C(k)N$ is asymptotic to $1/k$. Lean derives a reciprocal grid from a fixed-width prime count and includes incomplete blocks. [Paper](lab/wide_windows/Wide.pdf) · [Theorem](lab/wide_windows/Wide.lean) · [Reproduction](lab/wide_windows/README.md).
+
 - **Torus grid · 17 December 2026 · computer-assisted.** The [unrestricted search](lab/torus55/README.md) excludes reducible lines of sizes 19, 18, 18 across 104,137,121,424 fixed pairs. This gives $M(21,2)\le162$ and $v_2\le18/49$. Lean checks the projection and the conditional counting arguments. The enumeration uses C++ and the area step uses translation averaging.
 
 - **SP-35 and SP-46 · 17 December 2026 · derived.** Linked the [uniform count of exceptional lengths](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/translated_gaps) and [paired prefix construction](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/paired_prefix) at a fixed Atlas revision. The conditional doubling implication is proof-checked. The logarithmic-density bound uses Behrend on paper.
