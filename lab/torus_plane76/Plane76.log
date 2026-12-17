@@ -1,0 +1,6 @@
+'TorusReducible.Plane.exact_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.passing_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.counterexample_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.noPlane76_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.shatter222_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.lift74_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]

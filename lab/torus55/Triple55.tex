@@ -1,0 +1,255 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{3em}
+\title[Three fibres on the 21-grid]{Three fibres of sizes 19, 18 and 18\\and an area bound on the two-torus}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance was used in proof search, programming, formalization and drafting.
+Unrefereed research manuscript.}
+\date{17 December 2026}
+\subjclass[2020]{11B25, 05B25, 05D05, 11B30}
+\keywords{Midpoints, affine planes, reducible sets, exhaustive computation}
+\begin{document}
+\begin{abstract}
+We exclude a reducible configuration with layer sizes $19,18,18$ in
+$\F_7^2\times\F_3$ by a finite search. This improves the upper bound
+for measurable reducible subsets of the two-torus from $163/441$ to
+$162/441=18/49$. Equality on the grid of order $21$ forces all nine
+fibres to have size $18$. A further incidence argument places a
+union bound of $38$ on at least one of the twelve quotient lines.
+Lean checks the projection argument, heredity, the conditional
+grid arithmetic and the incidence bound. The large enumeration is a
+separate C++ computation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A point $p$ of a set $S$ in an abelian group is \emph{free} if
+$x,y\in S$ and $x+y=2p$ imply $x=y$. A set is \emph{reducible} if
+every nonempty finite subset has a free point. On a finite set this
+is equivalent to an ordering of successive free deletions. For the
+converse restrict the ordering to any subset and take its first point.
+In particular one may always delete any free point. A nonempty
+remainder with no free point certifies failure.
+
+Write $M(m,2)$ for the largest size of a reducible subset of
+$(\Z/m\Z)^2$ and $v_2$ for the supremum of normalized Haar measures
+of measurable reducible subsets of $\T^2=(\mathbb R/\Z)^2$.
+Elsholtz and Roth \cite[\S7]{ER} study this area in connection with
+constructions avoiding three-term progressions. Our earlier
+calculation \cite{T7} used the exclusion of sizes $19,19,18$
+to give $M(21,2)\le163$. An overlap argument \cite{Overlap}
+then reduced a possible equality case to a line of sizes $19,18,18$
+whose union has size at most $45$. Here the search allows every
+union size.
+
+\begin{theorem}\label{main}
+Put $H=\F_7^2$. No reducible subset of $H\times\F_3$ has fibres
+of sizes $19,18,18$. In consequence
+\[
+ M(21,2)\le162,\qquad v_2\le\frac{18}{49}.
+\]
+The first assertion is computer-assisted. No equality claim is made.
+\end{theorem}
+
+\section{Preliminaries and census}
+The coordinate $(x,y)$ of $H$ has index $x+7y$ using least nonnegative
+residues. Each fibre of a reducible set is reducible. On every affine
+line a free point splits the six other sites into three opposite pairs,
+so a reducible trace has at most four members. The bound $M(7,2)=19$
+is available independently in \cite{T7}. We recall the enumeration
+to specify how the search covers all possible pairs.
+
+Send the first two internal deletions of a fibre to $(0,0)$ and
+$(1,0)$ by an affine automorphism. Enumerate the horizontal row through
+these anchors and three opposite row pairs, with each row of size at most
+four. Require the two prescribed deletions to be legal within their row
+and forbid any pair across opposite rows with either anchor as midpoint.
+For two opposite rows the total is at most six. Indeed their column
+sets $X,Y$ satisfy $Y\cap((-X)\cup(2-X))=\varnothing$. If $X$ is
+nonempty, $-X$ is a proper subset and is not invariant under translation
+by $2$, so the forbidden union has size at least $|X|+1$. The case
+$X=\varnothing$ follows from the row cap. Check all 56 affine lines
+and then peel the remaining candidates.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Size & Row candidates & Line cap & Normalized & Affine classes\\
+\midrule
+20 & 6,473,439 & 476 & 0 & 0\\
+19 & 36,640,632 & 148,960 & 5,460 & 89\\
+18 & 132,041,623 & 4,830,042 & 913,395 & 11,863\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The affine group has order $49\cdot48\cdot42=98,784$.
+To check the 18-site partition independently, take each representative
+and each legal ordered initial pair $x,y$. Send $x$ to zero and $y-x$
+to $(1,0)$. The image of one fixed complementary vector has 42
+choices. These are precisely the maps giving normalized images.
+Every image in a class occurs with the same multiplicity, the
+stabilizer order. The verifier checks multiplicities, disjointness and
+equality to the regenerated normalized census. Orbit--stabilizer
+gives $1,170,080,016$ distinct 18-site sets. Marking an ordered pair of
+first deletions gives the cross-check $49\cdot48\cdot913,395
+=2,148,305,040$.
+
+\section{Projection and the finite exclusion}
+Label the 19-site fibre $A$. In a successful order call the first
+18-site fibre touched $B$, and the other $C$. Every permutation of the
+three labels is affine on $\F_3$. Apply \emph{one common} affine map
+of $H$ to put $A$ among the 89 representatives. All affine images of
+each 18-site representative are used for $B$. No separate normalization
+is imposed on the unknown $C$.
+
+\begin{lemma}
+Project a successful deletion order to the moves in $A,B$ and denote
+their residual sets by $a,b$. A pool $P$ containing the original $C$
+can be initialized to $H\setminus(A\cap B)$. For a move at $x$ in $a$,
+before removing $x$ replace the pool by
+\[
+ P\cap\bigl(E\cup(H\setminus(2x-b))\bigr),\qquad
+ E=H\setminus\{(y+z)/2:y\in a,\ z\in b\}.
+\]
+Interchange $a,b$ for a move in $b$. Through the first move of $B$
+one can set $E=\varnothing$.
+\end{lemma}
+\begin{proof}
+A common site in all three layers gives a vertical triple of permanent
+midpoints. This proves the initial restriction. A site previously
+removed from $C$ was free at removal and hence cannot be a midpoint of
+the two current residual layers, which could only have shrunk. Such a
+site belongs to $E$. A still present site $z$ of $C$ cannot equal
+$2x-y$ for any $y\in b$, since otherwise $x$ is blocked. The
+intersection therefore preserves the original $C$. Until $B$ is first
+touched, there are no previously removed sites of $C$.
+\end{proof}
+
+
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{main}]
+For each pair try every internally free move from either known layer.
+The first two moves have types $AA,AB,BA,BB$. Retain the full
+exception set $E$ once $B$ has been touched. After three moves
+the code allows it in all branches, a relaxation. Discard a branch
+if $|P|<18$. Starting at depth three stop projecting at $|P|=18$,
+at depth at least six with $|P|\le21$, or at depth fifteen.
+At any such stop enumerate every 18-subset of $P$, deleting the
+surplus sites in increasing index order. For each choice run a fresh
+greedy test on the \emph{original} three layers. The test for a
+site $x$ in layer $U$, with other layers $V,W$, is
+\[
+ (2x-U)\cap U=\{x\},\qquad (2x-V)\cap W=\varnothing .
+\]
+These are exactly the same-layer and cross-layer midpoint tests.
+A successful order would reach a stop since its projection has
+37 moves, and its original $C$ survives by the lemma.
+
+The computation visited $89\cdot 1,170,080,016=104,137,121,424$
+fixed pairs. The per-class transcript gives the following counts
+with multiplicity. The union statistic is recorded without filtering.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test & Count\\
+\midrule
+Projected paths at depth 2 & 233,901,893,202\\
+Projected paths at depth 3 & 3,829,286,784\\
+Projected paths at depth 4 & 58,650,499\\
+Projected paths at depth 5 & 2,564,734\\
+Projected paths at depth 6 & 255,411\\
+Projected paths at depth 7 & 29\\
+Projected paths at depth 8 & 3\\
+Full tests, all unions & 2,906,686,455\\
+Of these, union at most 45 & 2,905,612,628\\
+Successful tests & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 11,863 classes finished without a successful test.
+This proves the claimed finite exclusion.
+\end{proof}
+
+\section{Grid rigidity and area}
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{main}]
+By the Chinese remainder theorem the grid is $H\times\F_3^2$.
+Every fibre has size at most 19. On a quotient line with all
+three sizes at least 18, they must all be 18. Otherwise restriction
+gives the excluded triple by heredity.
+
+Call a label high if its size is at least 18. If one size is 19,
+the four lines through that label each require a distinct low
+label. There are at most five high labels. If there are five,
+they contain a line. Indeed a line-free five-set would determine
+ten pairs in four directions, with at most two disjoint pairs
+in any one direction. The three high labels on this line all
+have size 18, so the total is at most
+$3\cdot18+2\cdot19+4\cdot17=160$.
+With at most four high labels the total is at most
+$4\cdot19+5\cdot17=161$, with equality requiring precisely those
+sizes. If no size is 19 the total is at most 162, attained only
+by nine sizes of 18.
+
+For a measurable reducible $S\subseteq\T^2$, every translate of
+the 441-point grid meets $S$ in at most 162 points by translation
+invariance and restriction. Integrating the intersection count
+over translations gives $441\mu(S)\le162$, as required.
+\end{proof}
+
+\begin{lemma}
+A 162-point example would contain a line with fibre sizes
+$18,18,18$ and union at most 38 in the common coordinates of $H$.
+\end{lemma}
+\begin{proof}
+At any fixed site of $H$ the occupied labels form a cap, since a
+line would be a vertical triple of permanent midpoints. Write $k$
+for their number. Since $k\le4$, the number of quotient lines
+that meet them is $4k-\binom{k}{2}\le k+6$. Each pair lies on
+one line and no three are collinear. Summing over 49 sites bounds
+the sum of the twelve union sizes by $162+6\cdot49=456$.
+At least one union is at most $456/12=38$.
+\end{proof}
+
+\section{Formal proof and reproduction}
+In Lean 4.35.0 the theorem \texttt{ThreeLayers.coverage} constructs
+a projected trace containing the original hidden layer at every
+node, for a symmetric endpoint relation with diagonal midpoints.
+The theorem \texttt{ThreeLayers.hereditary} proves restriction
+of peelability. The theorem \texttt{Grid55.rigidity} takes
+the nine caps on sizes and the twelve line restrictions as
+hypotheses. The theorem \texttt{Union38.shortLine} checks the
+incidence bound on lists of 49 cap masks with total occupancy 162.
+The C++ enumeration, the interpretation of the masks and Haar
+averaging are outside those declarations.
+
+The accompanying guide gives compilation and replay commands.
+The transcript in \texttt{classes.txt} records results in the
+fixed order of \texttt{representatives.txt}. The Python audit checks
+coverage and counters. Recomputing the search requires the C++ sources.
+The exact maximum on the grid, the sharp area and the asymptotic
+formula in Erd\H{o}s problem \#142 \cite{E142} remain unresolved
+by these results.
+
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in $\F_p^n$ and in the integers},
+\href{https://arxiv.org/abs/2611.40206v1}{arXiv:2611.40206v1}.
+\bibitem{T7} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/311bcbcb437bca1d324bf01b74027b6e46798612/lab/torus7}{\emph{A three-fibre obstruction for reducible sets on the two-dimensional torus}}, research manuscript and software.
+\bibitem{Overlap} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/0a3a54518acc272ad6f3eaf95dc8ac03d8efed2e/lab/torus_overlap}{\emph{Sharp overlap tests for 163 points on the 21-grid}}, verification study.
+\bibitem{E142} T. F. Bloom and contributors, \emph{Erd\H{o}s Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,20 @@
+'ThreeLayers.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLayers.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid55.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Union38.shortLine' depends on axioms: [propext, Quot.sound]
+size 18 candidates 132041623 capped 4830042 normalized 913395
+wrote 913395 normalized masks
+PASS normalized partition
+classes 11863
+normalized 913395
+expanded 1170080016
+marked_first 1537671744
+marked_first_pair 2148305040
+assignments_for_89_A 104137121424
+classes 11863
+fixed pairs 104137121424
+terminal tests 2906686455
+union <= 45 2905612628
+union > 45 1073827
+depths 2..15 233901893202 3829286784 58650499 2564734 255411 29 3 0 0 0 0 0 0 0
+ordered LF transcript SHA256 ce5da96b4b85ca718fb154693c3e735a2b0dccdff3f541e4d4151535a4c1ee78

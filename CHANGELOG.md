@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Torus grid · 17 December 2026 · computer-assisted.** The [unrestricted search](lab/torus55/README.md) excludes reducible lines of sizes 19, 18, 18 across 104,137,121,424 fixed pairs. This gives $M(21,2)\le162$ and $v_2\le18/49$. Lean checks the projection and the conditional counting arguments. The enumeration uses C++ and the area step uses translation averaging.
+
 - **SP-35 and SP-46 · 17 December 2026 · derived.** Linked the [uniform count of exceptional lengths](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/translated_gaps) and [paired prefix construction](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/paired_prefix) at a fixed Atlas revision. The conditional doubling implication is proof-checked. The logarithmic-density bound uses Behrend on paper.
 
 - **Dyadic split constant · 17 December 2026 · proof-checked.** The companion [paper](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/5195ef3b32f7a000e8d7f89e19d9b8ff3cdddc3a/interval/Forward.pdf) and [Lean proof](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/5195ef3b32f7a000e8d7f89e19d9b8ff3cdddc3a/interval/Forward.lean) use the endpoint at 64 times the initial length. The additive bound at coefficient 14 falls from 43/25 to 94417/56100. The [sharp constant](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open.

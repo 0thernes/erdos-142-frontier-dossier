@@ -1,0 +1,27 @@
+nine=2106 eight=63180
+pair_reps=24 covered=6084 forms=78
+extendible_pairs=2268 lines=32616 centre_classes=1962
+shared=1647 joint=420138
+five_fibre_pass=19188
+side_mask_histogram=3528,2034,2034,954,2034,882,954,486,2034,954,882,486,954,486,486,0
+all_four_sides=0
+PASS
+nine=2106 eight=63180
+pair_reps=6084 covered=6084 forms=78
+extendible_pairs=2268 lines=32616 centre_classes=1962
+shared=1647 joint=420138
+five_fibre_pass=19188
+side_mask_histogram=3528,2034,2034,954,2034,882,954,486,2034,954,882,486,954,486,486,0
+all_four_sides=0
+PASS
+TorusReducible/GridCore bb54699b50582529815b28c52983e82c9fa92ed6dc6f42a401b4a6b7648a5b58
+TorusReducible/F3Geometry 0bfc3b15a2b728ecb6a7ae83936a23c5065b587a12d89c8b1df53cdb16cd7550
+TorusReducible/C9Cube3D 941d88ba8c452d5b51b410da92362c8ea10291acf434ad0efed7282f975fc928
+TorusReducible/NoLine27 9e265672eefa30fad21aaeb93ce80860a9f5fbade5e839c7f257711223f3da93
+'TorusReducible.Plane.exact_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.passing_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.counterexample_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.noPlane76_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.shatter222_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.lift74_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. The exhaustive local test is external to Lean.

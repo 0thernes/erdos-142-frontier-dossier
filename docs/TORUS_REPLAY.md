@@ -1,5 +1,7 @@
 # Replaying the 7-grid theorem and the torus bound
 
+**Update of 17 December 2026.** The [subsequent computation](../lab/torus55/README.md) excludes all 19, 18, 18 triples and improves the area bound to $18/49$. The text below records the earlier result.
+
 [Paper](../lab/torus7/Torus.pdf) · [Source](../lab/torus7/Torus.tex) · [Code and transcripts](../lab/torus7/README.md) · [Audit of angles 8–28](../lab/torus7/Roadmap.md)
 
 The finite theorem says that 19 is the largest possible size of a reducible subset of the affine plane over the field of seven elements. A set is reducible if each nonempty finite subset contains a point that is not the midpoint of two different members. This rules out some configurations which contain arithmetic progressions while allowing others.

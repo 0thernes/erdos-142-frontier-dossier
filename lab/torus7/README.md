@@ -1,5 +1,7 @@
 # A three-fibre obstruction for reducible sets on the two-dimensional torus
 
+**Update of 17 December 2026.** The [subsequent computation](../torus55/README.md) excludes all 19, 18, 18 triples and improves the area bound to $18/49$. The text below records the earlier result.
+
 **Alexander Stephen Donahue** · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Independent Researcher, Spokane, Washington
 
 [Preprint](Torus.pdf) · [LaTeX](Torus.tex) · [Roadmap audit, angles 8–28](Roadmap.md) · [Zenodo DOI `10.5281/zenodo.25120734`](https://doi.org/10.5281/zenodo.25120734) (Concept `10.5281/zenodo.25120733`)

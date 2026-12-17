@@ -1,5 +1,7 @@
 # Sharp overlap tests for 163 points on the 21-grid
 
+**Update of 17 December 2026.** The [subsequent computation](../torus55/README.md) excludes all 19, 18, 18 triples and improves the area bound to $18/49$. The text below records the earlier result.
+
 [Paper](Overlap.pdf) · [LaTeX](Overlap.tex) · [Lean](Overlap.lean) · [Independent check](check.py) · [Dossier issue 4](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4)
 
 For a candidate **global** extremizer, align the three fibre masks in common coordinates. The [rigidity lemma](https://github.com/0thernes/erdos-142-frontier-dossier/blob/6c80767c0831aa3b48347e3eda83a9c0261ae8f3/lab/torus7/Rigidity.lean) gives two possible size profiles. Some line of sizes 19, 18, 18 must satisfy the corresponding test.

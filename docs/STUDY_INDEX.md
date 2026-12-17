@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **112 study guides** and **108 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **114 study guides** and **110 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -162,8 +162,10 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [SA3Refutes8Over21 — 11-Integer 50/131 Round-3 Sherali–Adams Witness & Lean 4 Foundations (Dossier Point 26)](../lab/sa3_refutes_8_over_21/README.md) | [PDF](../lab/sa3_refutes_8_over_21/paper.pdf) | [Source](../lab/sa3_refutes_8_over_21/) |
 | [Zero-Mathlib Pure-Kernel Ellenberg–Gijswijt Slice-Rank Theorem & All-$d$, All-$m$ Midpoint-Reducible Torus Volume Decay](../lab/slice_rank_torus_decay/README.md) | [PDF](../lab/slice_rank_torus_decay/paper.pdf) | [Source](../lab/slice_rank_torus_decay/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
+| [No reducible line of sizes 19, 18, 18](../lab/torus55/README.md) | [PDF](../lab/torus55/Triple55.pdf) | [Source](../lab/torus55/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |
 | [Sharp overlap tests for 163 points on the 21-grid](../lab/torus_overlap/README.md) | [PDF](../lab/torus_overlap/Overlap.pdf) | [Source](../lab/torus_overlap/) |
+| [A local obstruction for NoPlane76](../lab/torus_plane76/README.md) | [PDF](../lab/torus_plane76/Plane76.pdf) | [Source](../lab/torus_plane76/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |
 
 ---

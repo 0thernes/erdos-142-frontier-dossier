@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={A local obstruction for NoPlane76}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\V}{\F^3}
+\newcommand{\G}{C_3\times C_9\times C_9}
+\newcommand{\np}{\texttt{NoPlane76}}
+\title{A local obstruction for \texttt{NoPlane76}\\[3pt]\large A five-fibre test and four independent line tests in \(C_3\times C_9\times C_9\)}
+\author{Alexander Stephen Donahue\\ \small Independent Researcher, Spokane, Washington\\ \small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce \np{} to one finite local obstruction. Of 420,138 normalized pairs of crossing lines,
+19,188 peel on their union. None permit all four side lines to be completed, even when each side is tested separately.
+Lean verifies the reduction to the finite claim. A separate C++20 program checks that claim.
+This is a computational proof with an explicit formalization boundary.
+\end{abstract}
+
+\noindent\textbf{MSC 2020.} 11B75, 05B25, 68V15.
+\section{Introduction}
+The three-dimensional torus argument in \cite{torus} leaves a finite condition on a
+243-point group as a hypothesis in Lean. The prior computation in \cite{seven} searches
+full configurations. This note isolates a smaller obstruction. Each side of the square
+can be tested without choosing completions for the other sides.
+\section{Preliminaries and formal reduction}
+In an odd order abelian group, a set is \emph{reducible} if every nonempty subset contains a point
+which is not the midpoint of two distinct points in the subset. Reducibility is hereditary.
+Deleting all such points in each round leaves either the empty set or a nonempty core in which every point
+is a midpoint. A core survives every round, so emptying is equivalent to reducibility.
+
+Write points of \(G=\G\) as \((x,3y+i,3z+j)\), with \(p=(x,y,z)\in V=\V\)
+and residues \(r=(i,j)\in\F^2\) represented by \(0,1,2\). Number the fibres by \(3i+j\).
+Inside one fibre a nontrivial progression is a three-point core, so every fibre of a reducible set
+is a cap. The target \np{} asserts that if the four corner fibres \(0,1,3,4\)
+each have size nine, a reducible set has size at most 75.
+
+The proved input \texttt{noLine27\_proved} bounds a reducible subset of \(C_3^2\times C_9\) by 26.
+Use the two fixed-row embeddings \((x,y,z)\mapsto(x,3y+i,z)\) for \(i=0,1\),
+the two fixed-column embeddings \((x,y,z)\mapsto(x,z,3y+j)\) for \(j=0,1\),
+and \((x,y,z)\mapsto(x,(3y+z)\bmod9,z)\) for the main diagonal.
+Each map is injective and preserves midpoints.
+On each image two fibres have size nine. The remaining five fibres therefore each have size at most eight.
+A counterexample must have the exact row-major size vector
+\[
+             (9,9,8,\ 9,9,8,\ 8,8,8).
+\]
+
+\paragraph{Local obstruction.}
+No set of this size vector has reducible restrictions to all five sets of fibres
+\[
+ \{0,1,3,4,8\},\quad \{0,1,2\},\quad \{0,3,6\},\quad
+ \{3,4,5\},\quad \{1,4,7\}.
+\]
+This suffices by heredity. Each fibre belongs to some restriction and hence must be a cap.
+The first test implies both diagonal tests on \(048\) and \(138\).
+The four other tests share only the corner data with one another and with the first test.
+Thus the third cap on each side can be selected independently.
+
+\section{Local line calculation}
+Let \(r_A,r_B,r_C\) be distinct collinear residues, with cap sizes \(9,9,8\).
+Write \(s=(r_A+r_B+r_C)/3\) using the integer representatives above.
+For one point from each fibre the condition that the point in fibre \(T\) is the midpoint is
+\[
+ p_A+p_B+p_C=(0,r_T-s)\qquad\text{in }V.
+\]
+This follows by expanding the two congruences modulo nine and dividing by three.
+Two endpoints in one fibre stay in that fibre, so a cap has no internal contributions.
+Replacing \(C\) by \(C-(0,r_C-s)\) gives target sums \(d,-d,0\), where
+\(d=(0,r_A-r_C)\ne0\). In these coordinates one simultaneous peeling round is
+\[
+ \left(A\cap(d-B-C),\ B\cap(-d-A-C),\ C\cap(-A-B)\right).
+\]
+Here \(t-U-W\) means the set of all \(t-u-w\).
+Once a cap becomes empty the next round is empty.
+
+Every invertible linear map on \(V\) carries the normalized calculation to the one with the transformed
+direction. It suffices to catalogue \(d=e_3=(0,0,1)\). Independent translations of \(A,B\)
+are allowed provided \(C\) receives the negative of their sum.
+Take as representative of a translation class the least integer mask, with bit \(9x+3y+z\)
+for \((x,y,z)\). A nonzero translation stabilizing a nonempty cap would force an entire line,
+so these representatives are unique up to a unique shift.
+
+\paragraph{Catalogue.}
+A depth-first traversal considers points in increasing order. Adding \(p\) forbids
+\(-p-u\) for all previously selected \(u\). A branch with fewer than eight possible total points
+is pruned. The traversal records every eight- and nine-point cap exactly once.
+It finds 63,180 and 2,106 respectively. The latter give 78 translation classes.
+For every ordered pair of nine-point representatives test every eight-point cap using the displayed round.
+The direct version executes \(78^2\cdot63180=384{,}387{,}120\) such tests.
+
+An optional acceleration enumerates invertible maps with third column \(e_3\) by trying
+all first and second columns and checking the image contains 27 points.
+The 432 maps give 24 orbits of ordered pairs. If a map \(L\) sends representatives to translates,
+let \(u,v\) translate their images back to representatives.
+Then \(C\mapsto LC-u-v\) bijects completions. One map to each destination pair suffices.
+The program checks coverage of all 6,084 ordered pairs and replays all transported completions.
+There are 2,268 extendible ordered pairs and 32,616 normalized triples.
+
+\section{Joining the diagonals}
+In the order \(048,138,012,036,345,147\) the normalized directions, omitting the initial zero,
+are
+\[
+ (1,1),\ (1,2),\ (0,1),\ (1,0),\ (0,1),\ (1,0).
+\]
+For directions \((a,b)\) with \(b\ne0\) use
+\((x,y,z)\mapsto(x,y+az,bz)\). For \((1,0)\) interchange \(y,z\).
+Restore the offset \((0,r_C-s)\) of the third cap. For both diagonals the offset is \((0,1,1)\).
+
+On each diagonal translate the centre to its least mask and compensate on the second corner.
+The first corner already has a fixed representative, obtained by transporting its normalized form.
+This choice is exhaustive for a simultaneous configuration.
+Indeed, translate the high coordinates of every fibre by an affine function of its residue.
+Three such translations sum to zero on every residue line, so all midpoint relations are preserved.
+The centre and the first corners of the two diagonals have noncollinear residues \(8,0,1\).
+Their three translations can therefore be prescribed independently, after which the translations
+at both opposite corners are forced.
+
+Join the two diagonal lists on the exact centre mask. There are 1,647 common centre classes
+and 420,138 joined pairs. Test the full five-fibre restriction by taking, for every distinct pair
+of endpoint fibres, its midpoint fibre and the covered points there. In each low coordinate
+the midpoint residue and carry are the remainder and quotient on division by three of
+\(5(i+j)\bmod9\), since \(2^{-1}=5\bmod9\).
+The program compares this calculation with the original group coordinates for every pair of distinct
+fibres and every pair of high coordinates.
+Of the joined pairs, 19,188 peel on their union.
+
+For each passing pair look up whether each side's ordered pair of nine-caps has a completion.
+The answer depends only on the two translation classes, as the third cap may absorb either shift.
+Bit weights \(1,2,4,8\) denote the sides \(012,036,345,147\) respectively.
+The resulting counts are
+\begin{center}
+\begin{tabular}{rrrrrrrrr}\toprule
+Mask &0&1&2&3&4&5&6&7\\
+Count&3528&2034&2034&954&2034&882&954&486\\\midrule
+Mask &8&9&10&11&12&13&14&15\\
+Count&2034&954&882&486&954&486&486&0\\\bottomrule
+\end{tabular}
+\end{center}
+Mask 15 has count zero. This proves the local obstruction by finite computation and gives \np{}.
+In contrast, deleting any single side test leaves 486 passing normalized pairs.
+
+\section{Lean verification architecture and scope}
+The underlying project is Alexander Stephen Donahue's
+\href{https://github.com/0thernes/erdos142-torus-reducibility-v3/tree/42040e9e849f98cf3a2a6366341924f91ea3cb2c}{three-dimensional torus repository}
+at commit \texttt{42040e9}. Its existing seven-orbit computation also addresses \np{}.
+The separate calculation here uses the five local tests and normalized line catalogue.
+
+\texttt{Plane76.lean} proves the exact size vector and derives \np{} from
+\texttt{LocalExclusion}, which quantifies over finite boards of 243 bits and uses the project's
+peeling definition. The C++20 calculation supplies the finite evidence externally.
+The Lean kernel has not checked the catalogue, its completeness, or the zero in the final cell.
+The consequences \(M(C_9^3)\le222\) and
+\(243|S|\le74(9m)^3\) for reducible \(S\subseteq C_{9m}^3\), \(m\ge1\),
+inherit this boundary. This does not settle the full Erd\H{o}s problem.
+See \texttt{README.md} for the exact replay commands.
+\begin{thebibliography}{9}
+\bibitem{torus} A.~S. Donahue, \emph{3D Midpoint-Reducible Torus Density Bounds},
+\href{https://github.com/0thernes/erdos142-torus-reducibility-v3/tree/42040e9e849f98cf3a2a6366341924f91ea3cb2c/TorusReducible}{Lean source, revision 42040e9}.
+\bibitem{seven} A.~S. Donahue, \emph{Seven-orbit verifier for \(C_3\times C_9\times C_9\)},
+\href{https://github.com/0thernes/erdos142-torus-reducibility-v3/blob/42040e9e849f98cf3a2a6366341924f91ea3cb2c/verify_c3_c9_c9_7orbits.cpp}{C++ source, revision 42040e9}.
+\end{thebibliography}
+\end{document}
