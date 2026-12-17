@@ -25,7 +25,7 @@ L_j\le\frac{18}{25},\qquad
 \Delta\le\sum_{j=a}^{a+H-1}L_j\le\frac{43}{25}+\frac{168}{25}\Delta.
 $$
 
-This puts the least additive constant at slope 14 in **[3/5, 43/25]**. The [one-shell lower example](../three_part_splits/README.md) is unchanged. [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open. A bound on a sum permits sparse exceptions. It does not give the [pointwise limit](https://github.com/0thernes/erdos-142-atlas/issues/9) or an asymptotic formula for [Erdős 142](https://www.erdosproblems.com/142).
+This study gave **[3/5, 43/25]** at slope 14. The subsequent [forward bound](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/5195ef3b32f7a000e8d7f89e19d9b8ff3cdddc3a/interval/Forward.pdf) improves that interval to **[3/5, 94417/56100]**. Its [replay](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/5195ef3b32f7a000e8d7f89e19d9b8ff3cdddc3a/interval/README.md#rebuild) pins this study at revision 1f2ce09541a1. The [one-shell lower example](../three_part_splits/README.md) is unchanged. [Dossier issue 2](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open. A bound on a sum permits sparse exceptions. It does not give the [pointwise limit](https://github.com/0thernes/erdos-142-atlas/issues/9) or an asymptotic formula for [Erdős 142](https://www.erdosproblems.com/142).
 
 ## Why the constants change
 

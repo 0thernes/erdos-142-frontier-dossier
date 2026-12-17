@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Dyadic split constant · 17 December 2026 · proof-checked.** The companion [paper](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/5195ef3b32f7a000e8d7f89e19d9b8ff3cdddc3a/interval/Forward.pdf) and [Lean proof](https://github.com/0thernes/erdos142-universal-cut-split-sa3/blob/5195ef3b32f7a000e8d7f89e19d9b8ff3cdddc3a/interval/Forward.lean) use the endpoint at 64 times the initial length. The additive bound at coefficient 14 falls from 43/25 to 94417/56100. The [sharp constant](https://github.com/0thernes/erdos-142-frontier-dossier/issues/2) remains open.
+
 - **Five-strip volume comparison · 17 December 2026 · computer-assisted.** A [different integer test](lab/tower_rounded/README.md) narrows the interval for the same operator from 73 to 55 units of 10⁻¹¹. Lean checks the 514 rows and the two obstructions to tighter endpoints with this table. The [paper](lab/tower_rounded/Rounded.pdf) gives the analytic argument. The discrete transfer remains separate.
 
 - **Signed product transfer · 17 December 2026 · proof-checked.** [The formal construction](lab/sharp_copies_product/README.md) derives the centered energy bound and both local forms from signed block weights. The proof ends at an exact-size moment witness for disjoint copies. The single-domain Fourier estimate remains separate.
