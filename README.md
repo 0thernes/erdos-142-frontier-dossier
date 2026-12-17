@@ -123,6 +123,8 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **Two-state tower · 12 December 2026 · computer-assisted.** [Signed curvature bounds](lab/two_sided_tower/README.md) put the growth rate of Pokulevskii’s fixed operator between 0.580509649939320 and 0.580509661883028. The [paper](lab/two_sided_tower/Enclosure.pdf) separates this estimate from the conditional application to integer sets. [Lean](lab/two_sided_tower/NormGrowth.lean) checks the abstract growth comparison.
 
+**[Sharp copy threshold](lab/sharp_copies/README.md) · 17 December 2026.** For the quarter-size product inequality, $B\delta\ge128r/9$ suffices and the uniform coefficient is sharp. Lean checks the block estimates and limiting obstruction. The [paper](lab/sharp_copies/SharpCopies.pdf) connects them to Boolean moments and derives the conditional $pN/9$ bound on the original domain.
+
 **Exact cardinality · 12 December 2026.** [Lean checks the finite transfer](lab/exact_cardinality/README.md) from a size inequality to exact-size moments. The [paper](lab/exact_cardinality/ExactSize.pdf) gives a fixed-order density equivalence and a conditional bound on the original vertex set. The [21-item review](lab/exact_cardinality/CAMPAIGN.md) records what remains open. These results concern relaxations. Erdős #142 remains open.
 
 [Core reproduction report](notes/CORE_REPLAY_2026_12_12.md) · 132 audited Lean declarations, 45 stored LRAT proofs replayed, 110 regenerated and compared. The nine Mathlib modules in the [exact cardinality package](lab/exact_cardinality/README.md) have a separate replay.
