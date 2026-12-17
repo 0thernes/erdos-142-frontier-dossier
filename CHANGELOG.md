@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Roadmap 18, 25 and 26 · Study 1.0.0 · 17 December 2026.** The [new evidence review](notes/THREE_QUESTIONS.md) links four papers and the exact Atlas revision. It separates computer-assisted exclusions on 212 and 365 sites from the Lean reductions, and identifies the remaining steps for slow variation and sharp counting. All three questions remain open.
+
 - [Nine-term saturation](lab/nine_slots) · 17 December 2026. Prove the exponent 27/47 for a central hole and for inclusion-maximal sets. Add the four-page paper, Lean replay, exact rank tests and finite enumeration. The endpoint in issue 10 remains open.
 
 - **Triple counting · 17 December 2026 · paper-only.** The [Atlas manuscript](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Sharp.pdf) gives the sharp deletion factor $\sqrt{304/343}$ and classifies equality. [Lean](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Perfect.lean) proves the case of paired triples at maximum point degree two. The [general implication](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Accounting.lean) still assumes the decomposition for unmatched triples. The all-length counting question and Erdős #142 remain open.

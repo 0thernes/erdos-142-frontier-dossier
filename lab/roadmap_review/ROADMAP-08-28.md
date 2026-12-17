@@ -1,5 +1,7 @@
 # Erdős #142 · Roadmap 8–28
 
+> **17 December 2026 addendum.** [Rows 18, 25 and 26](../../notes/THREE_QUESTIONS.md) now have sharper restrictions and new tests. All three questions remain open. The table below preserves the 11 December evidence and commit references.
+
 **All 21 topics have evidence in the shared repositories. Several original targets remain open.** The central question asks for an asymptotic formula for the maximum size rₖ(N) of a k-term progression-free subset of an interval of length N. None of these records supplies it.
 
 This audit compares the supplied four-day roadmap with the [Atlas snapshot](https://github.com/0thernes/erdos-142-atlas/tree/330c4caeb50f80bd4de83d88c0cdbae0157d4e8c) and [Frontier Dossier snapshot](https://github.com/0thernes/erdos-142-frontier-dossier/tree/5ef928d03102b32ad7afb5081fbebd8106317ca0) available locally on 11 December 2026. Links refer to immutable commits. Evidence labels describe what those files establish or report. The audit checked the paths and reviewed the recorded results and verification scopes. It did not rerun all proofs or assess worldwide priority.
