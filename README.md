@@ -50,6 +50,8 @@ For fixed $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,
 
 **[Four interval definitions](lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](lab/order_criterion/README.md).
 
+**[A common cube ratio on repeated squarings](lab/cube_orbits/README.md) · proof-checked.** Under the same power lower bound on the shifted loss, one signed square mean and a common subsequential cube ratio suffice. The [four-length criterion](lab/cube_orbits/Orbit.pdf) uses n, n², n³ and n⁴. Both estimates for the actual interval maxima remain open.
+
 **[Recovering a logarithmic exponent from two power comparisons](lab/order_criterion/README.md) · proof-checked.** The [new criterion](lab/order_criterion/Order.pdf) tests a relative asymptotic with unknown exponent and leading coefficient. It uses the lengths n, n², n³, n⁴ and n⁹. For triples, the Kelley–Meka estimate reduces this family of formulas to [two signed mean limits](lab/order_criterion/Corollary.lean). [Both limits](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) and Erdős #142 remain open. The [earlier criterion](lab/power_residual/README.md) treats the square-root exponent separately.
 
 The [core audit](notes/CORE_REPLAY_2026_12_12.md) covers 132 Lean declarations. Default SAT tests check 110 records and replay 45 stored proofs. The report also documents a separate run that regenerated all 110. The [Mathlib studies](REPLICATION.md#two-power-studies) have their own replay commands.

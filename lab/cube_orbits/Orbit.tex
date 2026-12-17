@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A common cube ratio on repeated squarings},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{A common cube ratio on repeated squarings\\[3pt]
+\large A four-length test for relative asymptotics of progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the maximum size of a progression-free subset of an interval,
+a previous test for a family of relative asymptotics uses two signed
+averages at five lengths. Under the same logarithmic growth hypothesis
+one can replace the cubic average by a common subsequential limit of
+cube ratios on the orbits of repeated squaring. The sampling times may
+depend on the starting integer. This removes the ninth-power evaluation.
+The new test still requires an infinite family of estimates for the
+actual extrema. The asymptotic in Erd\H{o}s problem 142 remains open.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 11B05, 40E05.
+
+\section{The question}
+For $k\ge3$ let $r_k(n)$ be the maximum size of a subset of
+$\{0,\ldots,n-1\}$ with no $k$-term arithmetic progression of positive
+step. Translating the interval by one does not change this number.
+Fix $d\ge0$ and $B\in\mathbb R$. With natural logarithms put
+\[
+ f(n)=\log(n/r_k(n))+d\log\log n-B,\qquad
+ E_p(n)=f(n^{p^2})-\frac{f(n^p)^2}{f(n)}.
+\]
+The order criterion of \cite{order} uses the signed means of $E_2$ and
+$E_3$. The second requires $r_k(n^9)$. We show how to remove this
+evaluation while retaining a relative error tending to zero.
+
+\begin{theorem}\label{thm}
+Assume that $f(n)\ge c(\log n)^a$ for all sufficiently large $n$ and
+some $c,a>0$. The existence of $C,t>0$ satisfying
+\begin{equation}\label{model}
+  r_k(n)\sim n(\log n)^d\exp\{-C(\log n)^t-B\}
+\end{equation}
+is equivalent to the conjunction of the following two conditions.
+\begin{enumerate}
+\item For any sufficiently large fixed $n_0$,
+$\displaystyle N^{-1}\sum_{n=n_0}^N E_2(n)\longrightarrow 0$.
+\item There is a single $b\in\mathbb R$ such that for every integer
+$m\ge2$ there is a sequence of nonnegative integers $s_j\to\infty$
+with
+\[
+   \frac{f(x_j^3)}{f(x_j)}\longrightarrow b,\qquad x_j=m^{2^{s_j}}.
+\]
+\end{enumerate}
+In this case $b=3^t$. No rate is required in the second condition.
+\end{theorem}
+
+\clearpage
+\section{Proof}
+The lower bound makes $f$ eventually positive. Changes to finitely many
+terms have no effect on either condition. We isolate the step that
+uses the samples.
+
+\begin{lemma}\label{orbit}
+Suppose $f(n)\to\infty$, $f(n)-v(n)\to0$, $A>1$ and
+$v(n^2)=A v(n)$ for every positive integer $n$. At a fixed $m\ge2$,
+convergence along the indicated subsequence to $b$ implies
+$v(m^3)=b v(m)$.
+\end{lemma}
+\begin{proof}
+For each $u\ge2$ one has $v(u^{2^i})=A^i v(u)$ by induction.
+Consequently
+\[
+   A^{-s_j} f(u^{2^{s_j}})\longrightarrow v(u).
+\]
+For all large $j$ the following identity is valid.
+\[
+   \frac{f((m^3)^{2^{s_j}})}{A^{s_j}}
+   =\frac{f(x_j^3)}{f(x_j)}\,\frac{f(x_j)}{A^{s_j}} .
+\]
+Pass to the limit with $u=m^3$ on the left and $u=m$ on the right.
+This argument never divides by $v(m)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm}]
+We use the following implications from \cite{order}, with their
+hypotheses stated explicitly. The shifted interval loss satisfies
+$f(m)\le f(n)+O(1)$ for $2\le m\le n$. The interval oscillation and
+padded product estimates give the signed-mean to pointwise implication
+for $E_2$ once $f\to\infty$. Thus condition 1 gives $E_2(n)\to0$.
+The power lower bound supplies a fixed multiplier greater than one at
+arbitrarily late squares. The sparse growth lemma upgrades this to a
+uniform tail inequality. Ratio stability and linearization now give
+a number $A>1$ and a nondecreasing $v$ with
+\[
+   f(n^2)-Af(n)\to0,\qquad v(n^2)=A v(n),\qquad f(n)-v(n)\to0.
+\]
+These steps need only the square error. They correspond respectively
+to \texttt{smooth}, \texttt{of\_lower}, \texttt{sparse\_growth},
+\texttt{ratio\_stability} and \texttt{linear} in the earlier proof.
+
+Lemma~\ref{orbit} applied at every start gives the exact law
+$v(n^3)=b v(n)$. At $n=0,1$ the square law forces $v(n)=0$
+in the formal extension to $\N$. Choose $m\ge2$ with $v(m)>0$.
+Monotonicity gives $A v(m)\le b v(m)$, hence $b\ge A>1$.
+The two exact laws allow the calibration and rigidity theorems of
+\cite{order} to be applied. They give $A=2^t$, $b=3^t$ and
+$v(n)=C(\log n)^t$ on $n\ge2$. Here $t>0$ since $A>1$, and
+$C>0$ since $v(m)>0$. Exponentiation of $f(n)-v(n)=o(1)$ gives
+\eqref{model}.
+
+Conversely, \eqref{model} gives $f(n)=C(\log n)^t+o(1)$. Thus
+$f(n^p)=p^t f(n)+o(1)$ for fixed $p$. Applying this twice at $p=2$
+and expanding the square gives $E_2(n)=o(1)$, which implies condition 1.
+The ratio at cubes converges to $3^t$ on the full tail, so $s_j=j$
+works for every $m$.
+\end{proof}
+
+\section{Why the common value matters}
+As a check on the quantifiers consider the auxiliary function
+$g(n)=2^{\lfloor\log_2\log_2 n\rfloor}$ for $n\ge2$.
+It is nondecreasing, grows at least as fast as
+$\tfrac12\log_2 n$, and satisfies $g(n^2)=2g(n)$ exactly.
+Thus its square error vanishes. Its cube ratio is constant on each
+orbit. At $m=2$ the ratio is $2$ and at $m=3$ the ratio is $4$,
+since $16\le27<256$ and $2\le3<4$. This separates a common value
+from independent orbit limits in the abstract scaling step.
+The example makes no assertion about realizability by $r_k$.
+
+\section{Formal verification and scope}
+The accompanying Lean file \texttt{Orbit.lean} imports
+\texttt{Corollary} from the order study. The declaration
+\texttt{Order142.cube\_orbit} proves Lemma~\ref{orbit} and
+\texttt{Order142.orbit\_criterion} states Theorem~\ref{thm} with
+the power lower bound as a hypothesis. The formal averages use the
+fixed finite-prefix convention of the earlier study. The replay uses
+Lean 4.35.0 and the same pinned Mathlib revision as \cite{order}.
+The auxiliary example is a separate elementary calculation.
+
+For triples the lower bound follows from Kelley and Meka \cite{km}.
+Their theorem is an external input. The two tests for the actual
+interval extrema remain unproved. No claim of priority or peer
+review is made. AI assistance was used in the proof development and
+typesetting.
+
+\begin{thebibliography}{9}
+\bibitem{order} A. S. Donahue,
+\emph{Recovering a logarithmic exponent from two power comparisons},
+12 December 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/00367a48d6211b84b3e6426dfd981bae69f175b1/lab/order_criterion}{Paper and formal sources, revision 00367a4}.
+\bibitem{km} Z. Kelley and R. Meka,
+\emph{Strong Bounds for 3-Progressions},
+\href{https://arxiv.org/abs/2302.05537}{arXiv:2302.05537}.
+\end{thebibliography}
+\end{document}

@@ -10,7 +10,7 @@ SECTIONS = {
     "Dilation, sampling and asymptotic tests": (
         "growth_bridge interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits scale_stability "
         "angle28 dyadic_regularity dyadic_sampling dyadic_splits triangle_criterion half_triangle "
-        "power_residual order_criterion exceptional_cutoffs"
+        "power_residual order_criterion cube_orbits exceptional_cutoffs"
     ),
     "Adjacent lengths, distributions and prescribed prefixes": (
         "persistent_gap_km adjacent_agreement prime_windows adjacent_windows power_profiles adjacent_persistence profile_supplement persistent_gap "

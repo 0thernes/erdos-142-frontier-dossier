@@ -1,5 +1,9 @@
 # CLAIMS.md — Audited Epistemic Claims Ledger (`neon4-dossier`)
 
+## Companion studies · Unreleased
+
+[Common cube ratio](lab/cube_orbits/Orbit.lean) · **proof-checked**. For k ≥ 3 and a fixed shift with an eventual logarithmic power lower bound, Order142.orbit_criterion gives an equivalence. The cube ratio must have one cluster value shared by all repeated-squaring orbits, with sampling indices allowed to vary by orbit. The lower bound is a hypothesis. Convergence for the actual extrema remains open. The example in [control.py](lab/cube_orbits/control.py) is an exact check on a model. These two Lean declarations use Mathlib and are separate from the core count.
+
 ## Companion studies · 2.7.0 (15 December 2026)
 
 - **All-$k$ uniform interval doubling & binary-tree Cantor packing (`lab/uniform_doubling_k/`) · proof-checked.** Six Palomar-isolated zero-Mathlib Lean 4.35.0 theorems (`leanchecker`-verified, strictly `[propext, Classical.choice, Quot.sound]`, 3 negative controls rejected) prove exact integer binary-tree Cantor packing matching $2 - 1/\lceil k/2\rceil$ to leading constant $2/k$ as $k \to \infty$ and establish 7 sharp all-$N$ dual-certified rational doubling bounds strictly surpassing $3/2$ for $k \ge 6, 7, 8, 9, 10, 12, 16$. [Paper](lab/uniform_doubling_k/paper/Donahue_2026_all_k_uniform_doubling.pdf) · [Solution](lab/uniform_doubling_k/PalomarSolution.lean).

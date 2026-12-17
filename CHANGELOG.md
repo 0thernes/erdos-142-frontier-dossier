@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the [four-length asymptotic criterion](lab/cube_orbits/README.md) with Lean sources, a paper, an exact control and a replay that checks 36 dependency reports. The earlier five-length study remains unchanged.
+
 - **[Sharp copy threshold](lab/sharp_copies/README.md) · 17 December 2026.** For the quarter-size product inequality, $B\delta\ge128r/9$ suffices and the uniform coefficient is sharp. Lean checks the block estimates and limiting obstruction. The [paper](lab/sharp_copies/SharpCopies.pdf) connects them to Boolean moments and derives the conditional $pN/9$ bound on the original domain.
 - Restored the exact-cardinality PDF and source to the [deposited version](https://zenodo.org/records/25120511). Added checksums and arithmetic replay for the Fourier and sharp copy studies.
 

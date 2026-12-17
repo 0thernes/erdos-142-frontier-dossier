@@ -2,6 +2,8 @@
 
 [Browse the studies by topic](STUDY_INDEX.md) for each paper, source directory and verification guide.
 
+**[A common cube ratio on repeated squarings](../lab/cube_orbits/README.md) · proof-checked.** Under the same power lower bound on the shifted loss, one signed square mean and a common subsequential cube ratio suffice. The [four-length criterion](../lab/cube_orbits/Orbit.pdf) uses n, n², n³ and n⁴. Both estimates for the actual interval maxima remain open.
+
 **[Four interval definitions](../lab/interval_models/README.md) · proof-checked.** The four maxima agree exactly when the interval is empty or the progression length is at least two. The [Lean proof](../lab/interval_models/IntervalModels.lean) transfers nine growth bounds to the finite-set definition used in [the two-power criterion](../lab/order_criterion/README.md).
 
 - [Two-state growth enclosure](../lab/two_state_audit/README.md) · [Claim comparison](../lab/two_state_audit/comparison.md) · [Paper](../lab/two_state_audit/Enclosure.pdf) · [Lean statement](../lab/two_state_audit/TwoState.lean)

@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **99 study guides** and **95 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **100 study guides** and **96 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -36,6 +36,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [A fixed-cardinality moment criterion for doubling of progression-free sets](../lab/half_triangle/README.md) | [PDF](../lab/half_triangle/paper.pdf) | [Source](../lab/half_triangle/) |
 | [A power residual for progression-free sets](../lab/power_residual/README.md) | [PDF](../lab/power_residual/Residual.pdf) | [Source](../lab/power_residual/) |
 | [Recovering a logarithmic exponent from two power comparisons](../lab/order_criterion/README.md) | [PDF](../lab/order_criterion/Order.pdf) | [Source](../lab/order_criterion/) |
+| [A common cube ratio on repeated squarings](../lab/cube_orbits/README.md) | [PDF](../lab/cube_orbits/Orbit.pdf) | [Source](../lab/cube_orbits/) |
 | [Attack 25 · Slow variation and exceptional cutoffs](../lab/exceptional_cutoffs/README.md) | [PDF](../lab/exceptional_cutoffs/cutoffs.pdf) | [Source](../lab/exceptional_cutoffs/) |
 
 ## Adjacent lengths, distributions and prescribed prefixes
