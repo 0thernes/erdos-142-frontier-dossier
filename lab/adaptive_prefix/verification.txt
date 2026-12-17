@@ -1,0 +1,44 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Uniform.lean 6de3a92b0b5a3006069ca58544486a93009e201bc6706313a33c068326614f8c
+'Uniform.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bands.lean a170a2875bf752c9fa4911a2010c8594e0464c18087043853c82b90129726733
+
+Estimates.lean ad38e25311493b9c94ea208a948c11c85393213133a3e2278f0da7915e94d53e
+
+Infinite.lean 26e2f4e167952bb21ebfe1aa13e3452d4d6bb7fbd3a5a58e6212a5ef43c4e24d
+'TwoBands.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBands.no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBands.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBands.uniform_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBands.memory_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBands.nine_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adaptive.lean f88927c9bdc3cbd71724cab97d9d21673f86807207697386495ed3fa210b8d14
+'Adaptive.split_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.pure_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.pure_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.coordinated' depends on axioms: [propext, Quot.sound]
+'Adaptive.triple_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.reset_margin' depends on axioms: [propext, Quot.sound]
+'Adaptive.propagate_record' depends on axioms: [propext, Quot.sound]
+'Adaptive.uniform_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packing.lean a8cb46f9a889845934c26663d856beb9a8b00229c53efc0f94dbd800ed70e39e
+'PrefixPacking.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPacking.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Offsets.lean 06a600d9413b18a5d53be2e62fb257d3d96bd09a544efcf51b8ffd3385a47be8
+'PrefixPacking.count_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPacking.one_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPacking.common_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+OffsetBound.lean d38a98e63781f0d3e004bbd6ba3ec64fc8e34c3f5abcb0f763a5953c029915f9
+'PrefixPacking.charge_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPacking.charge_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPacking.joint_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS six fixed-scale and eighteen adaptive theorem dependency reports
+PASS 2584 candidate offsets and orientations, with reflection and uncoupled controls
+PASS integer and rational comparisons in the adaptive proof
+Exact r(0)..r(22) [0, 1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9]
+PASS 2081 cut comparisons over all optimal pairs for M = 1, 2
+PASS uncoupled negative controls and rational gain

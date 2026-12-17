@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **119 study guides** and **115 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **120 study guides** and **117 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -61,6 +61,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Window deficits and cyclic progression-free sets](../lab/period_transfer/README.md) | [PDF](../lab/period_transfer/PeriodTransfer.pdf) | [Source](../lab/period_transfer/) |
 | [Prescribed prefix counts in infinite sets without three-term progressions](../lab/prefix_profiles/README.md) | [PDF](../lab/prefix_profiles/Prefixes.pdf) | [Source](../lab/prefix_profiles/) |
 | [Common prefix cuts for separated blocks](../lab/quarter_windows/README.md) | [PDF](../lab/quarter_windows/QuarterWindows.pdf) | [Source](../lab/quarter_windows/) |
+| [Adaptive prefixes for three-term-progression-free sets](../lab/adaptive_prefix/README.md) | [Adaptive](../lab/adaptive_prefix/Adaptive.pdf) · [TwoBands](../lab/adaptive_prefix/TwoBands.pdf) | [Source](../lab/adaptive_prefix/) |
 | [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
 | [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
 | [Tracking finite progression-free maxima with complete dyadic blocks](../lab/short_blocks/README.md) | [PDF](../lab/short_blocks/ShortBlocks.pdf) | [Source](../lab/short_blocks/) |

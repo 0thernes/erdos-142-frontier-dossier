@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\delta}
+\newcommand{\eps}{\varepsilon}
+\title{A strict improvement over one quarter for infinite\\three-term-progression-free prefixes}
+\author{Alexander Stephen Donahue\\ \small Independent Researcher, Spokane, Washington\\
+\small ORCID 0009-0006-8168-9648}
+\date{17 December 2026 \quad SP-46 \quad Unrefereed proof candidate}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r(n)$ be the maximum size of a three-term-progression-free subset of
+the first $n$ nonnegative integers. We give a construction of one infinite
+progression-free set whose count in each such interval is at least
+$(1/4+\eps)r(n)$ for an absolute $\eps>0$. At each stage we use either
+a single optimum or two pieces cut from one larger optimum. A running
+minimum argument finds a stage at which the two pieces can be placed
+if the surplus above half of the endpoint optimum ever becomes too small.
+The argument requires no hypothesis of slow variation. It addresses a
+prefix question associated with Erd\H{o}s problem 142. The asymptotic
+formula for $r(n)$ remains open.
+\end{abstract}
+
+\section{Statement and idea}
+All half-open intervals denote sets of integers. A set is free if it has
+no triple $x<y<z$ with $x+z=2y$. Write $A(n)=|A\cap[0,n)|$.
+We use only monotonicity of $r$, the fact that $r(1)=1$, and
+$r(v+w)\le r(v)+r(w)$ from splitting an interval, in addition to the
+definition of $r$ itself. In particular the points in any interval of
+length $x$ of a free set number at most $r(x)$.
+
+\begin{theorem}\label{th:result}
+Put $L=510000$, $Q=3^L$ and $\dd=10^{-12}/Q^2$. There exists a
+single infinite free $A\subseteq\mathbb N_0$ such that, for every $n\ge1$,
+\[
+ A(n)\ \ge\ \left(\frac14+\frac{\dd}{2400000}\right)r(n).
+\]
+\end{theorem}
+The constant is deliberately small. The earlier ternary construction
+attains a quarter \cite{old}. In the separated schedules of \cite{wall}
+one cannot improve the lower limit. Here the second piece of one
+placement can form a progression with its first piece at the level of
+allowed intervals. Selecting both from the \emph{same} optimum prevents
+this. Choosing the position and orientation also matters. The whole
+first piece is needed at a gap end, and its early prefixes must perform
+well before that. The proof uses exact rational decimals throughout.
+
+\newpage
+\section{Two possible extensions}
+At the start of a stage all selected points are in $[0,M)$, with count
+$s$. Put $R=r(M)$ and $U=2s-R$. Maintain $U>0$ and
+\begin{align}
+ r(t)&\le (t/M)R+U &&(t\ge0),\label{eq:lin}\\
+ 1.02r(t)+2r(M-t)&\le4s &&(0\le t\le M).\label{eq:split}
+\end{align}
+It suffices to check \eqref{eq:lin} up to $M$ by subadditivity.
+Initially take $M=1$ and the set $\{0\}$. At a given stage write
+$C(n)$ for the count below $n$ after the proposed extension.
+
+\paragraph{Single interval.}
+Put a translate of an optimum of length $M$ in $[2M,3M)$ and
+advance to $M'=3M$. There is no crossing triple, since two old points
+cannot reach $2M$ and for $x<M$, $y\ge2M$ one has $2y-x\ge3M$.
+Here $s'=s+R$ and $U'=U+d$ where $d=3R-r(3M)\ge0$.
+
+For $t\le3M$, changing the slope in \eqref{eq:lin} loses at most $d$.
+For $t\le M$, \eqref{eq:split} propagates since $r(3M-t)\le2R+r(M-t)$.
+For larger $t$ the table bounds the two terms before applying their
+weights. Each weighted sum is at most $4s'=6R+2U$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$t$ & $r(t)$ & $r(3M-t)$\\
+\midrule
+$[M,1.5M]$ & $1.5R+U$ & $2R$\\
+$[1.5M,2M]$ & $2R$ & $1.5R+U$\\
+$[2M,3M]$ & $3R$ & $R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $0\le x\le M$, put $p=R-r(M-x)\ge0$. By \eqref{eq:split},
+\begin{equation}\label{eq:slack}
+ 2U+4p-r(x)\ge\max\{2U-r(x),\,0.02r(x)\}\ge0.03U.
+\end{equation}
+The first inequality with the second term follows by expanding
+$4s=2R+2U$ and retaining $2p\ge0$. The last inequality follows
+by splitting at $r(x)=1.5U$. At $n=2M+x$ the new part contributes
+at least $p$ points and $r(n)\le2R+r(x)$. Thus $4C(n)-r(n)\ge0.03U$
+there. For $M\le n\le2M$ the margin is at least $2U$.
+
+\paragraph{Two intervals.}
+An alternative is to take points only in $[2M,3M)$ and $[6M,10M)$
+from a single translated or reflected optimum of length $18M$, then
+advance to $M'=10M$. More precisely, for an optimum $T\subset[0,18M)$
+and an offset $a\in[0,10M]$, use
+\[
+ 2M+\{x\in[0,M)\cup[4M,8M):a+x\in T\}.
+\]
+Reflection may be absorbed into $T$. When $x<M$ and the middle point
+$y$ is in the first new interval, $2y-x$ lies in $[3M,6M)$.
+For $y$ in the second new interval, it is at least $11M$.
+All-new triples are excluded by the choice of $T$.
+
+\newpage
+\section{The choice at each stage}
+Use the two intervals whenever there is such a placement with
+\begin{equation}\label{eq:accept}
+ s'\ge5.4R,\qquad U\le0.01R,\qquad
+ 4C(n)-r(n)\ge0.001U\quad(M\le n\le10M).
+\end{equation}
+Choose any qualifying placement, breaking ties lexicographically if
+desired. Otherwise use the single interval. All decisions are finite.
+For \eqref{eq:accept}, $U'=2s'-r(10M)\ge0.8R$.
+The change of slope in \eqref{eq:lin} costs at most $10R-r(10M)$ on
+$[0,10M]$ and $2s'\ge10R+U$. By \eqref{eq:lin} the new left side
+of \eqref{eq:split} is at most $20R+3.02U\le4s'$.
+Thus both choices preserve the state and provide margin $0.001U$.
+All later additions are beyond the present endpoint. Each step adds
+points and the increasing union is infinite and free.
+
+Use subscripts for consecutive stages, starting at $i=0$. For any base
+$M$ set
+\[
+ d=3R-r(3M),\qquad f=6R-r(6M),\qquad D=18R-r(18M).
+\]
+We have $f\ge2d$. If the present step uses a single interval, then
+\begin{align}
+ U_{i+1}&=U_i+d_i,& D_i&=6d_i+f_{i+1},&
+ f_i&\le3d_i+d_{i+1}.\label{eq:links}
+\end{align}
+Indeed $r(9M)\le r(6M)+3R$. These relations use the next base $3M$,
+irrespective of which choice will be made there.
+
+\begin{lemma}\label{lem:growth}
+If three consecutive steps starting at $j$ use single intervals and
+$U_j\le0.01R_j$, then $U_{j+3}>1.0001U_j$.
+\end{lemma}
+\begin{proof}
+Otherwise $D_j\le9d_j+3d_{j+1}+d_{j+2}\le0.0009 U_j$ by
+$r(27M)\le r(18M)+9R$ and the three steps. Use $a=0$ in the two-interval
+choice at $j$, suppressing subscripts. For any union of $k$ of the
+eighteen consecutive length-$M$ cells of $T$, its count is at least
+$kR-D$, since each omitted cell has at most $R$ points.
+In particular $s'\ge s+5R-D>5.4R$.
+
+At $2M+x$ with $0\le x\le M$ the count is at least $s+p-D$.
+At $6M+x$ in the same range it is at least $s+R+p-D$, by applying
+the cell bound to two cells together before removing an unseen suffix.
+Using $r(6M+x)\le6R+r(x)$, both margins are at least $0.03U-4D$
+by \eqref{eq:slack}. Counts in the gaps are constant, so their worst
+margins occur at the right ends. Finally for $7M\le n\le10M$ put
+$q=\lfloor(n-6M)/M\rfloor\ge1$. The count is at least $s+(1+q)R-D$
+and $r(n)\le(7+q)R$. The margin is at least
+$(3q-1)R+2U-4D$. This proves \eqref{eq:accept}, a contradiction.
+\end{proof}
+
+\newpage
+\section{At a running minimum}
+Set $P_i=f_i+3.6U_i$. We claim $P_i/R_i\ge\dd$ for all $i$.
+Assume otherwise and let $i+1$ be the first index with
+$P_{i+1}/R_{i+1}<\dd$. It is positive since $U_0=1$. Each single
+step decreases $U/R$ by at most a factor of three, and at the end
+of any two-interval step $U'/R'\ge0.08$. Therefore the last $L+1$
+steps ending at $i+1$ exist and all use single intervals. Indeed
+$3^{L+1}\dd/3.6<0.01$, which excludes reaching either the initial
+state or a two-interval output while tracing back. All these starting
+states have $U/R<0.01$.
+
+Suppress subscripts at $i$. We have $P_{i+1}\le3P_i$ by minimality,
+$U/R<\dd$, and $f/R<4\dd$ by \eqref{eq:links}, since
+$d_i\le U_{i+1}$ and $d_{i+1}\le f_{i+1}/2$.
+In particular
+\begin{align}
+ D&=6d+P_{i+1}-3.6(U+d)\nonumber\\
+  &\le7.2U+3f+2.4d\le7.2U+4.2f<24\dd R.\label{eq:budget}
+\end{align}
+Apply Lemma~\ref{lem:growth} to the $L/3=170000$ consecutive disjoint
+triples before $i$. Since $(1+10^{-4})^{10000}\ge2$, we get
+$U_{i-L}\le2^{-17}U<10^{-5}U$.
+Also $M_{i-L}=M/Q$ and $Q R_{i-L}-R\le Q U$, by iterating
+$R_{h+1}=3R_h-d_h$ and $\sum_{h=i-L}^{i-1}d_h=U-U_{i-L}$.
+Thus \eqref{eq:lin} at that earlier stage gives the useful refinement
+\begin{equation}\label{eq:refine}
+ r(x)\le (R+QU)x/M+10^{-5}U\qquad(x\ge0).
+\end{equation}
+In particular $r(t)\le tR/M+0.001U$ for $0\le t\le M/(2000Q)$.
+
+\section{Controlling every prefix of a selected piece}
+Choose any optimum $T$ of length $18M$. An integer start $a$ is bad
+if some interval $[a,a+x)\subset[0,18M)$ has
+\[
+ v=xR/M\ge0.001 U,\qquad |T\cap[a,a+x)|<v/2 .
+\]
+Outside the bad starts, for every such prefix of any length,
+\begin{equation}\label{eq:prefix}
+ 4|T\cap[a,a+x)|-r(x)\ge-0.002U.
+\end{equation}
+Indeed \eqref{eq:refine} bounds $r(x)$ by $(1+Q\dd)v+10^{-5}U$.
+For $v<0.001U$ this is below $0.002U$. Otherwise it is at most $2v$.
+
+\newpage
+To bound the number of bad starts, repeatedly take the leftmost
+remaining bad start, select one witnessing interval, and remove all
+starts inside it. The resulting $h$ disjoint intervals have total
+length $\ell$ at least the number of bad starts. Their count is at
+most $\ell R/(2M)$, and $0.001hU\le\ell R/M$.
+Apply \eqref{eq:refine} to at most $h+1$ complementary intervals. Then
+\[
+ 18R-D\le\frac{\ell R}{2M}
+   +(18-\ell/M)(R+QU)+10^{-5}(h+1)U,
+\quad
+ 0.49\frac{\ell R}{M}\le D+18QU+10^{-5}U.
+\]
+By \eqref{eq:budget}, $\ell<100Q\dd M$. The same estimate applies to
+the reflection $T^*=\{18M-1-x:x\in T\}$.
+
+\section{Finding the placement}
+For an integer $0\le t\le M/(2000Q)$ partition $[t,t+17M)$ into
+seventeen consecutive cells numbered $q=0,\ldots,16$. Use as candidates
+the following pairs of an optimum and a starting offset:
+\[
+ (T,t+qM)\quad(0\le q\le8),\qquad
+ (T^*,18M-t-(q+1)M)\quad(9\le q\le16).
+\]
+In each case the first selected piece reads the corresponding cell in
+one of the two orientations. Each offset $a$ satisfies $0\le a\le10M$.
+We require both $a$ and $a+4M$ to avoid the bad starts in that orientation.
+For each of these 34 tests the start is injective as a function of $t$.
+Fewer than $3400Q\dd M<M/(2000Q)$ values are excluded. Thus a single
+integer $t$ works simultaneously for all tests.
+
+The omitted ends have total count at most $r(t)+r(M-t)\le R+1.001U$
+by \eqref{eq:refine} and \eqref{eq:lin}. At least one cell therefore
+has count $R-W$ with
+\[
+ 17W\le D+1.001U\le8.201U+4.2f<17(0.499U+0.249f).
+\]
+Use its candidate. At $2M$ the margin is at least $2U$.
+At $6M$ it is $2U+f-4W\ge0.004U$.
+Inside either piece, subadditivity and \eqref{eq:prefix} decrease
+these guarantees by at most $0.002U$.
+The gaps again have their worst margins at their right ends.
+The discarded part of the oriented optimum consists of two ends of
+total length $10M$ and a middle gap of length $3M$. By \eqref{eq:lin}
+it costs at most $13R+2U$. Thus $s'\ge s+5R-D-2U>5.4R$.
+All conditions in \eqref{eq:accept} hold. This contradicts the single
+step at $i$ and proves the claimed bound on $P_i/R_i$.
+
+\newpage
+\section{From the running minimum to every length}
+If $U_j/R_j<\dd/60$, the previous two steps must exist and have used
+single intervals. Then $f_{j-2}\le3d_{j-2}+d_{j-1}\le3U_j$ and
+$P_{j-2}\le6.6U_j$. Since $R_j\le9R_{j-2}$, this gives
+$P_{j-2}/R_{j-2}<59.4\dd/60<\dd$, a contradiction.
+
+Every positive length $n$ belongs to at least one stage
+$M\le n\le M'\le10M$. Its margin is at least $0.001U$ and
+$r(n)\le10R$. Hence
+\[
+ \frac{A(n)}{r(n)}-\frac14
+   \ge\frac{0.001U}{40R}
+   \ge\frac{\dd}{2400000}.
+\]
+This completes the written proof of Theorem~\ref{th:result}.
+
+\section{Scope and checks}
+The definition of $A$ makes finitely many decisions at each stage,
+including a search over finite extremizers. It is not intended as
+a practical algorithm for generating large prefixes. The conclusion
+is a strict lower bound for SP-46. The best constant, the fixed-index
+adjacent gap question and the asymptotic formula for $r$ are separate
+questions.
+
+The numerical choices are conservative. The proof uses $1.02$ to leave
+room in the single-step split, $1.0001$ to control earlier intercepts,
+and $3.6$ to balance the two losses at a running minimum. The choice
+of seventeen cells allows the first cell to be read from either end
+while retaining room for both pieces. The proof does not infer
+eventual pointwise regularity from statistical regularity.
+
+This AI-assisted proof is subject to further checking. The accompanying
+Lean files check specified parts of the argument. The separate
+fixed-ratio $11$ study has its own declarations and does not by itself
+verify the adaptive theorem. No priority or peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{old} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a12a28a673ce2c6ae465963b70fd560af417f0ad/lab/prefix_profiles}{Prescribed prefix counts in infinite sets without three-term progressions}, 2026.
+\bibitem{wall} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/518f445551033b37956b4ef49e90a65b5af6136c/lab/quarter_windows}{Common prefix cuts for separated blocks}, 2026.
+\bibitem{question} \href{https://github.com/0thernes/erdos-142-atlas/issues/8}{SP-46, Atlas issue 8}.
+\end{thebibliography}
+\end{document}

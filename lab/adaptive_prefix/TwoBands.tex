@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{r}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Two intervals from one finite optimum\\
+\large Prefix minima for a single infinite set without three-term progressions}
+\author{Alexander Stephen Donahue\\ \small Independent Researcher, Spokane, Washington\\
+\small ORCID 0009-0006-8168-9648}
+\date{17 December 2026 \quad Research note 1.0 \quad Unrefereed}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $r(n)$ for the maximum size of a subset of $[0,n)\cap\mathbb Z$
+containing no nonconstant three-term arithmetic progression. We construct
+one infinite progression-free set whose worst prefix ratio on
+$[11^j,11^{j+1}]$ approaches $4/15$ in a uniform averaged sense.
+For any fixed tolerance, at most $O(\sqrt H)$ scales fail in any
+$H$ consecutive scales. If $84r(9\cdot11^j)\ge755r(11^j)$ eventually,
+the ordinary lower prefix ratio is at least $233/930>1/4$.
+The eventual inequality remains a hypothesis. The result does not
+settle the unrestricted lower-limit question or Erd\H{o}s problem 142.
+\end{abstract}
+
+\section{Statements}
+All intervals below contain integers. Put $M_j=11^j$, $R_j=r(M_j)$,
+$D_j=9R_j-r(9M_j)$ and $E_j=\sum_{0\le i<j}D_i$.
+An infinite set $A$ is free if $x+z\ne2y$ whenever $x<y<z$ lie in $A$.
+Write $A(n)=|A\cap[0,n)|$. Earlier work attains $A(n)\ge r(n)/4$
+at every length, and proves a matching lower-limit ceiling for a
+specified class of separated intervals \cite{old,wall}.
+We use two intervals whose contents are coupled.
+
+\begin{theorem}\label{th:main}
+There is one infinite free $A$ such that for every $j\ge0$ and
+$M_j\le n\le M_{j+1}$,
+\begin{equation}\label{eq:all}
+  4r(n)\le15 A(n)+15 E_{j+1}.
+\end{equation}
+For this $A$, put $p_j=\min_{M_j\le n\le M_{j+1}} A(n)/r(n)$.
+Uniformly over $u\ge0$ and $H\ge1$,
+\begin{equation}\label{eq:unif}
+ \sum_{u\le j<u+H}|p_j-4/15|=O(\sqrt H).
+\end{equation}
+In particular the exceptional scales have upper Banach density zero.
+\end{theorem}
+
+The bound concerns the minimum within each entire scale. A set of
+exceptional scales of upper Banach density zero can still be infinite.
+The earlier pointwise quarter guarantee belongs to a different set.
+
+\newpage
+\section{Construction and finite inequality}
+Start with $S_0=\{0\}$. Given $S=S_j\subset[0,M)$, $M=M_j$, take an
+arbitrary optimum $T\subset[0,9M)$ and put
+\[
+ S_{j+1}= S\cup \big(2M+(T\cap([0,M)\cup[4M,9M)))\big).
+\]
+A triple of new points would translate into $T$. Two old points cannot
+reach a new point. With $x<M$ old and $y$ new, $2y-x$ lies in $[3M,6M)$
+if $2M\le y<3M$, or is at least $11M$ if $y\ge6M$. Thus $A=\bigcup_j S_j$
+is free. The two new intervals need the same $T$ since, for example,
+$2M,6M,10M$ would be a forbidden triple. The usual gluing of copies in
+$[0,m)$ and $[2m,3m)$ gives $r(3m)\ge2r(m)$. Hence $r(9M)\ge4r(M)$,
+whereas the omitted middle interval contains at most $3r(M)$ points.
+Each stage adds a point.
+
+Write $R=R_j$, $s=|S_j|$, $s'=|S_{j+1}|$, and set
+$b_0=2$, $b_{j+1}=b_j+20R_j$. At every stage, with $b=b_j$,
+\begin{align}
+ r(x)+2r(M-x)&\le b\quad(0\le x\le M),\label{eq:cost}\\
+ 4b+R&\le15s+15E_j.\label{eq:state}
+\end{align}
+Both hold at $M=1$. By subadditivity $r(am+x)\le ar(m)+r(x)$.
+To propagate \eqref{eq:cost} to $11M$, for $x\le M$ add at most
+$20R$. For $M<x\le11M$ put $q=\lfloor x/M\rfloor$. The left side
+is at most $(q+1+2(11-q))R\le22R\le b+20R$.
+The inequality $s'\ge s+6R-D_j$ and $R_{j+1}\le11R$
+give \eqref{eq:state} at the next stage.
+
+For $0\le x\le M$, \eqref{eq:cost} implies
+$4r(x)+15r(M-x)\le4b+7R$. The count below $3M$ is at least
+$s+R-D_j$ because the last interval has capacity $5R$.
+The following bounds, together with $b\ge2R$, imply \eqref{eq:all}
+by direct substitution. The rows with $x$ use the displayed split bound.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Length $n$ & Upper bound for $r(n)$ & Lower bound for $A(n)+D_j$\\
+\midrule
+$[M,2M]$ & $2R$ & $s$\\
+$2M+x$ & $2R+r(x)$ & $s+R-r(M-x)$\\
+$[3M,6M]$ & $6R$ & $s+R$\\
+$6M+x$ & $6R+r(x)$ & $s+2R-r(M-x)$\\
+$[7M,8M]$ & $8R$ & $s+2R$\\
+$[8M,11M]$ & $11R$ & $s+3R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the unseen tail after $6M+x$ has length $4M+(M-x)$.
+This accounts for the potentially nonuniform distribution of $T$.
+No equidistribution assumption enters these finite estimates.
+
+\newpage
+\section{Uniformity over moving windows}
+Let $d_j=11R_j-R_{j+1}$ and $w_j=d_j/R_j$. We have $0\le D_j\le d_j$
+by subadditivity and $4R_j\le R_{j+1}\le11R_j$. The elementary product
+bound
+\[
+ r(uv)\ge r(u)r(\lfloor v/2\rfloor)\qquad(u\ge1,\ v\ge2)
+\]
+follows by taking $P+2uQ$ from optimal sets in the two factor intervals.
+The low-coordinate second difference has absolute value less than $2u$,
+so a progression forces both coordinate triples to be constant. By
+the Behrend estimate \cite{ob} there is a constant $C$ such that
+$r(n)\ge n\exp(-C\sqrt{\log n})$ for all $n\ge1$, after increasing $C$
+if needed. Therefore
+\[
+ \sum_{i=u}^{u+H-1}w_i
+ \le11\log\frac{11^H R_u}{R_{u+H}}
+ \le11\log\frac{11^H}{r(\lfloor11^H/2\rfloor)}
+ =O(\sqrt H).
+\]
+The first inequality uses $1-t\le-\log t$ at $t=R_{i+1}/(11R_i)$.
+In particular the implied constant is independent of the initial length.
+
+Let $V_j=(1+\sum_{i=0}^j d_i)/R_j$. By \eqref{eq:all},
+$p_j\ge4/15-V_j$. On the other hand $|S_{j+1}|\le |S_j|+6R_j$
+gives $|S_j|\le(3/5)R_j+2/5+(3/5)\sum_{i<j}d_i$.
+At the gap end $6M_j$ the numerator is at most $|S_j|+R_j$ and
+the denominator is at least both $R_j$ and $6R_j-d_j$.
+Subtracting $4/15$ before division gives $p_j\le4/15+V_j$.
+Finally
+\[
+ V_j\le4^{-j}+\sum_{i=0}^j4^{i-j}w_i.
+\]
+The terms with $i<u$ contribute at most a constant to the sum over
+$j\ge u$ since $w_i\le7$. The remaining terms have total at most
+$(4/3)\sum_{i=u}^{u+H-1}w_i$ in the window. This proves
+\eqref{eq:unif}. For each $\epsilon>0$ at most $O(\sqrt H/\epsilon)$
+indices in the window can satisfy $|p_j-4/15|\ge\epsilon$.
+
+\paragraph{A consequence for actual extremizers.}
+If the ordinary lower ratio of every infinite free set is at most $1/4$,
+the set above has arbitrarily late exceptional scales, despite
+\eqref{eq:unif}. The next section quantifies a necessary loss in the
+finite maximum itself. Uniform estimates for sliding averages alone do
+not exclude isolated losses.
+
+\newpage
+\section{A fixed numerical condition for the ordinary lower limit}
+\begin{theorem}\label{th:criterion}
+If $84r(9M_j)\ge755R_j$ for every sufficiently large $j$, the constructed
+set satisfies $A(n)/r(n)\ge233/930$ for every sufficiently large $n$.
+If $r(9M_j)/R_j\to9$, its lower limit equals $4/15$.
+\end{theorem}
+\begin{proof}
+Under the first assumption $D_j\le R_j/84$ for $j\ge J$. Since
+$R_{j+1}\ge4R_j$, summing a geometric series gives
+$63E_{j+1}\le R_j+63E_J$. Once $R_j\ge3906 E_J$ it follows that
+$62E_{j+1}\le R_j$. Use \eqref{eq:all} and
+$4/15-1/62=233/930$. The gain over $1/4$ is $1/1860$.
+For the second assertion $D_j/R_j\to0$ implies $E_{j+1}/R_j\to0$
+by the same summation with arbitrarily small eventual bounds.
+Equation \eqref{eq:all} gives the lower estimate. Equation
+\eqref{eq:unif} implies $p_j\to4/15$ on a subsequence, giving the
+opposite inequality for the lower limit.
+\end{proof}
+
+Consequently a universal quarter ceiling would require
+$r(9\cdot11^j)<(755/84)r(11^j)$ infinitely often. The hypothesis
+in Theorem~\ref{th:criterion} concerns one multiplier at one sequence
+of scales. Establishing it remains open here.
+
+\paragraph{Verification boundary.}
+The standalone Lean 4.35 modules use the earlier list model from
+\cite{old}. The declarations \texttt{unbounded}, \texttt{no\_triple}
+and \texttt{all\_cuts} check the construction and \eqref{eq:all}.
+The declarations \texttt{uniform\_escape}, \texttt{memory\_bound} and
+\texttt{nine\_test} verify the numerical implication. The moving-window
+estimate, its Behrend input and the asymptotic deductions are written proofs.
+The replay does not certify mathematical priority or independent review.
+
+\begin{thebibliography}{9}
+\bibitem{old} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a12a28a673ce2c6ae465963b70fd560af417f0ad/lab/prefix_profiles}{Prescribed prefix counts in infinite sets without three-term progressions}, 2026.
+\bibitem{wall} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/518f445551033b37956b4ef49e90a65b5af6136c/lab/quarter_windows}{Common prefix cuts for separated blocks}, 2026.
+\bibitem{ob} K. O'Bryant, \href{https://arxiv.org/abs/0811.3057}{Sets of integers that do not contain long arithmetic progressions}, Electronic Journal of Combinatorics 18 (2011), P59.
+\end{thebibliography}
+\end{document}
