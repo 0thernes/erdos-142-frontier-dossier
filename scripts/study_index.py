@@ -14,7 +14,7 @@ SECTIONS = {
     ),
     "Adjacent lengths, distributions and prescribed prefixes": (
         "persistent_gap_km adjacent_agreement prime_windows adjacent_windows power_profiles adjacent_persistence profile_supplement persistent_gap "
-        "uniform_variation period_transfer prefix_profiles quarter_windows partition_law uniform_prefix short_blocks uniform_prefix_k3_wall"
+        "uniform_variation period_transfer prefix_profiles quarter_windows partition_law uniform_prefix short_blocks prescribed_prefixes uniform_prefix_k3_wall"
     ),
     "Counting, maximal sets and games": (
         "local_curvature interval_shape adjacent_coefficients stride_centers rank_concentration saturation_powers "

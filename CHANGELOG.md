@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Prescribed prefixes and eventual gaps · 17 December 2026 · proof-checked.** Every admissible finite prefix extends to an infinite progression-free set attaining the sharp lower limit under the stated eventual gaps. For k = 9, the same set keeps 16 of 16 and 22 of 23 points at lengths 17 and 26 and has lower limit 1/2. [Paper](lab/prescribed_prefixes/PrescribedPrefixes.pdf) · [Proof and replay](lab/prescribed_prefixes/README.md)
+
 - **17 December 2026.** **Growing intervals.** For integer $C(k)\ge2$ with $C(k)^2\log k=o(k)$, the worst relative density loss over $X\le C(k)N$ is asymptotic to $1/k$. A two-prime argument verifies the growing range in Lean. [Paper](lab/growing_windows/Growing.pdf) · [Theorem](lab/growing_windows/Growing.lean) · [Range, prior work and replay](lab/growing_windows/README.md).
 
 - **Five-term progressions · 17 December 2026.** [The two-band prefix test](lab/prefix_barrier/README.md) has sharp limiting density 3/5. The [uniform lower bound](lab/five_uniform/README.md) proves the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with prefactor proportional to $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. Both studies include a paper, Lean sources and replay instructions. The fixed-length asymptotic remains open.

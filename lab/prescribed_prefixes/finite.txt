@@ -1,0 +1,6 @@
+k 5 n 6 admissible seeds 1800 unbuffered counterexample (H,mask,(a,d)) (10, 584, (3, 3))
+k 6 n 5 admissible seeds 1952 unbuffered counterexample (H,mask,(a,d)) (9, 340, (2, 2))
+k 7 n 4 admissible seeds 2008 unbuffered counterexample (H,mask,(a,d)) (8, 224, (5, 1))
+k 11 n 3 admissible seeds 2040 unbuffered counterexample (H,mask,(a,d)) None
+Total seeds 7800
+Two-prefix counts and freeness checked through k=123. Finite only.

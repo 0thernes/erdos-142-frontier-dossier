@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Prescribed prefixes and eventual gaps · 17 December 2026 · proof-checked.** Every admissible finite prefix extends to an infinite progression-free set attaining the sharp lower limit under the stated eventual gaps. For k = 9, the same set keeps 16 of 16 and 22 of 23 points at lengths 17 and 26 and has lower limit 1/2. [Paper](lab/prescribed_prefixes/PrescribedPrefixes.pdf) · [Proof and replay](lab/prescribed_prefixes/README.md)
+
 **Uniform interval doubling · 17 December 2026.** The [separated prime blocks study](lab/prime_block_doubling/README.md) proves the golden-ratio lower bound for $k\ge6$ and stronger bounds from seven onward. Its $O(k^{-2})$ comparison with the doubling ceiling uses [Helfgott’s theorem](https://arxiv.org/abs/1312.7748) outside Lean. [Paper](lab/prime_block_doubling/PrimeBlocks.pdf) · [Replay](lab/prime_block_doubling/check_prime_blocks.py)
 
 **Five-term progressions · 17 December 2026.** [The two-band prefix test](lab/prefix_barrier/README.md) has sharp limiting density 3/5. The [uniform lower bound](lab/five_uniform/README.md) proves the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with prefactor proportional to $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. Both studies include a paper, Lean sources and replay instructions. The fixed-length asymptotic remains open.

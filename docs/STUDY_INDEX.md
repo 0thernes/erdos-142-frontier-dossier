@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **105 study guides** and **101 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **106 study guides** and **102 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -61,6 +61,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
 | [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
 | [Tracking finite progression-free maxima with complete dyadic blocks](../lab/short_blocks/README.md) | [PDF](../lab/short_blocks/ShortBlocks.pdf) | [Source](../lab/short_blocks/) |
+| [Prescribed prefixes and sharp lower limits with eventual gaps](../lab/prescribed_prefixes/README.md) | [PDF](../lab/prescribed_prefixes/PrescribedPrefixes.pdf) | [Source](../lab/prescribed_prefixes/) |
 | [Universal $k = 3$ Uniform Prefix $1/4$ Pure-Gap Wall & Pythagorean-Comma Obstruction](../lab/uniform_prefix_k3_wall/README.md) | See guide | [Source](../lab/uniform_prefix_k3_wall/) |
 
 ## Counting, maximal sets and games
