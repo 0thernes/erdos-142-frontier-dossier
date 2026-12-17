@@ -26,7 +26,7 @@ SECTIONS = {
     ),
     "Constructions, upper bounds and transfer to intervals": (
         "p9 behrend_depth5 behrend_depth_limit behrend_signed_radius affine_ceiling "
-        "p11_staircase strict_cube torus7 fibre_growth two_fibres "
+        "p11_staircase prefix_barrier five_uniform strict_cube torus7 fibre_growth two_fibres "
         "behrend_integer_transfer capset_lu_transfer four_ap_signed_circle"
     ),
     "Two-state constructions and independent checks": (

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Five-term progressions · 17 December 2026.** [The two-band prefix test](lab/prefix_barrier/README.md) has sharp limiting density 3/5. The [uniform lower bound](lab/five_uniform/README.md) proves the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with prefactor proportional to $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. Both studies include a paper, Lean sources and replay instructions. The fixed-length asymptotic remains open.
+- Corrected the header of the [earlier integer estimate](lab/scale_stability/FiveAsymptotic.lean) to identify the actual 5.41986 witness and its two size conditions. Its original proof is unchanged. The December 12 replay retains its original scope.
+
+
 - **Proof-checked · 17 December.** [Item 26](notes/entropy-distance.md) links the Atlas proof of the exact real endpoint, including the triple factor $(2+\sqrt{22})/7$.
 
 - Added the [four-length asymptotic criterion](lab/cube_orbits/README.md) with Lean sources, a paper, an exact control and a replay that checks 36 dependency reports. The earlier five-length study remains unchanged.

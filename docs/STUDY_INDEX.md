@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **101 study guides** and **97 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **103 study guides** and **99 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -101,6 +101,8 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Signed affine Behrend kernels](../lab/behrend_signed_radius/README.md) | [PDF](../lab/behrend_signed_radius/radius.pdf) | [Source](../lab/behrend_signed_radius/) |
 | [A uniform volume ceiling for affine Behrend towers](../lab/affine_ceiling/README.md) | [PDF](../lab/affine_ceiling/paper.pdf) | [Source](../lab/affine_ceiling/) |
 | [P11 · Can a digit construction explain the staircase?](../lab/p11_staircase/README.md) | [PDF](../lab/p11_staircase/paper.pdf) | [Source](../lab/p11_staircase/) |
+| [A sharp two-band limit for five-term progressions](../lab/prefix_barrier/README.md) | [PDF](../lab/prefix_barrier/paper.pdf) | [Source](../lab/prefix_barrier/) |
+| [An exact coefficient for a five-term lower bound](../lab/five_uniform/README.md) | [PDF](../lab/five_uniform/paper.pdf) | [Source](../lab/five_uniform/) |
 | [Strict growth for non-midpoint reducible sets](../lab/strict_cube/README.md) | [PDF](../lab/strict_cube/Cube.pdf) | [Source](../lab/strict_cube/) |
 | [A three-fibre obstruction for reducible sets on the two-dimensional torus](../lab/torus7/README.md) | [PDF](../lab/torus7/Torus.pdf) | [Source](../lab/torus7/) |
 | [Missing fibres in products of reducible sets](../lab/fibre_growth/README.md) | [PDF](../lab/fibre_growth/Fibres.pdf) | [Source](../lab/fibre_growth/) |

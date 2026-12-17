@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Five-term progressions · 17 December 2026.** [The two-band prefix test](lab/prefix_barrier/README.md) has sharp limiting density 3/5. The [uniform lower bound](lab/five_uniform/README.md) proves the exact binary coefficient $6(\log_2(5/3))^{1/3}$ with prefactor proportional to $(\log_2 N)^{-2/3}$ for $N\ge 2^{4096}$. Both studies include a paper, Lean sources and replay instructions. The fixed-length asymptotic remains open.
+
 **Sharp concentration for arbitrary sets of sizes · 17 December 2026.** The [rank comparison](lab/rank_concentration/README.md) bounds the weight of any collection of sizes, including separated ones. Lean checks both finite inequalities. The [paper](lab/rank_concentration/Ranks.pdf) derives the Gaussian bound on the earlier good lengths. Whether the uniform law attains it remains open.
 
 **Two missing fibres and real cutoff densities · 17 December 2026 · proof-checked.** The [two-fibre theorem](lab/two_fibres/README.md) gives the full bonus from any two missing projected values, even when both mixed projections are occupied. The [density proof](lab/limsup/README.md) identifies the finite-prefix criterion with real limsup equality, proves convergence and gives an explicit gap below the window bound. [Product paper](lab/two_fibres/TwoFibres.pdf) · [Density paper](lab/limsup/Limsup.pdf). These are finite-group and bounded-step results. Erdős #142 remains open.
