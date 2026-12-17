@@ -1,7 +1,7 @@
 /-!
 # Exact Four-Term Maximum in the Finite Heisenberg Group `H₅` and `AG(3, 5)` (`m₃(AG(3, 5)) = α₄(H₅) = 42`)
 
-Resolves open problem `P5 Q13` (and the Edel–Landjev 2010 §4.1 affine 0-plane question):
+Formal components of the computer-assisted answer to P5 Q13:
 1. Defines the finite Heisenberg group `H₅ = H(ℤ/5ℤ)` with right-progression avoidance and the
    affine space `AG(3, 5) = 𝔽₅³` with 3-cap (at most 3 points per affine line) condition.
 2. Kernel-proves the odd-coordinate bijection `T(x,y,z) = (x, y, z - 3xy)` (`3 = 2⁻¹ mod 5`)
@@ -16,9 +16,11 @@ Resolves open problem `P5 Q13` (and the Edel–Landjev 2010 §4.1 affine 0-plane
    `cap43_has_plane_ge_10`: every 43-point subset of `AG(3, 5)` has a plane containing at least
    `10` points (`∑ (X_p - 7)(X_p - 9) = 10836 - 19995 + 9765 = +606 > 0` contradicts `(X_p - 7)(X_p - 9) ≤ 0`).
 5. Reduces `m₃(AG(3, 5)) = α₄(H₅) = 42` purely to the two finite `AGL(2, 5)` planar-orbit
-   exhaustions (2 orbits of 11-caps, 12 orbits of 10-caps; verified in `lab/heisenberg_h5/`).
+   exhaustions (2 orbits of 11-caps and 12 orbits of 10-caps, checked outside Lean in the Atlas).
 
-Zero Mathlib, zero `sorry`, zero `native_decide`, axioms strictly `[propext, Quot.sound]`.
+No Mathlib, proof holes or native computation. The axiom report for h5_exact_42 lists
+propext, Classical.choice and Quot.sound. The exclusions no_43_ge11 and no_43_eq10
+are explicit hypotheses of the theorem. See paper/CORRECTIONS-2026-12-17.md.
 -/
 namespace HeisenbergH5
 

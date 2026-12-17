@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **116 study guides** and **112 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **119 study guides** and **115 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -155,8 +155,11 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | --- | --- | --- |
 | [`lab/ag3q_farkas_records` — Universal Asymptotic & Finite World Records for Line-Free Sets in $\mathrm{AG}(3, q)$](../lab/ag3q_farkas_records/README.md) | [PDF](../lab/ag3q_farkas_records/AG3QFarkasRecords.pdf) | [Source](../lab/ag3q_farkas_records/) |
 | [Ternary Cap-Set Growth Constant World Record (`C_4 > 2.2297163214` 1D Lean Kernel / `2.2297163382` 2D Exact)](../lab/capset_world_record/README.md) | [PDF](../lab/capset_world_record/CapSetWorldRecord.pdf) | [Source](../lab/capset_world_record/) |
+| [Which vertical shears straighten Heisenberg progressions?](../lab/h5_shears/README.md) | [PDF](../lab/h5_shears/Shear.pdf) | [Source](../lab/h5_shears/) |
 | [MORQ71CountingBridge — Every-N Container-Counting Bridge & Bad-Scale Barriers (Dossier Point 37)](../lab/mor_q71_counting_bridge/README.md) | [PDF](../lab/mor_q71_counting_bridge/paper.pdf) | [Source](../lab/mor_q71_counting_bridge/) |
 | [Multi-Band Constant-Weight Prefix Lifts (`k = 5, 6, 7, 8`)](../lab/multiband_lifts/README.md) | [PDF](../lab/multiband_lifts/MultiBandLifts.pdf) | [Source](../lab/multiband_lifts/) |
+| [A repeated group in the order-16 progression census](../lab/order16_correction/README.md) | [PDF](../lab/order16_correction/Order16Correction.pdf) | [Source](../lab/order16_correction/) |
+| [What the proposed answer language can encode](../lab/periodic_selector/README.md) | [PDF](../lab/periodic_selector/PeriodicSelector.pdf) | [Source](../lab/periodic_selector/) |
 | [`lab/persistent_rank` — Retaining Rational Value Spaces Through Density Increments](../lab/persistent_rank/README.md) | See guide | [Source](../lab/persistent_rank/) |
 | [Planar Notch Exponential Blowup & Distinct-Endpoint (`x ≠ z`) Resolution](../lab/planar_notch_blowup/README.md) | [PlanarNotchBlowup](../lab/planar_notch_blowup/PlanarNotchBlowup.pdf) · [paper](../lab/planar_notch_blowup/paper.pdf) | [Source](../lab/planar_notch_blowup/) |
 | [`erdos-142-planar-notch-obstruction`](../lab/planar_notch_obstruction/README.md) | See guide | [Source](../lab/planar_notch_obstruction/) |

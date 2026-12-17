@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Residue classes in a total exponential-logarithmic language},
+pdfauthor={Alexander Stephen Donahue}}
+\pagestyle{myheadings}
+\markright{\small A. S. Donahue\hfill Residue classes and total real powers\hspace{1em}}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\syntax}{\texttt{Real.ExpLogExpr}}
+\newcommand{\ev}[1]{[\![#1]\!]}
+\newcommand{\nm}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{\bfseries Residue classes in a total\\exponential-logarithmic language}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{\small 17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The proposed answer language for three variants of Erd\H{o}s problem~142
+uses total real division and total real powers. We give an explicit term
+for the indicator of each congruence class and prove closure under
+finite selection of expressions by residue. In particular, every
+rational-valued periodic sequence on the natural numbers has an exact
+representation. A nonzero idempotent germ has no eventual reciprocal.
+We verify these claims in Lean against the proposed evaluator and
+separate them from a conditional implication for logarithmic bounds.
+\end{abstract}
+\noindent\small\textbf{MSC 2020.} 03B35, 11B25, 26A12.\quad
+\textbf{Keywords.} Formal verification, real powers, periodic sequences.\normalsize
+
+\section{Introduction}
+Let $r_k(N)$ denote the largest size of a subset of $\{1,\ldots,N\}$
+containing no nonconstant $k$-term arithmetic progression. The request
+for an asymptotic formula in Erd\H{o}s problem~142 \cite{erdos} leaves
+the language of admissible answers unspecified. A proposed refinement
+\cite{pr} fixes an expression grammar. Its countability restricts the
+family of answers, but gives little information about which functions
+those answers can encode.
+
+The review of that proposal \cite{review} points out that the
+expression $(-1)^x$ evaluates to $\cos(\pi x)$. We use this observation
+to construct a selector for every modulus. This is an analysis of the
+chosen evaluator. The existence of an admissible asymptotic formula
+for $r_k$ remains open.
+
+\section{Preliminaries}
+Write $\ev{T}(x)$ for evaluation of a term $T$ at $x\in\RR$.
+The grammar contains rational constants and the variable $x$ and is
+closed under arithmetic, exponential, logarithm and real power.
+Two conventions are essential. Division by zero yields zero, and for
+$u<0$ the power operation uses Mathlib's formula \cite{realpow}
+\[
+  u^v=\exp(v\log |u|)\cos(\pi v).
+\]
+In particular, $(-1)^v=\cos(\pi v)$ for all real $v$. We use
+$\NN=\{0,1,2,\ldots\}$.
+
+\newpage
+\section{Exact arithmetic selectors}
+Let $q$ be a positive integer and let $a\in\NN$. Define two terms by
+\[
+ W_{q,a}(x)=(-1)^{(x-a)/q-1/2},\qquad
+ S_{q,a}(x)=1-\frac{W_{q,a}(x)}{W_{q,a}(x)}.
+\]
+The displayed syntax uses only the allowed operations and rational
+constants. The quotient must be evaluated before simplification.
+
+\begin{lemma}
+For every real $x$, the value of $S_{q,a}(x)$ equals $1$ if
+$x-a\in q\ZZ$ and $0$ otherwise.
+\end{lemma}
+\begin{proof}
+The negative-base power formula and the angle subtraction identity give
+\[
+ W_{q,a}(x)=\cos\!\left(\frac{\pi(x-a)}q-\frac\pi2\right)
+           =\sin\!\left(\frac{\pi(x-a)}q\right).
+\]
+This vanishes precisely when $x-a=qz$ for some $z\in\ZZ$.
+At a zero the quotient is $0/0=0$, and elsewhere it is~$1$.
+\end{proof}
+
+\begin{theorem}[Residue-wise selection]
+Let $T_0,\ldots,T_{q-1}$ be arbitrary terms of the grammar.
+There is a single term $U$ satisfying
+\[
+   \ev{U}(n)=\ev{T_{n\bmod q}}(n)\qquad(n\in\NN).
+\]
+\end{theorem}
+\begin{proof}
+Form the finite expression $U=\sum_{a=0}^{q-1} S_{q,a}T_a$, expanding
+the sum into binary additions. For a given $n$, exactly one selector
+is $1$, since the residue of $n$ in $\{0,\ldots,q-1\}$ is unique.
+All other summands vanish. The Lean implementation uses a prefix
+of length $j$ and returns zero whenever $n\bmod q\ge j$.
+Taking $j=q$ proves the result.
+\end{proof}
+
+\begin{corollary}
+Every periodic function from $\NN$ to $\QQ$ is represented exactly by
+some term on natural inputs.
+\end{corollary}
+\begin{proof}
+Choose $q$ to be a positive period. Use the rational constant $f(a)$
+for each term $T_a$. Then $f(n)=f(n\bmod q)$.
+\end{proof}
+
+\noindent\textbf{Example.}
+The term $xS_{3,0}(x)+x^2 S_{3,1}(x)+7S_{3,2}(x)$ returns $n$ at
+multiples of three, $n^2$ at residue one and $7$ at residue two.
+These selectors do not partition all real inputs. At every
+nonintegral real input all three vanish. A finite periodic table
+does not provide unrestricted access to an arbitrary infinite sequence.
+
+\newpage
+\section{A field obstruction and a separate implication}
+Two real functions define the same germ at $+\infty$ when they agree
+on some final interval. Put $e=S_{2,0}$. Then $e^2=e$ pointwise.
+For every threshold, a larger even integer witnesses $e=1$ and a
+larger odd integer witnesses $e=0$. Thus the germ of $e$ is nonzero.
+No function $g\colon\RR\to\RR$ can satisfy $eg=1$ eventually, since
+the identity would fail at every sufficiently large odd integer.
+Hence the evaluated language cannot lie in a field of germs with the
+ordinary pointwise operations and constant unit. This already holds
+without invoking the differential condition on a Hardy field.
+
+The same review raises a logically independent question about a
+polylogarithmic estimate. For any $A\in\NN$ and $f\colon\NN\to\RR$,
+\[
+ f(N)=O\!\left(\frac{N}{(\log N)^{A+1}}\right)
+ \quad\Longrightarrow\quad
+ f(N)=o\!\left(\frac{N}{(\log N)^A}\right).
+\]
+For $N\ge3$ the ratio of the comparison functions is $1/\log N$,
+which tends to zero. The source manuscript \cite{openai} states the
+premise for $f=r_k$ at every fixed exponent. The formal implication
+takes this bound as a hypothesis. It provides no verification of that
+manuscript's main theorem.
+
+\section{Lean verification and scope}
+The file \nm{PeriodicSelector.lean} imports the proposed \syntax{}
+definition from revision \nm{fca52ff4} of \cite{pr}, with Lean 4.34.1
+and Mathlib \nm{d13f23b7}. Its namespace is \nm{Review142}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\textbf{Declarations} & \textbf{Content}\\\hline
+\nm{wave\_eval}, \nm{wave\_zero} & Sine formula and exact real zero set\\
+\nm{selector\_if}, \nm{selector\_nat} & Total division and residue test\\
+\nm{table\_eval}, \nm{periodic\_rat} & Selection and periodic values\\
+\nm{idempotent}, \nm{nonunit} & Pointwise identity and germ obstruction\\
+\nm{drop\_one\_log} & Conditional little-$o$ estimate
+\end{tabular}
+\end{center}
+The companion replay compiles the original syntax file from its Git blob
+and checks the imported object path. No proof of a pending conjecture
+is imported from the problem statement. AI tools assisted with
+formalization, verification and drafting. No priority claim is made.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{erdos} T.~F. Bloom, \href{https://www.erdosproblems.com/142}{\emph{Erd\H{o}s Problem \#142}}.
+\bibitem{pr} \href{https://github.com/google-deepmind/formal-conjectures/pull/10614}{Formal Conjectures, proposal 10614}.
+\href{https://github.com/0thernes/formal-conjectures/blob/fca52ff4361f70ae3352bdc49481bbb7c0127be4/FormalConjecturesForMathlib/Analysis/SpecialFunctions/ExpLogExpr.lean}{Pinned evaluator}.
+\bibitem{review} \href{https://github.com/google-deepmind/formal-conjectures/pull/10614\#pullrequestreview-6381134430}{Review 6381134430}, 16 December 2026. Negative-base example.
+\bibitem{realpow} Mathlib, \href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean\#L95}{\nm{Real.rpow\_def\_of\_neg}}.
+\bibitem{openai} OpenAI, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/build/sections/09-consequences.tex\#L129-L136}{\emph{Quasipolynomial Bounds for Arithmetic Progressions}},
+remark following Corollary~11.4.
+\end{thebibliography}
+\end{document}

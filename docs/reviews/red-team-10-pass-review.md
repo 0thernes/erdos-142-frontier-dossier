@@ -1,4 +1,4 @@
-# 10-Pass Independent Review Protocol Ledger (`B45` & Playbook v1.3 §9)
+# 10-Pass Internal Review Ledger (`B45` & Playbook v1.3 §9)
 
 Executed across Waves 1–11 and re-audited for **`v2.0.0`** (December 2, 2026) following the 10-pass protocol of the *Defensible Independent AI Research Playbook v1.3*.
 
@@ -13,4 +13,4 @@ Executed across Waves 1–11 and re-audited for **`v2.0.0`** (December 2, 2026) 
 | 7 | **Clean-Machine Reproduction** | Works-on-my-machine | 2026-12-03 | **PASS.** Verified via clean Ubuntu GitHub Actions CI (`47024705274` PASS; `v2.0.0` adds `windows-latest` parity), `REPLICATION.md`, `justfile`, and `lab/test_property_metamorphic_mutation.py`. |
 | 8 | **Provenance & Checksums** | Tampering / drift | 2026-12-03 | **PASS.** LF normalization + `.gitattributes` binary rules, `data/MANIFEST.sha256`, `CHECKSUMS.sha256`, annotated Git tags, Software Heritage SWHID (`swh:1:snp:1e7195a6994a83a78789f846773f2b174bb09bca`), and `0thernes-research-archive` DigiCert RFC 3161 TSA (`0TH-2026-030`). |
 | 9 | **Ethics, Legal & Attribution** | License / entity / AI errors | 2026-12-03 | **PASS.** Zero `"0thernes LLC"` claims in active headers/papers (`Independent Researcher, Spokane, WA, USA`), Apache-2.0 code + CC BY 4.0 text + OEIS CC BY-SA 4.0 attribution (`THIRD_PARTY_NOTICES.md`), CRediT, COI, and transparent AI-assistance disclosure. |
-| 10 | **Hostile Specialist Review** | Subtle math/typography flaws | 2026-12-03 | **PASS.** Standardized $\log \equiv \ln$ notation convention, unified title (`Tri-Certified Automaton Flows`), added Notation/Constants table & Algorithmic Complexity table, eliminated all 18 Tectonic `Underfull \hbox (badness 10000)` warnings, and synchronized companion `erdos-142-atlas` `v0.18.0` exact closures (`Q6 = 6/13`, `L_3 < L_2`, `L_2 >= N^{2/3}/2`, `11/11` order-64, `s_5(43^t) <= 20^t`). |
+| 10 | **External specialist review** | Mathematical or typographical errors | 2026-12-03 | **Pending.** The recorded work concerned notation, typesetting and internal comparisons with the Atlas. These checks do not establish independent human review. See the [December corrections](../../paper/CORRECTIONS-2026-12-17.md). |

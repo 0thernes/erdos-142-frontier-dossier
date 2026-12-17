@@ -1,0 +1,164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headsep=14pt,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which vertical shears straighten Heisenberg progressions?},
+ pdfauthor={Alexander Stephen Donahue}}
+\pagestyle{myheadings}
+\markright{\small A. S. Donahue\hfill Heisenberg progressions over the field of five elements\hspace{1em}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\Hh}{H_5}
+\newcommand{\D}{\Delta}
+\title{\bfseries Which vertical shears straighten\\Heisenberg progressions?}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{\small 17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Heisenberg law over $\F$ introduces a quadratic term into the central
+coordinate of a right progression. We classify all vertical translations
+depending on the first two coordinates that remove this term. Merely
+requiring the first four images to be collinear already forces them to
+follow the original order with a constant additive step. Exactly 125 maps
+satisfy this condition. A Lean proof also checks the coordinate convention
+against the finite-group implementation in the Erd\H{o}s 142 Dossier.
+\end{abstract}
+
+\section{The coordinate question}
+Let $\Hh$ be $\F^3$ with the multiplication
+\[
+   (x,y,z)(u,v,w)=(x+u,y+v,z+w+xv).
+\]
+For $p=(x,y,z)$ and $g=(u,v,w)$, induction gives
+\begin{equation}\label{power}
+  pg^j=\bigl(x+ju,\ y+jv,\ z+j(w+xv)+\tbinom j2 uv\bigr).
+\end{equation}
+If $g\ne(0,0,0)$ the first five terms are distinct. This follows from
+the horizontal coordinates when $(u,v)\ne(0,0)$ and from the last
+coordinate otherwise. For any function $f\colon\F^2\to\F$ define
+\[
+   T_f(x,y,z)=(x,y,z+f(x,y)).
+\]
+Its inverse is $T_{-f}$. The target uses ordinary vector addition.
+
+\begin{theorem}\label{main}
+The following conditions on $f$ are equivalent.
+\begin{enumerate}
+\item For all $p$ and nonidentity $g$, the four points $T_f(pg^j)$,
+$0\le j\le3$, lie on an affine line, in any order.
+\item For each $p,g$ there is a vector $d$ such that
+$T_f(pg^{j+1})=T_f(pg^j)+d$ for every integer $j\ge0$.
+\item For some $a,b,c\in\F$, one has
+$f(x,y)=2xy+ax+by+c$ for all $x,y$.
+\end{enumerate}
+The three coefficients are unique. There are exactly $5^3=125$ such maps.
+\end{theorem}
+
+\newpage
+\section{Proof of Theorem~\ref{main}}
+\begin{proof}
+Write $X=(x,y)$ and $U=(u,v)$. Suppose condition 1 holds.
+When $U\ne0$, at least one horizontal coordinate has nonzero step.
+On the line containing the four images, this coordinate determines
+the point uniquely. Indeed, writing the first three points as
+$P,P+td,P+sd$ gives $s=2t$ by that coordinate. Hence their third
+coordinates also have zero second difference. By~\eqref{power},
+\begin{equation}\label{difference}
+  \D_U^2f(X):=f(X+2U)-2f(X+U)+f(X)=-uv.
+\end{equation}
+For $U=0$ this identity holds automatically. The function
+$q(x,y)=2xy$ satisfies $\D_U^2q(X)=4uv=-uv$.
+Thus $r=f-q$ has vanishing second differences in all directions.
+
+Take $A,B\in\F^2$ and let $M=(A+B)/2$. Applying the preceding
+identity for $r$ first to $A,M,B$ and then to $0,M,A+B$ gives
+\[
+  r(A)+r(B)=2r(M)=r(0)+r(A+B).
+\]
+Consequently $r-r(0)$ is additive. Each element of $\F$ is an integer
+multiple of $1$, so additivity gives linearity over $\F$. In particular,
+\[
+  r(x,y)=\bigl(r(1,0)-r(0,0)\bigr)x
+         +\bigl(r(0,1)-r(0,0)\bigr)y+r(0,0).
+\]
+This proves condition 3, including uniqueness. The argument used only
+the first three points, so the collinearity test may be shortened to
+those three.
+
+Conversely, substitute condition 3 into~\eqref{power}. The consecutive
+difference of the last coordinate after applying $T_f$ is
+\begin{align*}
+  & w+xv+juv+2\bigl((x+ju)v+(y+jv)u+uv\bigr)+au+bv\\
+  &\qquad=w+2uv+3xv+2yu+au+bv.
+\end{align*}
+Here $5juv=0$. Thus condition 2 holds with the fixed additive step
+\begin{equation}\label{direction}
+  d=(u,v,w+2uv+3xv+2yu+au+bv).
+\end{equation}
+Condition 2 gives condition 1 by taking the first four terms. Distinct
+coefficients give distinct functions, and each triple works.
+\end{proof}
+
+\paragraph{Realizing directions.}
+For fixed $p$, equation~\eqref{direction} gives a bijection $g\mapsto d$.
+The first two coordinates recover $u,v$, and the last is a translation
+of $w$. In particular, the identity corresponds precisely to $d=0$.
+This is why the correspondence works in both directions for ordered
+progressions, even though the step depends on the starting point.
+
+\newpage
+\section{A diagnostic and a formal comparison}
+For $p=(0,0,0)$ and $g=(1,1,0)$ the first four powers give the
+following test. All entries are residues modulo five.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|cccc}
+$j$ & 0 & 1 & 2 & 3\\ \hline
+$pg^j$ & $(0,0,0)$ & $(1,1,0)$ & $(2,2,1)$ & $(3,3,3)$\\
+$T_q(pg^j)$ & $(0,0,0)$ & $(1,1,2)$ & $(2,2,4)$ & $(3,3,1)$
+\end{tabular}
+\end{center}
+The line through the first two uncorrected points has third coordinate
+zero. The third point leaves this line, so changing the order cannot
+repair the identity map. The corrected row has step $(1,1,2)$.
+
+\paragraph{Relation to the Dossier.}
+The source in~\cite{h5} encodes $(x,y,z)$ as $25x+5y+z$ using least
+nonnegative representatives. Its \texttt{toAG} uses the correction
+$-3xy=2xy$ over $\F$. This is the case $a=b=c=0$ of
+Theorem~\ref{main}. Every other map classified here is its composition
+with an affine transformation of the target. The theorem classifies
+only maps of the prescribed vertical form. It makes no assertion about
+all line-preserving permutations.
+
+\paragraph{Lean verification.}
+Using Lean 4.35.0, \texttt{Shear.lean} proves the ordered versions for
+four terms and for arbitrary length, and the uniqueness of the coefficients.
+\texttt{Lines.lean} proves the collinearity version
+(\texttt{classify\_line}), constructs a one-to-one enumeration by
+\texttt{Fin 125} (\texttt{exactly\_125}), and proves the bijection
+of directions. Both files use only Lean's core libraries.
+\texttt{Bridge.lean} imports the pinned source in~\cite{h5} and proves
+that decoding commutes with the group product, iteration and the
+coordinate map. Its \texttt{dossier\_straight} checks the additive
+increment for every natural index.
+
+\paragraph{Scope.}
+No upper bound on cap size is needed for this classification. The two
+exhaustion hypotheses of \texttt{h5\_exact\_42} in~\cite{h5} remain
+separate. This finite calculation does not resolve the asymptotic
+problem for arithmetic progressions in integer intervals.
+
+\begin{thebibliography}{1}
+\bibitem{h5}
+Erd\H{o}s 142 Frontier Dossier,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/4f3fc672eab94e57084ed8b7331e3945a350e045/lean/Neon4Erdos142/HeisenbergH5.lean}{\texttt{HeisenbergH5.lean}},
+revision \texttt{4f3fc672eab9}, definitions
+\texttt{hMul}, \texttt{hStep}, \texttt{toAG} and \texttt{dirToAG}.
+\end{thebibliography}
+\end{document}

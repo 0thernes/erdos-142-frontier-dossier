@@ -1,0 +1,160 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headsep=14pt,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A repeated group in the order-16 progression census},
+ pdfauthor={Alexander Stephen Donahue}}
+\pagestyle{myheadings}
+\markright{\small A. S. Donahue\hfill Order-16 progression census\hspace{1em}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\sg}[1]{\operatorname{SmallGroup}(16,#1)}
+\newcommand{\D}{\mathcal D}
+\title{\bfseries A repeated group in the order-16\\progression census}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{\small 17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two multiplication laws in an earlier census of groups of order 16 describe
+the same group. A central element of order four distinguishes this repeated
+group from the intended semidirect product. We give an explicit isomorphism,
+identify both groups against separate tables, and recover the correct
+four-term progression maxima by a short argument with disjoint pairs.
+The maximum on the repeated group is 10. The intended group admits 12
+points. Lean verifies both bounds directly. The correction concerns
+the interpretation of a finite computation.
+\end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 11B25. Secondary 05D05, 20D15, 68V15.
+
+\section{Introduction and preliminaries}
+In a group $G$ let $\alpha_k(G)$ be the largest size of a subset
+containing no $k$ \emph{distinct} terms
+$x,xg,\ldots,xg^{k-1}$. We use a common right multiplier $g$.
+Write $D_8$ for the dihedral group of order eight and $C_n$ for a
+cyclic group of order $n$.
+
+The earlier file \texttt{Extraspecial3APEscape.lean}~\cite{old} gives
+two laws named \texttt{m\_SG16\_3} and \texttt{m\_D8cpZ4}. Call these
+$L$ and $\D$. Its formal statements about the encoded laws remain valid.
+The error occurs when assigning those laws to distinct isomorphism classes.
+The independent Atlas tables~\cite{atlas} already give the corrected
+numerical values. The following result reconciles the encodings.
+
+\begin{theorem}\label{main}
+The two laws give the Pauli group $P=D_8\circ C_4$.
+Its catalogue label is $\sg{13}$. The group $T=(C_2\times C_2)\rtimes C_4$
+with the nontrivial action through $C_4/C_2$ is $\sg{3}$. We have
+\[
+       L\cong\D\cong P,\qquad L\not\cong T,\qquad
+       \alpha_4(L)=10,\qquad\alpha_4(T)=12.
+\]
+\end{theorem}
+
+\newpage
+\section{Proof of the identification}
+Encode $(i,b,t)\in C_4\times\F^2$ by $4i+2b+t$.
+Let $u=(i,b,t)$ and $v=(j,e,s)$. With arithmetic in the appropriate
+coordinate groups the two recorded laws are
+\begin{align*}
+ u\cdot_L v&=(i+j+2te,\ b+e,\ t+s),\\
+ u\cdot_{\D} v&=(i+(-1)^b j+2ts,\ b+e,\ t+s).
+\end{align*}
+In $\D$ put $r=(1,0,0)$, $h=(0,1,0)$, $c=(0,0,1)$.
+The first two elements generate $D_8$. The element $c$ is central
+and $c^2=r^2$. Together these generate all 16 elements, giving
+the central product presentation~\cite{pauli}.
+
+\begin{lemma}
+The map $\phi(i,b,t)=c^i h^b(rc)^t$ is an isomorphism $L\to\D$.
+\end{lemma}
+\begin{proof}
+Both $h$ and $rc$ are involutions. Moving $rc$ to the right past
+$h$ costs a central factor $r^2=c^2$. Multiplication in this normal
+form therefore adds $2te$ to the first exponent as required.
+The image contains $c,h,rc$, hence $r$ as well. Equal finite orders
+give bijectivity. In the numerical encoding the images of $0,\ldots,15$
+in order are
+\[
+ (0,5,2,15,\ 1,12,3,6,\ 8,13,10,7,\ 9,4,11,14).
+\]
+\end{proof}
+
+In $T$ use the word $a^b d^t q^i$, where $a,d$ generate commuting
+involutions and $q$ has order four. Conjugation by $q$ fixes $d$
+and sends $a$ to $ad$~\cite{third}. The product is
+\[
+ u\cdot_T v=(i+j,\ b+e,\ t+s+(i\bmod 2)e).
+\]
+Commutation with $q$ and $a$ forces $b=0$ and $i$ even, respectively.
+Thus every central element squares to the identity. In contrast,
+$(1,0,0)$ is central of order four in $L$. This proves separation.
+
+\section{Proof of the two extremal values}
+For $T$, right multiplication by $q=(1,0,0)$ partitions the group
+into four disjoint progressions. An admissible set has at most
+three points in each. The set $i\in\{0,1,2\}$ attains the bound.
+Indeed, the square of an element with even $j$ is trivial, and
+an odd $j$ forces each four-term progression to visit all four
+first coordinates.
+
+\newpage
+For $L$, every nonidentity square is $(2,0,0)$, represented by 8.
+Write $B_x=\{x,x+8\}$ for $0\le x<8$. For distinct indices $x,y$,
+the union $B_x\cup B_y$ is a progression exactly when the multiplier
+from $x$ to $y$ has order four. To see the converse direction, every
+progression alternates between the two pairs. Reversing or rotating it
+allows the choice of $x$ as the first term. Replacing $y$ by $y+8$
+does not change the square of the multiplier.
+
+Among the indices $0,\ldots,7$, the four differences under bitwise
+exclusive or that give order four are $3,4,5,6$. Indeed the square
+of $(j,e,s)$ is $(2(j+es),0,0)$, and the quotient by $\{0,8\}$
+adds the three binary digits independently. In particular, each
+of the two classes
+\[
+                   \{0,3,5,6\},\qquad \{1,2,4,7\}
+\]
+has every pair of indices adjacent. An admissible set can contain
+at most one whole $B_x$ from each class. Each class contributes at
+most $2+1+1+1=5$ points. The set $\{0,\ldots,9\}$ contains only
+$B_0,B_1$ in full, and these are nonadjacent. This proves
+Theorem~\ref{main}.
+
+\section{Lean verification and scope}
+The standalone file \texttt{Order16Correction.lean} uses Lean 4.35.0.
+The declarations \texttt{duplicate}, \texttt{atlasPauli} and
+\texttt{atlasThird} check the inverse functions and all products.
+The declaration \texttt{separated} proves the obstruction for arbitrary
+bijections. The declarations \texttt{labelled\_max} and \texttt{third\_max}
+use explicit witnesses and the preceding block inequalities. The kernel
+reports only \texttt{propext} and \texttt{Quot.sound}.
+
+The companion program \texttt{check.py} checks the copied definitions
+against the two source trees and enumerates the $2^{16}$ subsets for
+each law. The catalogue numbers are external identifiers. The correction
+does not imply a bound for the unrestricted interval problem.
+AI tools assisted with computation, formalization and drafting.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{old} Erd\H{o}s 142 Frontier Dossier,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/52244716179a5556fe078cdf5d6a18376c88c652/lean/Neon4Erdos142/Extraspecial3APEscape.lean}{\texttt{Extraspecial3APEscape.lean}},
+revision \texttt{52244716}.
+\bibitem{atlas} Erd\H{o}s 142 Atlas,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/1ad15c8c1a61ce244ce6d821c134d91691e7317a/lean/NonAbelianOrder16Defs.lean}{\texttt{NonAbelianOrder16Defs.lean}} and
+\href{https://github.com/0thernes/erdos-142-atlas/blob/1ad15c8c1a61ce244ce6d821c134d91691e7317a/lean/NonAbelianOrder16Atlas.lean}{\texttt{NonAbelianOrder16Atlas.lean}},
+revision \texttt{1ad15c8c}.
+\bibitem{pauli} GroupNames, \href{https://www.people.maths.bris.ac.uk/~matyd/GroupNames/1/C4oD4.html}{Pauli group, order 16, no.~13}. The catalogue uses $D_4$ for our $D_8$.
+\bibitem{third} GroupNames, \href{https://www.people.maths.bris.ac.uk/~matyd/GroupNames/1/C2\%5E2sC4.html}{Semidirect product, order 16, no.~3}.
+\end{thebibliography}
+\endgroup
+\end{document}

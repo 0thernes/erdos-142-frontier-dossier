@@ -32,7 +32,7 @@
 \address{Independent Researcher, Spokane, WA, USA (0thernes; ORCID 0009-0006-8168-9648)}
 \email{0\_0@0thernes.art}
 \urladdr{https://0thernes.art}
-\date{December 3, 2026 (Edition v2.1.0, Waves 1--11 \& Companion Atlas v0.19.6 Sync)}
+\date{December 3, 2026. Corrections of December 17, 2026.}
 
 \subjclass[2020]{11B25, 05D10, 68V15, 90C05, 90C22}
 \keywords{Erd\H{o}s Problem \#142, arithmetic progressions, bounded-difference density, Roth escape, saturation numbers, Sherali--Adams hierarchy, Lasserre hierarchy, Lean~4, LRAT certification}
@@ -54,10 +54,10 @@ Erd\H{o}s Problem \#142 (\$10{,}000 open problem) asks for an explicit asymptoti
 
 This manuscript makes \textbf{no claim} of solving Erd\H{o}s Problem \#142 and has \textbf{not undergone external peer review}. Across eleven verified research waves (\code{v2.1.0}, claims \code{C01}--\code{C64}, audit findings \code{F01}--\code{F57}), we establish a sovereign zero-Mathlib Lean~4.35.0 corpus of \textbf{132/132 verbatim-audited theorems across 24 modules} (\code{lake build --wfail} and \code{leanchecker Neon4Erdos142} exit~0; \textbf{51/132} free of \code{Classical.choice}; zero \code{sorry}, zero \code{native\_decide}, zero custom axioms; live \code{NegativeTamperTest.lean} rejection; Waves~1--8 core additionally 5-independent-kernel certified), \textbf{110/110} Verified-LRAT SAT proofs across six families with 6/6 tamper rejections, and tri-verified zero-float C++20/Rust/Zig/Go verifications. Headline sovereign results---synchronized cleanly with the companion collaborative atlas \code{0thernes/\allowbreak erdos-142-atlas} (\code{v0.19.6}, Edition~7.6)---include:
 (i)~exact bounded-difference ladders extending $k=3$ through $D=84$ ($\beta_3(52\text{--}64)=14/65$, $\beta_3(65\text{--}68)=14/69$, $\beta_3(69\text{--}84)=1/5$, up to $5.88\times 10^9$ tri-verified transitions) and $k=4$ through $D=34$ ($\beta_4(27\text{--}34)=2/5$);
-(ii)~the first unconditional zero-Mathlib Lean proof of a higher-$k$ Roth escape (\code{K6RothEscape.lean}: $\beta_6(1\text{--}6)$, all-period cyclic ceiling $5/7$, exact margin $2/105$ at $k=6,D=5$);
+(ii)~a self-contained Lean proof of a higher-$k$ Roth escape (\code{K6RothEscape.lean}: $\beta_6(1\text{--}6)$, all-period cyclic ceiling $5/7$, exact margin $2/105$ at $k=6,D=5$);
 (iii)~exact $\Theta(\sqrt{N})$ saturation for $k=3$ (independent zero-Mathlib formalization of Csajb\'ok--Nagy~\cite{CsajbokNagy2024}) and the $[N^{1/2}, N^{\log_5 3}]$ sandwich for $k=4$;
 (iv)~exact PSD separation onset at $N=15$, all-round linear $\SA_t$ barriers, and 14/14 zero-float finite-$N$ $\SA_{R2}$ rational duals through $N=40$ ($\SA_{R2}(40)/40 \le 94{,}340{,}413/200{,}000{,}000 = 0.471702065$), complementing the companion atlas's zero-gap closure $\lim_{N\to\infty} U_{\mathrm{full}}(N)/N = 6/13$ (\code{Q6}), universal Rook-Placement $\SA$ law, and Lasserre-2/3 bounds ($L_3^+(\mathbb{Z}_{13}) < L_2^+(\mathbb{Z}_{13})$, $L_2(H_3(N)) \ge N^{2/3}/2$);
-(v)~zero-Mathlib Lean closures of $\alpha_4(H_5)=m_3(\AG(3,5))=42$, universal exponent-$4$ abelian bound $2\lvert S\rvert \le \lvert G\rvert + \lvert G[2]\rvert$, infinite-dimensional sharp $\mathbb{Z}_4^n$ dichotomy, extraspecial $2$-group half-density escape, and general $k$-AP Erd\H{o}s--Selfridge;
+(v)~a computer-assisted proof of $\alpha_4(H_5)=m_3(\AG(3,5))=42$, a universal exponent-$4$ abelian bound $2\lvert S\rvert \le \lvert G\rvert + \lvert G[2]\rvert$, infinite-dimensional sharp $\mathbb{Z}_4^n$ dichotomy, extraspecial $2$-group half-density escape, and general $k$-AP Erd\H{o}s--Selfridge;
 (vi)~opposite-traversal bit-for-bit verified top-tail log-concavity resurgence at unique palindromic crystal $N=104$ ($268^2 = 71{,}824 < 76{,}618$, ratio $0.937430$); and
 (vii)~native compiled Eshkol AD, C11 Moonlab 16-qubit QGTL, and a pre-registered 480-trial Intel \code{RDSEED} + Moonlab vs.\ classical PRNG study (\code{NULL\_HELD\_NO\_ENTROPY\_ADVANTAGE}).
 \end{abstract}
@@ -113,7 +113,7 @@ For every $k \ge 3$ and $D \ge 1$, the exact number of admissible states $\lvert
 Any nontrivial $k$-AP contained inside an interval of length $(k-1)D$ has common difference $d \le \lfloor ((k-1)D - 1)/(k-1) \rfloor = D - 1 < D$. Consequently, avoiding $k$-APs with step $d \le D$ inside a window of length $(k-1)D$ is identical to avoiding \emph{all} nontrivial $k$-APs inside $[0,(k-1)D)$, giving a bijection between $V(k,D)$ and the independent sets of $H_k((k-1)D)$.
 \end{proof}
 
-Extending Raff--Zeilberger~\cite{RaffZeilberger2009} (which stopped at $\beta_3(17)$, $\beta_4(8)$, $\beta_5(5)$, and $\beta_6(4)$) across Waves~2--11 yields the tri-verified ladders summarized in Table~\ref{tab:dflow}.
+Raff and Zeilberger~\cite[p.~2]{RaffZeilberger2009} tabulate cutoffs through $17,8,5,5$ for lengths $3,4,5,6$, respectively. Their entry $22/30$ already gives $\beta_6(5)=11/15$. Table~\ref{tab:dflow} includes our independent checks and extensions.
 
 \begin{table}[htbp]
 \centering
@@ -224,15 +224,15 @@ The same edition proves exact $\lim_{N\to\infty} \SA_1(H_k(N))/N = (k-1)^2/(k^2-
 \begin{theorem}[Sovereign Finite-Group \& Positional-Game Closures, \code{C50}--\code{C56}]\label{thm:groups}
 Within sovereign \code{Neon4Erdos142} (zero Mathlib, \code{leanchecker} exit~0):
 \begin{enumerate}
-\item \textbf{Heisenberg $H_5$ Exact Cap (\code{HeisenbergH5.lean}, closes \code{Q13}):} An explicit odd-coordinate bijection proves $\alpha_4(H_5) = m_3(\AG(3,5))$, verifies the $42$-cap, and proves the $155$-plane double-counting identity $\sum_P (X_P - 7)(X_P - 9) = +606 > 0$, forcing a plane of size $\ge 10$ in any $43$-cap. Exhaustive Rust over all $12$ $\AGL(2,5)$ $10$-plane orbits ($128.98\times 10^9$ nodes) plus bit-exact Rust/Go $11$-plane exhaustion close $\alpha_4(H_5)=42$.
+\item \textbf{Heisenberg group of order 125.} The map $T(x,y,z)=(x,y,z+2xy)$ over $\mathbb{F}_5$ gives $\alpha_4(H_5)=m_3(\AG(3,5))$. Lean checks a $42$-point witness. Any $43$-point set forces a plane with at least $10$ points. The theorem \code{h5\_exact\_42} uses two external exclusions, \code{no\_43\_ge11} and \code{no\_43\_eq10}. The first search excludes a plane with at least $11$ points. The second excludes maximum plane size $10$. Hence the computer-assisted maximum is $42$.
 \item \textbf{Universal Exponent-$4$ Bound \& Infinite $\mathbb{Z}_4^n$ Dichotomy (\code{Exponent4GroupBound.lean}, \code{Z4RankObstruction.lean}):} Every finite abelian group $G$ of exponent~$4$ satisfies $2\lvert S\rvert \le \lvert G\rvert + \lvert G[2]\rvert$ for every $4$-AP-free subset $S \subseteq G$ (immediately closing $\alpha_4(\mathbb{Z}_4^3) = 36$ in zero search), and $\alpha_4(\mathbb{Z}_4^n) = 2^{n-1}(2^n+1)$ holds \emph{if and only if} $n \in \{1,2,3\}$, with strict drop $\alpha_4(\mathbb{Z}_4^4) \le 135 < 136$ for all $n \ge 4$.
-\item \textbf{Extraspecial $2$-Group Half-Density Escape (\code{Extraspecial3APEscape.lean}):} Every extraspecial $2$-group $E_d^{\pm}$ satisfies $\alpha_3(E_d^{\pm}) \ge \lvert E_d^{\pm}\rvert / 2$, realizing a non-abelian $k=3$/$k=4$ sign-flip at order~$16$.
+\item \textbf{Extraspecial $2$-Group Half-Density Escape (\code{Extraspecial3APEscape.lean}):} Every extraspecial $2$-group $E_d^{\pm}$ satisfies $\alpha_3(E_d^{\pm}) \ge \lvert E_d^{\pm}\rvert / 2$. At order $16$ two labels represent the same central product $(16,13)$ of maximum $10$. The distinct group $(16,3)$ has maximum $12$.
 \item \textbf{General $k$-AP Erd\H{o}s--Selfridge (\code{ErdosSelfridgeKAP.lean}):} Formalizes the exact Erd\H{o}s--Selfridge potential criterion~\cite{ErdosSelfridge1973} for all $k \ge 2$, $N \in \mathbb{N}$, and disjoint states $(M,B)$ strictly in $[\code{propext}, \code{Quot.sound}]$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}[Proof mechanism]
-In~(1), odd characteristic permits mapping $H_5$ bijectively onto $\AG(3,5)$ so that every group $4$-AP corresponds to $4$ collinear points (excluding $4$-point subsets of $5$-point lines, i.e., $3$-caps); summing $(X_P-7)(X_P-9)$ across all $155$ affine planes yields $+606 > 0$ for $\lvert S\rvert=43$. In~(2), pairing $x \leftrightarrow x + 2h$ partitions $G \setminus G[2]$ into cosets of order~$4$ where no $4$-AP-free set may contain a full $4$-element translate; for $n \ge 4$, saturating every $2$-torsion coset forces a monochromatic $4$-AP in the quotient $\mathbb{F}_2^n$. In~(3), selecting a union of cosets avoiding central commutators yields density $1/2$. In~(4), the exponential weight $\Phi = \sum_{L \text{ live}} 2^{-\lvert L \setminus M\rvert}$ decreases monotonically under Breaker's greedy response.
+In~(1), if all plane sizes were at most $9$, each would be at least $43-4\cdot9=7$ by parallelism. Yet the $155$ planes give $\sum_P(X_P-7)(X_P-9)=606>0$. In~(2), pairing $x \leftrightarrow x + 2h$ partitions $G \setminus G[2]$ into cosets of order~$4$ where no $4$-AP-free set may contain a full $4$-element translate; for $n \ge 4$, saturating every $2$-torsion coset forces a monochromatic $4$-AP in the quotient $\mathbb{F}_2^n$. In~(3), selecting a union of cosets avoiding central commutators yields density $1/2$. In~(4), the exponential weight $\Phi = \sum_{L \text{ live}} 2^{-\lvert L \setminus M\rvert}$ decreases monotonically under Breaker's greedy response.
 \end{proof}
 
 \begin{itemize}
@@ -298,16 +298,16 @@ Sovereign Module Family & Headline Theorem(s) & Non-Vacuity / Small-Case Witness
 \code{LratSoundness}, \code{TotalizerSoundness} & \code{lrat\_checker\_sound}, \code{vdw\_2\_3\_le\_9} & 6 live CaDiCaL replays + 4 tamper controls & Standard (0 forbidden) \\
 \code{RothEscape}, \code{K6RothEscape} & \code{roth\_escape\_margin\_exact}, \code{k6\_d5\_roth\_escape} & Closed BSTs ($1{,}343$/$3{,}424$ states), period 30/50 & 0-axiom / Standard \\
 \code{HeisenbergH5}, \code{Z4RankObstruction} & \code{h5\_exact\_42}, \code{z4\_rank\_dichotomy} & Explicit 42-cap in $\mathbb{F}_5^3$; $n=1,2,3$ caps & Standard / Zero-choice core \\
-\code{Extraspecial3APEscape}, \code{ErdosSelfridgeKAP} & \code{extraspecial\_half\_density}, \code{erdos\_selfridge\_breaker\_wins} & $D_8, Q_8$ cosets; finite Breaker strategies & $[\code{propext},\code{Quot.sound}]$ / Standard \\
+\code{Extraspecial3APEscape}, \code{ErdosSelfridgeKAP} & \code{extraspecial\_half\_density\_escape}, \code{erdos\_selfridge\_breaker\_wins} & Half-density transversals and Breaker strategies & Standard \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \noindent\textbf{Limitations \& Threats to Validity (\code{LIMITATIONS.md}):} (1)~Erd\H{o}s Problem \#142 remains \textbf{OPEN} and this work has not undergone external peer review; (2)~Lean kernel checking proves logical validity from standard axioms but relies on definition fidelity (audited in Table~\ref{tab:fidelity}); (3)~multi-billion-transition binary D-flow replays execute in three compiled languages outside the Lean kernel; (4)~unrefereed preprints~\cite{Raghavan2026,ElsholtzRoth2026} remain \code{paper-only}; (5)~small-$N$ exact values ($N \le 211$) and $D \le 84$ slopes are pre-asymptotic and cannot extrapolate the asymptotic exponent; and (6)~all float64 quantum/AD/RCT analyses are strictly tagged \code{numerical\_approximation}, with physical metaphors kept separate from formal proofs.
 
-\noindent\textbf{Current Open Frontiers (December 3, 2026):} (1)~Erd\H{o}s Problem \#142 ($[1/6, 1/2]$ defect window; $[1/12, 1/2]$ refereed); (2)~next open cutoffs $\beta_3(85)$, $\beta_4(35)$ ($\ge 21/55$), $\beta_5(25\text{--}26) \in [5/9, 3/5]$, and $\beta_6(11) \in [13/20, 15/23]$; (3)~saturation limits $s_3(N)/\sqrt{N} \in [\sqrt{2/3}, 2]$ and $k=4$ exponent interval $[1/2, \log_5 3]$; (4)~fixed-level Lasserre/SDP $\Omega(N)$ vs.\ $o(N)$ density on $H_3(N)$ (SDP half of \code{Q7}, with linear \code{Q6} closed exact at $6/13$ in companion atlas \code{v0.19.6}); (5)~$r_3(212) \in \{43,44\}$, \code{Q9} gap $N \in \{101,102,103\}$ and $N \ge 105$, $M_{\mathrm{BF}}(5) \in [31,37]$, and $\alpha_4(\mathbb{Z}_4^4) \in [120,135]$.
+\noindent\textbf{December 3 questions with updated cutoffs:} (1)~Erd\H{o}s Problem \#142 ($[1/6, 1/2]$ defect window; $[1/12, 1/2]$ refereed); (2)~next open cutoffs $\beta_3(85)$, $\beta_4(35)$ ($\ge 21/55$), $\beta_5(25\text{--}26) \in [5/9, 11/19]$, and $\beta_6(12)\le154/237$ (the later period-89 study in \code{lab/dflow17} gives $\beta_6(11)=58/89$); (3)~saturation limits $s_3(N)/\sqrt{N} \in [\sqrt{2/3}, 2]$ and $k=4$ exponent interval $[1/2, \log_5 3]$; (4)~fixed-level Lasserre/SDP $\Omega(N)$ vs.\ $o(N)$ density on $H_3(N)$ (SDP half of \code{Q7}, with linear \code{Q6} closed exact at $6/13$ in companion atlas \code{v0.19.6}); (5)~$r_3(212) \in \{43,44\}$, \code{Q9} gap $N \in \{101,102,103\}$ and $N \ge 105$, $M_{\mathrm{BF}}(5) \in [31,37]$, and $\alpha_4(\mathbb{Z}_4^4) \in [120,135]$.
 
-\noindent\textbf{CRediT, Competing Interests, \& AI Disclosure (\code{B41}):} Alexander Stephen Donahue (ORCID \code{0009-0006-8168-9648}) conceived, directed, validated, and edited this research; no competing interests or external funding exist. AI tools (Antigravity / Gemini~4 Neon, cross-audited against sibling seats in \code{0thernes/\allowbreak erdos-142-atlas}) assisted with code, formalization, and drafting under deterministic machine verification. Full narrative, all 6 figures, 57 R7 audit findings (\code{F01}--\code{F57}), 10-pass review log (\code{docs/\allowbreak reviews/}), literature log, export-control screen, and SHA-256 manifests accompany the Markdown/HTML/PDF edition in \code{paper/}.
+\noindent\textbf{CRediT, Competing Interests, \& AI Disclosure (\code{B41}):} Alexander Stephen Donahue (ORCID \code{0009-0006-8168-9648}) conceived and directed the project. Independent specialist review remains pending. As declared by the author, no competing interests or external funding exist. AI tools (Antigravity / Gemini~4 Neon, cross-audited against sibling seats in \code{0thernes/\allowbreak erdos-142-atlas}) assisted with code, formalization, and drafting under deterministic machine verification. Full narrative, all 6 figures, 57 R7 audit findings (\code{F01}--\code{F57}), 10-pass review log (\code{docs/\allowbreak reviews/}), literature log, export-control screen, and SHA-256 manifests accompany the Markdown/HTML/PDF edition in \code{paper/}.
 
 \begin{thebibliography}{99}
 
@@ -354,7 +354,7 @@ J.~Leng, A.~Sah, and M.~Sawhney, \emph{Improved bounds for Szemer\'edi's theorem
 OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences \code{A003002}--\code{A003005}, \code{A051013}, \code{A262347}, \code{A304884}, and \code{A334187}, \url{https://oeis.org}, CC BY-SA~4.0.
 
 \bibitem{RaffZeilberger2009}
-P.~Raff and D.~Zeilberger, \emph{On the maximum density of sets avoiding arithmetic progressions of bounded common difference}, preprint \code{arXiv:0907.2831v2} (2009).
+P.~Raff and D.~Zeilberger, \emph{Finite Analogs of Szemer\'edi's Theorem}, preprint \code{arXiv:0907.2831v2} (2009).
 
 \bibitem{Raghavan2026}
 M.~Raghavan, \emph{Improved upper bounds for Roth's theorem}, preprint \code{arXiv:2603.27045v3} (2026; unrefereed).

@@ -12,6 +12,8 @@ import html
 import re
 import subprocess
 import sys
+import tempfile
+from urllib.parse import urljoin
 from pathlib import Path
 
 import markdown
@@ -318,7 +320,7 @@ def main() -> int:
     no_code = re.sub(r"<(pre|code)\b[^>]*>[\s\S]*?</\1>", "", body_html)
     leaks = re.findall(r"\\(?:frac|tfrac|sqrt|beta|Theta|mathrm|mathbb|mathcal|left|right|le\b|ge\b|log|exp)", no_code)
     if leaks:
-        print(f"WARNING: raw LaTeX tokens detected in HTML: {set(leaks)}", file=sys.stderr)
+        raise ValueError(f"Unrendered LaTeX in HTML: {set(leaks)}")
 
     full_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -341,17 +343,38 @@ def main() -> int:
         print("Chrome not found; skipping PDF print.", file=sys.stderr)
         return 1
 
-    file_uri = HTML_PATH.resolve().as_uri()
+    # Preserve relative links offline. During PDF printing, resolve document
+    # links against the public repository so Chrome cannot embed a build path.
+    public_root = "https://github.com/0thernes/erdos-142-frontier-dossier/blob/main/"
+
+    def public_anchor(m: re.Match[str]) -> str:
+        href = html.unescape(m.group(1))
+        if href.startswith(("https://", "#")):
+            return m.group(0)
+        dest = urljoin(public_root + "paper/", href)
+        if not dest.startswith(public_root):
+            raise ValueError("Unsupported local PDF link")
+        return 'href="' + html.escape(dest, quote=True) + '"'
+
+    printable = re.sub(r'href="([^"]*)"', public_anchor, full_html)
     cmd = [
         str(chrome),
         "--headless=new",
         "--disable-gpu",
-        "--no-sandbox",
+        "--disable-background-networking",
+        "--no-first-run",
         "--no-pdf-header-footer",
-        f"--print-to-pdf={PDF_PATH.resolve()}",
-        file_uri,
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    with tempfile.TemporaryDirectory(prefix="dossier-print-") as profile, tempfile.TemporaryDirectory(dir=PAPER_DIR) as scratch:
+        cmd.insert(1, f"--user-data-dir={profile}")
+        preview = Path(scratch) / "print.html"
+        preview.write_text(printable.replace('src="../', 'src="../../'), encoding='utf-8')
+        output = Path(scratch) / "document.pdf"
+        cmd.extend([f"--print-to-pdf={output.resolve()}", preview.as_uri()])
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=150)
+        if res.returncode or not output.is_file() or not output.stat().st_size:
+            raise RuntimeError(f"Chrome print failed: {res.stderr}")
+        output.replace(PDF_PATH)
     if res.returncode != 0 or not PDF_PATH.exists():
         print(f"Chrome PDF failed ({res.returncode}): {res.stderr}", file=sys.stderr)
         return 1
