@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Infinite sets and adjacent maxima · 17 December 2026.** The [paired prefix study](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/paired_prefix) uses two pieces of one optimizer beyond the [separated-block restriction](lab/quarter_windows/README.md). It gives a strict improvement under an explicit doubling hypothesis. The [translated gap study](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/translated_gaps) proves that, for any prescribed index, small gaps have upper Banach density zero using Szemerédi’s theorem. The [bounded-subsequence criterion](lab/persistent_gap/README.md) would still apply even to a sparse subsequence. Neither all-length question is settled.
+
 **Five-strip volume comparison · 17 December 2026 · computer-assisted.** A [different integer test](lab/tower_rounded/README.md) narrows the interval for the same operator from 73 to 55 units of 10⁻¹¹. Lean checks the 514 rows and the two obstructions to tighter endpoints with this table. The [paper](lab/tower_rounded/Rounded.pdf) gives the analytic argument. The discrete transfer remains separate.
 
 **Uniform moment criterion · 17 December 2026 · proof-checked.** The [new study](lab/interior_moments/README.md) proves the doubling test for any sequence of cardinalities uniformly separated from zero and full rank. The fraction may oscillate. Under doubling, convergence is uniform up to full rank. The limit itself remains open.

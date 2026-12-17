@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **SP-35 and SP-46 · 17 December 2026 · derived.** Linked the [uniform count of exceptional lengths](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/translated_gaps) and [paired prefix construction](https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/paired_prefix) at a fixed Atlas revision. The conditional doubling implication is proof-checked. The logarithmic-density bound uses Behrend on paper.
+
 - **Five-strip volume comparison · 17 December 2026 · computer-assisted.** A [different integer test](lab/tower_rounded/README.md) narrows the interval for the same operator from 73 to 55 units of 10⁻¹¹. Lean checks the 514 rows and the two obstructions to tighter endpoints with this table. The [paper](lab/tower_rounded/Rounded.pdf) gives the analytic argument. The discrete transfer remains separate.
 
 - **Signed product transfer · 17 December 2026 · proof-checked.** [The formal construction](lab/sharp_copies_product/README.md) derives the centered energy bound and both local forms from signed block weights. The proof ends at an exact-size moment witness for disjoint copies. The single-domain Fourier estimate remains separate.
