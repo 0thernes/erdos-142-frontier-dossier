@@ -35,7 +35,7 @@ def main():
         root = Path(tmp)
         for src in list(eleven.glob("*.lean")) + [eleven / "verify11.py"]:
             shutil.copyfile(src, root / src.name)
-        subprocess.run([sys.executable, "-B", "verify11.py"], env=env, cwd=root, check=True)
+        subprocess.run([sys.executable, "-B", "verify11.py", "--memory", "6144"], env=env, cwd=root, check=True)
         lib = project / ".lake/build/lib/lean"
         env["LEAN_PATH"] = os.pathsep.join([str(root), str(lib)])
         names = ["WFWords", "WFTab13", "WFMask13", "WFCover13"]
