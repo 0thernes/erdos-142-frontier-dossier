@@ -7,6 +7,7 @@ on:
       - 'lab/five_blocks/**'
       - 'lab/scale_growth/**'
       - 'lab/scale_limits/**'
+      - 'lab/growing_windows/**'
       - '.github/workflows/sharp-growth.yml'
   workflow_dispatch:
 
@@ -63,9 +64,10 @@ jobs:
           checkout_pin mathlib leanprover-community/mathlib4 56a005855ea17e0b0958f73ec801ae140b0a1679
           checkout_pin PNT AlexKontorovich/PrimeNumberTheoremAnd a4fb6989b07e9c76b511807ae93e33e25b820e9b
           checkout_pin arch hanwenzhu/LeanArchitect 9f3bb53916b9d6fa05b7777389e1844f82b1c9a6
-      - name: Fetch the Mathlib modules and check the six local sources
+      - name: Fetch the Mathlib modules and check the seven local sources
         run: |
           deps=(--mathlib "$RUNNER_TEMP/mathlib" --pnt "$RUNNER_TEMP/PNT" --arch "$RUNNER_TEMP/arch")
-          targets=$(python -B lab/scale_limits/replay.py "${deps[@]}" --cache-targets)
+          python -B lab/growing_windows/test_growing.py | diff -u lab/growing_windows/finite.txt -
+          targets=$(python -B lab/growing_windows/replay_growing.py "${deps[@]}" --cache-targets)
           (cd "$RUNNER_TEMP/mathlib" && lake exe cache get $targets)
-          python -B lab/scale_limits/replay.py "${deps[@]}"
+          python -B lab/growing_windows/replay_growing.py "${deps[@]}"

@@ -1,0 +1,179 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\limi}{\mathop{\rm lim\,inf}_{N\to\infty}}
+\title[Prescribed prefixes and eventual gaps]{Prescribed prefixes and sharp lower limits\\for progression-free sets with eventual gaps}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. AI-assisted research note. Priority and independent peer review remain unverified.}
+\subjclass[2020]{11B25, 11B75, 05D10}
+\keywords{Arithmetic progressions, extremal functions, prescribed initial segments, Lean 4}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We prescribe any admissible finite initial segment of a set avoiding
+$k$-term arithmetic progressions and retain the optimal lower limit
+$2/n$ of its count divided by the finite maximum, within a class
+defined by eventual dyadic gaps. In particular, for $k=6t+3$,
+$t\ge1$, one set attains the optimal two-prefix loss $1/(3k-4)$
+and simultaneously the sharp lower limit in this class.
+The lower limit is $1/2$ at $k=9$ and $2/3$ for $k\ge15$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and notation}
+Write $A(N)=|A\cap[0,N)|$ for $A\subseteq\N=\{0,1,\ldots\}$.
+Call $A$ free if it contains no $a,a+d,\ldots,a+(k-1)d$ with
+$d\ge1$. Write $r_k(N)$ for the largest possible $A(N)$.
+Erd\H{o}s problem 142 asks for an asymptotic formula for this maximum
+\cite{ep}. Here we ask whether a single set can realize
+a prescribed short pattern while retaining optimal long-run performance
+under a specified restriction on its support.
+
+Fix integers $k,n$ satisfying
+\begin{equation}\label{range}
+ k\ge5,\qquad 3\le n\le6,\qquad 2(n+2)\le (k-1)(n-2).
+\end{equation}
+For integers $j\ge0$ put $B_j=(n+2)2^j$ and $M_j=2n\,2^j$.
+Call a set \emph{eventually gapped} if it misses $[B_j,M_j)$
+whenever $B_j\ge H_0$, for some $H_0$. The threshold can depend
+on the set.
+
+\begin{theorem}\label{main}
+Let $H$ be a positive integer with $2H\ge n+2$, and let $S$ be a
+free subset of $[0,H)$. Among infinite, eventually gapped free sets
+$A$ with $A\cap[0,H)=S$, the maximum of
+\[
+                  \limi \frac{A(N)}{r_k(N)}
+\]
+is exactly $2/n$. One maximizing set is empty on $[H,2H)$ and
+agrees with the complete-block construction from $2H$ onward.
+\end{theorem}
+Shorter prescriptions can be padded with zeros to meet the size
+condition. The theorem gives no uniform guarantee at the prescribed
+lengths, which may even be empty.
+
+\section{Inputs and proof}
+We use two results from the complete-block study \cite{blocks}.
+Take $P$ to consist of the first four integers and a translated
+optimizer of length $4\cdot2^j$ in each interval $[M_j,2B_j)$.
+The formal construction fixes one optimizer at each length.
+Under \eqref{range}, $P$ is free, misses every gap, and satisfies
+\begin{equation}\label{P}
+ \limi P(N)/r_k(N)=2/n .
+\end{equation}
+Every free set missing every gap has lower limit at most $2/n$.
+These inputs use the lower-limit theorem and its competitor bound.
+Convergence of the ratio is unnecessary.
+
+\begin{lemma}\label{cross}
+Let $P$ be any free set missing every gap. Then
+$A=S\cup(P\cap[2H,\infty))$ is free.
+\end{lemma}
+\begin{proof}
+Suppose a forbidden progression starts at $a$ and ends at $b$.
+Only the case $a<H$ and $b\ge2H$ requires attention.
+Locate the unique shell $B_j\le b<2B_j$, which exists since
+$b\ge n+2$. Then $H<B_j$ and
+\[
+ (k-1)d\le b<2B_j\le(k-1)(M_j-B_j).
+\]
+The gap $[B_j,M_j)$ contains no point of $A$. The first term
+at least $B_j$ has a predecessor smaller than $B_j$, so it is
+strictly smaller than $M_j$. This is a contradiction.
+We used the shell containing the \emph{last} term because a large
+step can jump the initial buffer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+The counts of $P$ are unbounded since each occupied block
+contributes at least one point. Hence $r_k(N)\to\infty$.
+If two sets agree from $L$ onward, the difference of their counts
+at every $N\ge L$ is their count difference at $L$. Dividing by
+$r_k(N)$ shows that their lower limits agree.
+
+For the lower bound take $P$ from \eqref{P} and apply
+Lemma~\ref{cross}. The resulting set is infinite and misses every
+gap with $B_j\ge H$. For $N\ge2H$ its count is exactly
+$P(N)+|S|-P(2H)$. For the upper bound take any eventually
+gapped competitor and delete its points below $2H_0$.
+All gaps with $B_j<H_0$ end before $2H_0$ because $M_j<2B_j$.
+The modified set misses every gap. Apply the competitor bound
+from \cite{blocks} and use invariance under the finite deletion.
+\end{proof}
+
+\section{Two early optima and one infinite witness}
+\begin{corollary}\label{joint}
+Let $k=6t+3$, $t\ge1$, with $n$ as in \eqref{range}.
+There is an infinite, eventually gapped free set $A$ for which
+\begin{align*}
+ A(2k-1)&=r_k(2k-1),& A(3k-1)&=r_k(3k-1)-1,\\
+ \limi A(N)/r_k(N)&=2/n.
+\end{align*}
+This set minimizes the larger of the relative losses at the two
+displayed lengths, even in comparison with unrestricted free sets.
+\end{corollary}
+\begin{proof}
+By the two-prefix calculation in \cite{prefix}, the two maxima are
+$2k-2$ and $3k-4$, and every free set falls short at one length.
+Consequently the worse relative loss is at least $1/(3k-4)$.
+In $[0,3k-1)$ omit exactly $k-1,2k-1,2k,2k+1$.
+The finite attainment theorem of \cite{prefix} proves that this
+set is free with counts $2k-2$ and $3k-5$. Apply Theorem~\ref{main}
+with $H=3k-1$. The losses are $0$ and $1/(3k-4)$.
+\end{proof}
+
+For example, at $k=9$ the counts at $17$ and $26$ are $16$ and
+$22$. Taking $n=4$ gives lower limit $1/2$. At $k=15$ they are
+$28$ and $40$ at $29$ and $44$. Taking $n=3$ gives lower limit
+$2/3$ and remains admissible at larger $k$ in this congruence class.
+
+\section{Why the buffer matters}
+A direct splice at $H$ can fail, even with an optimal block.
+Take $k=5$, $n=6$, $H=10$, $S=\{3,6,9\}$.
+The first complete block of $P$ occupies every site from $12$
+through $15$ since $r_5(4)=4$. The set
+$S\cup(P\cap[10,\infty))$ therefore contains the progression
+$3,6,9,12,15$. This example does not imply that the factor two
+in the construction is necessary.
+
+As a separate finite check we tested $7{,}800$ admissible initial
+segments with $\lceil(n+2)/2\rceil\le H\le10$ at the four
+pairs $(k,n)=(5,6),(6,5),(7,4),(11,3)$. The test tail takes the
+first $\min(k-1,4\cdot 2^j)$ sites of each of six allowed blocks,
+with the initial four sites. Every buffered splice passed.
+These checks use short free tails to test the crossing lemma.
+They provide no numerical evidence for a limiting constant.
+
+\section{Formal verification and scope}
+The files \texttt{Seed.lean} and \texttt{After.lean} use Lean 4.35.0.
+The first treats a Boolean characteristic function whose restriction
+alone is admissible. The second combines the earlier
+\texttt{Attain} and \texttt{ExactLimit} modules.
+\texttt{Seed.compare} allows an eventual one-sided count advantage
+at most $\epsilon r_k(N)$ for every $\epsilon>0$.
+\texttt{Seed.same\_limit} treats a finite change.
+\texttt{Seed.late\_upper}, \texttt{Seed.prescribe} and
+\texttt{Seed.joint} state the bounds and simultaneous attainment.
+The relative loss interpretation also uses the earlier
+\texttt{ScaleGrowth.obstruction\_relative}. The accompanying replay
+instructions give the exact source revisions and kernel checks.
+No conclusion is drawn about the optimal unrestricted lower limit
+or an asymptotic equivalent for $r_k$.
+
+\begin{thebibliography}{9}
+\bibitem{ep} T. F. Bloom, \emph{Erd\H{o}s Problem 142},
+\url{https://www.erdosproblems.com/142}.
+\bibitem{blocks} A. S. Donahue, \emph{Tracking finite progression-free
+maxima with complete dyadic blocks}, v1.1.0, 12 December 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/short-blocks-v1.1.0/lab/short_blocks}{paper and Lean sources}.
+\bibitem{prefix} A. S. Donahue, \emph{One infinite set for all finite
+progression-free optima}, 12 December 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/short-blocks-v1.1.0/lab/uniform_prefix}{paper and Lean sources}.
+\end{thebibliography}
+\end{document}

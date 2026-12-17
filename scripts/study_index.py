@@ -8,13 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs" / "STUDY_INDEX.md"
 SECTIONS = {
     "Dilation, sampling and asymptotic tests": (
-        "growth_bridge interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits scale_stability "
+        "growth_bridge prime_block_doubling interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits growing_windows scale_stability "
         "angle28 dyadic_regularity dyadic_sampling dyadic_splits rounded_cuts triangle_criterion half_triangle "
         "power_residual order_criterion cube_orbits exceptional_cutoffs"
     ),
     "Adjacent lengths, distributions and prescribed prefixes": (
         "persistent_gap_km adjacent_agreement prime_windows adjacent_windows power_profiles adjacent_persistence profile_supplement persistent_gap "
-        "uniform_variation period_transfer prefix_profiles quarter_windows partition_law uniform_prefix short_blocks uniform_prefix_k3_wall"
+        "uniform_variation period_transfer prefix_profiles quarter_windows partition_law uniform_prefix short_blocks prescribed_prefixes uniform_prefix_k3_wall"
     ),
     "Counting, maximal sets and games": (
         "local_curvature interval_shape adjacent_coefficients stride_centers rank_concentration saturation_powers "

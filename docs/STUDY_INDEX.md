@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **103 study guides** and **99 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **106 study guides** and **102 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -19,6 +19,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | Study and evidence | Papers | Files |
 | --- | --- | --- |
 | [A common extremal function for the interval papers](../lab/growth_bridge/README.md) | [PDF](../lab/growth_bridge/GrowthBridge.pdf) | [Source](../lab/growth_bridge/) |
+| [Uniform doubling by separated prime blocks](../lab/prime_block_doubling/README.md) | [PDF](../lab/prime_block_doubling/PrimeBlocks.pdf) | [Source](../lab/prime_block_doubling/) |
 | [When do the four interval maxima agree?](../lab/interval_models/README.md) | See guide | [Source](../lab/interval_models/) |
 | [SP-34 · One extremum for three proofs](../lab/sp34_bridge/README.md) | [PDF](../lab/sp34_bridge/Bridge.pdf) | [Source](../lab/sp34_bridge/) |
 | [Uniform growth for progression-free intervals below the golden ratio](../lab/interval_growth/README.md) | [PDF](../lab/interval_growth/paper.pdf) | [Source](../lab/interval_growth/) |
@@ -27,6 +28,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [A uniform gain at dilation five thirds for progression-free sets](../lab/five_thirds/README.md) | [PDF](../lab/five_thirds/Envelope.pdf) | [Source](../lab/five_thirds/) |
 | [Sharp density variation for progression-free sets as the progression length grows](../lab/scale_growth/README.md) | [PDF](../lab/scale_growth/Growth.pdf) | [Source](../lab/scale_growth/) |
 | [Sharp density variation for progression-free sets as the progression length grows](../lab/scale_limits/README.md) | [PDF](../lab/scale_limits/GrowthII.pdf) | [Source](../lab/scale_limits/) |
+| [Sharp density loss on growing intervals](../lab/growing_windows/README.md) | [PDF](../lab/growing_windows/Growing.pdf) | [Source](../lab/growing_windows/) |
 | [Five-term constructions and density stability](../lab/scale_stability/README.md) | [FiveTerms](../lab/scale_stability/FiveTerms.pdf) · [Stability](../lab/scale_stability/Stability.pdf) | [Source](../lab/scale_stability/) |
 | [Doubling losses in the Atlas countermodel](../lab/angle28/README.md) | [PDF](../lab/angle28/Doubling.pdf) | [Source](../lab/angle28/) |
 | [Dyadic oscillation and simultaneous regularity of progression-free sets](../lab/dyadic_regularity/README.md) | [PDF](../lab/dyadic_regularity/paper.pdf) | [Source](../lab/dyadic_regularity/) |
@@ -59,6 +61,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
 | [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
 | [Tracking finite progression-free maxima with complete dyadic blocks](../lab/short_blocks/README.md) | [PDF](../lab/short_blocks/ShortBlocks.pdf) | [Source](../lab/short_blocks/) |
+| [Prescribed prefixes and sharp lower limits with eventual gaps](../lab/prescribed_prefixes/README.md) | [PDF](../lab/prescribed_prefixes/PrescribedPrefixes.pdf) | [Source](../lab/prescribed_prefixes/) |
 | [Universal $k = 3$ Uniform Prefix $1/4$ Pure-Gap Wall & Pythagorean-Comma Obstruction](../lab/uniform_prefix_k3_wall/README.md) | See guide | [Source](../lab/uniform_prefix_k3_wall/) |
 
 ## Counting, maximal sets and games

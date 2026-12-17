@@ -1,0 +1,2 @@
+Minimal subsets checked: 14560
+Prime selections checked: 716
