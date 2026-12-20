@@ -1,0 +1,100 @@
+name: Rank concentration and rounded tower
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/rank_concentration/**'
+      - 'lab/tower_rounded/**'
+      - 'lab/tower_envelope_record/**'
+      - 'scripts/rank_and_rounded/**'
+      - '.github/workflows/rank-and-rounded.yml'
+  pull_request:
+    paths:
+      - 'lab/rank_concentration/**'
+      - 'lab/tower_rounded/**'
+      - 'lab/tower_envelope_record/**'
+      - 'scripts/rank_and_rounded/**'
+      - '.github/workflows/rank-and-rounded.yml'
+
+permissions:
+  contents: read
+
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+  MATHLIB_REV: 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+jobs:
+  rank:
+    name: Check the two rank statements and the finite stress cases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean and fetch the five pinned Mathlib imports
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          git init -q mathlib
+          git -C mathlib fetch -q --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git -C mathlib checkout -q --detach FETCH_HEAD
+          cd mathlib
+          test "$(git rev-parse HEAD)" = "$MATHLIB_REV"
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Exp \
+            Mathlib.Data.Finset.Max Mathlib.Data.Finset.Image \
+            Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - run: python3 -I -B scripts/rank_and_rounded/audit.py --mathlib "$RUNNER_TEMP/mathlib"
+
+  tower:
+    name: Rebuild 4,227,201 nodes and compare all 514 rows and 17 reports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the tower toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+      - run: python3 -I -B -u scripts/rank_and_rounded/audit.py --tower
+
+  papers:
+    name: Rebuild both papers and check the published numerical tables
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I -B scripts/rank_and_rounded/audit.py
+      - name: Compile in a clean directory and inspect both editions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+          for source in lab/rank_concentration/Ranks.tex lab/tower_rounded/Rounded.tex; do
+            stem=$(basename "$source" .tex)
+            for pass in 1 2; do
+              xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$RUNNER_TEMP" "$source"
+            done
+            if grep -E 'LaTeX Warning: (Reference|Citation|There were undefined)|Missing character:' "$RUNNER_TEMP/$stem.log"; then
+              exit 1
+            fi
+            for pdf in "${source%.tex}.pdf" "$RUNNER_TEMP/$stem.pdf"; do
+              pdftotext -layout "$pdf" "$RUNNER_TEMP/paper.txt"
+              test -s "$RUNNER_TEMP/paper.txt"
+              if [ "$stem" = Rounded ]; then
+                grep -Fq '0.58050965926' "$RUNNER_TEMP/paper.txt"
+                grep -Fq '0.58050965981' "$RUNNER_TEMP/paper.txt"
+              else
+                grep -iq 'Theorem 3' "$RUNNER_TEMP/paper.txt"
+                grep -iq 'Corollary 2' "$RUNNER_TEMP/paper.txt"
+              fi
+            done
+          done

@@ -1,0 +1,52 @@
+/-!
+Append this independent statement check to Ranks.lean in a temporary file.
+The statements spell out the order statistics, both rays, log curvature
+and paired sums without using any definitions from the implementation.
+The checked conclusions are the log and cross-product forms used in
+the paper. Neither sharpness nor the limiting theorem is assumed here.
+-/
+namespace RankConcentrationContracts
+
+open Finset
+
+/-- The k-th largest log weight, counting every tie with multiplicity. -/
+def atRank (U : Finset ℤ) (F : ℤ → ℝ) (k : ℕ) (t : ℝ) : Prop :=
+  (∃ S ⊆ U, S.card = k ∧ ∀ x ∈ S, t ≤ F x) ∧
+  ∀ S ⊆ U, S.card = k → ∃ x ∈ S, F x ≤ t
+
+/-- Taking both signs covers [x-k,x+k] for k ≥ 1. The curvature
+centers range from x-(k-1) to x+(k-1), including both endpoints. -/
+def neighborhood (U : Finset ℤ) (F : ℤ → ℝ) (k : ℕ) (t C : ℝ) : Prop :=
+  ∀ x ∈ U, t ≤ F x → ∀ s : ℤ, (s = 1 ∨ s = -1) →
+    (∀ i : ℕ, i ≤ k+1 → x + s * ((i : ℤ) - 1) ∈ U) ∧
+    ∀ i : ℕ, i < k →
+      2 * F (x + s * (((i+1 : ℕ) : ℤ) - 1)) ≤
+        F (x + s * ((i : ℤ) - 1)) +
+        F (x + s * (((i+2 : ℕ) : ℤ) - 1)) + C
+
+/-- Theorem 1, inequality only, in logarithms. -/
+theorem twoRank {U : Finset ℤ} {F : ℤ → ℝ} {k : ℕ} {b d C : ℝ}
+    (hk : 0 < k) (hc : 0 ≤ C)
+    (hb : atRank U F k b) (hd : atRank U F (k+2) d)
+    (hi : neighborhood U F k b C) :
+    b - C * ((k : ℝ) + 1) / 2 ≤ d := by
+  exact RankConcentration.jump (U := U) (F := F) (k := k)
+    (b := b) (d := d) (C := C) hk hc hb hd hi
+
+/-- Corollary 2, cross-multiplied. Index i enumerates pairs from zero. -/
+theorem evenPrefix {U : Finset ℤ} {F : ℤ → ℝ} {f : ℕ → ℝ} {C : ℝ} {M : ℕ}
+    (hc : 0 ≤ C)
+    (hr : ∀ k, 1 ≤ k → k ≤ 2*M → atRank U F k (f k))
+    (hi : ∀ k, 1 ≤ k → k+2 ≤ 2*M → neighborhood U F k (f k) C)
+    (m : ℕ) (hm : m ≤ M) :
+    (∑ i ∈ range m, (Real.exp (f (2*i+1)) + Real.exp (f (2*i+2)))) *
+      (∑ i ∈ range M, Real.exp (-C * ((i : ℝ) + 1)^2 / 2)) ≤
+    (∑ i ∈ range M, (Real.exp (f (2*i+1)) + Real.exp (f (2*i+2)))) *
+      (∑ i ∈ range m, Real.exp (-C * ((i : ℝ) + 1)^2 / 2)) := by
+  exact RankConcentration.prefixBound (U := U) (F := F) (f := f)
+    (C := C) (M := M) hc hr hi m hm
+
+#print axioms twoRank
+#print axioms evenPrefix
+
+end RankConcentrationContracts
