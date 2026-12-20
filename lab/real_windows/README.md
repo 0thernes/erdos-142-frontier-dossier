@@ -32,3 +32,9 @@ tectonic Wide.tex
 The replay uses a fresh directory for this independent module graph. Both studies have a top-level file called Wide.lean. Keep their build directories separate. The script checks five inherited and seven additional declaration reports, allowing only propositional extensionality, classical choice and quotient soundness. The upstream Wiener file has unrelated unfinished declarations as detailed in the build notes. The dependency check is specific to the named theorems. The separate exact tests cover 51 grids, 254 refinement exchanges and 357 targets.
 
 AI assistance was used for derivation, verification, formalization and writing. No priority or peer review is claimed.
+
+## Check the statement and the files
+
+[Statement.lean](Statement.lean) spells out the eventual lower bound, the logarithmic growth condition, both positive integer lengths, their relative size, the density ratio and the limit. The replay compiles this example against the named theorem, then compares the freshly printed dependencies with [axioms.txt](axioms.txt). This checks the theorem against the displayed formulation relative to the interval maximum `r`. A change to the definition of `r` itself still requires mathematical review.
+
+From the repository root, run `python -B scripts/study_integrity.py --study real_windows` to check the tracked files, including the manuscript and PDF. A file digest only identifies bytes. Run the full Lean replay above to verify the proof.

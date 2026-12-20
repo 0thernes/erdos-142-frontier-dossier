@@ -35,6 +35,7 @@ def main():
         modules["Growing"] = options.lab.resolve() / "growing_windows" / "Growing.lean"
         for name in ("WindowNet", "WindowCost", "Wide"):
             modules[name] = HERE / (name + ".lean")
+        modules["Statement"] = HERE / "Statement.lean"
         return modules, sorted(set(targets) | {"Mathlib.Analysis.SpecialFunctions.Log.Basic"})
 
     base.sources = with_growing
@@ -56,7 +57,12 @@ def main():
             if not source.startswith("import Sharp\n"):
                 raise RuntimeError("Unexpected audit template.")
             audit.write_text("import Growing\nimport Wide\n" + source, encoding="utf8")
-        return run(cmd, cwd, env)
+        output = run(cmd, cwd, env)
+        if cmd[-1] == "Audit.lean":
+            saved = (HERE / "axioms.txt").read_text(encoding="utf8").splitlines()
+            if not saved or output.splitlines()[-len(saved):] != saved:
+                raise RuntimeError("The recorded dependency reports differ from the fresh replay.")
+        return output
 
     base.run = with_audit
     base.replay(args)

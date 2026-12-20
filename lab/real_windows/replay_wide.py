@@ -35,6 +35,7 @@ def main():
             raise RuntimeError("Review the upstream module order before extending it.")
         for name in ("Coins", "Chain", "Comparison", "Wide"):
             modules[name] = HERE / f"{name}.lean"
+        modules["Statement"] = HERE / "Statement.lean"
         return modules, targets
 
     base.sources = with_grid
@@ -53,7 +54,12 @@ def main():
             if not source.startswith("import Sharp\n"):
                 raise RuntimeError("Unexpected audit template.")
             audit.write_text("import Wide\n" + source, encoding="utf8")
-        return run(cmd, cwd, env)
+        output = run(cmd, cwd, env)
+        if cmd[-1] == "Audit.lean":
+            saved = (HERE / "axioms.txt").read_text(encoding="utf8").splitlines()
+            if not saved or output.splitlines()[-len(saved):] != saved:
+                raise RuntimeError("The recorded dependency reports differ from the fresh replay.")
+        return output
 
     base.run = with_audit
     base.replay(args)

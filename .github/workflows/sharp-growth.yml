@@ -4,6 +4,7 @@ on:
     branches: [main]
     tags: ['v*']
     paths:
+      - 'scripts/study_integrity.py'
       - 'lab/five_blocks/**'
       - 'lab/scale_growth/**'
       - 'lab/scale_limits/**'
@@ -53,6 +54,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify the complete tracked study inventory
+        run: python -B scripts/study_integrity.py --study wide_windows --study real_windows
       - name: Install Lean and fetch the three pinned upstream revisions
         run: |
           curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0

@@ -21,4 +21,4 @@ git -C "$mrst" checkout --detach bc1decf57c303804575d6f3299f13d32f3135555
 python -B verify13.py --mrst "$mrst"
 ~~~
 
-The script builds the two MRST targets, copies the 11-term proof to a temporary directory, runs its checker and builds the 20 local modules there. It rejects warnings, compilation failures, changes in the recorded dependency reports and dependencies outside the standard three axioms. The accepted source files contain the explicit ordering of each finite case, so no external search program is needed.
+The script builds the two MRST targets, copies the 11-term proof to a temporary directory, runs its checker, compares all 18 declaration names and dependencies with [the reference record](../kernel11/Replay.txt) and builds the 20 local modules there. It rejects warnings, compilation failures, changes in the recorded dependency reports and dependencies outside the standard three axioms. The accepted source files contain the explicit ordering of each finite case, so no external search program is needed.

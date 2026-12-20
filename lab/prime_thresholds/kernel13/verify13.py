@@ -15,6 +15,23 @@ LEAN = "+leanprover/lean4:v4.35.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
+def check_eleven(root, eleven):
+    """Check declaration identity as well as the upstream checker's counts."""
+    record = (eleven / "Replay.txt").read_text(encoding="utf8").splitlines()
+    if record[:3] != ["Lean 4.35.0", "Dependency: 0thernes/erdos142-mrst-all-prime " + PIN, ""]:
+        raise RuntimeError("Unexpected eleven-term replay header")
+    expected = record[3:]
+    actual = [
+        line for log in root.glob("*.log")
+        for line in log.read_text(encoding="utf8").splitlines()
+        if " depends on axioms: " in line
+    ]
+    names = [line.partition("' depends on axioms: ")[0] for line in expected]
+    if len(set(names)) != 18 or len(expected) != 18 or sorted(actual) != sorted(expected):
+        raise RuntimeError("Eleven-term declaration reports differ from kernel11/Replay.txt")
+    print("Matched all 18 eleven-term declarations and their dependencies.", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mrst", type=Path, required=True)
@@ -36,6 +53,7 @@ def main():
         for src in list(eleven.glob("*.lean")) + [eleven / "verify11.py"]:
             shutil.copyfile(src, root / src.name)
         subprocess.run([sys.executable, "-B", "verify11.py", "--memory", "6144"], env=env, cwd=root, check=True)
+        check_eleven(root, eleven)
         lib = project / ".lake/build/lib/lean"
         env["LEAN_PATH"] = os.pathsep.join([str(root), str(lib)])
         names = ["WFWords", "WFTab13", "WFMask13", "WFCover13"]

@@ -28,6 +28,12 @@ python -B replay_wide.py --mathlib "$deps/mathlib" --pnt "$deps/PNT" --arch "$de
 tectonic Wide.tex
 ~~~
 
-Use Lean 4.35.0 and Python 3.12. The replay builds 28 modules in a fresh directory, including the two-prime study, and checks eleven named declarations. The four new reports are in [axioms.txt](axioms.txt). The allowed standard dependencies are propositional extensionality, classical choice and quotient soundness. See [the upstream notes](../scale_limits/BUILD.md) concerning unused statements in Wiener. The [rational tests](test_wide.py) exercise 2,953 sets and 20,671 targets separately from the proof.
+Use Lean 4.35.0 and Python 3.12. The replay builds 29 modules in a fresh directory, including the two-prime study, and checks eleven named declarations. The four new reports are in [axioms.txt](axioms.txt). The allowed standard dependencies are propositional extensionality, classical choice and quotient soundness. See [the upstream notes](../scale_limits/BUILD.md) concerning unused statements in Wiener. The [rational tests](test_wide.py) exercise 2,953 sets and 20,671 targets separately from the proof.
 
 AI assistance was used for derivation, formalization, verification and writing. No priority or peer-review claim is made.
+
+## Check the statement and the files
+
+[Statement.lean](Statement.lean) spells out the eventual lower bound, the logarithmic growth condition, both positive integer lengths, their relative size, the density ratio and the limit. The replay compiles this example against the named theorem, then compares the freshly printed dependencies with [axioms.txt](axioms.txt). This checks the theorem against the displayed formulation relative to the interval maximum `r`. A change to the definition of `r` itself still requires mathematical review.
+
+From the repository root, run `python -B scripts/study_integrity.py --study wide_windows` to check the tracked files, including the manuscript and PDF. A file digest only identifies bytes. Run the full Lean replay above to verify the proof.

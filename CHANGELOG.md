@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **20 December 2026.** Corrected the [prime threshold inventory](lab/prime_thresholds/README.md) and links to the Atlas DRAT evidence. The combined replay checks the names and dependencies of all 18 eleven-term declarations. The [integer](lab/wide_windows/Statement.lean) and [real](lab/real_windows/Statement.lean) window replays now type-check the expanded statements and check the saved reports. The [inventory checker](scripts/study_integrity.py) detects missing and stale entries in all three packages.
 - **Triple cutoff verification · December 2026.** The [combined replay](docs/TRIPLE_CUTOFF.md) checks two finite searches, 32 Lean modules and 33 named dependency reports. Six mutation tests exercise missing or modified evidence. The workflow separates compilation from the finite checks and the guide distinguishes the written logarithmic-density corollary.
 
 - **20 December 2026.** Added [one-chain transfer and interval packing](lab/orbit_transfer/README.md) and [sliding progression counts](lab/square_increment/README.md). The three papers have separate statements of scope. The proposed density drop has no complete formal proof. The two limits remain open.
