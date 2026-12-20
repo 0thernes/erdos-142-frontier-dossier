@@ -1,21 +1,23 @@
 cff-version: 1.2.0
-message: "If you use these Lean 4 proofs, Rust certificate verifiers, exact datasets, white paper, or formalization audits, please cite this repository."
+message: "Cite this version for the archived release. For subsequent studies on main, cite the study title, path and exact Git revision used."
 title: "Erdős #142 Frontier Dossier — constructions, stability and verification"
 type: software
 version: "2.7.0"
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25240532"
+commit: "2a5940823296d92ea611b0e8f6a508f7e348333d"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/erdos-142-frontier-dossier"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25120448"
-    description: "Zenodo version DOI for GitHub release v2.2.0. This is not the DOI of the version field above."
+    description: "Historical Zenodo archive of GitHub release v2.2.0."
   - type: doi
     value: "10.5281/zenodo.25120975"
-    description: "Zenodo version DOI for GitHub release v2.3.0, the last release whose Zenodo version label matches its tag."
+    description: "Historical Zenodo archive of GitHub release v2.3.0."
   - type: doi
     value: "10.5281/zenodo.24851291"
-    description: "Zenodo concept DOI for all GitHub releases of this repository. It resolves to the latest archived release."
+    description: "Zenodo concept DOI for the Dossier collection, including individual study deposits."
   - type: swh
     value: "swh:1:rev:badc36d0be4ee3a590c1d4efc1f894f90d756c3f"
     description: "Release v2.2.0 in Software Heritage"

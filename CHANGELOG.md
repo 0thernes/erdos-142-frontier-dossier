@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20 December 2026 · Citation correction.** Linked the [v2.7.0 archive](docs/DOSSIER_CITATION.md) to its release commit and DOI. The metadata check now distinguishes the primary citation from historical records and the collection DOI.
+
 - Linked [Counting v1.3.0](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/README.md) and recorded the extra charge hypothesis for the sharp deletion estimate. The general theorem remains paper-only.
 
 - **20 December 2026 · [Nine-term saturation](lab/nine_slots/README.md).** Correct the paper’s account of the disproved two-output estimate. Lean now proves the exact central bound including empty data, the pivot injection and the strict arithmetic comparison under explicit size hypotheses. The two constructions still use written counting arguments. Replays check the required inputs and include mutation tests. The exponent 7/12 remains open.

@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**How to cite the work.** The [v2.7.0 deposit](https://doi.org/10.5281/zenodo.25240532) covers [commit 2a594082](https://github.com/0thernes/erdos-142-frontier-dossier/tree/2a5940823296d92ea611b0e8f6a508f7e348333d). For a study added later, cite its own release or give its title, directory and full commit. See the [archive checks and citation guide](docs/DOSSIER_CITATION.md).
+
 **Square lengths and the cube test · 20 December 2026.** For all $n\ge137$ the [Lean packing proof](lab/orbit_transfer/SquareBound.lean) gives $r_3(n^2)\le\min\{(n-1)r_3(n),n r_3(n-1)\}$. The [sliding estimate](lab/square_increment/README.md) covers every positive step. The [one-chain criterion](lab/orbit_transfer/README.md) also requires growth, vanishing signed square mean and convergence along one cubing sequence. The Fourier extension is a manuscript proposal. [The asymptotic question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) remains open.
 
 **[Interval doubling studies](docs/INTERVAL_DOUBLING.md) · 20 December 2026.** For three-term progressions, a free set with at least seven eighths of the maximum size must have many disjoint obstructions at one of two widths and two offsets per width. The [translate inequality](lab/shift_pair/ShiftPair.lean) is checked in Lean. The packing and offset arguments are on paper. The doubling limit remains open.

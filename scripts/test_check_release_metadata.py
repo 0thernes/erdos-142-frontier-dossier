@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
+import shutil
 import tempfile
 import unittest
 
@@ -71,7 +72,61 @@ class ReleaseMetadataTest(unittest.TestCase):
         self.assertEqual(CHECK.check_tree(ROOT), [])
 
     def test_repository_matches_the_current_dossier_tag(self) -> None:
-        self.assertEqual(CHECK.check_tree(ROOT, "v2.7.0"), [])
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertEqual(CHECK.check_tree(ROOT, "v" + version), [])
+
+    def test_release_doi_is_specific_to_commit_and_date(self) -> None:
+        pin = (
+            'doi: "10.5281/zenodo.25240532"\n'
+            'commit: "2a5940823296d92ea611b0e8f6a508f7e348333d"\n'
+            'date-released: "2026-12-15"\n'
+        )
+        ids = (
+            'identifiers:\n'
+            '  - type: doi\n    value: "10.5281/zenodo.25120448"\n    description: "Archive v2.2.0"\n'
+            '  - type: doi\n    value: "10.5281/zenodo.25120975"\n    description: "Archive v2.3.0"\n'
+            '  - type: doi\n    value: "10.5281/zenodo.24851291"\n    description: "Concept DOI"\n'
+        )
+        original = _cff("2.7.0", pin + ids)
+        examples = (
+            ("25240532", "25245776", "expected doi"),
+            ("25240532", "24851291", "expected doi"),
+            ("25240532", "25122942", "expected doi"),
+            ("2a594082", "cb86854a", "expected commit"),
+            ("2026-12-15", "2026-12-16", "expected date-released"),
+            (pin, "", "expected doi"),
+            (pin, pin + pin, "single quoted doi"),
+            ("v2.3.0", "v2.7.0", "incorrect historical tag"),
+            ("v2.3.0", "v2.3.0, the last release whose version matches", "recency"),
+            ("Concept DOI", "Concept DOI v2.3.0", "concept DOI"),
+            ("25120448", "25120975", "duplicate DOI"),
+            ("25120448", "25240532", "second DOI"),
+            ("    value:", "    value :", "unexpected identifier format"),
+            (ids, ids + ids, "missing historical"),
+        )
+        tree = _tree(_zenodo(), original, "2.7.0")
+        self.addCleanup(shutil.rmtree, tree)
+        self.assertEqual(CHECK.check_tree(tree), [])
+        for old, new, diagnosis in examples:
+            with self.subTest(change=new):
+                (tree / "CITATION.cff").write_text(
+                    original.replace(old, new, 1), encoding="utf-8", newline="\n"
+                )
+                self.assertTrue(any(diagnosis in e for e in CHECK.check_tree(tree)))
+
+    def test_next_release_cannot_reuse_doi(self) -> None:
+        tree = _tree(_zenodo(), _cff("3.0.0", 'doi: "10.5281/zenodo.25240532"\n'), "3.0.0")
+        self.addCleanup(shutil.rmtree, tree)
+        self.assertTrue(any("remove previous" in e for e in CHECK.check_tree(tree)))
+        (tree / "CITATION.cff").write_text(_cff("3.0.0"), encoding="utf-8", newline="\n")
+        self.assertEqual(CHECK.check_tree(tree), [])
+
+    def test_zenodo_template_excludes_release_specific_fields(self) -> None:
+        for field in ("doi", "publication_date"):
+            with self.subTest(field=field):
+                tree = _tree(_zenodo(**{field: "stale"}), _cff())
+                self.addCleanup(shutil.rmtree, tree)
+                self.assertTrue(any("remove the " + field in e for e in CHECK.check_tree(tree)))
 
     def test_study_tag_does_not_have_to_match_version(self) -> None:
         self.assertEqual(CHECK.check_tree(ROOT, "strict-growth-v1.0.0"), [])
