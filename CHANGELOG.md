@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Linked [Counting v1.3.0](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/README.md) and recorded the extra charge hypothesis for the sharp deletion estimate. The general theorem remains paper-only.
+
 - **20 December 2026 · [Nine-term saturation](lab/nine_slots/README.md).** Correct the paper’s account of the disproved two-output estimate. Lean now proves the exact central bound including empty data, the pivot injection and the strict arithmetic comparison under explicit size hypotheses. The two constructions still use written counting arguments. Replays check the required inputs and include mutation tests. The exponent 7/12 remains open.
 
 - **19, 18, 18 transcript.** [Replay instructions](lab/torus55/README.md) now include a pinned digest, exact depth and terminal counts, and eight regression tests. A counter comparison cannot authenticate who ran the search.
@@ -126,7 +128,7 @@
 - **One-sided interpolation · 12 December 2026 · computer-assisted.** [Exact integration at 4,227,201 nodes](lab/one_sided/README.md) raises the certified rate for the fixed 555tery witness in Deldor14’s construction to 0.58050964981133. The [paper](lab/one_sided/margin.pdf) bounds the interpolation allowance by 2. Under the geometric transfer the base-two coefficient is below 2.505367111909. [Lean](lab/one_sided/Margin.lean) checks the scalar arithmetic. External review is pending and Erdős #142 remains open.
 - [Triangular weights](lab/triangle_criterion/README.md) give a finite inverse for interval doubling, a summable excess bound and a joint counting criterion. Both studies now have a [continuous replay](.github/workflows/triangle-and-interpolation.yml).
 
-## Unreleased
+## Historical study notes · 12 December 2026
 
 - **Study v1.0.0 · 12 December 2026.** Added [sharp total variation and Pearson bounds](lab/prime_windows/README.md) with a standalone proof, LaTeX, PDF and exact tests. The sharp total variation range now includes every sublinear cell budget. The [round-two step criterion](lab/sa2_step_budget/README.md) and its [21-target audit](lab/sa2_step_budget/Roadmap.md) address a separate relaxation.
 
@@ -207,11 +209,11 @@ The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from t
 - Added [dyadic oscillation and simultaneous regularity](lab/dyadic_regularity/README.md), an eight-page preprint with eleven Mathlib modules, a finite test suite and a [review of items 8–28](lab/dyadic_regularity/ROADMAP.md).
 - Preserved the separate 132-theorem core and earlier release evidence. The SAT test replays 45 saved proofs among 110 records. The new work does not resolve Erdős #142.
 
-## Unreleased · 11 December 2026
+## Historical working notes · 11 December 2026
 
 - Added [three power lower bounds for saturation](lab/saturation_powers/README.md), a five-page paper, six standalone Lean proofs and an independent finite check.
 
-## [Unreleased]
+## Historical working notes · Earlier additions
 
 - 12 December 2026 · [Five thirds](lab/five_thirds/README.md) gives a 133/132 factor at dilation 5/3 and proves two rational interpolation inequalities in Lean.
 
@@ -219,7 +221,7 @@ The [replay](lab/order_criterion/replay.py) checks 13 new modules and six from t
 
 - **11 December 2026 · P9.** Added the [three-term upper-bound audit](lab/p9/README.md), a draft explicit constant, finite Lean proofs and an exact Python replay. The proposed coefficient is paper-only. The exponent window remains unchanged.
 
-## Unreleased
+## Historical study notes · Earlier additions
 
 - **Roadmap 27 · 11 December 2026.** The [adjacent-ratio proof](lab/adjacent_windows/README.md) raises the upper natural density guarantee to one and adds upper logarithmic density one. Lean checks the interval reduction with explicit hypotheses. External inputs and real-density deductions are documented in the [paper](lab/adjacent_windows/paper.pdf).
 

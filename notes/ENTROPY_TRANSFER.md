@@ -1,5 +1,19 @@
 # Random intervals and the degree cap in SP-43
 
+## Counting v1.3.0 · The remaining dependence between triples
+
+**Triple counting · 20 December 2026 · proof-checked under the stated hypotheses.** Suppose each point lies in at most two triples. Match as many intersecting triples as possible, breaking ties in favor of pairs sharing two points. The [Atlas product bound](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/Residual.lean) allows unmatched triples. For $b$ pairs, [Lean proves the sharp deletion estimate](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/Credit.lean) if the charges in the [supplement](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/Unmatched.pdf) sum to at most $4b$. The eight-point equality example scores 10 against a limit of 8. [The unrestricted formal proof remains open](https://github.com/0thernes/erdos-142-atlas/issues/19).
+
+For a host of $v$ points, let $I$ count independent subsets and let $u$ be the number of unmatched triples. Each unmatched triple contributes a factor of $7/8$ and changes the selection probability on shared sites to $3/7$ in the upper bound. The resulting pair moments $H_e$ satisfy
+
+$$
+(I/2^v)^2\le (7/8)^{2u}\prod_{e\in M}H_e .
+$$
+
+The product estimate holds without a charge bound. The [exact enumeration](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/unmatched-checks.txt) gives 581 independent subsets on ten points with charge 5 of 8. On eight points it gives 152 and charge 10 of 8 for the unique preferred matching, up to orientation. The example rules out deducing the charge condition for every family. The [replay instructions](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/README.md) use Lean 4.35.0 with Mathlib, separately from the Dossier core. No all-length counting limit follows from this finite estimate.
+
+## Earlier deletion comparison
+
 **Triple counting · 17 December 2026 · paper-only.** The [Atlas manuscript](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Sharp.pdf) gives the sharp deletion factor $\sqrt{304/343}$ and classifies equality. [Lean](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Perfect.lean) proves the case of paired triples at maximum point degree two. The [general implication](https://github.com/0thernes/erdos-142-atlas/blob/dc65a1aaaaeb8105b923a29b7489934caec99643/lab/entropy_sharp/Accounting.lean) still assumes the decomposition for unmatched triples. The all-length counting question and Erdős #142 remain open.
 
 The new factor increases the weight on the optimum for disjoint triples from approximately 0.06126 to 0.08009 in the deletion comparison. This strengthens the interpolation whenever that optimum is smaller than the cover-based bound. The earlier arguments and their scopes are preserved below.
