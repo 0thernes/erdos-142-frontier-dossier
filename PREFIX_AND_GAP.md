@@ -6,22 +6,32 @@ Write $r_k(N)$ for the largest size of a subset of $\{0,\ldots,N-1\}$ containing
 
 | Question | Read | Inspect the proof | Check the evidence |
 | --- | --- | --- | --- |
-| Can one infinite set track the finite optimum? | [Prefix profiles, 5 pages](lab/prefix_profiles/Prefixes.pdf) | [Cluster values](lab/prefix_profiles/Cluster.lean) · [All lengths](lab/prefix_profiles/Uniform.lean) · [Sharpness](lab/prefix_profiles/Sharp.lean) | [47 declarations](lab/prefix_profiles/replay.txt) · [Enumeration](lab/prefix_profiles/finite.txt) |
-| Can one fixed adjacent pair have a growing gap? | [Persistent gaps, 4 pages](lab/adjacent_persistence/Gaps.pdf) | [Transfer](lab/adjacent_persistence/Gap.lean) · [Selection](lab/adjacent_persistence/Selection.lean) · [Explicit inputs](lab/adjacent_persistence/Consequence.lean) | [24 declarations](lab/adjacent_persistence/replay.txt) · [Finite controls](lab/adjacent_persistence/finite.txt) |
+| Can one infinite set beat a quarter at every positive length? | [Strict quarter](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/StrictQuarter.pdf) | [Theorem](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/StrictQuarter.lean) · [Every finite competitor](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/Audit.lean) | [15 modules and 24 axiom reports](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/replay.txt) |
+| Can the gap grow at every sufficiently large length for a fixed pair? | [Joint verification](lab/persistent_gap_km/Verification.pdf) | [Both formulations](lab/persistent_gap_km/Complete.lean) | [Axiom reports](lab/persistent_gap_km/verification.txt) · [Replay](lab/persistent_gap_km/README.md) |
 
 ## SP-46 · Fix the set
 
-**Proof-checked.** For an infinite 3-AP-free set $A$, put $A(N)=|A\cap[0,N)|$. Specify any admissible initial segment, including its absent sites. Specify countably many unbounded sets of lengths. There is a **single continuation** for which $A(N)/r_3(N)$ has every subsequential limit in $[0,1]$ along each of the specified sets. The continuation can depend on that family. In particular, the best attainable limsup is one.
+**Yes, proof-checked.** Write $A(N)=|A\cap[0,N)|$. The [Atlas proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) constructs one infinite 3-AP-free set $A$ and one integer $q>0$ such that
+
+$$
+(q+1)r_3(N)\le 4q A(N)\qquad(N\ge 0).
+$$
+
+For every $N>0$, this gives $A(N)/r_3(N)\ge 1/4+1/(4q)$. The gain is independent of $N$. The theorem uses the true finite maximum and requires no doubling hypothesis. The optimal lower limit remains open.
+
+### Earlier constructions and their limits
+
+**[Prefix profiles](lab/prefix_profiles/Prefixes.pdf) · proof-checked.** Specify any admissible initial segment, including its absent sites. Specify countably many unbounded sets of lengths. There is a **single continuation** for which $A(N)/r_3(N)$ has every subsequential limit in $[0,1]$ along each of the specified sets. The continuation can depend on that family. In particular, the best attainable limsup is one.
 
 For example, fixing the first three membership bits to `101` prevents taking site 4. A length-five extension has at most three points, while $r_3(5)=4$. The theorem concerns arbitrarily late lengths. It permits this early loss.
 
-A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equals $1/4$. This gives a lower bound on the best possible liminf. [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) asks whether one can improve it.
+A **different construction** gives $4A(N)\ge r_3(N)$ for all $N$. Its liminf equals $1/4$. The strict theorem above answers [Atlas issue 8](https://github.com/0thernes/erdos-142-atlas/issues/8) by improving this guarantee for a different set.
 
-**Common cuts for separated blocks.** If $b_0=1$, $2b_i\le a_i<b_{i+1}$ and $b_i+b_{i+1}\le 2a_i$, no free subset of zero and the intervals $[a_i,b_{i+1})$ can have lower ratio above $1/4$. For every tolerance there are arbitrarily late windows of any prescribed multiplicative span. At each eligible scale $x$ in a window, a single cut in $[x,4x]$ works for all free fillings of that schedule. The unrestricted question remains open. [Quantifiers and replay](lab/quarter_windows/README.md) · [Proof](lab/quarter_windows/QuarterWindows.lean) · [Paper](lab/quarter_windows/QuarterWindows.pdf)
+**Common cuts for separated blocks.** If $b_0=1$, $2b_i\le a_i<b_{i+1}$ and $b_i+b_{i+1}\le 2a_i$, no free subset of zero and the intervals $[a_i,b_{i+1})$ can have lower ratio above $1/4$. For every tolerance there are arbitrarily late windows of any prescribed multiplicative span. At each eligible scale $x$ in a window, a single cut in $[x,4x]$ works for all free fillings of that schedule. The strict construction uses two pieces of a common optimizer and falls outside this class. [Quantifiers and replay](lab/quarter_windows/README.md) · [Proof](lab/quarter_windows/QuarterWindows.lean) · [Paper](lab/quarter_windows/QuarterWindows.pdf)
 
-**Adaptive prefixes · written proof for review.** The [new SP-46 study](lab/adaptive_prefix/README.md) proposes one infinite three-free set whose ratio to the finite optimum exceeds $1/4$ by a fixed positive amount at every length. At each stage it chooses one interval or two pieces of the same extremizer. It requires no doubling hypothesis. The [manuscript](lab/adaptive_prefix/Adaptive.pdf) gives the full argument. Lean checks selected steps including the bound on poorly populated prefixes and the common offset for 34 tests. The final assembly remains a written proof. The optimal ratio and Erdős #142 remain open.
+**Adaptive prefixes · written proof for review.** The [17 December study](lab/adaptive_prefix/README.md) proposes one infinite three-free set whose ratio to the finite optimum exceeds $1/4$ by a fixed positive amount at every length. At each stage it chooses one interval or two pieces of the same extremizer. It requires no doubling hypothesis. The [manuscript](lab/adaptive_prefix/Adaptive.pdf) gives the full argument. Lean checks selected steps including the bound on poorly populated prefixes and the common offset for 34 tests. The final assembly and the larger numerical gain claimed in this manuscript remain paper-only. The Atlas theorem establishes a separate positive gain.
 
-[Proof map and reproduction](lab/prefix_profiles/README.md) · [TeX source](lab/prefix_profiles/Prefixes.tex)
+[Original quarter bound](lab/prefix_profiles/Uniform.lean) · [Cluster values](lab/prefix_profiles/Cluster.lean) · [Sharpness](lab/prefix_profiles/Sharp.lean) · [Proof map and reproduction](lab/prefix_profiles/README.md) · [TeX source](lab/prefix_profiles/Prefixes.tex)
 
 ## SP-35 · Fix the progression length
 
@@ -41,11 +51,16 @@ One large surplus at $L$ therefore persists at all later lengths starting at $2L
 2. The [agreement supplement](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ef1c29d3021623e460018b6bc2edd91089fd79a6/lab/adjacent_agreement) identifies the list and finite-set optima at every length. It supplies the Rankin lower estimate, leaving the triple upper bound as the sole analytic premise of that proof.
 3. The [joint completion](https://github.com/0thernes/erdos-142-frontier-dossier/tree/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km) supplies the triple estimate from the pinned Erdős 140 formalization. The [terminal declarations](https://github.com/0thernes/erdos-142-frontier-dossier/blob/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km/Complete.lean) Splice.sp35_complete and Adjacent.sp35_complete have no analytic hypotheses. The [audit](https://github.com/0thernes/erdos-142-frontier-dossier/blob/504dcf7f0df5c6e609ac7f5967dabc8bf0b00153/lab/persistent_gap_km/verification.txt) reports only standard Lean foundations. [Dossier issue 1](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1) is closed.
 
-The joint completion has its own replay and upstream dependencies. The two-package commands below reproduce the original developments. The index, triple-versus-four gap and a diverging ratio remain undetermined by these results.
+**What about $k=3$?** The [corridor study](lab/gap_corridor/README.md) proves [finite bounds in Lean](lab/gap_corridor/Corridor.lean) on the number of starts of runs that contain a small gap. The [paper](lab/gap_corridor/Corridor.pdf) derives long runs of large gaps. Sparse exceptions remain possible. Divergence for this prescribed index and divergence of the ratio remain open.
 
-[Proof map and reproduction](lab/adjacent_persistence/README.md) · [TeX source](lab/adjacent_persistence/Gaps.tex) · [Later supplement on the least future gap](https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f970d437f958778b02d3eefa665bd441f723370/lab/profile_supplement)
+[Original paper](lab/adjacent_persistence/Gaps.pdf) · [Transfer](lab/adjacent_persistence/Gap.lean) · [Selection](lab/adjacent_persistence/Selection.lean) · [Proof map and reproduction](lab/adjacent_persistence/README.md) · [TeX source](lab/adjacent_persistence/Gaps.tex) · [Later supplement on the least future gap](https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f970d437f958778b02d3eefa665bd441f723370/lab/profile_supplement)
 
-## Reproduce both studies
+## Replay the completed proofs
+
+- **SP-46.** In the [Atlas study](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) at tag `strict-quarter-v1.0.0`, run `python -B replay.py` from `lab/strict_quarter` with Lean 4.35.0 and Python 3.9 or later. The [replay script](https://github.com/0thernes/erdos-142-atlas/blob/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/replay.py) rebuilds 15 standard-library modules. Compare the last two axiom reports for `Strict.strict_quarter` and `all_finite_competitors`.
+- **SP-35.** Follow the [joint replay instructions](lab/persistent_gap_km/README.md) with a fresh work directory, built Mathlib and the [pinned upstream sources](lab/persistent_gap_km/km_sources.json). The [recorded audit](lab/persistent_gap_km/verification.txt) covers both final declarations.
+
+## Check the original two studies
 
 From the repository root, use Python 3.12 and Git. The first command reruns the finite examples, checks the recorded Lean source hashes and compares the results with the checked-in transcripts. The second also compiles all 15 modules and audits the 71 public declarations using Lean 4.35.0. Supply a clean, built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) at the linked revision and the actual Lean executable.
 
@@ -54,9 +69,9 @@ python -B scripts/check_prefix_and_gap.py
 python -B scripts/check_prefix_and_gap.py --mathlib /path/to/mathlib4 --lean /path/to/lean
 ```
 
-The finite tests exercise 262,143 binary strings and 2,097,152 progression tests. The small genuine gap instances never meet the positive selector threshold. Synthetic vectors exercise that branch separately. Only the second command checks the Lean deductions. Both research packages are separate from the Dossier's historical 132-theorem core.
+The finite tests exercise 262,143 binary strings and 2,097,152 progression tests. The small genuine gap instances never meet the positive selector threshold. Synthetic vectors exercise that branch separately. Only the second command checks the Lean deductions. Compare the [47 prefix declarations](lab/prefix_profiles/replay.txt) and [24 gap declarations](lab/adjacent_persistence/replay.txt) with their [prefix](lab/prefix_profiles/finite.txt) and [gap](lab/adjacent_persistence/finite.txt) tests. These commands cover the original studies only. The later proofs and the historical 132-theorem core each have their own replay.
 
-## Immutable sources
+## Immutable sources for the original studies
 
 These Software Heritage directory identifiers cover identical proof packages in both repositories. The revision links locate their introduction in each history.
 

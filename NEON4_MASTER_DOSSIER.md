@@ -123,15 +123,15 @@ The [six-stage comparison and Green–Wolf transfer](notes/BEHREND_4C.md) add a 
 
 ## SP-35 · Persistent additive gaps
 
-**SP-35 · derived.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. Lean checks the deduction from explicit Kelley–Meka and O’Bryant estimates. Those published inputs are external. The index, full ratio separation and the asymptotic equivalent in Erdős #142 remain undetermined here. [Paper](lab/adjacent_persistence/Gaps.pdf) · [Source and replay](lab/adjacent_persistence/README.md)
+**SP-35 · proof-checked.** For some fixed $3\le k\le4096$, the gap $r_{k+1}(N)-r_k(N)$ tends to infinity through all lengths. The [original deduction](lab/adjacent_persistence/README.md) assumed two analytic estimates. The [joint proof](lab/persistent_gap_km/Complete.lean) discharges both in Lean. The index remains unidentified. For $k=3$, the [run estimates](lab/gap_corridor/README.md) allow sparse exceptions. [Original paper](lab/adjacent_persistence/Gaps.pdf) · [Verification and replay](lab/persistent_gap_km/README.md)
 
-The argument combines SP-06 with subadditivity and finite index selection. A single large surplus at length L supplies a lower bound for every ambient length from twice L onward. The five modules are separate from the historical 132-theorem audit. See the [Atlas entry](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/adjacent_persistence).
+The argument combines SP-06 with subadditivity and finite index selection. A single large surplus at length L supplies a lower bound for every ambient length from twice L onward. The five original modules are separate from the historical 132-theorem audit. See the [Atlas entry](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/adjacent_persistence).
 
 ## SP-46 · Infinite sets and finite optima
 
-**SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. The optimal liminf and Erdős #142 remain open. [Paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
+**SP-46 · proof-checked.** A single infinite 3-AP-free set can preserve any legal finite prefix and attain every normalized cluster value in $[0,1]$ along each member of a prescribed countable family of unbounded length sets. A separate construction has at least $r_3(N)/4$ points at every length and liminf exactly $1/4$ relative to $r_3(N)$. A [later construction](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) beats a quarter by a fixed positive margin at every positive length. The optimal liminf and Erdős #142 remain open. [Original paper](lab/prefix_profiles/Prefixes.pdf) · [Source and replay](lab/prefix_profiles/README.md)
 
-Lean 4.35.0 checks the all-length lower bound with the standard library. The profile and sharpness proofs use pinned Mathlib proofs of Roth and Behrend. The ten modules are separate from the original 132-theorem audit. See the [Atlas entry](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/prefix_profiles).
+Lean 4.35.0 checks the original all-length quarter bound with the standard library. The profile and sharpness proofs use pinned Mathlib proofs of Roth and Behrend. The ten modules are separate from the original 132-theorem audit. See the [Atlas entry](https://github.com/0thernes/erdos-142-atlas/tree/main/lab/prefix_profiles).
 
 ## Progression saturation and dyadic losses
 

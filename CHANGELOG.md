@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20 December 2026.** Updated the [prefix and gap guide](PREFIX_AND_GAP.md) with separate replay instructions for the strict quarter theorem and the joint proof of the persistent gap. Distinguished the original two studies, the adaptive numerical claim and the remaining question for $k=3$.
+
 - **20 December 2026 · Citation correction.** Linked the [v2.7.0 archive](docs/DOSSIER_CITATION.md) to its release commit and DOI. The metadata check now distinguishes the primary citation from historical records and the collection DOI.
 
 - Linked [Counting v1.3.0](https://github.com/0thernes/erdos-142-atlas/blob/ab6e91463edb9030c44435e3780ad1ee93f5de01/lab/entropy_sharp/README.md) and recorded the extra charge hypothesis for the sharp deletion estimate. The general theorem remains paper-only.

@@ -10,11 +10,11 @@
 
 - [Two-state growth enclosure](../lab/two_state_audit/README.md) · [Claim comparison](../lab/two_state_audit/comparison.md) · [Paper](../lab/two_state_audit/Enclosure.pdf) · [Lean statement](../lab/two_state_audit/TwoState.lean)
 
-[Prefix and gap guide](../PREFIX_AND_GAP.md) · [SP-46 question](https://github.com/0thernes/erdos-142-atlas/issues/8) · [SP-35 formalization](https://github.com/0thernes/erdos-142-frontier-dossier/issues/1)
+[Prefix and gap guide](../PREFIX_AND_GAP.md) · [SP-46 strict quarter proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) · [SP-35 joint proof and replay](../lab/persistent_gap_km/README.md) · [Three-versus-four run estimates](../lab/gap_corridor/README.md)
 
 [One infinite set for every prefix](UNIFORM_PREFIX.md) · [Proof and finite checks](../lab/uniform_prefix/README.md) · [Behrend arithmetic review](../lab/issue6_review/README.md)
 
-**Dossier 2.5.1 · 12 December 2026** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
+**[Current Dossier version](../VERSION)** · [Research overview](../README.md) · [Replication](../REPLICATION.md) · [Roadmap](../ROADMAP.md) · [Companion Atlas](https://github.com/0thernes/erdos-142-atlas)
 
 Write $r_k(N)$ for the largest size of a subset of $[0,N)$ containing no positive-step arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula for this maximum. **The formula remains open.** The contributions below are AI-assisted, unrefereed research. Each link leads to a paper or its verification instructions. A check of one entry does not validate the others.
 
