@@ -6,6 +6,10 @@ For integer weights on pairs of vectors over the field of five elements, an expl
 
 This is a study of finite models for [Erdős problem 142](https://www.erdosproblems.com/142). It does not construct an interval density increment, prove a competitive codimension bound or give an asymptotic equivalent for the interval problem.
 
+## Correction to the proposed iteration
+
+The universal step in modules 86 and 87 requires an increase even at density one. That premise is impossible for a positive increment. A conclusion assuming it gives no bound for a progression-free set. [DensitySteps](DensitySteps.lean) proves the obstruction and the two stopping inequalities for a finite path. The path 1/4, 2/4, 4/4 witnesses that both revised hypotheses can hold. [Further state checks](OracleCases.lean) cover the specialized assumptions in 65, 66, 67, 74 and 99, with the stated eligibility conditions. These results concern the transition premises. They do not invalidate unrelated lemmas in the drafts.
+
 ## Check a claim
 
 | Source modules | What the Lean files check | What remains separate |

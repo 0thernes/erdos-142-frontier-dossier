@@ -1,0 +1,43 @@
+\subsection{Which universal increment premises can hold?}
+\label{sec:oracle-cases}
+
+The same density-one test applies to five further drafts.
+Here $p,q$ are nonnegative integer step parameters.
+Each state records a numerator $a$ and denominator $d$ with
+$0\leq a\leq d$ and $d>0$. A universal transition premise
+requires a successor for every state meeting a resource condition.
+The following table gives a permitted full-density state in each case.
+Write $v=V_{\min}+1$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Increment & Choice of state\\
+\midrule
+65 & Multiplicative & $a=d=1$, both dimension entries zero\\
+66 & Both forms & $a=d=1$, all three dimension entries zero\\
+67 & Both forms & $a=d=v$\\
+74 & Multiplicative & $a=d=v$\\
+99 & Multiplicative & $a=d=v$, error zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For modules 65 and 66 the dimension condition holds when
+$R_{\min}\leq n$, as required by the stated total budget.
+If $R_{\min}>n$, no state qualifies for the step.
+For the remaining modules the choice of $v$ works at any threshold.
+
+At $a=d$, both increment formulas require a successor $(a',d')$ with
+\[
+ (q+p)dd'\leq q a'd\leq qdd'.
+\]
+Thus $p=0$ since $dd'>0$. Conversely, when $p=0$ the unchanged
+state satisfies every one of these step conditions, using the drafts'
+volume factors $K\geq1$ or $M^C\geq1$ as appropriate.
+The equivalences in \texttt{OracleCases.lean} use the original state
+fields and specialized resource inequalities. This test concerns the
+universal increment assumptions. It does not rule out steps along
+a particular finite path, a transition with a stopping alternative,
+or the generic constructions parameterized by an arbitrary relation.

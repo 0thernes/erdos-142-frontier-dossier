@@ -1,0 +1,43 @@
+\section{When a density increment assumption is impossible}
+\label{sec:density}
+The stopping estimate in \texttt{Rounds.lean} concerns a finite path.
+A stronger quantifier used in several draft arguments makes their
+positive-increment assumptions inconsistent. The following check
+separates the two assertions.
+
+\subsection{A state at the endpoint}
+In modules 86 and 87 the numerical state consists of natural numbers
+$a,b$ with $0\leq a\leq b$ and $b>0$. For fixed natural parameters
+$p,q,K,V$, suppose that every such state with $b\geq V$ has a successor
+$(a',b')$ satisfying $b\leq Kb'$ and one of the respective step laws
+\begin{align*}
+  qab'+pbb'&\leq qa'b &&\text{(additive)},\\
+  (q+p)ab'&\leq qa'b &&\text{(multiplicative)}.
+\end{align*}
+Take $a=b=V+1$. Either law then implies
+\[
+ qbb'+pbb'\leq qa'b\leq qbb'.
+\]
+This is impossible for $p>0$, since $b,b'$ are positive. The
+counterexample works for every $q$, including zero. It applies even
+if a proposed argument never visits density one, because its hypothesis
+quantifies over \emph{every} allowed state. An implication from that
+hypothesis cannot supply an unconditional bound.
+
+\subsection{A consistent replacement}
+For a trajectory $(a_t,b_t)_{0\leq t\leq T}$, require the relevant
+step only between consecutive states of that trajectory. Division by
+$b_tb_{t+1}$ and summation in the additive case give
+$q a_0/b_0+Tp\leq q a_T/b_T$. Iterating the multiplicative comparison
+instead gives $(q+p)^T a_0/b_0\leq q^T a_T/b_T$. Using $a_T\leq b_T$
+yields, respectively,
+\[
+ q a_0+Tp b_0\leq q b_0,\qquad
+ (q+p)^T a_0\leq q^T b_0.
+\]
+Lean proves both implications by cross multiplication with positive
+denominators. The path $1/4,2/4,4/4$ realizes the additive law for
+$(p,q)=(1,4)$ and the multiplicative law for $(1,1)$. Both transitions
+exist. No successor is needed at the last state. The remaining
+mathematical task is to construct an appropriate path from a
+progression-free set or prove a separate stopping alternative.

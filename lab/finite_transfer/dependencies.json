@@ -1,4 +1,33 @@
 {
+  "Erdos142.DensitySteps.additive_path": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.DensitySteps.attainable_steps": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.DensitySteps.bohr_add_progress": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.DensitySteps.factor_mult_progress": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.DensitySteps.multiplicative_path": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.DensitySteps.no_universal_oracle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "Erdos142.F3FourCap20.cap20_card": [],
   "Erdos142.F3FourCap20.cap20_is_capset": [],
   "Erdos142.Fibres.fibre_ceiling": [
@@ -630,6 +659,26 @@
     "propext"
   ],
   "Erdos142.OP20MetaFalsifier.op20_refute_renyi2_submodularity_4pt": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.OracleCases.compression_74": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.OracleCases.cubic_66": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.OracleCases.factor_99": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.OracleCases.nil_bohr_67": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Erdos142.OracleCases.quad_65": [
     "Quot.sound",
     "propext"
   ],

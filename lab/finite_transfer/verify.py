@@ -10,7 +10,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-ORDER = "Transfer Differences Graph Chang RankBudget Fibres GraphRank TraceSeven TraceForm Rounds Witnesses Barrier Bogolyubov SpectralRank".split()
+ORDER = "Transfer Differences Graph Chang RankBudget Fibres GraphRank TraceSeven TraceForm Rounds Witnesses Barrier Bogolyubov SpectralRank DensitySteps OracleCases".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

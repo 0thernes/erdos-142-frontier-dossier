@@ -26,7 +26,8 @@ for four shifts and give the precise additional conditions under which
 the coset sum bounds a rank parameter. Separately, a coordinate
 recursion controls even moments on every finite product alphabet.
 
-The main obstacle in applying these estimates to arithmetic progressions
+Section 6 shows why a universal density step in the drafts fails and
+gives a finite-path replacement. The main obstacle in applying these estimates to arithmetic progressions
 is to construct data meeting all the hypotheses together. In particular,
 an arbitrary section of a projection need not be linear. We give a
 finite-field calculation that applies to a linear section or extension
@@ -183,6 +184,36 @@ Multiplication gives $6^T\leq5^T K_0$ and $5^n\leq5^{Tc}V_T$.
 The file \texttt{Rounds.lean} checks this statement from module 126.
 It does not supply any successful increment.
 
+\clearpage
+\input{steps.tex}
+\paragraph{Testing a revised hypothesis.}
+First check that every eligible state lies below the proposed
+density ceiling after the step. Then exhibit a positive-length path
+with all denominators positive and with the same parameters at each
+step. A witness for this numerical test alone need not come from
+an actual set. That last identification must be proved in the
+application.
+\clearpage
+\input{oracles.tex}
+
+\subsection{Scope of the correction}
+The counterexample uses only one state, so it is independent of the
+claimed number of iterations. Even a nominal run of length zero
+cannot justify assuming an impossible universal step. On the other
+hand, it is consistent to require progress only while the state
+satisfies extra hypotheses that exclude the endpoint.
+
+For example, an additive step with $q>0$ forces
+$a/b\leq1-p/q$. A multiplicative step with $p+q>0$ forces
+$a/b\leq q/(q+p)$. These necessary inequalities follow from the
+successor bound $a'/b'\leq1$. Neither inequality suffices to
+construct the required next progression-free set.
+
+A proof that all eligible states either admit an increment or meet a
+terminal condition must also analyze the terminal case. Without that
+analysis, the finite-path inequalities control only the number of
+successful steps. In particular they do not identify an asymptotic
+formula for the maximum size of an interval set.
 \clearpage
 \section{An independent product estimate}
 \input{chang.tex}
