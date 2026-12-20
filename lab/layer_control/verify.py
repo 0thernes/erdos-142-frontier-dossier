@@ -5,12 +5,11 @@ base=Path(__file__).resolve().parent
 PIN='56a005855ea17e0b0958f73ec801ae140b0a1679'
 def main():
     if not __debug__:raise RuntimeError("Run with assertions enabled.")
-    wanted={'Control.lean','lean-toolchain','paper.tex','paper.pdf','finite.py','controls.json','verify.py','README.md'}
+    wanted={'Control.lean','lean-toolchain','paper.tex','paper.pdf','finite.py','controls.json','verify.py','README.md','Statements.lean'}
     recorded={}
     for line in (base/'SHA256SUMS').read_text().splitlines():
         digest,name=line.split('  ',1)
         assert name in wanted and name not in recorded
-        assert name not in recorded, name
         assert hashlib.sha256((base/name).read_bytes()).hexdigest()==digest,name
         recorded[name]=digest
     assert set(recorded)==wanted
@@ -29,7 +28,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=os.environ.get('TMP')) as tmp:
         temp=Path(tmp)
         env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[temp,*paths])),TMP=tmp,TEMP=tmp)
-        for filename in ('Control.lean','lean-toolchain'):
+        for filename in ('Control.lean','lean-toolchain','Statements.lean'):
             shutil.copyfile(base/filename,temp/filename)
         def run(*args):
             return subprocess.run([lean,'-j2','-DwarningAsError=true',*args],cwd=temp,env=env,encoding='utf8',stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
@@ -39,7 +38,17 @@ def main():
         names={'oddBlock','evenBlock','incidence','compare','packing','secondMoment'}
         matches=re.findall(r"'LayerControl\.([\w]+)' depends on axioms: \[([^\]]+)\]",r.stdout)
         assert len(matches)==len(names) and set(m[0] for m in matches)==names
-        assert all(set(ax.split(', '))<={'Classical.choice','propext','Quot.sound'} for _,ax in matches)
+        without_choice = {'oddBlock', 'evenBlock'}
+        for declaration, axioms in matches:
+            expected = {'propext', 'Quot.sound'}
+            if declaration not in without_choice:
+                expected.add('Classical.choice')
+            if set(axioms.split(', ')) != expected:
+                raise RuntimeError('Unexpected dependencies for ' + declaration)
+        statements = run('Statements.lean')
+        print(statements.stdout, flush=True)
+        statements.check_returncode()
+        print('PASS both independent statement checks', flush=True)
         with (temp/'Negative.lean').open('w',encoding='utf8') as f:
             f.write('import Control\nopen LayerControl\nexample : ((Finset.range 3).image (fun i => 0+i*1)).card = 2 := by decide\n')
         c=run('Negative.lean')

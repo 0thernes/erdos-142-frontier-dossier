@@ -16,6 +16,12 @@ STUDIES = {
     "layer_control": ("finite.py", "controls.json", 6),
     "constraint_deletion": ("finite.py", "finite.tsv", 7),
 }
+SOURCES = {
+    "block_duplication": ("Triangle.lean", "Blocks.lean", "Transfer.lean"),
+    "shift_pair": ("Triangle.lean", "ShiftPair.lean"),
+    "layer_control": ("Control.lean",),
+    "constraint_deletion": ("Layers.lean",),
+}
 STD = {"block_duplication", "shift_pair"}
 
 
@@ -51,7 +57,7 @@ def validate(directory, expected):
 def replay(name, mode):
     finite, table, count = STUDIES[name]
     directory = LAB / name
-    files = validate(directory, [finite, table, "verify.py", "paper.pdf",
+    files = validate(directory, [*SOURCES[name], "Statements.lean", finite, table, "verify.py", "paper.pdf",
                                  "paper.tex", "README.md", "lean-toolchain"])
     with tempfile.TemporaryDirectory(prefix="interval-") as tmp:
         temp = Path(tmp)
@@ -69,6 +75,8 @@ def replay(name, mode):
         require((temp / table).read_bytes() == (directory / table).read_bytes(),
                 f"Finite replay changed {table}")
         if full:
+            require(output.splitlines().count("PASS both independent statement checks") == 1,
+                    f"Missing or repeated statement verification for {name}")
             reports = [line for line in output.splitlines()
                        if "depends on axioms:" in line and not line.startswith("'Triangle.")]
             require(len(reports) == count, f"Unexpected declaration count for {name}")
@@ -82,6 +90,8 @@ def main():
                         help="Finite tests for all four, plus optional Lean verification")
     args = parser.parse_args()
     checked = sum(replay(n, args.mode) for n in STUDIES)
+    types = {"finite": 0, "std": 4, "all": 8}[args.mode]
+    print(f"PASS {types} separately stated Lean examples")
     print(f"PASS four finite replays and {checked} new Lean dependency reports")
 
 

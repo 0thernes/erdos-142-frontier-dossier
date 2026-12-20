@@ -4,6 +4,8 @@ Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORC
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Lean](ShiftPair.lean) · [Finite checks](check.py) · [Expected data](checks.json)
 
+[Statements.lean](Statements.lean) checks the short union and deletion inequalities. The expected statements expand the step condition and both offset restrictions, including repeated labels, and retain the shared Triangle count and rank. The replay asks Lean to use the original proof terms at these separately written types. These checks add no results to the theorem count.
+
 For three terms, a free set with at least seven eighths of the maximum size forces a packing of at least r₃(n)/64 actual progressions with disjoint projected supports in one of the four indicated lifts at every base width b ≤ n/54. The width can be b or 2b, with offset zero or the integer part of half the chosen width. This does not force a loss in the doubling ratio. The proof still allows a sparse exceptional width or offset.
 
 The binary translate argument, the short union bound, subadditivity and the loss estimate are checked in Lean. The passage from covers to packings and the lift argument are on paper. The Python controls exhaust the reported finite ranges. Neither asymptotic target in Erdős 142 is resolved.

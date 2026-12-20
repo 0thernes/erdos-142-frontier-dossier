@@ -37,7 +37,7 @@ def main():
         seen.add(name)
     expected = {"ShiftPair.lean","Triangle.lean","lean-toolchain","check.py",
                 "checks.json","paper.tex","paper.pdf","README.md","LICENSE",
-                "THIRD_PARTY_NOTICES.md","verify.py"}
+                "THIRD_PARTY_NOTICES.md","verify.py","Statements.lean"}
     require(seen == expected and digest(BASE / "Triangle.lean") == PIN, "Incomplete or changed sources")
     print("PASS",len(seen),"payload hashes and Triangle source pin",flush=True)
     with tempfile.TemporaryDirectory(prefix="block-replay-") as temp:
@@ -53,9 +53,14 @@ def main():
             for name, deps in re.findall(r"'ShiftPair\.(\w+)' depends on axioms:\s*\[([^\]]+)\]",out):
                 require(name not in reports, "Duplicate axiom report")
                 reports[name] = set(deps.replace("\n"," ").split(", "))
+        run([LEAN, "-j2", "-DwarningAsError=true", "Statements.lean"], work)
+        print("PASS both independent statement checks", flush=True)
         require(set(reports) == NAMES, "Missing or unexpected axiom report")
         for name in sorted(NAMES):
-            require(reports[name] <= {"propext","Classical.choice","Quot.sound"}, "Check dependencies of " + name)
+            expected_axioms = {"propext", "Quot.sound"}
+            if name not in {"disjoint", "addCounts", "movedCount"}:
+                expected_axioms.add("Classical.choice")
+            require(reports[name] == expected_axioms, "Check dependencies of " + name)
         print("PASS eight dependency reports",flush=True)
         run([sys.executable,"-B","check.py"],work)
         print("PASS clean elaboration and finite replay. The doubling question remains open.")

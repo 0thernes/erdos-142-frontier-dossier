@@ -19,6 +19,19 @@ The [interior moment criterion](../lab/interior_moments/README.md) gives an equi
 
 The 30 new dependency reports exclude repeated checks of [Triangle.lean](../lab/triangle_criterion/Triangle.lean). A dependency report identifies the axioms of a named Lean declaration. It does not certify adjacent prose, mathematical novelty or the correctness of an external toolchain.
 
+## How Lean checks the statements
+
+The replay checks the exact reported axiom set for each of the 30 declarations. Five omit classical choice. For eight central results the replay also imports the compiled module into a fresh file and gives the original proof term a separately written type. Lean must accept that use with warnings treated as errors.
+
+| Expected statements | What is written out again |
+|---|---|
+| [Duplication and conditional transfer](../lab/block_duplication/Statements.lean) | Pair-sum alternatives, the remainder and the order of the quantifiers on candidates and the doubling conclusion. |
+| [Short union and deletion](../lab/shift_pair/Statements.lean) | Strictly positive steps and both offsets, allowing the same label more than once. |
+| [Packing and second moment](../lab/layer_control/Statements.lean) | Incidence counts, error budget, diagonal bounds and signs of the cross terms. |
+| [Partition and interval weights](../lab/constraint_deletion/Statements.lean) | The progression edge family, both weighted sums and the range of each product. |
+
+The first two files share the definitions of count and rank from Triangle. These eight examples test the use of existing proofs. They add no new theorems. A check can still miss an error common to both formulations. The paper arguments and [the crossing-cost question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/16) require separate review.
+
 ## What remains to prove
 
 In the first study each constraint is removed independently with probability $p$. The expected maximum increases by a relative $O_k(1/\log(1/p))$ uniformly in $n$ as $p$ tends to zero. Removing all progressions crossing an interval cut creates strong dependence. Section 4 identifies the missing estimate.
@@ -40,7 +53,7 @@ python -B scripts/check_interval_doubling.py --mode std
 python -B scripts/check_interval_doubling.py --mode all
 ```
 
-- **test_interval_doubling.py** exercises seven controls in disposable copies. It checks that the bundled source passes, changed or missing files fail, duplicate and out-of-directory entries fail, unexpected source is rejected, and local compiled files are excluded from replay.
+- **test_interval_doubling.py** exercises nine controls in disposable copies. It checks that the bundled source passes, altered files fail, removing a proof, statement test or PDF together with its row fails, duplicate and out-of-directory entries fail, unexpected source is rejected, and local compiled files are excluded from replay.
 - **finite** checks per-study manifests and reruns all four finite controls using only Python. The controls include repeated labels, truncation, affine pair counts and exact deletion masks.
 - **std** adds 17 new Lean dependency reports from the two studies using only Lean 4.35.0 and its standard library. Set LEAN_EXE to the absolute binary path if needed.
 - **all** adds the other 13 reports and two deliberately false statements that must fail to compile. Set MATHLIB_DIR to a built [Mathlib checkout at revision 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The local replay trusts the installed compiler and compiled Mathlib dependencies. Rebuild dependencies from independently obtained pinned sources for a stronger check.

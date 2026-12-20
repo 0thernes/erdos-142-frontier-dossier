@@ -6,6 +6,8 @@ Independent Researcher, Spokane, Washington · [ORCID](https://orcid.org/0009-00
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](Layers.lean) · [Finite table](finite.tsv) · [Reproduction](verify.py)
 
+[Statements.lean](Statements.lean) checks the partition bound and the interval comparison. The expected statements expand the definition of a progression edge and both weighted sums, with the restrictions on the weights made explicit. The replay asks Lean to use the original proof terms at these separately written types. These checks add no results to the theorem count.
+
 For a hypergraph H without edges of size zero or one, let I(z) count its independent sets with a factor z per site. Let P(z,q) count all sets with a further factor q per edge they contain. Theorem 1 proves
 
 $$I(z)\le P(z,q)\le\prod_{0\le j<|V|}I(zq^j)$$

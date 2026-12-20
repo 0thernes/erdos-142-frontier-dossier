@@ -4,6 +4,8 @@ Alexander Stephen Donahue · [ORCID](https://orcid.org/0009-0006-8168-9648) · I
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Formal estimates](Control.lean) · [Integer checks](finite.py) · [Expected results](controls.json)
 
+[Statements.lean](Statements.lean) checks the packing inequality and the second moment estimate. The expected statements expand incidence counts and specify both error terms, diagonal bounds and off-diagonal signs. The replay asks Lean to use the original proof terms at these separately written types. These checks add no results to the theorem count.
+
 For fixed k ≥ 3 and fixed 0 < λ ≤ 1/(4k), write w = floor(λ n). For all sufficiently large n, a single free set of size at least a positive constant times r_k(n) has many disjoint progressions after duplication at every integer width from w through w + floor(w/(1000k)). Even their projections are disjoint at each width.
 
 This rules out a uniform small-packing assertion on that band based solely on freeness and size up to an unspecified constant. An optimizing set could behave differently. Neither a failure of doubling nor a proof of the doubling limit follows. The asymptotic problem is open in this study.

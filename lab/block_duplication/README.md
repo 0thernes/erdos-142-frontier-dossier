@@ -4,6 +4,8 @@ Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORC
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Fold and counts](Blocks.lean) · [Transfer](Transfer.lean) · [Finite controls](check.py)
 
+[Statements.lean](Statements.lean) checks the finite duplication inequality and the conditional doubling implication. The expected statements spell out the pair-sum condition and the order of quantifiers on clean candidates. They retain the shared Triangle definitions of count and rank. The replay asks Lean to use the original proof terms at these separately written types. These checks add no results to the theorem count.
+
 **Research draft.** This study gives a finite inequality and an obstruction to failure of doubling for fixed k ≥ 3. The unconditional doubling limit and the asymptotic formula in [Erdős problem 142](https://www.erdosproblems.com/142) remain unproved. The draft is AI-assisted and has not been peer reviewed. Priority has not been determined.
 
 ## Replay
