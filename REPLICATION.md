@@ -114,3 +114,9 @@ python3 -B lab/verify_sa_round2_certs.py --require-all-below-half lab/results/sa
 | 2026-12-03 | Local Windows 11 + `ubuntu-latest` + `windows-latest` CI | Clean-clone `v2.1.0` full Lean, Safe Rust, Python, property/mutation suite, Tectonic AMS-LaTeX, and SHA-256 manifests | `v2.1.0` | Verified locally; CI on push |
 
 *External independent replications are welcomed via the Replication Report issue template and will be appended verbatim above.*
+
+## Exact sizes and Bernoulli layers
+
+Run `python3 -I -B scripts/check_exact_size.py` from the repository root with Python 3.10 or later and Git. This checks the three inventories, replays the exact arithmetic and tests ten corrupted or incomplete transcripts. Add `--papers` with pdfLaTeX, Latin Modern and Poppler installed to compile the papers twice, reject unresolved references and check for major changes to the prose. This comparison ignores equations and cannot certify the mathematics.
+
+The [separate workflow](.github/workflows/exact-size.yml) pins Mathlib and the six external Atlas sources. Its Lean job builds the [Fourier estimate](lab/fourier_direct/README.md) with 15 dependency reports, the [Boolean transfer](lab/boolean_extension/README.md) with 12 and the [Bernoulli calculation](lab/bernoulli_layers/README.md) with five. For the Boolean run, omit the optional compiled cache to replay all 15 imports. The full interval theorem and alternating-vector sharpness argument still have written steps. Read the run at the commit you use. The core jobs have different coverage.

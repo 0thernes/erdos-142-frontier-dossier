@@ -1,0 +1,98 @@
+name: Exact sizes and Bernoulli layers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'lab/fourier_direct/**'
+      - 'lab/boolean_extension/**'
+      - 'lab/bernoulli_layers/**'
+      - 'lab/exact_cardinality/*.lean'
+      - 'lab/sharp_copies/*.lean'
+      - 'lab/sharp_copies_product/**'
+      - 'scripts/check_exact_size.py'
+      - '.github/workflows/exact-size.yml'
+  pull_request:
+    paths:
+      - 'lab/fourier_direct/**'
+      - 'lab/boolean_extension/**'
+      - 'lab/bernoulli_layers/**'
+      - 'lab/exact_cardinality/*.lean'
+      - 'lab/sharp_copies/*.lean'
+      - 'lab/sharp_copies_product/**'
+      - 'scripts/check_exact_size.py'
+      - '.github/workflows/exact-size.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Finite checks, inventories and negative controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I -B scripts/check_exact_size.py
+
+  replay:
+    needs: evidence
+    name: Rebuild 30 Lean sources and verify 32 reports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+      MATHLIB_REV: 56a005855ea17e0b0958f73ec801ae140b0a1679
+      ATLAS_REV: 9351da89595b13fb3c25e382adaa3904d17d7ccf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean and fetch the pinned sources
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          dirname "$(elan which lean)" >> "$GITHUB_PATH"
+          git init -q "$RUNNER_TEMP/atlas"
+          git -C "$RUNNER_TEMP/atlas" remote add origin https://github.com/0thernes/erdos-142-atlas.git
+          git -C "$RUNNER_TEMP/atlas" fetch -q --depth=1 --filter=blob:none origin "$ATLAS_REV"
+          test "$(git -C "$RUNNER_TEMP/atlas" rev-parse FETCH_HEAD)" = "$ATLAS_REV"
+          git -C "$RUNNER_TEMP/atlas" checkout -q FETCH_HEAD -- lab/omni_unconditional_lasserre/UnconditionalLasserre
+          git init -q "$RUNNER_TEMP/mathlib"
+          git -C "$RUNNER_TEMP/mathlib" fetch -q --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git -C "$RUNNER_TEMP/mathlib" checkout -q --detach FETCH_HEAD
+      - name: Fetch compiled Mathlib dependencies for the selected imports
+        run: |
+          base="$RUNNER_TEMP/atlas/lab/omni_unconditional_lasserre/UnconditionalLasserre"
+          echo "FOURIER_BASE=$base" >> "$GITHUB_ENV"
+          python3 -I -B scripts/check_exact_size.py --base "$base" --imports "$RUNNER_TEMP/modules"
+          cd "$RUNNER_TEMP/mathlib"
+          mapfile -t modules < "$RUNNER_TEMP/modules"
+          lake exe cache get "${modules[@]}"
+      - name: Compare the mask and derive rejection given the expansion
+        run: python3 -I -B lab/fourier_direct/verify.py --mathlib "$RUNNER_TEMP/mathlib" --base "$FOURIER_BASE"
+      - name: Rebuild all 15 product inputs and the Boolean transfer
+        run: python3 -I -B lab/boolean_extension/verify.py --mathlib "$RUNNER_TEMP/mathlib"
+      - name: Rebuild the scalar input, basis and matrix calculation
+        run: python3 -I -B lab/bernoulli_layers/verify.py --mathlib "$RUNNER_TEMP/mathlib"
+
+  papers:
+    needs: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    name: Typeset the three manuscripts and check references
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+      - name: Rebuild twice and compare normalized prose against the archived editions
+        run: python3 -I -B scripts/check_exact_size.py --papers

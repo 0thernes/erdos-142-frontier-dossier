@@ -11,10 +11,10 @@ The order-`d` union table has rows and columns of size at most `d`. Only entries
 
 ## Replay with Lean 4.35.0
 
-Use Python 3.10 or later, Git, the Dossier lab tree at the revision linked above, and a built Mathlib checkout at `56a005855ea17e0b0958f73ec801ae140b0a1679`. From this directory run
+Use Python 3.10 or later, Git, the sibling Dossier lab folders from the same checkout, and a built Mathlib checkout at `56a005855ea17e0b0958f73ec801ae140b0a1679`. From this directory run
 
 ~~~sh
-python -I -B verify.py --mathlib /path/to/mathlib4 --lean /path/to/lean --lab /path/to/erdos-142-frontier-dossier/lab
+python -I -B verify.py --mathlib /path/to/mathlib4 --lean /path/to/lean
 tectonic BooleanExtension.tex
 ~~~
 

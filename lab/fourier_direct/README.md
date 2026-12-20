@@ -24,6 +24,8 @@ The representation in Section 3 uses inclusion–exclusion and profile expansion
 
 ## Replay
 
+The [exact-size workflow](../../.github/workflows/exact-size.yml) fetches the six pinned Atlas inputs, rebuilds these eleven sources, and checks the complete transcript. The remaining algebraic construction is tracked in [issue 15](https://github.com/0thernes/erdos-142-frontier-dossier/issues/15).
+
 Use Python 3.10 or later, Git, Lean 4.35.0 and a built Mathlib checkout at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Pass the path to the six Atlas sources in the linked directory. They are also in the local replay package. Run from this study directory.
 
 ~~~sh

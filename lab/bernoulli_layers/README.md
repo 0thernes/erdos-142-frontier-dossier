@@ -10,6 +10,14 @@ This companion uses the independent product law on Boolean functions on a finite
 
 ## Replay
 
+For a clean build of all three inputs and an exact comparison of the five reports, run the following command from this folder. The verifier checks the [scalar input digest](window.sha256) and the pinned Mathlib revision.
+
+~~~sh
+python -I -B verify.py --mathlib /path/to/mathlib4
+~~~
+
+### Manual inspection
+
 Use Lean 4.35.0 with Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679. From a Mathlib environment, place the three input files in one directory on LEAN_PATH. Use [Window.lean](../sharp_copies/Window.lean) from the sibling study. Run the following in the input directory.
 
 ~~~sh

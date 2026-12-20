@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add [exact-size verification](.github/workflows/exact-size.yml) for three companion papers. The workflow rebuilds 30 Lean sources and checks 32 dependency reports, including the conditional rejection theorem. The [expansion](https://github.com/0thernes/erdos-142-frontier-dossier/issues/15) remains a written step.
+
 - Pinned the [Five Fronts verification guide](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/VERIFICATION.md) and separated the earlier five-term bounds from their sharper successors. The three-interval digit test and the two-interval concentration proof remain separate.
 
 - **20 December 2026.** Updated the [prefix and gap guide](PREFIX_AND_GAP.md) with separate replay instructions for the strict quarter theorem and the joint proof of the persistent gap. Distinguished the original two studies, the adaptive numerical claim and the remaining question for $k=3$.
