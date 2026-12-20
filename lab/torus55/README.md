@@ -32,6 +32,25 @@ If a 19-point layer occurs, at most 161 points are possible. At 162 every layer 
 
 ## Replay
 
+### Quick checks and Windows replay
+
+[The CI workflow](../../.github/workflows/torus-transcript.yml) checks the reference and negative controls, compiles all three programs and recomputes class zero. That sample covers 8,791,776 fixed pairs and 1,216,463 terminal tests. The full transcript covers 11,863 classes. A successful CI sample establishes only that subset of the search.
+
+On Windows with MinGW-w64, if the dynamically linked OpenMP program fails before writing a row, use a compiler with the static runtime libraries installed. This command reproduced every field of class zero in the Windows replay.
+
+~~~powershell
+g++ -std=c++20 -O2 -fopenmp -static project55.cpp -o search.exe
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+if ((Test-Path sample.log) -or (Test-Path witness.txt)) { throw "Use a fresh directory" }
+./search.exe 0 1 1 sample.log
+if ($LASTEXITCODE -ne 0) { throw "Search failed" }
+if (Test-Path witness.txt) { throw "Inspect witness" }
+$rows = @(Get-Content sample.log)
+if ($rows.Count -ne 1 -or $rows[0] -cne (Get-Content classes.txt -TotalCount 1)) { throw "Class zero differs" }
+~~~
+
+### Full enumeration
+
 Run in this directory with [the sibling source](../torus7/Projection.cpp) present. Use a fresh working copy. The search appends to its log. A nonzero exit, a witness file or an incomplete log requires investigation. Compiler support for OpenMP is needed for the parallel search. The thread count below can be changed.
 
 ```sh
@@ -51,7 +70,7 @@ test ! -e witness.txt
 python3 -B verify.py fresh.log
 ```
 
-Use Python 3.10 or later. The first invocation audits the supplied log only. The final invocation compares a recomputation row by row. To split the run, give the search disjoint half-open ranges of indices and a different log for each. Pass all fresh logs to the final invocation. A witness causes exit 42 before that class is written. To compile the paper run `tectonic -X compile Triple55.tex`.
+Use Python 3.10 or later. Run `python3 -I -B test_verify.py` for the negative controls. The checker pins the totals and the SHA-256 of the canonical integer rows to [the original study](https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus55). Tests include a balanced edit that preserves every aggregate count. Whitespace and row order are normalized. A digest checks data consistency. It cannot tell whether someone copied the expected numbers. Preserve compiler settings, commands, output and exit status when reporting a fresh run. Use a clean working directory for each run and retain any witness there. The first invocation audits the supplied log only. The final invocation compares a recomputation row by row. To split the run, give the search disjoint half-open ranges of indices and a different log for each. Pass all fresh logs to the final invocation. A witness causes exit 42 before that class is written. To compile the paper run `tectonic -X compile Triple55.tex`.
 
 [generate.cpp](generate.cpp) regenerates the normalized census. [verify18.cpp](verify18.cpp) checks the [representatives](representatives.txt) using a separate coordinate calculation. Each line gives a decimal mask and its stabilizer order. A representative is indexed by its zero-based position. The orbit check is independent of the order in which representatives were first chosen. Bit $x+7y$ denotes $(x,y)$.
 
