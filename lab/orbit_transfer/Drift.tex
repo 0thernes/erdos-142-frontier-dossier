@@ -1,0 +1,155 @@
+\section{Consequences for the unweighted mean}
+The next arguments are analytical deductions from the bounds above.
+For any $g$ of the same form satisfying \eqref{growth} the product
+inequality and the block partition give
+\begin{equation}\label{two}
+ g(m)\le g(n)+O(1)\ (2\le m\le n),\qquad
+ g(mn)\le g(m)+g(n)+O(1).
+\end{equation}
+The constants are independent of the lengths. For the first inequality
+use $\rr(n)\le\lceil n/m\rceil\rr(m)$. In particular $q_g$ stays
+bounded, is positive eventually and is at least $1-o(1)$.
+
+\begin{proposition}\label{dich}
+If $q_g(n)$ does not converge, there is one integer $m\ge2$ with
+the following property. For $x_j=m^{2^j}$ and every $\eta>0$, both
+\[
+ \limsup_{j\to\infty}
+ \frac{j^{1+\eta} M_g(x_j)}{g(x_{j+1})}=+\infty,\qquad
+ \liminf_{j\to\infty}
+ \frac{j^{1+\eta} M_g(x_j)}{g(x_{j+1})}=-\infty
+\]
+hold. In this case every real value is a subsequential limit of
+$M_g(N)$ through ordinary integer lengths.
+\end{proposition}
+
+\begin{proof}
+First suppose $q_g(m^{2^j})$ converges for each fixed $m\ge2$.
+All these limits agree. Indeed, for any two bases, the two losses
+at matching indices are within a bounded factor on a tail, by
+\eqref{two} and comparison of one base with a fixed power of the
+other. Two different positive limits would force exponential
+separation by multiplying the successive ratios. Call the common
+limit $A$. Taking geometric means on one sequence and using
+\eqref{growth} gives $A\ge 2^a>1$.
+
+To prove convergence through all integers, fix $s\ge1$ and write
+$h_j=2^{2^j}$. Every sufficiently large $n$ lies between
+$h_j^u$ and $h_j^{u+1}$ for some $2^s\le u<2^{s+1}$ and $j$
+tending to infinity with $n$. By \eqref{two},
+\[
+ g(h_j^u)-O(1)\le g(n)\le g(h_j^u)+g(h_j)+O(1).
+\]
+The same bounds apply to $n^2$ with $j+1$. For each fixed $u$,
+$g(h_{j+1}^u)/g(h_j^u)\to A$ and
+$g(h_j^u)\ge g(h_{j+s})-O(1)$. Thus
+$\limsup g(h_j)/g(h_j^u)\le A^{-s}$ uniformly over this finite mesh.
+The resulting bounds on the lower and upper limits of $q_g(n)$
+are $A/(1+A^{-s})$ and $A(1+A^{-s})$, respectively. Let $s$ increase.
+
+Consequently if global convergence fails, some fixed base has a
+nonconvergent bounded ratio sequence. Its increments must have
+both infinite positive and infinite negative variation. They differ
+from $M_g(x_j)/g(x_{j+1})$ by an absolutely summable error by the
+prefix bound and \eqref{growth}. Comparison with the convergent
+series $\sum_{j\ge1}j^{-1-\eta}$ proves both assertions on this base.
+In particular the signed means are unbounded in both directions.
+Finally $|M_g(N+1)-M_g(N)|=|E_g(N)-M_g(N)|/(N+1)=O(1/N)$.
+Crossing any fixed level arbitrarily late gives the last claim.
+\end{proof}
+
+\begin{proposition}\label{weak}
+Suppose only that $M_g$ is bounded above or bounded below on a tail.
+Then $q_g(n)\to A>1$ and $E_g(n)/g(n^2)\to0$.
+If $g(X_{i+1})/g(X_i)$ has an ordinary limit $b$, then
+\[
+ \frac{g(n^3)}{g(n)}\longrightarrow b
+ \quad\text{through all integers},\qquad
+ b=3^{\log A/\log 2}.
+\]
+This implication does not require vanishing of $M_g$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{dich} forces convergence of $q_g$. The increment
+identity gives the normalized defect limit. As in that proof,
+$A\ge2^a>1$. For each fixed $s\ge1$ and every $n\ge2$ there are
+indices $i,j$ with $s\le j\le J_s$ for a constant $J_s$ independent
+of $n$, and
+\[
+ n^{2^j}\le X_i\le n^{2^j} n^{2^{j-s}}.
+\]
+To see the uniformity, set $\alpha=\log_2 3$, $y=\log_2(\log n/\log 2)$,
+$\tau=\log_2(1+2^{-s})$ and $i_0=\lceil(y+s+1)/\alpha\rceil$.
+The forward multiples of $\alpha$ modulo one are dense, by the small
+step argument above. Open arcs of length $\tau$ ending at these
+multiples cover the circle. Compactness gives a finite subcover
+using indices at most $K_s$. Thus for some $0\le h\le K_s$ the
+fractional part of $(i_0+h)\alpha-y$ lies in $(0,\tau)$.
+Take $i=i_0+h$ and $j=\lfloor i\alpha-y\rfloor$.
+Then $j\le s+1+(K_s+1)\alpha$ and the power inequalities follow.
+
+For fixed $s$ let $n$ tend to infinity. The comparison \eqref{two}
+and convergence of $q_g$ imply
+\[
+ 1-o(1)\le \frac{g(X_i)}{g(n^{2^j})}
+       \le 1+A^{-s}+o(1)
+\]
+since $j$ ranges over a fixed finite set. The same estimates hold
+after cubing both arguments. Furthermore
+$g((n^3)^{2^j})/g(n^{2^j})$ differs from $g(n^3)/g(n)$ by $o(1)$,
+by multiplying the $j$ successive square ratios and using boundedness
+of the cube ratios. Since $i\to\infty$, the lower and upper limits
+of $g(n^3)/g(n)$ lie between $b/(1+A^{-s})$ and $b(1+A^{-s})$.
+Let $s\to\infty$.
+Finally $\log g(n)/\llog n\to\log A/\log2$ by summing log ratios
+along $2^{2^j}$ and using \eqref{two} between consecutive terms.
+Applying the same calculation along $X_i$ gives $\log b/\log3$.
+Here $b\ge1$ by \eqref{two}, so taking its logarithm is legitimate.
+\end{proof}
+
+\begin{proposition}\label{fit}
+Suppose $G(n)\ge c(\log n)^a$ eventually for some $c,a>0$.
+There exist $d\ge0,B\in\R$ with $M_f(N)\to0$ if and only if
+\begin{equation}\label{raw}
+ M_G(N)=-D_0\llog N+L+o(1)
+ \quad\text{for some }D_0\ge0,\ L\in\R .
+\end{equation}
+In that case $A=\lim q_G(n)>1$ and the only possible parameters are
+\[
+ d=\frac{D_0}{(A-1)^2},\qquad
+ B=\frac{L-2(A-1)d\log2}{(A-1)^2}.
+\]
+The cube ratio on the sequence $X_i$ may be tested with $G$ itself.
+\end{proposition}
+\begin{proof}
+Write $h=d\llog n-B$, $u=d\log 2$, $r=q_G(n)$. Direct division gives
+\begin{equation}\label{law}
+ E_f(n)=E_G(n)+(r-1)^2 h-2(r-1)u
+      -\frac{((1-r)h+u)^2}{G(n)+h}.
+\end{equation}
+The last term is $o(1)$ and $r$ is bounded. Under either the
+hypothesis $M_f\to0$ or \eqref{raw}, the uniform prefix bound applied
+to the corresponding function and \eqref{law} give
+$E_G(n)=O(1+\llog n)$. The same bound holds for $M_G$.
+By Proposition~\ref{dich} the ratio $q_G(n)$ converges to $A\ge2^a$.
+Moreover the exact increment identity applied along the squares
+starting at $n$ gives, on summing to infinity,
+\[
+ |q_G(n)-A|\ll
+ \sum_{j\ge0}\frac{1+\llog n+j\log2}{(2^{j+1}\log n)^a}
+ \ll\frac{1+\llog n}{(\log n)^a}.
+\]
+Hence replacing $r$ by $A$ in the middle terms of \eqref{law}
+costs $o(1)$ even after multiplication by $h$. The arithmetic mean
+of $\llog n$ for $2\le n<N$, divided by the full length in the
+usual sum convention, is $\llog N+o(1)$. Indeed, terms below
+$N/\log N$ have negligible total weight and the remaining oscillation
+is $o(1)$. Averaging \eqref{law} now gives both directions and
+uniqueness by comparing the logarithmic and constant terms.
+Finally $f/G\to1$ and $G(n^3)/G(n)$ is bounded by \eqref{two}.
+\end{proof}
+
+Thus two statements about the unshifted extremal loss suffice for
+the entire family in Theorem~\ref{main}. They are \eqref{raw} and
+convergence of $G(X_{i+1})/G(X_i)$. Neither conclusion follows from
+the growth bound alone.

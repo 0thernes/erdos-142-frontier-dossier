@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\llog}{\log\log}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rr}{r_k}
+\title{One cubing sequence and a signed square mean\\
+\large Tests for relative asymptotics of progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The interval product construction lets us pass from a single limit along
+$2,8,512,\ldots$ to a cube ratio at every integer, subject to vanishing
+of one signed mean and a growth bound. Without either limit we control a
+weighted sum of the actual signed means, uniformly in the number of
+squarings. We give a parameter identification argument and construct
+integer examples that separate the two tests even in the presence of
+block and padded product bounds. Neither limit is proved here for the
+extremal function. Erd\H os problem 142 remains open.
+\end{abstract}
+
+\section{What a single sequence would settle}
+Write $\rr(n)$ for the largest size of a subset of $[0,n)$ with no
+$k$-term arithmetic progression of positive step. Fix $k\ge3$, $d\ge0$,
+$B\in\R$. Use natural logarithms and put
+\[
+ G(n)=\log(n/\rr(n)),\qquad f(n)=G(n)+d\llog n-B,\qquad
+ X_i=2^{3^i}.
+\]
+For a loss $g$ define
+\[
+ q_g(n)=\frac{g(n^2)}{g(n)},\quad
+ E_g(n)=g(n^4)-\frac{g(n^2)^2}{g(n)},\quad
+ M_g(N)=\frac1N\sum_{0\le n<N}E_g(n).
+\]
+All quotients of interest have positive denominators on a tail.
+Finite initial terms use Lean's total operations or any fixed finite
+convention. Assume
+\begin{equation}\label{growth}
+ f(n)\ge c(\log n)^a\quad\text{eventually},\qquad a,c>0.
+\end{equation}
+For $k=3$ this follows from Kelley and Meka \cite{km}, an external
+input. We do not assume that $a$ is optimal.
+
+\begin{theorem}\label{main}
+Under \eqref{growth}, the following pair of tests is equivalent to the
+existence of $C,t>0$ with
+$\rr(n)\sim n(\log n)^d\exp(-C(\log n)^t-B)$.
+\begin{enumerate}
+\item $M_f(N)\to0$.
+\item For some $b\in\R$, $f(X_{i+1})/f(X_i)\to b$.
+\end{enumerate}
+When the tests hold, $f(n^3)/f(n)\to b$ through all integers and
+$b=3^t$. The second test calls for a full limit on the indicated sequence.
+\end{theorem}
+
+\section{Proof by comparison of integer lengths}
+We use the square part of the earlier order criterion \cite{order}.
+Under \eqref{growth} the first test gives $A>1$ and a nondecreasing
+$v$ with
+\begin{equation}\label{rep}
+ f(n)-v(n)\to0,\qquad v(n^2)=A v(n).
+\end{equation}
+In detail, the signed mean gives pointwise vanishing by local
+oscillation. Sparse growth, ratio stability and linearization then give
+\eqref{rep}. The Lean proof reconstructs these steps before using
+the cube test.
+
+\begin{lemma}\label{product}
+For integers $m,n\ge2$ we have
+\[
+ f(mn)\le f(m)+f(n)+\log 2+B+d\log(2/\log 2).
+\]
+Every representative in \eqref{rep} therefore satisfies
+$v(mn)\le v(m)+v(n)$.
+\end{lemma}
+\begin{proof}
+Use an extremal set of length $m$ as high digits in base $n$ and
+one of length $\lceil n/2\rceil$ as low digits. Two low digits sum to
+at most $n-1$. Consecutive midpoint relations thus split into two digit
+relations. A positive-step progression would give a nonconstant
+progression in at least one coordinate. Splitting the low interval
+into two pieces shows
+$\rr(m)\rr(n)\le 2\rr(mn)$. The displayed bound follows since
+$1/\log m+1/\log n\le2/\log2$. Apply it to $m^{2^j},n^{2^j}$, replace
+$f$ by $v+o(1)$, divide by $A^j$ and let $j\to\infty$.
+\end{proof}
+
+If $2\le P\le Q$ and $Q^{2^s}\le P^{2^s+1}$, the lemma and
+monotonicity give the following exact modulus.
+\begin{equation}\label{mod}
+ v(P)\le v(Q)\le(1+A^{-s})v(P).
+\end{equation}
+Indeed, $A^sv(Q)\le v(P^{2^s}P)\le(A^s+1)v(P)$.
+In particular the earlier staircase $\max\{2^r:2^r\le\log_2 n,\ r\in
+\N\}$ cannot be a representative. At $n=16$ its value $4$ exceeds
+the sum of its values at $8$ and $2$.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+For each $m\ge2$ and $s\ge0$ choose $i,j\ge s$ such that
+\[
+ 1<\frac{3^i\log 2}{2^j\log m}<1+2^{-s}.
+\]
+This uses density of $i\log3-j\log2$. For clarity, the subgroup with
+integer coefficients is dense since otherwise it has a least positive
+element, making $\log2/\log3$ rational. A sufficiently small nonzero
+step uses coefficients of like sign in the difference. With nonnegative
+coefficients one thus gets an arbitrarily small positive or negative step.
+Start on the appropriate side of the target interval with both indices
+at least $s$, and repeat this step until entering the interval.
+
+Put $P=m^{2^j}$ and $Q=X_i$. Equation \eqref{mod} applies to $P,Q$
+and also $P^3,Q^3$. Consequently
+\[
+ \frac{f(X_i)}{A^j}\to v(m),\qquad
+ \frac{f(X_i^3)}{A^j}\to v(m^3)
+ \quad(s\to\infty).
+\]
+Multiply the first expression by the ratio in the second test. This
+gives $v(m^3)=b v(m)$, including at any hypothetical zero of $v$.
+Now $f(n^3)-bf(n)=o(1)$ and $f(n)\to\infty$. The common cube test
+of \cite{orbit} follows on every repeated-squaring sequence, so the
+earlier equivalence yields the asymptotic. Conversely that asymptotic
+gives $f(n)=C(\log n)^t+o(1)$, hence $E_f(n)\to0$ and the ratio tends
+to $3^t$ on all integers.
+\end{proof}
+
+\section{What holds before either limit is known}
+\begin{theorem}\label{balance}
+Assume \eqref{growth}. There is a constant $D>0$ such that for all
+sufficiently large $n$, simultaneously for every $J\ge0$, writing
+$n_j=n^{2^j}$,
+\begin{equation}\label{bound}
+\left|\sum_{j=0}^{J-1}\frac{M_f(n_j)}{f(n_{j+1})}
+ -\left(q_f(n_J)-q_f(n)\right)\right|
+\le D\left((\log n)^{-a}-(\log n_J)^{-a}\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The signed and pointwise quantities differ by $O(1)$ uniformly.
+Here are the details. The block and product bounds give an eventual
+bound on $|f(n^2)/f(n)|$. The slow oscillation of the shifted loss
+proved in \cite{order} transfers to $E_f$ by the identity
+\[
+ y^2/x-v^2/u=(y/x+v/u)(y-v)-(y/x)(v/u)(x-u).
+\]
+Thus for some $\delta>0$ we have $|E_f(n)-E_f(m)|\le1$ for
+$2\le m\le n\le(1+\delta)m$. For $r=\min(\delta/4,1/4)$ take
+$m=n-\lfloor rn\rfloor$. If $|M_f(m)-E_f(m)|\le H$, splitting the
+sum at $m$ bounds $n|M_f(n)-E_f(n)|$ by $mH+n$.
+For large $n$, $n-m\ge rn/2$, so strong induction works with
+$H\ge2/r$ enlarged to cover the initial values.
+The exact identity
+\[
+ q_f(n^2)-q_f(n)=E_f(n)/f(n^2)
+\]
+now permits replacement of $E_f(n)$ by $M_f(n)$ at cost at most
+$H/(c(\log(n^2))^a)$. This is the difference between
+$D/(\log n)^a$ and $D/(\log(n^2))^a$ for $D=H/(c(2^a-1))$.
+Sum over $j$.
+\end{proof}
+
+The ratios $q_f$ are bounded on a tail by the interval product.
+Thus the weighted sum in \eqref{bound} divided by $J$ is $O(1/J)$
+uniformly for large starts. The weights tend to zero very rapidly.
+This conclusion alone gives no unweighted convergence.
+
+\input{Drift.tex}
+\input{Models.tex}
+
+\section{Verification boundary}
+The Lean files \texttt{Phases}, \texttt{Transfer}, \texttt{Mixed}
+and \texttt{OneChain} prove the comparison, product bound and
+Theorem~\ref{main} from the indicated inputs. The files
+\texttt{Prefix} and \texttt{Balance} prove the uniform prefix bound and
+Theorem~\ref{balance}. The calibration file checks the finite shift
+identity and algebraic parts of the examples. The analytical deductions
+on drift, the dichotomy and the full integer models are paper proofs.
+The companion script checks the rational numerical margins.
+No priority or peer review claim is made. OpenAI Codex assisted with
+the arguments, formalization and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{km} Z. Kelley and R. Meka.
+\emph{Strong Bounds for 3-Progressions}.
+\href{https://arxiv.org/abs/2302.05537}{arXiv 2302.05537}.
+\bibitem{order} A. S. Donahue.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb69ecbfa31a18ee52736a8966da8336c090afa6/lab/order_criterion}{Recovering a logarithmic exponent from two power comparisons}.
+Research dossier with Lean sources.
+\bibitem{orbit} A. S. Donahue.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/bb69ecbfa31a18ee52736a8966da8336c090afa6/lab/cube_orbits}{A common cube ratio on repeated squarings}.
+Research dossier with Lean sources.
+\end{thebibliography}
+\end{document}

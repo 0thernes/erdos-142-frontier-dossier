@@ -1,0 +1,153 @@
+\subsection{First approximation}
+Suppose $|F(\theta)|\ge\rho$. All implied constants are absolute,
+and $\rho$ is sufficiently small. Dirichlet approximation with
+$Q=\lfloor\rho^{100}n\rfloor$, reduction of the fraction, and conjugation
+if necessary give coprime $p,q$ with
+\[
+ u=q/n\in(0,\rho^{100}],\qquad k=n(q\theta-p)\in[0,2\rho^{-100}].
+\]
+In all applications below the right side of \eqref{weak} is
+$O(\rho^{3900})$ since the frequency parameter is $O(\rho^{-1001})$
+and the test norms are at most $O(\rho^{-500})$.
+Let $\chi$ be a smooth cutoff, between zero and one, equal to one on
+$[2\rho^2,1-2\rho^2]$ and supported in $[\rho^2,1-\rho^2]$, with
+derivatives of orders one and two bounded by $O(\rho^{-2})$ and
+$O(\rho^{-4})$. Thus $|F_\chi(\theta)|\ge\rho-O(\rho^2)$.
+By \eqref{weak} with $a=q$, moving the cutoff by $u$ costs
+$O(u\rho^{-2})$. As $|1-\e(t)|\ge4\dist{t}$, there is an integer $j$ with
+\begin{equation}\label{j}
+ |k-j|\ll u\rho^{-3}+\rho^{3800}.
+\end{equation}
+If $j=0$, sum $H_q(x)\e(\theta x)$ over all integer starts, normalized
+by $N$. The sum has magnitude $O(D+1/n+u)$ by \eqref{l1} and at most
+$2nq$ boundary starts. It also equals $F(\theta)$ times the factor
+$n^{-1}\sum_{i<n}\e(-iq\theta i)=1+O(k)$ by the triangle inequality. This is
+impossible. Thus $1\le j\le3\rho^{-100}$.
+
+\subsection{A first step of size at least \texorpdfstring{\(\rho^{1000}n\)}{the threshold}}
+Set $b=(k-j)/u$ and $\xi=\theta-b/N$. Then $|b|\ll\rho^{-3}$ and
+$n(q\xi-p)=j$. At this exact frequency, Taylor expansion of
+\eqref{weak} gives, for the cutoffs used here,
+\begin{equation}\label{deriv}
+ |F_{\phi'}(\xi)|\ll u\|\phi''\|_\infty+\rho^{3900}/u.
+\end{equation}
+To check that shifting frequency preserves a large coefficient, put
+$B=\int_0^1\e(bt)\,dt$ and $P(t)=\int_0^t(\e(bs)-B)\,ds$.
+The function $P$ vanishes at both endpoints and $|P'|\le2$.
+Use $\phi=\chi P$ in \eqref{deriv}. Its second derivative is
+$O(\rho^{-4})$. The difference between $\phi'$ and $\e(bt)-B$
+is bounded by an absolute constant on the two end strips and vanishes
+elsewhere on $[0,1]$. Hence
+\[
+ |F(\theta)-B F(\xi)|\ll \rho^2+u\rho^{-4}+\rho^{3900}/u .
+\]
+In particular $|F_\chi(\xi)|\ge\rho/2$ for small enough $\rho$.
+
+Here $q>1$. Choose $1\le a\le q$ and an integer $p'$ with
+$q p'-ap=1$. Write $v=a/n$ and $\ell=n(a\xi-p')$.
+Then $vj-u\ell=1$ and $|\ell|\le j+1/u$.
+Test \eqref{weak} with $\chi$ at $\xi$ and step $a$.
+In the translated cutoff, the linear term is bounded by
+$v|F_{\chi'}(\xi)|$ using \eqref{deriv}, and the remainder is
+$O(v^2\rho^{-4})$. Thus for the nearest integer $h$ to $\ell$,
+\[
+ |\ell-h|\ll u^2\rho^{-5}+\rho^{3800}.
+\]
+Take $d=ja-hq$. We have
+$d/n=1+u(\ell-h)$ and $n\dist{d\xi}\le j|\ell-h|$.
+Both errors are $O(\rho^{95})$ since $u\le\rho^{100}$.
+This positive step contradicts \eqref{end} and $|F(\xi)|\ge\rho/2$.
+
+\subsection{A first step below \texorpdfstring{\(\rho^{1000}n\)}{the threshold}}
+Choose $a$ in the class $ap\equiv-1\pmod q$ within $q$ of $n/k$.
+This is positive since $k\le2\rho^{-100}$. Put $p'=(ap+1)/q$,
+$v=a/n$ and $\ell=n(a\theta-p')=(vk-1)/u$. Consequently
+\[
+ |\ell|\le k,\qquad |k-j|\ll\rho^{997},\qquad
+ |jv-1|\ll\rho^{900}.
+\]
+In particular $v\ge\rho^{101}$. Put $T=na$ and $L=jT$.
+Replacing $[N]$ by $[L]$ changes a normalized sum of bounded terms
+by $O(\rho^{900})$, including the change of denominator.
+For $|s|\le S=\lfloor\rho^{-250}\rfloor$ use frequencies
+$\xi_s=p'/a+s/L$. We show
+\begin{equation}\label{modes}
+ \left|L^{-1}\sum_{x<L}f(x)\e(\xi_s x)\right|\ll\rho^{390}.
+\end{equation}
+
+If $j\mid s$, write $s=jh$. Then $n(a\xi_s-p')=h$ and
+\[
+ k_s=n(q\xi_s-p)=k+(u/v)(h-\ell),\qquad |k_s-j|\ll\rho^{649}.
+\]
+With $d=ja-hq$ we have $|d/n-1|\ll\rho^{750}$ and
+$n\dist{d\xi_s}\le |h||j-k_s|\ll\rho^{399}$.
+Apply \eqref{end} and change the interval. This includes $j=1$,
+for which $a$ could exceed $n$.
+
+Otherwise $j\ge2$ and $a<n$. Let $U_i$ be the sum of $f(x)\e(\xi_s x)$
+over $[iT,(i+1)T)$ divided by $N$, for $0\le i<j$.
+For $0\le i<j-1$ take a smooth approximation to the indicator of
+$[iv,(i+1)v)$, zero within $\rho^{500}/4$ of both ends, one beyond
+$\rho^{500}$ inside and zero outside. Its derivative is $O(\rho^{-500})$.
+The support lies in $(0,1-v)$ because $|jv-1|\ll\rho^{900}$.
+Formula \eqref{weak} with parameter $s/j$ gives
+\[
+ U_{i+1}=\e(s/j)U_i+O(\rho^{500}).
+\]
+The endpoint strips cost $O(\rho^{500}+1/N)$ per block.
+Summing the geometric progression gives zero for the main term and
+$O(j^2\rho^{500})$ for accumulated error. This proves \eqref{modes}.
+
+Finally expand $\e((\theta-p'/a)x)=\e(j\ell x/L)$ on $[L]$
+in the discrete Fourier basis $\e(sx/L)$, taking centered indices.
+The coefficients have modulus at most one. For $|s|>S$ they are
+$O(1/|s|)$ by the finite geometric sum, since
+$|j\ell|\le6\rho^{-200}\ll S$ and the distance of $s-j\ell$
+to $L\mathbb Z$ is at least $|s|/2$ for small $\rho$.
+By Parseval and Cauchy--Schwarz their contribution is $O(S^{-1/2})$.
+By \eqref{modes} the remaining contribution is $O(S\rho^{390})$.
+Both are $o(\rho)$, contradicting the assumed correlation.
+
+\clearpage
+\section{Application and remaining gap}
+Take $|A|=r(n^2)$. If $\alpha<\beta/2$ the claimed loss follows.
+Otherwise set $\rho=\beta^2/100$. Behrend's lower bound
+$\beta\ge\exp(-O(\sqrt{\log n}))$ ensures $1/n\le\rho^{5000}$
+eventually. To ensure small $\rho$ one may use Roth's theorem or cap
+$\rho$ at a fixed sufficiently small positive constant.
+
+For completeness, in $\mathbb Z/(4N+1)$ let $T(g,h,l)$ count weighted
+solutions of $x+z=2y$ with these three weights. There is no wraparound
+on $[N]$. We have $T(1_A,1_A,1_A)=\alpha N$, and the number of
+ordered pairs of endpoints of equal parity gives $T(1_{[N]},1_{[N]},1_{[N]})
+\ge N^2/2$. Telescoping the three slots between $1_A$ and
+$\alpha 1_{[N]}$ inserts $f$ once per term. Character orthogonality
+and Cauchy--Schwarz bound each term by $N\sup|F|\cdot\alpha N$,
+since multiplication by two permutes frequencies and each other
+weight has squared norm at most $\alpha N$. Thus eventually
+$\sup|F|\ge\alpha^2/12>\rho$. The first assertion now forces
+$D>\rho^{5000}$, giving the proposed density drop.
+
+Writing $G(n)=\log(n/r(n))$, this would give
+$G(n^2)-G(n)\ge c\beta^{9999}$. The right side tends to zero.
+For $f_0(n)=G(n)+d\log\log n-B$ the signed defect equals
+\[
+ f_0(n^4)-2f_0(n^2)+f_0(n)
+ -\frac{(f_0(n^2)-f_0(n))^2}{f_0(n)} .
+\]
+Separate lower bounds on successive increments do not control their
+difference at this precision. Nor do they compare distinct starting
+points for $f_0(x^3)/f_0(x)$ along $x=m^{2^i}$.
+The signed mean and the common cube limit both remain unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend} F. A. Behrend, On sets of integers which contain no
+three terms in arithmetical progression, Proc. Natl. Acad. Sci. USA
+\textbf{32} (1946), 331--332.
+\bibitem{Roth} K. F. Roth, On certain sets of integers,
+J. London Math. Soc. \textbf{28} (1953), 104--109.
+\bibitem{Green} B. Green, \href{https://people.maths.ox.ac.uk/greenbj/papers/addcomb2009-1.pdf}
+{Roth's theorem on progressions of length 3}, lecture notes.
+\bibitem{Problem} \href{https://www.erdosproblems.com/142}{Erd\H os Problems, problem 142}.
+\end{thebibliography}
+

@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**Square lengths and the cube test · 20 December 2026.** For all $n\ge137$ the [Lean packing proof](lab/orbit_transfer/SquareBound.lean) gives $r_3(n^2)\le\min\{(n-1)r_3(n),n r_3(n-1)\}$. The [sliding estimate](lab/square_increment/README.md) covers every positive step. The [one-chain criterion](lab/orbit_transfer/README.md) also requires growth, vanishing signed square mean and convergence along one cubing sequence. The Fourier extension is a manuscript proposal. [The asymptotic question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5) remains open.
+
 **[Interval doubling studies](docs/INTERVAL_DOUBLING.md) · 20 December 2026.** For three-term progressions, a free set with at least seven eighths of the maximum size must have many disjoint obstructions at one of two widths and two offsets per width. The [translate inequality](lab/shift_pair/ShiftPair.lean) is checked in Lean. The packing and offset arguments are on paper. The doubling limit remains open.
 
 **SP-46 · Proof-checked · 20 December 2026.** [The complete Lean proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) gives a single infinite three-term-progression-free set and a fixed positive integer $q$ with $(q+1)r_3(n)\le4q A(n)$ at every length. The [direct comparison](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/Audit.lean) quantifies over every finite competitor. The [adaptive manuscript](lab/adaptive_prefix/README.md) pursues the same qualitative conclusion with different estimates. Its larger numerical gain is a separate claim.

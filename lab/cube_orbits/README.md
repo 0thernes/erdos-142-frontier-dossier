@@ -1,5 +1,7 @@
 # A common cube ratio on repeated squarings
 
+**Follow-up.** The [interval transfer proof](../orbit_transfer/README.md) reduces the cube test to convergence on one cubing sequence under the growth and square-mean assumptions. The [sliding bound](../square_increment/README.md) is unconditional for triples. Both asymptotic tests remain open.
+
 [Paper](Orbit.pdf) · [LaTeX](Orbit.tex) · [Lean](Orbit.lean) · [Axiom reports](axioms.txt) · [Open question](https://github.com/0thernes/erdos-142-frontier-dossier/issues/5)
 
 **Proof-checked criterion.** The [two-power study](../order_criterion/README.md) uses $n,n^2,n^3,n^4,n^9$. The theorem here removes the evaluation at $n^9$. It leaves two infinite conditions to prove for the actual extremal function.

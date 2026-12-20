@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **20 December 2026.** Added [one-chain transfer and interval packing](lab/orbit_transfer/README.md) and [sliding progression counts](lab/square_increment/README.md). The three papers have separate statements of scope. The proposed density drop has no complete formal proof. The two limits remain open.
 - **20 December 2026.** [Interval doubling studies](docs/INTERVAL_DOUBLING.md) include four papers, 30 new Lean dependency reports and finite controls. The replay separates the standard-library and Mathlib studies. No change to the core theorem count.
 
 - **20 December 2026.** Added the [NoPlane76 cap catalogue, normalization and core certificates](lab/torus_plane76/README.md) with explicit coverage hypotheses and an [independent rational replay](docs/interpolation/README.md) of 4,096 interpolation inequalities.

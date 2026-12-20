@@ -78,6 +78,11 @@ Use Python 3.10 or later, Lean 4.35.0 and a clean, built [Mathlib checkout](http
     python lab/power_residual/replay.py --mathlib "$MATHLIB"
     python lab/order_criterion/replay.py --mathlib "$MATHLIB"
     python lab/order_criterion/stress.py
+    python -B scripts/check_orbit_transfer.py
+    python -B lab/orbit_transfer/replay.py --mathlib "$MATHLIB"
+    python -B lab/square_increment/replay.py "$MATHLIB"
+
+The [orbit and packing replay](lab/orbit_transfer/README.md) checks 30 modules and 69 dependency reports. The [sliding replay](lab/square_increment/README.md) checks two modules and four reports, including the shared Interval module. The quick check runs the finite controls and rejects a modified source and a fabricated dependency. It does not run Lean. Neither replay verifies the proposed Fourier extension in [the working paper](lab/square_increment/Square.pdf).
 
 The [first replay](lab/power_residual/README.md) checks the square-root test. The [second replay](lab/order_criterion/README.md) compiles 19 modules in a fresh directory and compares 34 reports with [axioms.txt](lab/order_criterion/axioms.txt). It reads six sources from the sibling power_residual directory. The finite stress tests exercise constructions and examples. The two signed limits remain open.
 

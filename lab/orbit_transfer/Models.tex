@@ -1,0 +1,101 @@
+\section{Two integer controls and the remaining gap}
+The product inequality rules out the staircase. We now give stronger
+controls that survive it. These sequences do not count extremal sets.
+
+\begin{proposition}
+There are two integer sequences $R_2,R_3$ with initial values
+$0,1,2,2,3,4,4$ at $0,\ldots,6$, increments in $\{0,1\}$, and
+$\log(n/R_b(n))\asymp\sqrt{\log n}$. Each is subadditive and satisfies
+the exact padded product
+\[
+ R_b(m)R_b(\lceil n/2\rceil)\le R_b(mn)
+ \quad(m\ge1,\ n\ge2).
+\]
+With $d=B=0$, the sequence indexed by $2$ passes the square test
+and fails the common cube test. The one indexed by $3$ passes the
+cube test through all integers and fails the square test even after
+any fixed choice of $d,B$.
+\end{proposition}
+\begin{proof}
+Let $p(z)=1+z/1000$ and set
+\[
+ V_b(x)=\sqrt{x}\,p\!\left(\cos\left(2\pi\log_b(x/\log 2)\right)\right)
+ \qquad (x>0).
+\]
+Use $l=\log3$, $H=4096$ and $\beta=\log(3/2)/l$.
+Define $g_b$ to be linear from $(0,0)$ to $(l,\log(3/2))$,
+then linear to $(H,V_b(H))$, then equal to $V_b$.
+Write $T(y)=y\exp(-g_b(\log y))$ for real $y\ge1$ and
+$R_b(n)=\lceil T(n)\rceil$ for $n\ge1$, with $R_b(0)=0$.
+
+Here $g_b$ is increasing and concave. Indeed put
+$\omega=2\pi/\log b<10$ and $\theta=\omega\log(x/\log 2)$.
+Then
+\begin{align*}
+ \sqrt{x} V_b'(x)&=\tfrac12p(\cos\theta)-\omega\sin\theta/1000,\\
+ x^{3/2}V_b''(x)&=-\tfrac14-(\tfrac14+\omega^2)\cos\theta/1000 .
+\end{align*}
+The first expression lies between $0.48$ and $0.52$ and the second
+is negative. The middle slope is between $1/70$ and $1/32$,
+larger than $V_b'(H)$ and smaller than $\beta<1$.
+In particular $g_b'$ on the right of $l$ is at most $1/32$.
+The function $T$ is increasing and $T(y)/y$ decreases. The latter
+implies subadditivity, preserved by the ceiling. As $R_b(1)=1$,
+the increments are zero or one. We have $1<T(2)<2$ and $T(3)=2$.
+For $y\ge x\ge3$,
+\begin{equation}\label{elastic}
+ (y/x)^{31/32}\le T(y)/T(x)\le y/x.
+\end{equation}
+These bounds give the other stated initial values. For $n\ge4$,
+$T(n)\ge 2(4/3)^{31/32}>5/2$, so $R_b(n)\le(7/5)T(n)$.
+This also holds at $3$.
+
+For $m,n\ge3$ concavity gives
+\[
+ g_b(\log m+\log n)-g_b(\log m)
+ \le g_b(l+\log n)-g_b(l)
+ \le g_b(\log n)+l/32-g_b(l).
+\]
+Thus $T(mn)\ge(3/2)3^{-1/32}T(m)T(n)>(36/25)T(m)T(n)$.
+If $n\ge5$, put $h=\lceil n/2\rceil\ge3$. Equation \eqref{elastic}
+gives $T(n)/T(h)\ge (3/2)^{31/32}>29/20$. Since
+$(36/25)(29/20)>(7/5)^2$, this proves the padded inequality.
+For $n=3,4$ one has $R_b(h)=2\le T(n)$ and $36/25>7/5$ suffices.
+For $m=2,n\ge5$, use
+$T(2n)/T(h)\ge(10/3)^{31/32}>14/5$.
+For $m=2,n=3,4$ use $R_b(6)=4$ and monotonicity.
+The cases $m=1$ or $n=2$ follow from monotonicity.
+
+For large $n$, $G_b(n)=\log(n/R_b(n))=V_b(\log n)+o(1)$,
+because $T(n)\to\infty$. Dilation by $b$ multiplies $V_b$ by
+$\sqrt b$. For $b=2$, $E_{G_2}\to0$. At the starts $2$ and $8$ the
+limiting cube ratios are respectively
+\[
+ \sqrt3\,p(u)/p(1),\qquad \sqrt3\,p(2u^2-1)/p(u),
+ \qquad u=\cos(2\pi\log_2 3).
+\]
+Since $3/2<\log_2 3<5/3$, we have $u<-1/2$.
+The first ratio is below $\sqrt3$ and the second is above it.
+
+For $b=3$, the cube ratio tends to $\sqrt3$ globally.
+At $N=X_i$ put $x=\log N$, $u=\cos(2\pi\log_3 2)<-1/2$.
+The square defect divided by $\sqrt{x}$ tends to
+\[
+ 2\big(p(2u^2-1)-p(u)^2/p(1)\big)>0.
+\]
+The same limit holds for $M_{G_3}(N)/\sqrt{x}$.
+Indeed the normalized calculation is uniform for
+$N/\log N\le n<N$ since $\log n/x\to1$ uniformly there.
+The omitted terms are $O(\sqrt{x})$ each outside a fixed initial
+segment and have relative frequency tending to zero.
+Any fixed correction $d\llog n-B$ changes the defect by
+$O(1+\llog n)$ on a tail, by \eqref{law}. It cannot repair this failure.
+\end{proof}
+
+These controls locate a concrete missing input. A proof based only on
+the inequalities in this proposition, the displayed growth and the
+first seven values cannot couple the two tests. A useful additional
+constraint would have to see more of the placement of an extremal set.
+For example, both controls already exceed the actual triple maximum
+at length seven. In particular they are not counterexamples to
+Erd\H os 142.

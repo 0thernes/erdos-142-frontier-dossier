@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Separated points and a square bound for triple-free intervals}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, WA, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An obstruction on the gaps between eighteen selected integers yields
+$r_3(17n+17)\le17r_3(n)$. Combining it with shorter bounds gives
+$r_3(m(n+1)+1)\le m r_3(n)$ for all $m\ge136$ and all $n\ge1$.
+At square lengths this improves both the direct block bound and, when
+the maximum just increased, the comparison with the preceding length.
+The argument uses the positions of individual elements. All three
+inequalities and the sharpness example for separated points have Lean
+proofs. The asymptotic question remains open.
+\end{abstract}
+
+Write $r(n)=r_3(n)$ for the maximum size of a subset of
+$\{0,\ldots,n-1\}$ without a three-term arithmetic progression of
+positive step. We prove the following inequality for these exact maxima.
+\begin{theorem}\label{square}
+For every integer $n\ge137$,
+\[
+ \boxed{\displaystyle r(n^2)\le
+    \min\big\{(n-1)r(n),\ n\,r(n-1)\big\}.}
+\]
+\end{theorem}
+In comparison, dividing the interval into $n$ consecutive intervals
+of length $n$ yields $n r(n)$. When $r(n)=r(n-1)+1$ the second bound
+saves $n$ points from that ceiling.
+
+\section{An obstruction on the ordered gaps}
+We use the connection between equal sums of adjacent blocks and
+three-term progressions at equally spaced indices, as studied by
+Brown, Jungi\'c and Poelstra \cite{bjp}. The calculation here concerns
+a finite word with a bound on its total sum.
+
+\begin{lemma}\label{path}
+Suppose $0=x_0\le x_1\le\cdots\le x_{17}$ are integers and
+$x_i+x_{i+2d}\ne2x_{i+d}$ whenever $d>0$ and $i+2d\le17$.
+Then $x_{17}\ge17$.
+\end{lemma}
+\begin{proof}
+The successive nonnegative gaps cannot have two adjoining blocks of
+the same length and sum. Every block of $2^j$ gaps has sum at least
+$2^j-1$, by induction. Both halves satisfy the previous bound
+and their integer sums differ. Thus $t$ remaining gaps need at least
+$t-\operatorname{popcount}(t)$ total, by splitting according to
+the binary expansion of $t$. Here $\operatorname{popcount}$ counts
+ones in that expansion.
+
+The following exhaustive recursion tests whether the endpoint can be
+at most 16. Start with the list $(0)$. If the current last index is
+$i<17$, try each next value $y$ in the inclusive range
+\[
+ x_i\le y\le16-(t-\operatorname{popcount}(t)),\qquad t=16-i.
+\]
+Discard $y$ if for any $d=1,\ldots,\lfloor(i+1)/2\rfloor$ we have
+$y+x_{i+1-2d}=2x_{i+1-d}$. Recurse on the extended list for every
+other value. The numbers of retained prefixes by last index are
+\[
+\begin{array}{c|rrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8\\\hline
+ \#&1&2&9&22&46&63&115&125&140\\[2pt]
+ i&9&10&11&12&13&14&15&16&17\\\hline
+ \#&135&202&222&203&172&88&29&2&0
+\end{array}
+\]
+The Lean kernel evaluates the empty search outcome in
+\texttt{Rank17.empty}. The proof of \texttt{Rank17.span} checks
+coverage of every putative counterexample, including the budget used
+to prune a prefix. An independent Python traversal checks the counts.
+\end{proof}
+
+\begin{lemma}\label{separation}
+If $z_0<\cdots<z_{17}$ are triple-free and successive distances are
+at least $n\ge1$, then $z_{17}-z_0\ge17n+17$. For $n\ge18$ equality
+is possible.
+\end{lemma}
+\begin{proof}
+Subtract $z_0+in$ from $z_i$. The resulting values $x_i$ are
+nondecreasing. A midpoint equality at equally spaced indices would
+survive the addition of $z_0+in$. Apply Lemma~\ref{path}.
+For equality take $z_i=in+y_i$, where
+\[
+ (y_0,\ldots,y_{17})=(0,0,1,1,3,3,4,4,7,8,8,9,13,14,14,16,16,17).
+\]
+For $i<j<k$ one has $|y_i+y_k-2y_j|\le17$. Thus a midpoint relation
+forces $i+k=2j$ when $n\ge18$. The displayed vector avoids equality
+in every such case, checked in \texttt{Rank17.sharp}.
+This is sharpness for the separated selection. It does not assert
+equality for the extremal function.
+\end{proof}
+
+\section{Transfer to the extremal function}
+\begin{theorem}\label{pack}
+For every $n\ge1$,
+\[
+ r(17n+17)\le17r(n),\qquad r(2n+1)\le 2r(n).
+\]
+For every $m\ge136$ and $n\ge1$,
+\[
+ r\big(m(n+1)+1\big)\le m r(n).
+\]
+\end{theorem}
+\begin{proof}
+Select the least remaining point and remove all points in the
+length-$n$ interval starting there. Each selection removes at most
+$r(n)$ points by translation. A set of size greater than $17r(n)$
+would permit eighteen selections, contradicting Lemma~\ref{separation}
+in an interval of length $17n+17$. Three selections in a length-$2n+1$
+interval must have both gaps equal to $n$, proving the second bound.
+
+Iterating the second bound gives $r(4n+3)\le4r(n)$ and
+$r(8n+7)\le8r(n)$. Applying the latter at $17n+17$ gives
+$r(136n+143)\le136r(n)$. Write
+\[
+ m=136+17q+8a+4b+c
+\]
+by successively dividing the remainder by $17,8,4$. Thus $a\le2$,
+$b\le1$, $c\le3$. Concatenate intervals of lengths $136n+143$ once,
+$17n+17$ a total of $q$ times, $8n+7$ a total of $a$ times, $4n+3$
+a total of $b$ times, and $n$ a total of $c$ times. The combined
+length is $m(n+1)+7-a-b-c\ge m(n+1)+1$.
+Subadditivity bounds the total count by $m r(n)$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{square}]
+Apply Theorem~\ref{pack} with multiplier $n-1$ at base $n$, using
+$(n-1)(n+1)+1=n^2$. Then use multiplier $n$ at base $n-1$ and
+monotonicity to pass from $n^2+1$ to $n^2$.
+\end{proof}
+
+\paragraph{Implication for square loss.}
+For $G(n)=\log(n/r(n))$, Theorem~\ref{square} implies
+\[
+ G(n^2)-G(n)\ge
+ \max\left\{\log\frac n{n-1},\ \log\frac{r(n)}{r(n-1)}\right\}.
+\]
+This is a positive one-step gain. Its right side tends to zero.
+No estimate here forces the signed mean of
+$G(n^4)-G(n^2)^2/G(n)$ or that of a corrected loss to vanish.
+
+\paragraph{Reproduction.}
+The proofs are in \texttt{Rank17.lean},
+\texttt{Packing.lean} and \texttt{SquareBound.lean}. The
+local dependency is the Dossier's \texttt{Interval.lean}.
+The package includes a replay driver. OpenAI Codex assisted in the
+search, proof, formalization and preparation of this manuscript.
+No priority, peer review or solution of Erd\H os 142 is claimed.
+
+\begin{thebibliography}{1}
+\bibitem{bjp} T. Brown, V. Jungi\'c and A. Poelstra,
+\href{https://arxiv.org/abs/1304.1829}{On Double 3-Term Arithmetic Progressions},
+\emph{Integers} 14 (2014), A43.
+\end{thebibliography}
+\end{document}

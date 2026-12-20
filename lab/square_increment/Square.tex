@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{conjecture}[lemma]{Proposed theorem}
+\newcommand{\dist}[1]{\left\|#1\right\|_{\mathbb R/\mathbb Z}}
+\newcommand{\av}{\mathop{\mathbb E}}
+\newcommand{\e}{\mathrm e}
+\title{Sliding progressions at the square scale\\
+\large A finite interval estimate and a proposed Fourier consequence}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{Working paper \(\cdot\) December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If a triple-free set nearly attains the density of the length-$n$ interval
+maximum, then the sum of its shortfalls on translated $n$-term progressions
+is small for every step. We give an exact Lean-checked inequality. We then
+develop a manuscript argument for a power saving in the density drop from
+$n$ to $n^2$, with the power taken in the shorter interval's density.
+The proposed argument uses a second integer step to treat frequencies that
+a single moving average misses. Its analytic part awaits independent
+verification. The two asymptotic limits in the motivating problem remain open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 42A16.\quad
+\textbf{Keywords.} Arithmetic progressions, density increment, interval extrema.
+
+\section{An estimate for every step}
+Write $[N]=\{0,\dots,N-1\}$ and let $r(n)$ be the maximum cardinality of
+a subset of $[n]$ containing no three-term arithmetic progression of positive
+step. Fix $A\subset[N]$ with the same exclusion. Write
+$C(x,a,n)=\sum_{i<n}1_A(x+ia)$ for nonnegative $x$ and positive $a,n$.
+\begin{lemma}\label{slide}
+One has $C(x,a,n)\le r(n)$ even for progressions leaving $[N]$.
+If $L+(n-1)a\le N$, then
+\[
+ \sum_{x<L}\bigl(r(n)-C(x,a,n)\bigr)+n|A|
+ \le (N+2n)r(n).
+\]
+\end{lemma}
+\begin{proof}
+The indices of the occupied terms are triple-free. For each $i<n$, the
+interval $[ia,ia+L)$ omits a prefix and a suffix of total length $N-L$.
+An interval of length $b$ contains at most $(b+n)r(n)/n$ elements by
+partitioning into blocks. Hence
+\[
+ \sum_{x<L}1_A(x+ia)\ge |A|-(N-L+2n)r(n)/n.
+\]
+Sum over $i$ and rearrange. The declarations \texttt{Sliding142.cap}
+and \texttt{Sliding142.sliding\_bound} prove these statements in Lean.
+\end{proof}
+
+\section{A proposed quantitative consequence}
+From now on $N=n^2$, $\alpha=|A|/N$, $\beta=r(n)/n$, and
+$D=\beta-\alpha\ge0$ by division into $n$ consecutive blocks.
+Put $f=1_A-\alpha 1_{[N]}$ on $\mathbb Z$, $\e(t)=\exp(2\pi i t)$, and
+\[
+ F_\phi(\theta)=\frac1N\sum_x f(x)\e(\theta x)\phi(x/N),
+ \qquad F=F_1.
+\]
+\begin{conjecture}\label{target}
+For all sufficiently small $\rho>0$, if $1/n,D\le\rho^{5000}$, then
+$\sup_\theta |F(\theta)|<\rho$. In particular, for an absolute $c>0$
+and all sufficiently large $n$,
+\[
+ \frac{r(n^2)}{n^2}\le\beta-c\beta^{10000}.
+\]
+\end{conjecture}
+The first assertion is uniform in real frequency. The very large exponents
+are chosen for transparent separation of the error terms. Everything
+from here through the application is a written argument for review.
+In particular the declarations proving Lemma~\ref{slide} do not certify
+Theorem~\ref{target}.
+
+\subsection{Two estimates including the ends of the interval}
+For $1\le a\le n$ write $v=a/n$ and
+$H_a(x)=n^{-1}\sum_{i<n} f(x+ia)$. On the full starts
+$0\le x\le N-1-(n-1)a$ we have by Lemma~\ref{slide}
+\begin{equation}\label{l1}
+ \frac1N\sum_{\rm full}|H_a(x)|\le 2D+2/n .
+\end{equation}
+Indeed $H_a=D-(r(n)-C)/n$ there. If $\phi$ is continuously
+differentiable with compact support in $(0,1-v)$, and
+$k=n(a\theta-p)$ for an integer $p$, then
+\begin{align}
+ &\left|F_\phi(\theta)-\e(-k) F_{\phi(\,\cdot-v)}(\theta)\right|\nonumber\\
+ &\qquad\le (2D+2/n)(2\pi |k|\|\phi\|_\infty+v\|\phi'\|_\infty).
+ \label{weak}
+\end{align}
+Multiply $f(x+na)-f(x)=n(H_a(x+a)-H_a(x))$ by
+$\e(\theta x)\phi(x/N)$ and sum. Both starts on the right are full
+on the support. Moving the difference to the weight costs at most
+$2\pi|k|+v\|\phi'\|_\infty$ for a weight of norm at most one.
+This explains the factor $v$ and the absence of a boundary error.
+
+A second estimate applies to \emph{any} positive integer $d$ with
+$|d/n-1|\le1/2$, including $d>n$. It is
+\begin{equation}\label{end}
+ |F(\theta)|\le 4D+5|d/n-1|+2\pi n\dist{d\theta}.
+\end{equation}
+Use the $d$ columns $b+id$, $b<d$, $i<n$, of $[dn]$.
+The sum of the positive parts of their $f$-sums is at most
+$dnD+(dn-N)_+$ by the padded cap in Lemma~\ref{slide}.
+Their total signed sum has magnitude at most $|dn-N|$ since $\sum f=0$.
+Thus the sum of absolute values is at most $2dnD+3|dn-N|$.
+Freezing each exponential at the initial point costs at most
+$2\pi n\dist{d\theta}$ after normalization because $\sum|f|\le N$.
+The omitted tail costs at most $|dn-N|/N$. This gives \eqref{end}.
+
+\input{Resonance}
+\end{document}
