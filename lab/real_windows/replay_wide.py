@@ -2,6 +2,7 @@
 Adapted from the Dossier lab/growing_windows/replay_growing.py."""
 from pathlib import Path
 import argparse
+import re
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -33,9 +34,17 @@ def main():
         modules, targets = get_sources(options)
         if list(modules)[-1] != "Sharp":
             raise RuntimeError("Review the upstream module order before extending it.")
-        for name in ("Coins", "Chain", "Comparison", "Wide"):
-            modules[name] = HERE / f"{name}.lean"
-        modules["Statement"] = HERE / "Statement.lean"
+        # These five modules form a fixed chain above Sharp. Validate that
+        # assumption even in --check-only and --cache-targets modes.
+        parent = "Sharp"
+        for name in ("Coins", "Chain", "Comparison", "Wide", "Statement"):
+            source = HERE / f"{name}.lean"
+            text = source.read_text(encoding="utf-8")
+            imports = re.findall(r"^[ \t]*(?:(?:public|meta) )*import[ \t]+([^\n]+)", text, re.M)
+            if [x.strip() for x in imports] != [parent]:
+                raise RuntimeError(f"Review imports in {source.name}, expected only {parent}.")
+            modules[name] = source
+            parent = name
         return modules, targets
 
     base.sources = with_grid
