@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **135 study guides** and **134 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **136 study guides** and **135 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -134,7 +134,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Missing fibres in products of reducible sets](../lab/fibre_growth/README.md) | [PDF](../lab/fibre_growth/Fibres.pdf) | [Source](../lab/fibre_growth/) |
 | [Two missing fibres in a product of reducible sets](../lab/two_fibres/README.md) | [PDF](../lab/two_fibres/TwoFibres.pdf) | [Source](../lab/two_fibres/) |
 | [Machine-Checked End-to-End Integer Transfers for 3-AP-Free Sets (`behrend_integer_transfer`)](../lab/behrend_integer_transfer/README.md) | [PDF](../lab/behrend_integer_transfer/paper.pdf) | [Source](../lab/behrend_integer_transfer/) |
-| [Machine-Checked End-to-End Lu Cap-Set Transfer (`capset_lu_transfer`)](../lab/capset_lu_transfer/README.md) | [PDF](../lab/capset_lu_transfer/paper.pdf) | [Source](../lab/capset_lu_transfer/) |
+| [Synchronized cap sets and the conditional Perron transfer](../lab/capset_lu_transfer/README.md) | [PDF](../lab/capset_lu_transfer/paper.pdf) | [Source](../lab/capset_lu_transfer/) |
 | [End-to-End Machine-Checked $k = 4$ Signed-Circle Obstruction (`four_ap_signed_circle`)](../lab/four_ap_signed_circle/README.md) | [PDF](../lab/four_ap_signed_circle/paper.pdf) | [Source](../lab/four_ap_signed_circle/) |
 
 ## Two-state constructions and independent checks
@@ -170,7 +170,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | Study and evidence | Papers | Files |
 | --- | --- | --- |
 | [`lab/ag3q_farkas_records` — Universal Asymptotic & Finite World Records for Line-Free Sets in $\mathrm{AG}(3, q)$](../lab/ag3q_farkas_records/README.md) | [PDF](../lab/ag3q_farkas_records/AG3QFarkasRecords.pdf) | [Source](../lab/ag3q_farkas_records/) |
-| [Ternary Cap-Set Growth Constant World Record (`C_4 > 2.2297163214` 1D Lean Kernel / `2.2297163382` 2D Exact)](../lab/capset_world_record/README.md) | [PDF](../lab/capset_world_record/CapSetWorldRecord.pdf) | [Source](../lab/capset_world_record/) |
+| [Seven-dimensional ternary cap-set construction and finite certificates](../lab/capset_world_record/README.md) | [PDF](../lab/capset_world_record/CapSetWorldRecord.pdf) | [Source](../lab/capset_world_record/) |
 | [Which vertical shears straighten Heisenberg progressions?](../lab/h5_shears/README.md) | [PDF](../lab/h5_shears/Shear.pdf) | [Source](../lab/h5_shears/) |
 | [MORQ71CountingBridge — Every-N Container-Counting Bridge & Bad-Scale Barriers (Dossier Point 37)](../lab/mor_q71_counting_bridge/README.md) | [PDF](../lab/mor_q71_counting_bridge/paper.pdf) | [Source](../lab/mor_q71_counting_bridge/) |
 | [Multi-Band Constant-Weight Prefix Lifts (`k = 5, 6, 7, 8`)](../lab/multiband_lifts/README.md) | [PDF](../lab/multiband_lifts/MultiBandLifts.pdf) | [Source](../lab/multiband_lifts/) |
@@ -185,6 +185,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [No reducible line of sizes 19, 18, 18](../lab/torus55/README.md) | [PDF](../lab/torus55/Triple55.pdf) | [Source](../lab/torus55/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |
+| [The first deletion from a smaller fibre](../lab/torus_first_small/README.md) | [PDF](../lab/torus_first_small/FirstSmall.pdf) | [Source](../lab/torus_first_small/) |
 | [Sharp overlap tests for 163 points on the 21-grid](../lab/torus_overlap/README.md) | [PDF](../lab/torus_overlap/Overlap.pdf) | [Source](../lab/torus_overlap/) |
 | [A local obstruction for NoPlane76](../lab/torus_plane76/README.md) | [PDF](../lab/torus_plane76/Plane76.pdf) | [Source](../lab/torus_plane76/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |

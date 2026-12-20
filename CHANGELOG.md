@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**20 December 2026 · computer-assisted.** The [first-deletion study](lab/torus_first_small/README.md) checks the torus bound of 162 by a second approach. The [combined prime argument](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/prime_thresholds/allprime) uses four native evaluations. [Kernel-only work](lab/prime_thresholds/README.md) remains at 17, 19 and 23. The [cap-set proof](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/capset_packing) states two packing hypotheses. The [upper-bound audit](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/upper_comparison) checks scalar inequalities and separates them from the analytic estimates.
+
 - Add [exact-size verification](.github/workflows/exact-size.yml) for three companion papers. The workflow rebuilds 30 Lean sources and checks 32 dependency reports, including the conditional rejection theorem. The [expansion](https://github.com/0thernes/erdos-142-frontier-dossier/issues/15) remains a written step.
 
 - Pinned the [Five Fronts verification guide](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/VERIFICATION.md) and separated the earlier five-term bounds from their sharper successors. The three-interval digit test and the two-interval concentration proof remain separate.

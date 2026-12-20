@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**20 December 2026 · computer-assisted.** The [first-deletion study](lab/torus_first_small/README.md) checks the torus bound of 162 by a second approach. The [combined prime argument](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/prime_thresholds/allprime) uses four native evaluations. [Kernel-only work](lab/prime_thresholds/README.md) remains at 17, 19 and 23. The [cap-set proof](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/capset_packing) states two packing hypotheses. The [upper-bound audit](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/upper_comparison) checks scalar inequalities and separates them from the analytic estimates.
+
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
 **How to cite the work.** The [v2.7.0 deposit](https://doi.org/10.5281/zenodo.25240532) covers [commit 2a594082](https://github.com/0thernes/erdos-142-frontier-dossier/tree/2a5940823296d92ea611b0e8f6a508f7e348333d). For a study added later, cite its own release or give its title, directory and full commit. See the [archive checks and citation guide](docs/DOSSIER_CITATION.md).

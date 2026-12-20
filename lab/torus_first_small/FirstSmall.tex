@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\title{The first deletion from a smaller fibre\\and a bound of 162 on the 21-grid}
+\author{Alexander Stephen Donahue\\\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude reducible triples of sizes $19,18,18$ on
+$\F_7^2\times\F_3$ by finite computation. The first deletion in a
+smaller fibre forces a gap in the midpoint set of the other two
+residual fibres. We test for this gap before translating one of them.
+Two searches agree on 43,378,420 initial cases. The direct search has
+no nineteenth deletion. Both candidate profiles for 163 points on the
+21-grid are therefore impossible. The measurable two-torus ceiling
+becomes $18/49$. Lean checks the first-deletion rule and the conditional
+counting implication. The searches use C++.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D05, 05B25, 05E18.
+\section{Introduction and preliminaries}
+
+A finite set in an abelian group is \emph{reducible} if it can be
+emptied by successively deleting points that are not midpoints of
+two distinct remaining points. Restriction of a valid order to a subset
+is valid. In particular any currently free point may be deleted first.
+This is equivalent to every nonempty subset having a free point.
+For infinite sets use the latter condition on finite subsets.
+Write $H=\F_7^2$ and use labels $0,1,2$ in $\F_3$ for fibres $A,B,C$.
+\begin{theorem}[Computer-assisted]
+There is no reducible set with $|A|=|C|=18$ and $|B|=19$.
+Consequently the maximum size $M(21,2)$ of a reducible set in
+$(\mathbb Z/21)^2$ is at most $162$, and the supremal normalized
+measure $v_2$ of a measurable reducible subset of the two-torus is
+at most $162/441=18/49$.
+\end{theorem}
+
+We give the finite exclusion first. In a line of three labels a
+midpoint obstruction is either internal or uses both other labels.
+Every fibre is itself reducible. The earlier calculation \cite{old}
+established $M(7,2)=19$ and the obstruction $19,19,18$. Its
+quotient argument left two equality profiles at 163. This note uses
+no union cutoff on $19,18,18$.
+
+\section{Enumerating one fibre}
+Every affine line in $H$ has at most four points of a reducible
+fibre. This follows by testing all 128 subsets of $\F_7$ by free
+deletion. An affine map takes the first two points of a valid order
+to $(0,0),(1,0)$. Enumerate the row $y=0$ containing them,
+requiring that the first is free and the second becomes free after
+deleting the first. For each opposite pair of nonzero rows independently,
+keep precisely the pairs of masks of size at most four per row whose
+cross midpoints avoid the two designated points. In both tests
+the points of the opposite rows are present at both deletions.
+The total on such a pair is at most six by the explicit
+$128^2$ test. Join three such pairs to the initial row, testing
+size, the four-point cap on all 56 lines, and reducibility by greedy
+deletion. These criteria are necessary, and the last is sufficient.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Size & Joined & After line cap & Accepted normalized masks\\
+\midrule
+20 & 6,473,439 & 476 & 0\\
+19 & 36,640,632 & 148,960 & 5,460\\
+18 & 132,041,623 & 4,830,042 & 913,395\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each nonzero vector $d$ choose one invertible linear map $L_d$
+with $L_d(1,0)=d$. Use $(0,1)$ as second column when $d$ has
+nonzero first component and $(1,0)$ otherwise. Apply all 48 maps
+to the normalized lists and minimize each resulting mask over
+translations containing the origin. This covers every translation
+class, since an order beginning at $u,u+d$ normalizes under
+$L_d^{-1}(\cdot-u)$. The numbers of translation classes are
+178,416 at size 19 and 23,879,184 at size 18. Neither size is a
+multiple of seven, so each orbit under translation has size 49.
+As a check, count legal ordered starts in the 18-point list.
+Normalizing the first point to zero gives a bijection between
+starts modulo translation and normalized masks with a chosen $d$.
+The count is $43,842,960=48\cdot913,395$.
+
+A common affine transformation of all three fibres preserves every
+midpoint. Quotient the 19-list further by every invertible
+two-by-two matrix, obtaining 89 choices for $B$. For $C$ use
+only translation classes at first. Its relative translation must
+subsequently be restored.
+
+\section{First deletion in a smaller fibre}
+Swap $A,C$ if necessary so that the first deletion outside $B$
+is at $x$ in $A$. Let $D$ be the ordered prefix deleted from $B$
+and $b=B\setminus D$. Write
+\[
+ R_y(c)=2y-c,\qquad
+ G(b,c)=H\setminus\{(u+v)/2:u\in b,\ v\in c\}.
+\]
+\begin{lemma}
+With $U=H\setminus\bigcup_{y\in D}R_y(C)$ and
+$V=U\setminus(B\cap C)$, necessarily
+\[
+ A\subseteq V,\qquad x\in V\cap G(b,C),\qquad
+ |V|-\lfloor|V\cap R_x(V)|/2\rfloor\ge18.
+\]
+\end{lemma}
+\begin{proof}
+Each earlier deleted $y$ was free while all of $A,C$ were present.
+No site can belong to all three original fibres, as its three
+labels would have no first deletion. At $x$, all of $b,C$ are
+present. Internally $A$ can use at most one element of each
+two-cycle of the reflection about $x$. Its sole fixed point is
+$x$, yielding the floor in the test.
+\end{proof}
+
+Branch over internally free deletions in $B$, stopping a branch
+as soon as $|U|<18$. At each prefix test the possibility that
+the next deletion is the first outside $B$. If $C$ changes to
+$C+2t$, the gap changes to $G(b,C)+t$ and $U$ changes to
+$U-2t$. Thus emptiness of the gap can be tested once before
+restoring all 49 translations. Compute the vertical exclusion
+$B\cap(C+2t)$ \emph{after} restoring translation.
+The counts include order multiplicity.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$|D|$ & Prefixes before translation & Sum of gap sizes & Seeds after translation\\
+\midrule
+0 & 2,125,247,376 & 84,268 & 4,129,132\\
+1 & 2,602,831,056 & 927,265 & 27,329,526\\
+2 & 2,685,476,682 & 3,967,468 & 11,796,455\\
+3 & 21,597,435 & 789,064 & 123,266\\
+4 & 5,351 & 976 & 41\\
+5 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Two checks of the continuations}
+\paragraph{Direct search.}
+Keep the deleted members $a$ of $A$ (initially $\{x\}$),
+the actual residual $b,c$, a pool $P$ of possible future
+members of $A$ (initially $V\setminus\{x\}$), and the
+number $n=18-|a|$ still needed. The invariant is that
+along a valid continuation all such future members lie in $P$.
+For the next step consider every possible label.
+\begin{itemize}
+\item For $y$ internally free in $b$, remove $R_y(c)$ from $P$,
+and reject if fewer than $n$ sites remain. Then remove $y$ from $b$.
+Reverse roles for deletions from $c$.
+\item For a deletion in $A$ require $n>0$ and try every
+$y\in P\cap G(b,c)$. Remove $y$ and every $2z-y$ for $z\in a$
+from $P$, giving $P'$. The latter exclusions preserve the
+freeness of the already deleted $z$. Require
+$|P'|-\lfloor|P'\cap R_y(P')|/2\rfloor\ge n-1$,
+adjoin $y$ to $a$ and continue with $n-1$.
+\end{itemize}
+All filters are necessary. Even allowing extraneous branches,
+the numbers of states at total deletion depths 16, 17, 18, 19 are
+19,395, 18,534, 16,785 and zero. A full order requires 55 deletions.
+
+\paragraph{Projected search.}
+An alternative keeps the whole initial $A$ inside a pool $Q=V$.
+When projecting the order onto $B,C$, a deletion at $y$ in $b$
+updates $Q$ to $Q\cap(G(b,c)\cup(H\setminus R_y(c)))$.
+Indeed a site of $A$ either disappeared earlier, so still belongs
+to the growing gap, or it is present and cannot block $y$.
+Apply the symmetric rule for $c$, retaining the capacity test
+about $x$. When $|Q|=18$ or the projected depth reaches 12,
+enumerate all 18-subsets in $Q$ containing $x$ with no internal
+pair averaging to $x$. Check the full original triple greedily
+from scratch. All 3,930,071 terminal checks fail. The two
+programs share the one-fibre input lists and agree on the
+prefix and seed counts separately for each large representative.
+They use distinct continuations and midpoint implementations.
+
+\section{Consequences and verification boundary}
+The Chinese remainder theorem identifies the 21-grid with
+$H\times\F_3^2$. Over any affine line of three labels the preceding
+exclusion and heredity imply that a 19 cannot be accompanied
+by two fibres of size at least 18. With a 19 present, each
+of the four opposite pairs has sum at most 36. Equality at 163
+would require every pair to have sizes 19 and 17, hence at least
+five labels of size 19. These form a cap in $\F_3^2$, impossible:
+in each of the four directions the five points split among three
+lines with at most two per line, giving exactly two pairs per
+direction, whereas $\binom52=10$. Without a 19 the sum is at
+most $9\cdot18$. This excludes both earlier equality profiles.
+Averaging over translated 441-point subgroups gives
+$441\mu(E)\le162$ for every measurable reducible set $E$ as in
+\cite{er}. This leaves the exact extremum and Erd\H{o}s 142 open.
+
+The Lean 4.35.0 companion checks the first-deletion condition and
+the implication from the line exclusion and fibre cap to 162,
+using the earlier projection and rigidity lemmas. Enumeration,
+the C++ implementations and measure averaging remain outside
+the Lean kernel. The accompanying sources and replay instructions
+are part of this computer-assisted argument.
+This AI-assisted manuscript is unrefereed.
+\begin{thebibliography}{9}
+\bibitem{er} C. Elsholtz and A. Roth, \emph{A tower of reducible sets
+and new lower bounds for three-term progression-free sets},
+\href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206}, \S7.
+\bibitem{old} A. S. Donahue, \emph{A three-fibre obstruction for
+reducible sets on the two-dimensional torus},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/4f3fc672eab94e57084ed8b7331e3945a350e045/lab/torus7}{Dossier, revision 4f3fc67}.
+\end{thebibliography}
+\end{document}

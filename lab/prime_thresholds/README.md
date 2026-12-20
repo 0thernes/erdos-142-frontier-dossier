@@ -1,5 +1,9 @@
 # Prime-length progressions and exact mixed thresholds
 
+## All primes from five · computer-assisted
+
+The [combined argument](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/prime_thresholds/allprime) proves the first impossible length $p(p-1)+3$ for a progression-free color and $p+1$ singleton colors. Its four native calculations cover 13, 17, 19 and 23. A separate [kernel proof for 13](https://github.com/0thernes/erdos-142-frontier-dossier/tree/82b67606efc5227a2dd0c9c1ce645b47776ecdba/lab/prime_thresholds/kernel13) reduces the kernel-only gap to 17, 19 and 23. The [issue](https://github.com/0thernes/erdos-142-frontier-dossier/issues/7) tracks these stronger requirements. See the original component reports below for their narrower scope.
+
 ## A checked threshold at 13
 
 [Paper](kernel13/Threshold13.pdf) · [TeX](kernel13/Threshold13.tex) · [Lean](kernel13/WFJoint13.lean) · [Reproduction](kernel13/README.md)

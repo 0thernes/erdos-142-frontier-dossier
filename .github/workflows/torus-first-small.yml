@@ -1,0 +1,23 @@
+name: First-deletion torus verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/torus_first_small/**'
+      - '.github/workflows/torus-first-small.yml'
+permissions:
+  contents: read
+jobs:
+  enumeration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Rebuild both searches and compare the 89 cases
+        working-directory: lab/torus_first_small
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 -B replay.py "$RUNNER_TEMP/torus" -j 2

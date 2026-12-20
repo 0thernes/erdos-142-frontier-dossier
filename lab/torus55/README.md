@@ -1,5 +1,7 @@
 # No reducible line of sizes 19, 18, 18
 
+**Comparison · 20 December.** A [second approach](../torus_first_small/README.md) uses translation classes and two deletion searches. It reaches the same exclusion. The different normalizations give different search counts. Neither computation decides whether 162 can be attained.
+
 [Paper](Triple55.pdf) · [TeX](Triple55.tex) · [Counters](classes.txt) · [Verification summary](verification.txt) · [Question and discussion](https://github.com/0thernes/erdos-142-frontier-dossier/issues/4)
 
 **17 December 2026 · Study v1.0.0 · Computer-assisted exclusion.** Alexander Stephen Donahue, Independent Researcher, Spokane, Washington. [ORCID](https://orcid.org/0009-0006-8168-9648).
