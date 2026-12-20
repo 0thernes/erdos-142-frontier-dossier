@@ -1,0 +1,135 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Exceptional scales for the consecutive triple cutoff},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{\vspace{-1.6em}Exceptional scales for the consecutive triple cutoff}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed $z>1$ we show that the reciprocal-density error of the
+consecutive triple cutoff stays below $z$ throughout all but
+$O_z(\sqrt J)$ of the first $J$ geometric intervals, with base chosen
+for $z$. An explicit estimate counts the exceptional intervals via
+two successive changes in extremal density. Consequently the exceptional
+lengths have logarithmic density zero.
+\end{abstract}
+\noindent\textbf{MSC 2020}\quad 11B25, 05D05, 90C22.
+
+\section{Introduction and preliminaries}
+Let $b(n)=r_3(n)$ be the largest size of a subset of $[0,n)\cap\mathbb Z$
+with no three-term arithmetic progression of positive step. We call
+these sets free. For $n\ge3$ define $T(n)+2$ as the maximum, over
+consecutive triples in the interval, of the minimum over their three
+pairs of the largest size of a free set containing that pair. Each pair
+may use a different set. By \cite{pairs}, $T$ is exactly the largest
+test degree at which a consecutive triple requires the full increase
+of two in sum-of-squares row degree. Write
+$D(n)=n/T(n)-n/b(n)$ when $T(n)>0$. We use $T/b\to1$ and
+$n/b^2\to0$ from \cite{pairs}. In particular $D$ is eventually defined.
+The earlier endpoint argument gives $\liminf D\le1$ \cite{end}.
+Here we ask how often $D$ can exceed a fixed threshold above one.
+
+\begin{theorem}\label{main}
+For every $z>1$ there exist integers $K\ge4$ and $j_0\ge0$ with the
+following property. Put $p_K=\log(K^2)-\log(K^2-1)>0$ and
+\[
+ S_J=\{0\le j<J:\ b(K^{j+2})<(K^2-1)b(K^j)\}.
+\]
+For every $J\ge0$,
+\[
+ |S_J|\,p_K\le8\sqrt{(J+1)\log K}.
+\]
+For each $j_0\le j<J$ outside $S_J$ and \emph{every} integer
+$K^{j+1}\le n\le K^{j+2}$ one has $T(n)>0$ and $D(n)<z$.
+\end{theorem}
+
+\section{Proof}
+\begin{lemma}\label{local}
+If $m\ge2$ and $4m\le n$, then
+\[
+ (b(n)-T(n))m\le b(n)b(m)+16b(m)^2+20n.
+\]
+\end{lemma}
+\begin{proof}
+Apply the endpoint count of \cite{end} to the first $2m$ sites.
+The number $C$ of marked old points, counted separately for each
+candidate site, satisfies $C\le b(n)b(m)+16b(m)^2+5b(n)$.
+Indeed the centers for an old endpoint lie in $m$ consecutive sites,
+and both endpoints of a contributing midpoint lie below $4m$.
+The four-site matching estimate gives
+$2(b(n)-T(n))(2m-3)\le4C+9(2m-3)$.
+Use $0\le b(n)-T(n)\le b(n)\le n$ and $4m\le n$. This argument
+needs no divisibility of $n$ by $m$.
+\end{proof}
+\newpage
+\noindent\textit{Proof of Theorem~\ref{main}.}
+Choose $1<c<z$ and then $K\ge4$ large enough that
+$2c\le(c-1)K$ and $c+16c^2/K<z$. First consider an index
+$j\notin S_J$ with $0\le j<J$. Write $m=K^j$, $x=b(m)$,
+$Km\le n\le K^2m$, $b=b(n)$, $T=T(n)$ and $q=\lfloor n/m\rfloor$.
+After the first $n$ sites, at most $K^2-q$ consecutive intervals of
+length $m$ cover the rest of $[0,K^2m)$. Hence
+\[
+ (K^2-1)x\le b(K^2m)\le b+(K^2-q)x,
+ \qquad nx\le mb+2mx .
+\]
+Since $2cm\le(c-1)n$, we obtain $nx\le cmb$ simultaneously throughout
+the interval. By Lemma~\ref{local}, once $m\ge2$ and $T>0$,
+\[
+ D(n)=\frac bT\,\frac{n(b-T)}{b^2}
+ \le\frac bT\left(c+\frac{16c^2}{K}+20K^2\frac n{b^2}\right).
+\]
+The right side tends to $c+16c^2/K<z$ as $n\to\infty$. Thus a single
+$j_0$ suffices for every $J$.
+
+For the count, let $d_j=\log(K^j)-\log b(K^j)$. The explicit
+Behrend estimate in Mathlib \cite{behrend} yields
+$0\le d_j\le4\sqrt{j\log K}$. Partitioning $[0,K^{j+2})$ into $K^2$
+intervals of length $K^j$ gives $d_{j+2}\ge d_j$. At an exceptional
+index the difference is at least $p_K$. Telescope to obtain
+\[
+ p_K |S_J|\le\sum_{j=0}^{J-1}(d_{j+2}-d_j)
+ =d_J+d_{J+1}-d_0-d_1\le8\sqrt{(J+1)\log K}.
+\]
+\hfill$\square$
+
+\paragraph{Consequence for lengths.}
+Each interval $[K^{j+1},K^{j+2}]$ has harmonic weight at most
+$1+\log K$ by integral comparison. Taking $J=\lceil\log_K X\rceil$
+and allowing for the fixed initial segment gives
+\[
+ \sum_{\substack{n\le X,\ T(n)>0\\ D(n)\ge z}}\frac1n
+ =O_z(\sqrt{\log X}).
+\]
+Dividing by $\log X$ proves the logarithmic-density assertion.
+An exceptional interval may contain many consecutive lengths.
+Neither natural density zero nor a uniform upper limit of one follows
+from this counting argument.
+
+\paragraph{Lean 4 verification.}
+\texttt{BandFinite} proves Lemma~\ref{local} and the covering estimate.
+\texttt{BandReal} checks the pointwise inequality.
+\texttt{BandCount} proves the bound on $|S_J|$.
+\texttt{Bands} combines these into the quantified theorem, using
+eventual positivity of $T$ in its proof. The harmonic summation is a
+written corollary. Convergence to zero and the fixed-length
+asymptotic in Erd\H os 142 remain open. AI assisted this work.
+No priority or independent peer review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{pairs} A. S. Donahue, \emph{Separate pair extensions for the consecutive triple cutoff},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/2e000fc3bb3f241022e93abcb3cade3bcc5bcbc5/lab/triple_cutoff}{paper and Lean proof}, 2026.
+\bibitem{end} A. S. Donahue, \emph{Endpoint averaging for the consecutive triple cutoff},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/47642a8e7ad1e2b36ad83390ed93cc42fb2fff16/lab/triple_endpoint}{paper and Lean proof}, 2026.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, Proc. Natl. Acad. Sci. USA 32 (1946), 331--332.
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean}{Explicit Mathlib bound}.
+\end{thebibliography}
+\end{document}

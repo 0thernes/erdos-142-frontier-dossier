@@ -1,0 +1,12 @@
+b50194e62487de31543aad54a7ffcf6f0b0a0aa981f55f82357826a84425efcf  BandFinite.lean
+11a224b71a4a1be28b96d313620600d6c9d550d7a52f42c9ae609ed1dccdd8c2  BandCount.lean
+6c084b09b5618a86dffe4708972521a05c424390dde5193b8287211c3ae81bf6  BandReal.lean
+0f6d82c37c64dfa935e61acee1cb6c5491ee4c984a71c277ec2f83fda647dee2  Bands.lean
+band_end [propext, Classical.choice, Quot.sound]
+cover_tail [propext, Classical.choice, Quot.sound]
+band_flat [propext, Classical.choice, Quot.sound]
+price_pos [propext, Classical.choice, Quot.sound]
+dips_count [propext, Classical.choice, Quot.sound]
+band_real [propext, Classical.choice, Quot.sound]
+choose_band [propext, Classical.choice, Quot.sound]
+bands [propext, Classical.choice, Quot.sound]
