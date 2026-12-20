@@ -19,7 +19,7 @@ This raises the earlier project exponent $4/7$ by $1/329$. The remaining gap to 
 3. [Seven.lean](Seven.lean) stores eight occupied entries. Their differences leave one scalar parameter. The last target is independent of this parameter. Output injectivity then fixes the parameter. Only the output at $1$ is needed in this step.
 4. [Finish.lean](Finish.lean) transfers the inner bound with powers $(14,27)$ to the central bound with powers $(54,94)$ and handles the other four positions by the earlier radius-four theorem.
 
-[The separate reduction](NineCover.lean) and `nineOfTwoOutputs` in [Double.lean](Double.lean) specify a sufficient condition for the stronger endpoint. The [base-25 construction](obstruction/README.md) disproves `TwoOutputs 3 4 7 C 1` for every absolute constant. The paper above preserves the earlier question. The counterexample concerns abstract projection families, leaving the saturation endpoint open. The unconditional theorem uses `TwoOutputs 3 14 27 loss 1`.
+[The separate reduction](NineCover.lean) and `nineOfTwoOutputs` in [Double.lean](Double.lean) specify a sufficient condition for the stronger endpoint. The [base-25 construction](obstruction/README.md) disproves `TwoOutputs 3 4 7 C 1` for every absolute constant. The paper above preserves the earlier question. The [blocking construction](geometry/README.md) also gives a nine-term progression-free set with a slice that passes the averaging test and violates the proposed estimate by an arbitrarily large factor. Each pivot has just two targets. Other slices could work, and the saturation endpoint remains open. The unconditional theorem uses `TwoOutputs 3 14 27 loss 1`.
 
 ## Reproduction
 

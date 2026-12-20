@@ -50,3 +50,5 @@ jobs:
         run: python -B lab/nine_slots/replay.py
       - name: Check the two-output digit obstruction and exact factorial bounds
         run: python -B lab/nine_slots/obstruction/replay.py
+      - name: Check the nine-term blocking construction components
+        run: python -B lab/nine_slots/geometry/replay.py

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [Nine-term blocking construction](lab/nine_slots/geometry) · 20 December 2026. A slice can pass the averaging test and violate the proposed fourth-to-seventh power bound. The paper proves the construction with two targets per pivot. Lean checks eight components. [Issue 10](https://github.com/0thernes/erdos-142-frontier-dossier/issues/10) remains open.
+
 - **SP-46 · 20 December 2026 · proof-checked.** Linked the [end-to-end strict prefix proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) and distinguished its existential gain from the earlier adaptive manuscript’s numerical claim.
 
 - **Exceptional scales · Study 1.0.0 · December 2026.** For each threshold above one, the [Lean theorem](lab/triple_bands/README.md) controls all lengths outside O(√J) of the first J geometric intervals, with base chosen for that threshold. The logarithmic-density consequence is a written corollary.

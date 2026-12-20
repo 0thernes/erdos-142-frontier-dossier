@@ -1,0 +1,8 @@
+'NineGeometry.noLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineGeometry.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineGeometry.tagPairs' does not depend on any axioms
+'NineGeometry.floorExact' depends on axioms: [propext, Quot.sound]
+'NineGeometry.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineGeometry.separate' depends on axioms: [propext, Quot.sound]
+'NineGeometry.cost' depends on axioms: [propext, Quot.sound]
+'NineGeometry.pivot' depends on axioms: [propext, Quot.sound]

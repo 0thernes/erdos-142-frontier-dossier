@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={An obstruction inside a nine-term blocking family},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\title{An obstruction inside a nine-term\\blocking family}
+\author{Alexander Stephen Donahue\\[3pt]
+\small Independent Researcher, Spokane, WA, USA\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026, revised 20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The four-projection counterexample can be realized in a family of
+middle-hole witnesses with a common nine-term-progression-free data
+set. One slice passes the numerical selection test of the projection
+argument and has unbounded ratio of its fourth power to the seventh
+power of its token count. The bound for maximal sets remains open.
+\end{abstract}
+
+\section{What one slice can certify}
+Let $A$ be a finite set of nonnegative integers, $m=|A|$.
+Put $I=\{-3,-2,-1,0,2,3,4,5\}$. Choose for each $x\in X$ a pivot
+$p_x$ and positive integer step $b_x$ such that $x=p_x+b_x\notin A$
+and $p_x+i b_x\in A$ for all $i\in I$. Each target is the midpoint
+of a blocked nine-term progression. Write
+\begin{align*}
+ V&=\{(x,y)\in X^2:p_x=p_y\},\\
+ W_d&=\{(x,y)\in V:b_x+b_y=d\},\\
+ T_d&=\{(i,u,z)\in\{1,2,3\}\times A^2:\lfloor (u-z)/i\rfloor=d\}.
+\end{align*}
+Pairs are ordered and repetitions are allowed. Call the triples in
+$T_d$ tokens. The averaging step of the signed argument~\cite{walk}
+selects a nonempty slice satisfying
+\begin{equation}\label{cost}
+ |V||T_d|\le 3m^2|W_d|.
+\end{equation}
+
+\begin{theorem}
+There are such families with $A$ free of nine-term arithmetic
+progressions of positive step, and positive $d$ satisfying
+\eqref{cost}, for which $|W_d|^4/|T_d|^7$ is arbitrarily large.
+Every pivot supports exactly two targets.
+\end{theorem}
+
+\newpage
+\section{Building the witnesses}
+\begin{proof}
+Take the finite example of~\cite{digits} at $L=168$. Denote the rows
+by $(a,b)$, their count by $w$, and the size of the union of the four
+sites $a\pm2b,a\pm3b$ by $t$. Then $w^4>t^7$ and both $a+b,a-b$
+are injective. Also $a$ is injective. Indeed that construction writes
+$a=s+10Y-2X_0$ with $X_0,Y$ words in base $25$ with digits from
+zero through four. The scalar $X_0-5Y$ determines both words by
+two successive reductions modulo five per digit, fixing the row.
+
+Let $J=\{-5,-4,\ldots,5\}$. Choose an integer $H$ exceeding every
+$|a+jb|$ for $j\in J$, and a base $B>4H$. In the $D$-fold Cartesian
+power of the row set keep a largest class having all eleven sums
+$\sum_{k=0}^{D-1}(a_k+j b_k)^2$, $j\in J$, fixed. Its size $r$ satisfies
+\[
+    r\ge w^D/(DH^2+1)^{11}.
+\]
+Pack $P=\sum B^k a_k$, $Q=\sum B^k b_k$. For every $j\in J$ the
+projection $P+jQ$ has no nonconstant three-term progression.
+A midpoint equation gives a base-$B$ relation with coefficients
+of magnitude at most $4H<B$. Each coefficient vanishes by
+successive reduction. Three digit vectors $u,v,z$ on the same sphere
+with $u+z=2v$ satisfy
+\[
+  2\|u-v\|^2=\|u\|^2+\|z\|^2-2\|v\|^2=0.
+\]
+The base argument also shows that equal packed values have equal
+digit vectors. Thus $P,P+Q,P-Q$ are individually injective.
+Each of $P\pm2Q,P\pm3Q$ takes at most $t^D$ values.
+
+For each retained tuple set
+\begin{align*}
+ p&=4\cdot1009(P+F),\\
+ b'&=4(1009(Q+G)+1),\qquad c'=4(1009(G-Q)+31).
+\end{align*}
+Choose common integers $G>\max |Q|$ and then $F$ large enough
+that all the following values are nonnegative. Take $A$ to consist of
+all $p+i b'$ and $p+i c'$ for $i\in I$. Take $X$ to consist of all
+$p+b'$ and $p+c'$ with the displayed pivots and steps.
+The common step sum is $d=4(2018G+32)$.
+
+For a multiple of four call its quotient by four modulo $1009$ its
+tag. The data tags are $I\cup31I$ modulo $1009$. The target tags
+$1,31$ are distinct and absent from the data. By the three injectivities
+above, pivots are distinct across tuples and there are $2r$ distinct
+targets. Each pivot gives two ordered cross pairs. The unequal step
+tags exclude diagonal pairs from $W_d$. Therefore $|V|=4r$ and
+$|W_d|=2r$. Moreover $x-d$ is an occupied site of the partner
+for every target $x$, so $m\ge2r$.
+
+\newpage
+\paragraph{Progression-freeness.}
+Represent the tags by the points $(i,0),(0,i)$, $i\in I$, in the
+integer plane using $(x,y)\mapsto x+31y$ modulo $1009$.
+This map is injective there and preserves midpoint equations in
+both directions. Each component of a second difference has magnitude
+at most $16$. The combined magnitude is at most $512<1009$, and
+$16<31$ rules out a nonzero carry. A progression of nine tags
+therefore lifts to one in the plane. A line other than either axis
+meets the axes in at most two points, and each axis has just eight
+permitted points. Hence the tags are constant. Each tag supports a
+translated and scaled copy of a single projection $P+jQ$, including
+the common pivot tag. The sphere argument excludes a nonconstant
+three-term progression within a tag.
+
+\paragraph{Counting all tokens.}
+Since $u,z,d$ are multiples of four and $1\le i\le3$,
+$\lfloor(u-z)/i\rfloor=d$ forces $u-z=i d$. The tag vectors
+must differ by $(i,i)$ by the same no-carry calculation. The
+only possibilities are $((i,0),(0,-i))$ and $((0,i),(-i,0))$.
+Neither pair is available for $i=1$. At each $i=2,3$ the first
+site belongs to one of two projections with at most $t^D$ values
+each. For fixed $i,u$ the second site is forced. Hence
+$0<|T_d|\le4t^D$ and $|T_d|\le2m$. Positivity follows by taking
+the two sites from a single tuple. These counts imply \eqref{cost}
+since $m\ge2r\ge2$. Finally
+\[
+ \frac{|W_d|^4}{|T_d|^7}\ge
+ \frac{2^4}{4^7(DH^2+1)^{44}}
+ \left(\frac{w^4}{t^7}\right)^D\longrightarrow\infty .
+\]
+\end{proof}
+
+\section{What remains open}
+The result allows a different slice to meet both the selection
+test and the stronger power bound. Further, $|X|\le m$ here.
+To test the difficult regime, one would need many targets per pivot.
+For instance, when $|X|\ge m^{12/7}$, deleting fibres smaller than
+$|X|/(2m)$ retains at least half the targets because there are at most
+$m$ pivots. Finally $A$ can be extended to a maximal free set while
+keeping all chosen targets excluded, but this can add new tokens.
+No bound on their number after extension is asserted.
+
+This unrefereed written proof uses \texttt{Geometry.lean} for component
+checks of the tags, floor division, moment and pivot identities,
+no-carry calculation and cost arithmetic. The product construction
+and assembly are paper arguments. OpenAI Codex assisted with the
+proof and verification. No priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{walk} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/cb6b09936f9275368d11b5d59f021cbafc850ac1/lab/nine_slots}{A seven-pair bound for nine-term progression saturation}, 2026.
+\bibitem{digits} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/c63c41433332a4150b749b27425ef6d257492a39/lab/nine_slots/obstruction}{Two injective outputs do not suffice for the nine-term projection argument}, 2026.
+\end{thebibliography}
+\end{document}
