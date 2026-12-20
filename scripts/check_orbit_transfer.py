@@ -1,4 +1,5 @@
 """Check pinned studies, finite controls and tamper rejection without compiling Lean."""
+import argparse
 import hashlib
 from pathlib import Path
 import re
@@ -28,6 +29,19 @@ def main():
     files = orbit["sources"](LAB)
     orbit["verify_sources"](files)
     square["check_sources"]()
+    expected = {p for p in files if p.parent == ORBIT} | {SQUARE / "Sliding.lean"}
+    actual = {p for d in (ORBIT, SQUARE) for p in d.rglob("*.lean")}
+    if expected != actual:
+        raise ValueError(f"Unexpected Lean inventory: {expected ^ actual}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--imports", action="store_true", help="print verified Mathlib cache targets only")
+    if parser.parse_args().imports:
+        modules = {name for p in set(files) | expected for name in
+                   re.findall(r"^import (Mathlib\.[\w.]+)$", p.read_text(encoding="utf8"), re.M)}
+        if not modules:
+            raise ValueError("No Mathlib imports found")
+        print(" ".join(sorted(modules)))
+        return
     reports = (ORBIT / "axioms.txt").read_text(encoding="utf8").splitlines()
     if len(reports) != 69:
         raise ValueError("Expected 69 OrbitTransfer dependency reports")
