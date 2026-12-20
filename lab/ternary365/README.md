@@ -10,11 +10,14 @@ From the extracted directory with Python 3.9+, Lean 4.35.0 and a C++20 compiler 
 
 ~~~text
 python -B replay.py
+python -B replay.py --test
 python -B replay.py --quick
 python -B replay.py --full
 ~~~
 
-The first command checks hashes, row totals, prefix coverage and agreement under two pruning choices. The quick command also replays Lean and the independent literal controls, three eight-bit slices and the unsharded rows k = 0 through 6. The full command runs the entire C++ search in one pass. It can take substantial time. Regenerate the paper with Tectonic using the supplied source and results table.
+The default audit and `--test` need only Python. Use a checkout with LF line endings or a Git archive. The audit requires exactly one manifest entry for each of 15 files and compares their bytes. It checks all 16 rows, all 1,536 prefix cells, all ten comparison rows and the transcription in Exhaustion.tex. The `--test` command also checks rejection of altered records, manifests, table entries and checkpoints using in-memory copies. For provenance, obtain the manifest and verifier from a trusted revision. Summaries alone cannot certify exhaustion.
+
+The quick command replays Lean, literal controls, three eight-bit slices, an interrupted worker and the unsharded rows k = 0 through 6 for both pruning choices. The full command runs the entire C++ search in one pass and recomputes the ten baseline rows. It can take substantial time. Regenerate the paper with Tectonic using the supplied source and results table.
 
 The integer search uses zero-based coordinates. A standalone run is built with the following commands.
 
@@ -29,5 +32,7 @@ The command returns 0 and prints EXHAUSTED only on whole-range completion. Subra
 g++ -std=c++20 -O3 -mpopcnt resume.cpp -o slices
 python -B advance.py ./slices checkpoints 15 10 15
 ~~~
+
+Use a separate, empty directory for a fresh computation. The controller reuses checkpoints with matching sources, executable and arguments. Each worker accepts only assigned mask keys and nonnegative integer counts within the mask bounds. A successful row must cover every assigned mask. If all counts were written but the process exit was never recorded, the worker recomputes that row. Run `--full` to compare with a fresh unpartitioned enumeration.
 
 Each results.json row gives the candidate masks, prefixes, tail roots, tail calls and prefix recursion calls, in that order. Array index k gives the left-side deletion count. In subsets[k] the second index is the eight-bit mask of retained low labels. Comparison contains the same five columns from baseline.cpp for k = 0 through 9. It uses weaker pruning. The additional cuts implemented in cuts.cpp change the number of partial prefixes. They preserve the downstream enumeration. Lean checks the mathematical constraints on charges. The byte tables and the exhaustive search are checked by computation.
