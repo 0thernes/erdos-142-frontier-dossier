@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Counting near misses in progression-free sets\\[4pt]
+\large Constraint deletion and the cost of joining two intervals}
+\author{Alexander Stephen Donahue\\[-1pt]\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \quad Revised 20 December 2026 \quad Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Delete each forbidden arithmetic progression independently with probability $p$.
+For every fixed $k\ge3$, uniformly in the interval length, the expected maximum
+increases by a relative $O_k(1/\log(1/p))$ as $p\downarrow0$. The change in
+the logarithm of the expected number of allowed sets is at most
+$r_k(n)p\exp(O_k(\sqrt{\log(1/p)}))$.
+We prove a finite partition inequality by peeling independent sets, then apply
+a weighted form of the container argument of Morris, Ortega and Ru\'e.
+The logarithmic cost of cross-interval progressions recovers the doubling
+deficit to additive $O_k(r_k(n)/t)$ after normalization by an inverse temperature $t$.
+Estimating that cost remains open.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B75, 05D05.\quad
+\textbf{Keywords.} Progressions, hypergraphs, independent sets.
+
+
+\noindent
+\textbf{Scope.}
+The finite partition inequality is verified in Lean 4.35.0 with Mathlib.
+The asymptotic estimates and probability arguments are proofs on paper.
+The work is AI-assisted and unrefereed. No priority claim is made.
+Neither the unconditional doubling limit nor the asymptotic formula asked for in
+\href{https://www.erdosproblems.com/142}{Erd\H os problem 142} is claimed.
+
+\section{A finite inequality}
+For a hypergraph $H$ on a finite vertex set $V$, let $e_H(S)$ count its edges
+contained in $S$. Assume each edge has at least two vertices. Write
+\[
+ I_H(z)=\sum_{A\in\ind(H)} z^{|A|},
+ \qquad P_H(z,q)=\sum_{S\subseteq V} z^{|S|} q^{e_H(S)}
+\]
+where $\ind(H)$ denotes the independent sets and $0^0=1$.
+The first polynomial counts sets satisfying all constraints. The second
+assigns a factor $q$ to each violation.
+\begin{theorem}\label{layer}
+For $z\ge0$ and $0\le q\le1$,
+\[
+ I_H(z)\ \le\ P_H(z,q)\ \le\
+ \prod_{j=0}^{|V|-1}I_H(zq^j).
+\]
+\end{theorem}
+\begin{proof}
+The independent terms give the lower bound.
+For each nonempty $S$ choose deterministically an inclusion-maximal independent
+$A\subseteq S$ and set $R=S\setminus A$. For $x\in R$ some edge
+$E_x\subseteq A\cup\{x\}$ contains $x$. Its intersection with $R$ is exactly
+$\{x\}$, so these edges are distinct and none lies inside $R$. Thus
+\[
+ e_H(S)\ge |R|+e_H(R).
+\]
+With $A=R=\varnothing$ the same bound holds for the empty set.
+The map $S\mapsto(A,R)$ is injective since $S=A\cup R$.
+If $|S|\le m+1$, then $|R|\le m$ since singletons are independent.
+For the sum $P_{H,m}$ restricted to at most $m$ vertices we obtain
+\[
+ P_{H,m+1}(z,q)\le I_H(z)\,P_{H,m}(zq,q).
+\]
+Iteration from $P_{H,0}=1$ proves the result.
+\end{proof}
+A single edge on three vertices rules out replacing $q^j$ by $q^{2j}$.
+At $z=2,q=1/16$, the left partition sum is $19+1/2$ and
+$19\,I_H(1/128)\,I_H(1/32768)<19+1/2$.
+
+\section{Weighted counting at all interval lengths}
+Fix $k\ge3$. Take $H=H_n$ to consist of the $k$-term progressions of
+positive step in $[n]=\{0,\ldots,n-1\}$. Write $r(n)=r_k(n)=\alpha(H_n)$,
+$I_n=I_{H_n}$ and $P_n=P_{H_n}$. All logarithms are natural.
+In particular, $r(0)=0$. Constants below may depend on $k$.
+
+\begin{lemma}\label{weight}
+There is a constant $C$ such that, for all $n\ge1$ and $0<x\le1$,
+\[
+ \log I_n(x)\le C r(n)x\exp\big(C\sqrt{\log(1/x)}\big).
+\]
+\end{lemma}
+\begin{proof}
+We give the details of the variable parameter in the container iteration
+of \cite[\S 5]{MOR}. The argument also follows from the weighted
+degree estimates in the companion work \cite{degree}.
+
+\smallskip\noindent
+\textit{Density comparison.}
+There is an absolute $B$ with
+$r(s)\ge s\exp(-B\sqrt{\log(2s)})$.
+Indeed, for large $s$ take $d=\lceil\sqrt{\log s}\rceil$ and
+$b=\lfloor s^{1/d}/2\rfloor$. Among vectors in $\{0,\ldots,b-1\}^d$,
+some squared norm occurs at least $b^d/(1+db^2)$ times. In base $2b$
+these vectors map into $[s]$. No digit carries arise in the midpoint
+equation, and strict convexity prohibits a nontrivial midpoint on that sphere. This is the sphere argument of Behrend~\cite{Behrend}.
+Since $b\ge s^{1/d}/4$ for large $s$, this proves the claim for triples,
+hence for every $k\ge3$. Increase $B$ for the remaining $s$.
+
+For $1\le l\le n/2$ put $s=\lfloor n/(2l)\rfloor$.
+An optimizer on $[l]$, added to
+$2l$ times an optimizer on $[s]$, gives $r(n)\ge r(l)r(s)$.
+In a putative progression each low-digit second difference is divisible by
+$2l$ and strictly smaller than $2l$ in absolute value. The low digits thus
+form an arithmetic progression and are all equal. The high digits must
+then be equal too. As $s\ge n/(4l)$ we get
+\begin{equation}\label{density}
+ r(l)/l\le 4(r(n)/n)\exp\big(B\sqrt{\log(n/l)}\big).
+\end{equation}
+
+\smallskip\noindent
+\textit{A cover forces a small container.}
+Put $r=r(n)$. For $\lambda_0\le\lambda\le n/r$ set
+$u=\exp(-c\log^2\lambda)$ with $c>0$ sufficiently small depending on $k$.
+We choose $\lambda_0$ sufficiently large after $c$.
+Suppose $W\subseteq[n]$ has a family $\mathcal G$ of subsets of $W$,
+each of size between $2$ and $k$, with
+\[
+ \sum_{G\in\mathcal G}u^{|G|}\le u|W|,
+ \qquad \text{every edge in $W$ contains some $G\in\mathcal G$.}
+\]
+Then $|\mathcal G|\le u^{1-k}|W|$.
+Choose a prime $2n<P<4n$ by Bertrand's postulate and set
+$l=\lfloor n u^{k-1}/4\rfloor$.
+Since $\log(n/r)\le B\sqrt{\log(2n)}$, choosing
+$c(k-1)B^2<1/2$ ensures $l\ge n u^{k-1}/8\ge1$ throughout
+the range after increasing $\lambda_0$. Take a uniformly random affine
+image of $[l]$ in the field of $P$ elements, using a nonzero multiplier.
+Each point is selected with probability $l/P$. Two distinct points occur
+together with probability at most $(l/P)^2$.
+Deleting a point from each surviving $G$ leaves an edge-free set
+of expected size at least
+\[
+ |W|l/P-|\mathcal G|(l/P)^2\ \ge\ |W|l/(2P).
+\]
+Pulling back to $[l]$ preserves freedom. A progression of distinct indices
+would give distinct sites in $[n]$ with every consecutive second difference
+divisible by $P>2n$, hence zero. Reversal handles a negative step.
+Consequently $|W|\le 2Pr(l)/l$. By \eqref{density},
+\[
+ |W|\le 32 r\exp\!\left(B\sqrt{\log 8+(k-1)c\log^2\lambda}\right)
+ \le\lambda r
+\]
+if $c$ is small enough and $\lambda_0$ large enough.
+
+\smallskip\noindent
+\textit{Counting the containers.}
+The Campos--Samotij theorem \cite[Theorem A]{CS}, in the form
+\cite[Theorem 3.6]{MOR}, applied to $H_n[U]$ with $|U|\le2\lambda r$
+and $u<1/(8k^2)$, puts every independent subset of $U$ in a container
+$W$ with the cover just considered. Sets in the cover larger than $k$
+can be discarded. Each container is specified by a fingerprint of size at
+most $8k^2u|U|$. By the binomial sum bound the log of the number of children
+is at most
+\[
+ C_k |U|u\log(\e/u)
+ \le C_k r\exp(-c'\log^2\lambda)
+\]
+for some $c'>0$, also when the fingerprint size bound is below one.
+For a chosen $L\ge\lambda_0$ iterate with $\lambda$ running down
+$2^j L$ from the largest such value at most $n/r$ to $L$.
+Start with $[n]$, and retain a node unchanged if already small enough.
+At each stage the input size bound holds by the preceding stage.
+The costs sum to at most $C_k r\exp(-c'\log^2 L)$, since
+$(\log L+j\log 2)^2\ge\log^2 L+j^2\log^2 2$.
+If $L>n/r$ no iteration is needed.
+Every final container contributes at most $(1+x)^{Lr}$, whence
+\[
+ \log I_n(x)\le C_k r\exp(-c'\log^2 L)+Lrx.
+\]
+Choose $L=\lambda_0\exp(\sqrt{\log(1/x)/c'})$ to finish.
+\end{proof}
+
+
+\section{Few violations and random deletion}
+
+\begin{theorem}\label{small}
+For $0<q\le1/2$, $z>0$ and $zq\le1$,
+\[
+ 0\le\log P_n(z,q)-\log I_n(z)
+ \le C r(n)zq\exp\!\left(C\sqrt{\log(1/(zq))}\right).
+\]
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{layer} and apply Lemma~\ref{weight} to every factor
+after the first. Put $a=\log(1/(zq))$ and $b=\log(1/q)$.
+After extracting $Cr(n)zq\exp(C\sqrt a)$ the remaining series is bounded by
+$\sum_{j\ge0}\exp(-jb+C\sqrt{jb})$. It is bounded uniformly since
+$C\sqrt{jb}\le jb/2+C^2/2$ and $b\ge\log 2$.
+\end{proof}
+
+\begin{corollary}\label{close}
+Let $1\le s\le r=r(n)$ be an integer. If $J_n(s)$ counts subsets spanning
+at most $s$ progressions, then
+\[
+ 0\le\log J_n(s)-\log I_n(1)
+ \le s\log(r/s)+O_k\!\left(s\sqrt{\log(\e r/s)}\right).
+\]
+Thus allowing $o(r)$ violations changes the log count by $o(r)$, at every
+sequence of lengths.
+\end{corollary}
+\begin{proof}
+Set $L=\log(\e r/s)$ and $q=\exp(-L-K\sqrt L)$.
+Take $K$ so large that $K\ge C\sqrt{1+K}$ for the constant in
+Theorem~\ref{small}. Then $rq\exp(C\sqrt{\log(1/q)})\le s$.
+Apply $q^sJ_n(s)\le P_n(1,q)$ and take logs.
+\end{proof}
+
+\begin{theorem}\label{delete}
+Independently remove each forbidden progression with probability $p\in(0,1/2]$.
+Write $M$ for the resulting maximum and $J$ for the number of allowed sets.
+There is a constant $K_k$ independent of $p,n$ such that, for $t=\log(1/p)$,
+\begin{align*}
+ 0&\le\log\E J-\log I_n(1)\le K_kr(n)p\exp(K_k\sqrt t),\\
+ \PP(M\ge r(n)+s)&\le \min(1,\exp(K_k r(n)-ts))\qquad(s\ge0),\\
+ r(n)&\le\E M\le r(n)(1+K_k/t).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Let $I^{\rm del}(z)$ be the random independence polynomial.
+A particular set $S$ survives with probability $p^{e_{H_n}(S)}$.
+Consequently $\E I^{\rm del}(z)=P_n(z,p)$.
+At $z=1$ apply Theorem~\ref{small}. At $z=\e^t$ the same theorem and
+$I_n(\e^t)\le \e^{t r(n)} I_n(1)$ give
+\begin{equation}\label{pressure}
+ t r(n)\le F_n(t):=\log P_n(\e^t,\e^{-t})\le (t+K_k)r(n).
+\end{equation}
+The lower bound follows from any maximum independent set.
+Since $\e^{t M}\le I^{\rm del}(\e^t)$, apply Markov's inequality
+for the tail and Jensen's inequality for the mean.
+\end{proof}
+The deletion probability can tend to zero arbitrarily slowly. The
+conclusion also applies in probability and in relative mean absolute error,
+since $M\ge r(n)$. This concerns independent deletion of \emph{edges}.
+A single random decision that deletes all progressions with a given step,
+or all crossing a cut, would not give the survival probability used here.
+
+\section{The doubling question}
+The polynomial in \eqref{pressure} uses all binary strings. One can write
+\[
+ F_n(t)=\log\sum_{x\in\{0,1\}^n}
+ \exp\left(t\sum_i x_i-t\sum_{d>0}\sum_{0\le a<n-(k-1)d}
+       \prod_{j=0}^{k-1}x_{a+jd}\right),
+\]
+where the step sum is restricted to $(k-1)d<n$. It follows that
+$F_n(t_n)/t_n\sim r(n)$ whenever $t_n\to\infty$. This estimate controls
+the approximation error uniformly in $n$. It leaves an exponential sum
+unevaluated and does not supply the sought growth law.
+
+Take two independent samples $A,B$ in $[n]$ with probability proportional
+to $\exp(t(|S|-e_{H_n}(S)))$. Let $X$ be the number of progressions
+in $A\cup(n+B)$ meeting both halves, and define the nonnegative cost
+\[
+ L_n(t,b)=-\log\E\exp(-bX),\qquad
+ D_n=2r(n)-r(2n).
+\]
+The parameter $b$ penalizes only crossing edges.
+\begin{theorem}\label{join}
+For all $t\ge\log 2$,
+\[
+ \left|L_n(t,t)-tD_n\right|\le 2K_k r(n).
+\]
+For arbitrary $b\ge t$ the same estimate holds with $L_n(t,b)$ on the left.
+For $0<b\le t$ one has
+\[
+ \frac{D_n}{r(n)}\le\frac{L_n(t,b)}{b r(n)}+\frac{2K_k}{t}
+ \qquad(n\ge1).
+\]
+\end{theorem}
+\begin{proof}
+Counting each edge either inside a half or across the cut gives exactly
+$L_n(t,t)=2F_n(t)-F_{2n}(t)$. Apply \eqref{pressure} and
+$r(2n)\le2r(n)$. For $b\ge t$, monotonicity gives the lower bound, and
+the restrictions of a maximum independent set of $[2n]$ contribute at least
+$\exp(t r(2n)-2F_n(t))$ to the expectation, since they have $X=0$.
+For $b\le t$ apply concavity of $y\mapsto y^{b/t}$ to $y=\exp(-tX)$.
+\end{proof}
+In particular the desired doubling limit is equivalent to
+\[
+ \lim_{t\to\infty}\limsup_{n\to\infty}
+ \frac{L_n(t,t)}{F_n(t)}=0 .
+\]
+Indeed $t r(n)\le F_n(t)\le(t+K_k)r(n)$ and the normalized error
+from Theorem~\ref{join} is at most $2K_k/t$. It would suffice to control
+$L_n(t,1)$ at scale $o(r(n))$ in these successive limits. Neither the
+weighted container bound nor independent deletion supplies that control.
+
+\section{Why one-volume estimates alone are insufficient}
+Here is a test for any attempt to infer the last step just from the
+partition estimates and subpolynomial density loss.
+Let $f(x)=x$ on $[0,2]$. For each integer $j\ge1$ set
+\[
+ f(x)=2^{j^2-j+1}\quad (2^{j^2}\le x\le 2^{j^2+1}),\qquad
+ f(x)=2^{-j}x\quad(2^{j^2+1}\le x\le2^{(j+1)^2}).
+\]
+The pieces agree. Mark site $i$ if $\lfloor f(i+1)\rfloor>\lfloor f(i)\rfloor$.
+In the auxiliary hypergraph take all $k$-subsets of the unmarked sites as
+edges and leave marked sites isolated. These form nested restrictions.
+There are $m=\lfloor f(n)\rfloor$ marked sites in $[n]$ and the maximum
+$r_*(n)=m+\min(k-1,n-m)$ is $n^{1-o(1)}$. In fact $m\ge
+n\exp(-C\sqrt{\log(2n)})$.
+
+This family satisfies even the refined weighted estimate in Lemma~\ref{weight}.
+For $0<x\le1$ its log count is at most
+$m x+(k-1)\log(1+nx)$ since $\sum_{i<k}\binom{n-m}i x^i\le (1+nx)^{k-1}$.
+For $x\le n^{-1/2}$ use $\log(1+nx)\le nx$ and
+$n/m\le\exp(C'\sqrt{\log(1/x)})$ for $n\ge2$. For $x>n^{-1/2}$,
+$\log(1+n)=O(m/\sqrt n)$, which suffices.
+Thus the layer, counting and independent-deletion estimates all apply.
+Yet $r_*(2n)/r_*(n)\to1$ along $n=2^{j^2}$. This is an obstruction
+to that line of inference, not a counterexample for arithmetic progressions.
+Actual arithmetic across the two halves must enter any proof using this route.
+
+\paragraph{Verification boundary.}
+\texttt{Layers.lean} proves Theorem~\ref{layer} and its interval instance
+for every $n$ and $k\ge3$. The paper uses inclusion-maximal sets, whereas
+the proof term chooses maximum sets. The test \texttt{finite.py} enumerates
+524,284 subsets for $3\le k\le6$ and $0\le n\le16$, checks the two counts
+of each progression family and compares 544 exact pairs of bounds. For
+hypergraphs with at most 15 edges it checks the exponential-moment
+inequality on all 124,210 deletion masks in aggregate. These computations
+do not certify a limiting argument.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend} F. A. Behrend.
+\emph{On sets of integers which contain no three terms in arithmetical progression}.
+Proc. Natl. Acad. Sci. USA \textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{Original paper}.
+\bibitem{CS} M. Campos and W. Samotij.
+\emph{Towards an optimal hypergraph container lemma}.
+\href{https://arxiv.org/abs/2408.06617}{arXiv:2408.06617}, Theorem A.
+\bibitem{MOR} P. Morris, M. Ortega and J. Ru\'e.
+\emph{Counting subsets of integers free of arithmetic configurations}.
+\href{https://arxiv.org/abs/2607.17746}{arXiv:2607.17746},
+Theorem 3.6, Proposition 5.3 and the proof of Theorem 5.4.
+\bibitem{degree} A. S. Donahue. \emph{Companion work on degree caps
+and weighted counts}, December 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/blob/db1d1de443f6ee93aeea7b566531809ea48f2f6a/lab/entropy_transfer/degree-transfer.pdf}{Atlas manuscript}, Theorem 1.
+\end{thebibliography}
+\end{document}

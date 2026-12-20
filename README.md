@@ -2,6 +2,8 @@
 
 **Frontier Dossier v2.7.0 · 15 December 2026 · Erdős #142 remains open · Not peer reviewed.**
 
+**[Interval doubling studies](docs/INTERVAL_DOUBLING.md) · 20 December 2026.** For three-term progressions, a free set with at least seven eighths of the maximum size must have many disjoint obstructions at one of two widths and two offsets per width. The [translate inequality](lab/shift_pair/ShiftPair.lean) is checked in Lean. The packing and offset arguments are on paper. The doubling limit remains open.
+
 **SP-46 · Proof-checked · 20 December 2026.** [The complete Lean proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) gives a single infinite three-term-progression-free set and a fixed positive integer $q$ with $(q+1)r_3(n)\le4q A(n)$ at every length. The [direct comparison](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/Audit.lean) quantifies over every finite competitor. The [adaptive manuscript](lab/adaptive_prefix/README.md) pursues the same qualitative conclusion with different estimates. Its larger numerical gain is a separate claim.
 
 **[Six research questions · guide 1.0.0](SIX_QUESTIONS.md)** · 17 December 2026. The [adaptive prefix manuscript](lab/adaptive_prefix/Adaptive.pdf) proposes a strict improvement over one quarter at every length. The [adjacent-gap study](lab/gap_corridor/README.md) proves finite bounds for runs of consecutive lengths. The [counting study](lab/wrapped_count/README.md) shows what a persistent excess would force. The guide also covers the signed integer transfer, the 365-site search through fifteen deletions and the difference between average and pointwise regularity.

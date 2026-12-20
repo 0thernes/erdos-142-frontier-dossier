@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **20 December 2026.** [Interval doubling studies](docs/INTERVAL_DOUBLING.md) include four papers, 30 new Lean dependency reports and finite controls. The replay separates the standard-library and Mathlib studies. No change to the core theorem count.
+
 - **20 December 2026.** Added the [NoPlane76 cap catalogue, normalization and core certificates](lab/torus_plane76/README.md) with explicit coverage hypotheses and an [independent rational replay](docs/interpolation/README.md) of 4,096 interpolation inequalities.
 
 - **Fourier study 1.0.0 · gap · 20 December 2026.** The [comparison](lab/fourier_direct/Comparison/MaskComparison.lean) is proof-checked. The [same-interval proof](lab/fourier_direct/README.md) improves the denominator from 9 to 4 for the relaxation. The full construction of the rejection expansion remains paper-only. Added the truncated Boolean transfer and finite Bernoulli calculations.

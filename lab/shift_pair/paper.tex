@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A two-width obstruction for nearly maximum\\three-term progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \quad Revised 20 December 2026 \quad Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A free set of at least seven eighths of the maximum size in an interval of length $n$ has many disjoint projected progressions in a duplicated interval at one of two widths and one of two offsets per width. The assertion holds for every integer base width $1\le b\le n/54$, independently of any doubling deficit. We give a Lean verification of the underlying translate inequality. This restricts the use of averaging in the doubling problem.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B75, 05D05.\quad
+\textbf{Keywords.} Arithmetic progressions, packing, translates.
+
+\section{Introduction and preliminaries}
+Put $[n]=\{0,\ldots,n-1\}$ and let $r(n)=r_3(n)$ be the maximum size of a subset of $[n]$ with no three-term arithmetic progression of positive step. Call such sets free. A possible approach to Erd\H{o}s problem 142 \cite{EP} studies the loss $2r(n)-r(2n)$ by duplicating consecutive blocks \cite{BD}. We ask whether the resulting obstructions can be uniformly sparse on near-optimal sets.
+
+For $w\ge1$ call $(x,y,z)\in A^3$ an error of width $w$ if $|x+z-2y|=w$. Labels may repeat. Let $\tau$ be the minimum number of sites of $A$ meeting every error of width $b$ or $2b$, and $\nu$ the maximum number of these errors with pairwise disjoint supports.
+
+\section{Formal proof of the translate inequality}
+\begin{theorem}\label{th:pair}
+If $C\subseteq[n]$ is free and contains no errors of width $b$ or $2b$, then $C\cup(C+b)$ is free, has size $2|C|$, and lies in $[n+b]$. In particular
+\[
+ 2|C|\le r(n+b)\le r(n)+r(b).
+\]
+\end{theorem}
+\begin{proof}
+A collision $x=y+b$ with $x,y\in C$ gives the error $(x,y,y)$ of width $b$. Thus the translates are disjoint. A progression with terms $x+ib,y+jb,z+\ell b$ in the union, where $i,j,\ell\in\{0,1\}$, gives
+\[
+ x+z-2y=(2j-i-\ell)b.
+\]
+The nonzero possibilities have forbidden absolute value. If zero, freeness gives $x=y=z$, and two translates of one site cannot supply three distinct terms. This proves the first inequality. Partitioning $[n+b]$ at $n$ proves the second.
+\end{proof}
+\begin{corollary}\label{cor:pack}
+For every free $A\subseteq[n]$, with $e=r(n)-|A|$,
+\[
+ 6\nu\ \ge\ 2\tau\ \ge\ 2|A|-r(n+b)\ \ge\ r(n)-2e-r(b).
+\]
+\end{corollary}
+\begin{proof}
+The union of a maximum packing is a cover of size at most $3\nu$. Delete a minimum cover from $A$ and apply Theorem~\ref{th:pair}.
+\end{proof}
+For example, if $b=o(n)$ and $|A|=r(n)-o(r(n))$, the combined packing has size at least $(1/6-o(1))r(n)$. Indeed $2r(u)\le r(3u)$ by placing copies in $[u]$ and $2u+[u]$. A step across the gap exceeds either diameter. Iterating at $u=b$ gives $r(b)=o(r(n))$.
+
+\section{From errors to actual progressions}
+For a width $w$ and offset $c$ put
+\[
+ f_w(u)=u-w\left\lfloor\frac{u+w}{2w}\right\rfloor,\qquad
+ F_{w,c}=\{u\in[2n]: f_w(u)-c\in A\}.
+\]
+Let $P_{w,c}$ be the maximum number of progressions of three distinct terms in $F_{w,c}$ whose images under $f_w-c$ have mutually disjoint supports. Within a support there may be repeated labels.
+
+\begin{theorem}\label{th:phase}
+Suppose $A\subseteq[n]$ is free with $|A|\ge7r(n)/8$. For every integer $1\le b\le n/54$,
+\[
+ \max_{w\in\{b,2b\}}\ \max_{c\in\{0,\lfloor w/2\rfloor\}} P_{w,c}\ \ge\ r(n)/64.
+\]
+\end{theorem}
+\begin{proof}
+Trim $A$ to $A_0=A\cap[n-2b]$. By three iterations of $2r(u)\le r(3u)$, we have $r(b)\le r(2b)\le r(n)/8$. Thus $|A_0|\ge3r(n)/4$. Corollary~\ref{cor:pack} applied to $A_0\subseteq[n]$ gives a disjoint packing of at least $r(n)/16$ errors.
+
+Take an error $x+z-2y=\sigma w$ with $\sigma=\pm1$. For any label $a$ let $s_a=(a+c)\bmod w$. Its two preimages after shifting are
+\[
+ L_a=2(a+c)-s_a,\qquad L_a+w .
+\]
+Both belong to $[2n]$ because $a<n-2b$, $c\le b$ and $w\le2b$. The defect at the first choices is
+\[
+ L_x+L_z-2L_y=2\sigma w-(s_x+s_z-2s_y).
+\]
+The expression in parentheses is a multiple of $w$ strictly between $-2w$ and $2w$. If $\sigma=1$, choose one of $c=0,\lfloor w/2\rfloor$ making $s_y\le\lfloor(w-1)/2\rfloor$. If $\sigma=-1$, choose one making $s_y\ge\lfloor w/2\rfloor$. Such a choice exists by adding the half-width modulo $w$ if necessary. In the first case the parentheses cannot equal $-w$, and in the second they cannot equal $w$. The remaining defect in units of $w$ therefore lies in $\{-2,-1,1,2\}$.
+
+Selecting the second preimage independently for each occurrence can change the defect by any of $-2,-1,0,1,2$ units. Hence some choices give equal sums. The lifted triple cannot be constant since the projected triple has nonzero error. Reverse it if needed. A quarter of the packing works with a single width and offset by pigeonholing, and distinct supports remain disjoint.
+\end{proof}
+
+\section{Limits, checks and Lean 4 verification architecture}
+Theorem~\ref{th:phase} uses near-optimality alone. Thus observing many projected progressions at these widths does not imply a doubling deficit. One exceptional width or a particular choice of offset could still be useful. The proof gives no estimate establishing or refuting the doubling limit.
+
+Both width tests in Theorem~\ref{th:pair} matter. With $C=\{0,2\}$ and $b=1$ there is no error of width one, yet the union is $[4]$. With $C=\{0,1\}$ and $b=2$ there is no error of width four, yet the union is again $[4]$. At width two the ordered triple $(0,1,4)$ cannot lift with zero offset but lifts with offset one.
+
+The file \texttt{ShiftPair.lean} imports the sequence and extremal definitions from \texttt{Triangle.lean} \cite{Tri}. Theorems \texttt{united}, \texttt{shortUnion}, \texttt{subadd} and \texttt{deletion} check the progression argument, cardinality bound, subadditivity and loss estimate for a clean surviving sequence. Finite sets are extended by zero. The packing argument and Theorem~\ref{th:phase} are paper proofs. The companion Python script checks 7,070 free-set and width cases, 16,570 signed error triples and 2,888 comparisons with explicit lifts. Run \texttt{python verify.py} with Lean 4.35.0 and Python 3.11 or newer. This AI-assisted draft has not undergone peer review. No priority claim is made.
+\begin{thebibliography}{9}
+\bibitem{EP} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/142}{\emph{Erd\H{o}s Problem \#142}}.
+\bibitem{BD} A. S. Donahue, \emph{Block duplication and simultaneous patterns forced by a doubling loss}, research draft, 17 December 2026.
+\bibitem{Tri} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/48bfac2acbdcc58f659a32b6af011b0de89f9b15/lab/triangle_criterion/Triangle.lean}{\emph{Triangle.lean}}, Frontier Dossier, revision 48bfac2.
+\end{thebibliography}
+\end{document}

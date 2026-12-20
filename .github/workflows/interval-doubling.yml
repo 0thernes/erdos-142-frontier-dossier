@@ -1,0 +1,46 @@
+name: Interval doubling studies
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/block_duplication/**'
+      - 'lab/constraint_deletion/**'
+      - 'lab/layer_control/**'
+      - 'lab/shift_pair/**'
+      - 'lab/triangle_criterion/Triangle.lean'
+      - 'docs/INTERVAL_DOUBLING.md'
+      - 'scripts/check_interval_doubling.py'
+      - '.github/workflows/interval-doubling.yml'
+  pull_request:
+    paths:
+      - 'lab/block_duplication/**'
+      - 'lab/constraint_deletion/**'
+      - 'lab/layer_control/**'
+      - 'lab/shift_pair/**'
+      - 'lab/triangle_criterion/Triangle.lean'
+      - 'docs/INTERVAL_DOUBLING.md'
+      - 'scripts/check_interval_doubling.py'
+      - '.github/workflows/interval-doubling.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: Four finite tests and two Lean Std studies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the study toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install leanprover/lean4:v4.35.0
+          echo "LEAN_EXE=$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean" >> "$GITHUB_ENV"
+      - name: Replay local declarations and finite controls
+        run: python3 -B scripts/check_interval_doubling.py --mode std

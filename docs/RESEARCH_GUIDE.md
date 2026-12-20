@@ -1,5 +1,7 @@
 # From the extremal question to the proof files
 
+[Interval doubling and progression-free sets](INTERVAL_DOUBLING.md) covers independent constraint deletion, block duplication, layered examples and the two-width obstruction for near-optimal sets. The guide distinguishes the finite Lean comparisons from the arguments on paper.
+
 [Browse the studies by topic](STUDY_INDEX.md) for each paper, source directory and verification guide.
 
 **[A common cube ratio on repeated squarings](../lab/cube_orbits/README.md) · proof-checked.** Under the same power lower bound on the shifted loss, one signed square mean and a common subsequential cube ratio suffice. The [four-length criterion](../lab/cube_orbits/Orbit.pdf) uses n, n², n³ and n⁴. Both estimates for the actual interval maxima remain open.

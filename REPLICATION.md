@@ -1,5 +1,7 @@
 # Clean-Machine Replication Protocol
 
+For the [interval doubling studies](docs/INTERVAL_DOUBLING.md), run `python -B scripts/check_interval_doubling.py --mode finite` from the repository root. Use `--mode std` for the two Lean Std studies or `--mode all` with the pinned Mathlib build for all four. Each mode reports the number of new declarations it actually checked.
+
 For a specific paper, use the [study index](docs/STUDY_INDEX.md) to locate its own replay instructions. The core commands below cover a separate set of declarations and certificates.
 
 The independent Mathlib packages provide separate replay commands for [prime thresholds](lab/prime_thresholds/README.md) and [local curvature](lab/local_curvature/README.md). Their declaration counts are separate from the core build below.

@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{Progressions in duplicated blocks of large\\progression-free sets}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \quad Revised 20 December 2026 \quad Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $k\ge3$ write $r_k(n)$ for the maximum size of a $k$-term progression-free subset of an interval of length $n$. We construct such a set of size at least a fixed positive fraction of $r_k(n)$ whose block duplication contains $\Omega(r_k(n))$ disjoint progressions simultaneously at every width in a prescribed short interval of length proportional to $n$. Their projections are disjoint and use $k$ distinct sites each. The proof uses independent affine images of an extremal set, a degree estimate and two separated copies. This tests the limitations of a proposed approach to interval doubling. Near-optimal sets remain outside the guarantee.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B75, 05D05.\quad
+\textbf{Keywords.} Progressions, matching, second moment.
+
+\section{Introduction and statement}
+Use $[n]=\{0,\ldots,n-1\}$. A free set contains no arithmetic progression of $k$ terms and positive step. Put $r(n)=r_k(n)$ and let
+\[
+ f_b(z)=z-b\floor{\frac{z+b}{2b}},\qquad
+ A^{(b)}=\{z\in[2n]: f_b(z)\in A\}.
+\]
+Each full block of $b$ consecutive integers is duplicated in place. If one can find near-optimal free sets with $o(r(n))$ disjoint obstructions in the lift and negligible loss at its boundary, one can delete few sites and deduce doubling \cite{Block}. Here we examine what freeness and a lower bound up to a constant can yield.
+
+\begin{theorem}\label{th:control}
+Fix $k\ge3$ and $0<\lambda\le 1/(4k)$. For every sufficiently large integer $n$, put $w=\floor{\lambda n}$. There is a free $A\subseteq[n]$ such that for every integer
+\[
+ w\le b\le w+\floor{w/(1000k)}
+\]
+the set $A^{(b)}$ contains at least $c_{k,\lambda} r(n)$ mutually disjoint $k$-term arithmetic progressions for a positive constant $c_{k,\lambda}$. Their images under $f_b$ have pairwise disjoint supports of size $k$. In each image the consecutive gaps are $a,\ldots,a,a+b$ with $a\ge w/2$. In particular $|A|\ge k c_{k,\lambda}r(n)$.
+\end{theorem}
+The set is common to all widths. The matchings can depend on the width. The conclusion still holds at $b=w$ when $w$ divides $n$, so the obstructions persist with zero boundary error. No claim about the sign of $2r(n)-r(2n)$ follows from this construction.
+
+\section{Preliminaries}
+Choose a prime $w/10<p<w/5$ for large $w$ by Bertrand's postulate \cite{Bertrand}, applied at $\floor{w/10}$ (one can use the strict upper bound $2\floor{w/10}$). Let $S$ be an optimizer on $[\floor{p/4}]$ and write $\alpha=|S|/p$. Then
+\[
+ r(n)\le\left\lceil n/\floor{p/4}\right\rceil|S|,\qquad \alpha=p^{-o(1)}.
+\]
+The first estimate is subadditivity. For the second, take a fixed large integer $m$, and use $d$ base-$2m$ digits in $[m]$ with $(2m)^d\le\floor{p/4}$ maximal. A common squared Euclidean norm occurs at least $m^d/(1+dm^2)$ times. Strict convexity precludes three distinct equally spaced digit vectors of this norm. There are no carries in pair sums, so their encodings form a free set. Taking $p$ large and then $m$ large gives the claim. This is the sphere argument of Behrend \cite{Behrend}.
+
+An affine image of $S$ modulo $p$ means the representatives in $[p]$ of $uS+v$, with $u\ne0$. It is free. Pulling a progression back into $S$ gives second differences divisible by $p$ and of absolute value less than $p$, so all vanish. A negative common step can be reversed. For uniform independent $u\in\mathbb F_p^\times$ and $v\in\mathbb F_p$ each label is occupied with probability $\alpha$, and two different labels are jointly occupied with probability
+\begin{equation}\label{eq:pair}
+ \frac{|S|(|S|-1)}{p(p-1)}\le\alpha^2
+\end{equation}
+by the unique affine map between any two ordered pairs of distinct points.
+
+\section{Proof of Theorem~\ref{th:control}}
+\subsection{Placement of the sets}
+Use two copies indexed by $t\in\{0,2(k+1)\}$. In each, take $k$ independent uniform affine images $S_{t,i}$ of $S$ as above. All $2k$ choices are independent. Put $E_i=0$ for $0\le i<k-1$ and $E_{k-1}=1$. Let $P=\floor{p/2}$. The union $A$ consists of the sets
+\[
+ (t+i+E_i)w-P E_i+S_{t,i},\qquad i\in[k].
+\]
+Each copy lies in $[tw,(t+k+1)w)$, so both fit in $[n]$ since $3(k+1)w\le n$. No three consecutive terms of a progression can meet both copies since the gap exceeds either diameter. Within one copy, each site has the form $(t+j)w+e$ with $j\in\{0,\ldots,k-2,k\}$ and $-p/2\le e<p$. The second difference of the errors has absolute value at most $3p<w$. Hence a progression projects to an arithmetic progression of indices $j$. The $k$ available indices do not themselves form a progression, so the indices must be constant. Freeness within a single layer finishes the argument.
+
+
+\subsection{Actual progressions in the lift}
+Fix one copy and one width $b=w+\delta$. Thus $0\le\delta\le p/(100k)$. Take $p/4\le x\le p/3$ integral and put $\xi=x-t\delta$ and $\gamma=1/(40k)$. We have $p/5\le\xi\le p/3$. Use every integer $q$ satisfying
+\begin{equation}\label{eq:q}
+ \frac{\xi+\gamma p}{k-1}\le q\le \frac{\xi-\gamma p}{k-2}.
+\end{equation}
+The interval has length $(\xi-(2k-3)\gamma p)/((k-1)(k-2))$. Thus there are at least $c_0p$ choices for each $x$ for large $p$, with $c_0=1/(20k^2)$. Each gives a candidate row of local labels
+\[
+ y_i=x+i(\delta-q)+E_i(\delta+P)
+\]
+and corresponding sites
+\[
+ v_i=(t+i+E_i)w-P E_i+y_i=(t+i+E_i)b+\xi-iq.
+\]
+For $i<k-1$ we have $\gamma p\le\xi-iq\le p/3$. For $i=k-1$ we have $-p/3\le\xi-iq\le-\gamma p$, using $q\le\xi/(k-2)$. Adding $(t+i+E_i)\delta+P E_i$ to these residuals gives precisely $y_i\in[p]$ for large $p$. The $v_i$ have the gaps in the theorem with $a=b-q\ge w/2$.
+
+Now define $z_i=(2(t+i)+1)b+\xi-iq$. These form an increasing arithmetic progression of step $2b-q$. They lie in $[2n]$ since $t+i\le3k+1$ and $(3k+2)b<n$. For $i<k-1$ the residual is in $[0,b)$, so the odd block maps to $(t+i)b+\xi-iq$. For the last term the residual is negative and greater than $-b$, so the preceding even block maps to $(t+i)b+b+\xi-iq$. In both cases $f_b(z_i)=v_i$. This calculation is why the last layer is shifted by $-P$.
+
+\subsection{A degree estimate}
+View a candidate row as the $k$ labelled sites $(i,y_i)$, with a separate label space for each layer. Two coordinates determine $x,q$ uniquely over the rationals. In particular distinct rows through a fixed label share no further label. A label $y$ belongs to $m_y\le p$ candidate rows, since fixing a second layer gives at most $p$ possibilities. Let $D_y$ count rows through $y$ with \emph{all other} labels occupied. For this count membership of $y$ itself is ignored. Write
+\[
+ \mu_y=m_y\alpha^{k-1},\qquad T=p\alpha^{k-1},\qquad
+ B=\sum_y |D_y-\mu_y|.
+\]
+Independence across layers gives $\E D_y=\mu_y$. For two distinct rows through $y$, apply \eqref{eq:pair} separately to every remaining layer. Their indicators have nonpositive covariance. Consequently $\Var D_y\le\mu_y\le T$. Cauchy--Schwarz gives
+\begin{equation}\label{eq:moment}
+ \E B^2\le kp\sum_y \Var D_y\le k^2p^2T.
+\end{equation}
+
+Let $X$ be the occupied first-layer labels with $p/4\le x\le p/3$. By \eqref{eq:pair} the count $|X|$ has variance at most $p\alpha$ and mean at least $p\alpha/13$ for large $p$. Thus
+\[
+ \Pr(|X|<p\alpha/26)=O(1/(p\alpha)).
+\]
+Choose a maximal disjoint collection of fully occupied rows and let $U$ be its union. Every occupied row uses exactly one site in $X$ and at least one in $U$. For occupied labels $D_y$ is the actual degree in this family. Therefore
+\[
+ |X|c_0T-B\le\sum_{y\in X}D_y\le\sum_{y\in U}D_y\le |U|T+B .
+\]
+If $|X|\ge p\alpha/26$ and $B\le c_0p\alpha T/104$, we obtain $|U|\ge c_0p\alpha/52$. The matching has size $|U|/k=\Omega_k(|S|)$. Since projections are disjoint, the original progressions in the lift are disjoint as well.
+
+\subsection{Simultaneity}
+By \eqref{eq:moment} and Markov's inequality the probability that the discrepancy bound fails is
+\[
+ O_k\left(\frac{1}{\alpha^2T}\right)=O_k\left(\frac{1}{p\alpha^{k+1}}\right)=p^{-1+o(1)}
+\]
+where the last expression is an upper bound. Together with the estimate for $X$ this gives failure probability at most $p^{-1+o(1)}$ per copy at a fixed width. The two copies are independent and their placements were included in the estimates. The union bound over $O_k(p)$ widths gives at most $p^{-1+o(1)}$ probability that any width fails in both copies. Some realization therefore succeeds at every width. Since $|S|=\Omega_{k,\lambda}(r(n))$, this proves Theorem~\ref{th:control}. \hfill$\square$
+
+\section{Scope and verification}
+The images use the same binary word, with a single final one. Applying the common-anchor argument in \cite{Block} to this interval of widths gives simultaneous patterns on many progressions of widths, even for actual lifts. Indeed the interval has length proportional to $n$, the chosen rows already have gaps at least $w/2$, and for a fixed anchor $x'$ and noninitial entry $v_i=y$ the identity
+\[
+ i v_j=(i-j)x'+jy+(iE_j-jE_i)b
+\]
+has nonzero coefficient of $b$ for some $j$. Its width fibre is therefore free. This is the fibre bound required by that counting argument.
+
+This gives a limitation on a possible proof of doubling. A lower bound up to an unspecified constant and freeness alone allow these simultaneous obstructions throughout the indicated interval. Our argument gives no guarantee of size $(1-o(1))r(n)$, no result at all widths down to one, and no estimate proving a doubling loss. The doubling limit and the full asymptotic problem remain open here.
+
+\paragraph{Lean 4 verification architecture.}
+In \texttt{Control.lean}, \texttt{oddBlock} and \texttt{evenBlock} evaluate the two branches of the fold. The theorems \texttt{incidence} and \texttt{compare} count edges via intersections with two vertex sets. The theorem \texttt{packing} proves $|X|L\le |U|T+2B$ given explicit coverage and degree bounds. Set $L=c_0T$ and use the absolute discrepancies above. The theorem \texttt{secondMoment} bounds the sum of squared sums of centered variables from diagonal and pairwise hypotheses on a finite sample space with counting measure. Apply it to the centered row indicators at a label and divide by the sample size. The placement, probability model, asymptotic estimates and existence conclusion are paper proofs. The scripts give finite controls and replay instructions in the companion directory. This AI-assisted draft is unrefereed and makes no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{Block} A. S. Donahue, \emph{Block duplication and simultaneous patterns forced by a doubling loss}, companion research draft, 17 December 2026, Theorem 6.
+\bibitem{Behrend} F. A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc. Natl. Acad. Sci. USA \textbf{32} (1946), 331--332. \href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{Bertrand} E. W. Weisstein, \href{https://mathworld.wolfram.com/BertrandsPostulate.html}{\emph{Bertrand's Postulate}}, MathWorld.
+\end{thebibliography}
+\end{document}

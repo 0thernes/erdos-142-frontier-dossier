@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}[1]{\{0,\ldots,#1-1\}}
+\title{Block duplication and simultaneous patterns\\forced by a doubling loss}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \quad Revised 20 December 2026 \quad Research draft}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r_k(n)$ be the maximum size of a subset of $n$ consecutive integers containing no nontrivial $k$-term arithmetic progression. Duplicating blocks of width $b$ bounds $2r_k(n)-r_k(2n)$ in terms of a packing of tuples with controlled additive errors and one explicit remainder. A proportional loss along an infinite subsequence would force many disjoint configurations on common arithmetic progressions of widths in every nearly optimal set. Within each configuration the sites can be separated by more than a diverging multiple of the mean spacing. The finite duplication inequality and a sufficient condition for doubling are formalized in Lean. The packing and separation arguments are given on paper. The doubling limit and the growth law in Erd\H{o}s problem 142 remain open here.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B75, 05D05.\quad
+\textbf{Keywords.} Arithmetic progressions, interval doubling, packings.
+
+\section{Introduction}
+Fix $k\ge3$. Write $[n]=\ind n$, with $[0]=\varnothing$. A set is free if it contains no $x,x+d,\ldots,x+(k-1)d$ with $d>0$. Put $r(n)=r_k(n)$ and
+\[
+ D_n=2r(n)-r(2n).
+\]
+Splitting the interval in half gives $D_n\ge0$. A first target towards the growth question \cite{EP} is $D_n=o(r(n))$. This would give all fixed scale ratios, while leaving the density $r(n)/n$ undetermined.
+
+We ask what the opposite hypothesis costs inside a free subset $A$ of $[n]$. For each width $b$ duplicate each block of $b$ consecutive integers in place. The projections of progressions satisfy a restriction on \emph{all} pair sums. A large deficit requires many disjoint obstructions at each of a linear number of widths. Theorem~\ref{th:many} shows that many widths must work together, even after removing obstructions with repeated or nearby sites.
+
+\section{Preliminaries}
+For an integer $b\ge1$ call $v=(v_0,\ldots,v_{k-1})$ a pattern of width $b$ if its first three entries are not all equal and
+\begin{equation}\label{eq:sums}
+ v_i+v_j-v_u-v_w\in\{-b,0,b\}
+ \quad\text{whenever } i+j=u+w,\qquad i,j,u,w\in[k].
+\end{equation}
+Labels may repeat. A set is clean at $b$ if it contains no such tuple. Every clean set is free. At $b=n$, condition~\eqref{eq:sums} on $[n]$ means precisely that the entries form an arithmetic progression modulo $n$. Indeed, pair sums differ by less than $2n$ in absolute value, and their congruences force the consecutive differences to agree modulo $n$. The first-three condition removes the constant progression. Steps of small additive order must be included. For $k=3$ in a free set the test becomes $v_0+v_2-2v_1=\pm b$.
+
+Write $s=n\bmod b$ and $d_b=\min(s,b-s)$. View the supports of patterns in $A$ as edges on $A$. Let $\tau_b(A)$ be the minimum number of sites meeting every edge, and $\nu_b(A)$ the maximum number of disjoint edges. The supports in a maximum packing meet every edge, so $\tau_b(A)\le k\nu_b(A)$.
+
+\section{Formal proof of the finite bound}
+\begin{theorem}\label{th:fold}
+For a set $C\subseteq[n]$ clean at $b$,
+\begin{equation}\label{eq:bound}
+ 2|C|\le r(2n)+r(d_b).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Define $f(x)=x-b\lfloor(x+b)/(2b)\rfloor$ on nonnegative integers. For $y=mb+t$, $0\le t<b$, the two preimages are $2mb+t$ and $(2m+1)b+t$. In particular
+\[
+ x-b\le 2f(x)<x+b,\qquad f(x)\equiv x\pmod b.
+\]
+If $x+y=u+w$, then $f(x)+f(y)-f(u)-f(w)$ is a multiple of $b$ strictly between $-2b$ and $2b$. Thus the image of a progression obeys \eqref{eq:sums}. Its first three sites cannot all map to the same label since every fibre has size two. This proves that $f^{-1}(C)$ is free.
+
+Now let $n=mb+s$. All full blocks lift inside $[2n]$. Only the second copy of the partial block can extend beyond it. The possible overflow lies in the half-open interval
+\[
+ [\max(2n,2mb+b),\,2mb+b+s),
+\]
+of length $d_b$. Its free subset has size at most $r(d_b)$ by translation. Counting the two preimages of every element of $C$ gives \eqref{eq:bound}.
+\end{proof}
+\begin{corollary}\label{cor:pack}
+For every free $A\subseteq[n]$ and every positive width,
+\begin{align}
+ D_n &\le 2(r(n)-|A|)+2\tau_b(A)+r(d_b)\label{eq:pack}\\
+     &\le 2(r(n)-|A|)+2k\nu_b(A)+r(d_b).\nonumber
+\end{align}
+\end{corollary}
+\begin{proof}
+Delete a minimum hitting set and apply Theorem~\ref{th:fold}. Then use the packing bound from Section 2.
+\end{proof}
+\begin{lemma}\label{lem:small}
+If $a=a(n)=o(n)$ is a nonnegative integer, then $r(a)=o(r(n))$.
+\end{lemma}
+\begin{proof}
+We have $r(3u)\ge2r(u)$ by putting copies in $[u]$ and $2u+[u]$. No three consecutive terms of a progression can use both intervals. A step crossing the gap exceeds the diameter of either interval. For every fixed $j$ we eventually have $3^j a\le n$ and hence $r(a)\le 2^{-j}r(n)$. Let $j$ increase.
+\end{proof}
+
+\begin{corollary}\label{cor:scale}
+Suppose that for all large $n$ there exist a free $A\subseteq[n]$ of size $r(n)-o(r(n))$ and a width $b=b(n)$ with $d_b=o(n)$ and $\nu_b(A)=o(r(n))$. Then $D_n=o(r(n))$ and for each real $t>0$,
+\[
+ r(\lfloor tn\rfloor)/r(n)\longrightarrow t.
+\]
+\end{corollary}
+\begin{proof}
+The first claim follows from \eqref{eq:pack} and Lemma~\ref{lem:small}. For fixed integers $1\le m\le 2^j$, subadditivity gives
+\[
+ r(2^j n)-(2^j-m)r(n)\le r(mn)\le m r(n).
+\]
+Iteration of the doubling limit and division by $r(n)$ give the integer result. For $t=p/q$ use the integer result at $\lfloor n/q\rfloor$ with multipliers $p$ and $q$. Rounding costs at most $p+q$ since a one-site extension increases $r$ by at most one, and $r(n)\to\infty$ by the construction in Lemma~\ref{lem:small}. Approximate a real $t$ on both sides by rationals and use monotonicity.
+\end{proof}
+
+\section{Simultaneous patterns under a fixed loss}
+A binary word of length $k-1$ is balanced if any two contiguous factors of the same length have numbers of ones differing by at most one. Denote its prefix counts by $E_0=0,E_1,\ldots,E_{k-1}$.
+
+\begin{lemma}\label{lem:word}
+Every pattern in a free set has the form
+\begin{equation}\label{eq:word}
+ v_i=x+ia+bE_i,\qquad i\in[k],
+\end{equation}
+where $a$ is a signed integer and the word is balanced and nonconstant. Conversely, \eqref{eq:word} with such a word obeys \eqref{eq:sums}.
+\end{lemma}
+\begin{proof}
+Differences of any two consecutive increments belong to $\{-b,0,b\}$ by \eqref{eq:sums}. One common increment would give a constant tuple or a forbidden progression, reversing the order when necessary. Thus precisely two increments occur, $a$ and $a+b$. Record the larger increment by a one. Comparing sums of consecutive increments over two intervals of the same length gives balance by \eqref{eq:sums}. Conversely, rewrite a difference in \eqref{eq:sums} as $(v_i-v_u)-(v_w-v_j)$ with $i-u=w-j$. Reverse both differences if necessary. The linear terms cancel, and balance gives the desired bound.
+\end{proof}
+
+\begin{theorem}\label{th:many}
+Fix $0<\eta\le1$ and an integer $L\ge3$. Suppose that $D_n\ge\eta r(n)$ for infinitely many $n$. Along this sequence put $r=r(n)$ and take any nonnegative integers $H=H(n)$ satisfying
+\begin{equation}\label{eq:H}
+ r_k(2H+1)r=o(n).
+\end{equation}
+For each sufficiently large such $n$ and every free $A\subseteq[n]$ with $|A|\ge(1-\eta/8)r$, a single nonconstant balanced word can be chosen so that the following holds.
+
+There are $\Omega(n^2)$ increasing length-$L$ arithmetic progressions of widths in $\{1,\ldots,n\}$, each with step $\Omega(n)$. Each progression supports $\Omega(r)$ disjoint configurations in $A$. For a progression $b_0,\ldots,b_{L-1}$ one configuration consists of
+\[
+ v_{t,i}=x+i a_t+b_t E_i,\qquad t\in[L],\quad i\in[k].
+\]
+All rows share the anchor $x$. The $1+L(k-1)$ sites consisting of $x$ and the entries with $i>0$ are distinct and have pairwise distances greater than $H$ within the configuration. Constants depend only on $k,\eta,L$. In particular one can choose $H/(n/r)\to\infty$.
+\end{theorem}
+\begin{proof}
+\emph{Packings for every small width.}
+Take the least $j$ with $2^{-j}\le\eta/4$ and put $B=\lfloor n/3^j\rfloor$. For $1\le b\le B$,
+$r(d_b)\le r(B)\le 2^{-j}r$. Consequently \eqref{eq:pack} gives
+$\tau_b(A)\ge\eta r/4$ and $\nu_b(A)\ge\eta r/(4k)$. Fix a maximum packing and one representing tuple per edge at each width.
+
+\emph{Close pairs inside a row.}
+Fix a word from Lemma~\ref{lem:word} and two indices $i<j'$. Some third index $\ell$ makes the three vectors $(1,h,E_h)$ for $h=i,j',\ell$ linearly independent. Otherwise every point $(h,E_h)$ would lie on a common line and the word would be constant. Thus $v_i,v_{j'},v_\ell$ determine $x,a,b$ over the rationals. If $|v_i-v_{j'}|\le H$, there are at most $r$ choices for $v_i$, at most $r_k(2H+1)$ for $v_{j'}$ by freeness on a short interval, and at most $r$ for $v_\ell$. Summing over words and pairs, at most
+\[
+ O_k\big(r^2r_k(2H+1)\big)=o(nr)
+\]
+rows across all widths are lost on deleting every row with a close pair. In particular all but $o(n)$ widths in $\{1,\ldots,B\}$ retain at least $\eta r/(8k)$ rows.
+
+\emph{A common word and many anchors.}
+One word occurs in $\Omega(nr)$ surviving rows. Restrict to it. For each $x\in A$ let $W_x$ be the set of widths with a selected row starting at $x$. There is at most one such row per pair $(b,x)$ by disjointness at a width. Since $|W_x|\le B$ and $|A|\le r$, at least $\Omega(r)$ anchors satisfy $|W_x|\ge\alpha B$ for some fixed $\alpha>0$.
+
+\emph{Progressions of widths.}
+For each such anchor $x$ there are $\Omega(n^2)$ increasing length-$L$ progressions in $W_x$. Here are the counting details. Fix $M\ge L$ with $r_L(M)<\alpha M/4$ by Szemer\'edi's theorem \cite{Sz}. For each $1\le h\le\alpha B/(4M)$ sum the intersection size with $W_x$ over all progressions of length $M$ and step $h$ lying in $\{1,\ldots,B\}$. Apart from at most $2Mh$ boundary points each point occurs $M$ times. The sum is at least $M(|W_x|-2Mh)\ge\alpha MB/2$. Hence at least $\alpha B/4$ starts give intersection size at least $\alpha M/4$. Each supplies a length-$L$ progression, counted at most $M^2$ times across all samples since the positions of its first two terms determine the sample.
+
+\emph{Close pairs between different rows.}
+Write $v_i(b)$ for the row at $(b,x)$ with the anchor fixed. For fixed $i>0$ and $y$, widths with $v_i(b)=y$ form a free set. Indeed choose $j'>0$ with $iE_{j'}-j'E_i\ne0$ using nonconstancy. Then
+\begin{equation}\label{eq:fibre}
+ i v_{j'}(b)=(i-j')x+j'y+(iE_{j'}-j'E_i)b.
+\end{equation}
+A length-$k$ progression of such widths would give a nonconstant progression of integer entries in $A$, possibly in reverse order. Thus the fibre has at most $r(B)\le r$ widths. Fix one width and indices $i,i'>0$. There are at most $r_k(2H+1)$ potential values in $A$ for $v_{i'}(b')$ within $H$ of $v_i(b)$, each occurring at most $r$ times. Over all choices this spoils at most
+$O_k(B r_k(2H+1) r)=o(n^2)$ pairs of distinct widths for this anchor. Each such pair occurs in at most $\binom{L}{2}$ increasing progressions. The bounds are uniform in $x$. Distances from the anchor were checked within each row.
+
+\emph{Disjoint selection.}
+We retain $\Omega(n^2)$ progressions per eligible anchor. Discarding steps smaller than a sufficiently small fixed multiple of $n$ preserves this order of magnitude, by counting starts and steps. Summing over anchors gives $\Omega(n^2r)$ incidences. There are at most $n^2$ progressions and at most $r$ anchors for each. Hence $\Omega(n^2)$ progressions each have $\Omega(r)$ eligible anchors. Fix one progression. An anchor appears in its row at every width, so it cannot occur in another configuration. Each other site conflicts with at most one configuration at each of the other $L-1$ widths. Selecting greedily therefore retains at least a fraction
+$1/(1+L(k-1)(L-1))$ of the candidates. Only disjointness is asserted between configurations.
+
+\emph{Choice of separation.}
+Put $m=\lceil n/r\rceil$. By \cite{Sz}, $m$ tends to infinity. Choose
+$H=\lfloor m\sqrt{m/r_k(m)}\rfloor$. Since $r_k(m)=o(m)$, the ratio $H/m$ diverges. Subadditivity yields
+\[
+ r_k(2H+1)\le\left\lceil\frac{2H+1}{m}\right\rceil r_k(m)=o(m).
+\]
+As $mr\le n+r$, this proves \eqref{eq:H}.
+\end{proof}
+
+
+\section{Checks and the remaining problem}
+The Python companion runs 300 parameter cases with $3\le k\le6$, $1\le n\le10$ and $1\le b\le n+2$. On free subsets it checks the packing inequalities in 64,620 cases and compares the cyclic test in 5,928 cases. For $n\le5$ it compares generated nonaffine patterns with 175,032 direct tuple trials.
+
+For $k=3$, $A=\{0,1\}$ and $n=2$, the set is clean at $b=3$, but $2|A|=4>r_3(4)=3$. The remainder term in \eqref{eq:bound} is exactly one. At $b=1$ the tuple $(0,0,1)$ is essential to the test allowing repetitions. A distinct-label test would declare the set clean and the bound with $d_b=0$ would fail. Conversely $r_3(7)=4$ and $r_3(14)=8$, yet the maximum clean sizes for $b=1,\ldots,7$ are respectively $3,2,3,2,3,2,3$. Even zero deficit at a finite scale need not yield a clean optimizer among those widths.
+
+Theorem~\ref{th:many} gives a necessary condition for failure. The slopes $a_t$ can vary with the width. If they were affine in $t$ over $k$ consecutive rows, then for each fixed index the entries would form an arithmetic progression, necessarily constant by freeness. Taking two indices with nonzero determinant as in \eqref{eq:fibre} would make the widths constant, a contradiction. No argument here forces such affine dependence. Equally, the small-packing hypothesis of Corollary~\ref{cor:scale} remains to be proved. Even a proof of fixed scale ratios would leave open the asymptotic size of the density.
+
+\section{Lean 4 verification architecture}
+The dependency \texttt{Triangle.lean} \cite{Tri} defines Boolean sequences on the natural numbers, a prefix count, the property \texttt{Good} excluding positive steps and the extremal function \texttt{rank}. A finite set is extended by zero. In \texttt{Blocks.lean}, \texttt{pairs} proves the sum restriction, \texttt{projected} and \texttt{lifted} transfer avoidance, and \texttt{chunks} and \texttt{two\_copies} handle the counts. Theorem~\ref{th:fold} is \texttt{Insertion.repeat\_bound}.
+
+In \texttt{Transfer.lean}, if a clean sequence has prefix count at least $r(n)-e$, then \texttt{budget} gives $D_n\le2e+r(d_b)$. Its contrapositive \texttt{forced} produces a pattern in a sequence under a strict loss inequality. The theorem \texttt{sufficient} assumes that for every natural $p$, eventually at each $n$ there exists a clean sequence, a width and a loss $e$ satisfying the count bound and $p(2e+r(d_b))\le r(n)$. It gives the eventual inequalities $2p r(n)\le(p+1)r(2n)$ for every $p$. The existence premise is explicit. The packing, real limits, word classification and Theorem~\ref{th:many} remain mathematical arguments outside this formalization.
+
+\paragraph{Reproduction and status.}
+Run \texttt{python verify.py} with Lean 4.35.0 and Python 3.11 or later in the supplied directory. Run \texttt{tectonic paper.tex} separately to typeset. This AI-assisted draft has not undergone peer review. No claim of priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{EP} T. F. Bloom (ed.), \emph{Erd\H{o}s Problem \#142}, \url{https://www.erdosproblems.com/142}.
+\bibitem{Sz} E. Szemer\'edi, \emph{On sets of integers containing no $k$ elements in arithmetic progression}, Acta Arith. \textbf{27} (1975), 199--245. \href{https://doi.org/10.4064/aa-27-1-199-245}{doi:10.4064/aa-27-1-199-245}.
+\bibitem{Tri} A. S. Donahue, \emph{Triangle.lean}, Erd\H{o}s 142 Frontier Dossier, \href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/48bfac2acbdcc58f659a32b6af011b0de89f9b15/lab/triangle_criterion/Triangle.lean}{source at revision 48bfac2}.
+\end{thebibliography}
+\end{document}

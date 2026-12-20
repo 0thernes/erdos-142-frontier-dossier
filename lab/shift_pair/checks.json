@@ -1,0 +1,9 @@
+{
+  "clean_unions": 2592,
+  "cover_checks": 7070,
+  "four_phase_checks": 2888,
+  "maxima": 750,
+  "repeated_labels": 2050,
+  "requires_other_phase": 3434,
+  "triples": 16570
+}

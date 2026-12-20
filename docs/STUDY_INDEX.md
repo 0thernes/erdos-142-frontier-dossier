@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **129 study guides** and **127 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **133 study guides** and **131 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -41,6 +41,10 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [A triangular weight test for doubling of progression-free sets](../lab/triangle_criterion/README.md) | [PDF](../lab/triangle_criterion/paper.pdf) | [Source](../lab/triangle_criterion/) |
 | [A fixed-cardinality moment criterion for doubling of progression-free sets](../lab/half_triangle/README.md) | [PDF](../lab/half_triangle/paper.pdf) | [Source](../lab/half_triangle/) |
 | [A uniform moment criterion for doubling of progression-free sets](../lab/interior_moments/README.md) | [PDF](../lab/interior_moments/paper.pdf) | [Source](../lab/interior_moments/) |
+| [Block duplication and simultaneous patterns forced by a doubling loss](../lab/block_duplication/README.md) | [PDF](../lab/block_duplication/paper.pdf) | [Source](../lab/block_duplication/) |
+| [A two-width obstruction for nearly maximum three-term progression-free sets](../lab/shift_pair/README.md) | [PDF](../lab/shift_pair/paper.pdf) | [Source](../lab/shift_pair/) |
+| [Progressions in duplicated blocks of large progression-free sets](../lab/layer_control/README.md) | [PDF](../lab/layer_control/paper.pdf) | [Source](../lab/layer_control/) |
+| [Counting near misses in progression-free sets](../lab/constraint_deletion/README.md) | [PDF](../lab/constraint_deletion/paper.pdf) | [Source](../lab/constraint_deletion/) |
 | [A power residual for progression-free sets](../lab/power_residual/README.md) | [PDF](../lab/power_residual/Residual.pdf) | [Source](../lab/power_residual/) |
 | [Recovering a logarithmic exponent from two power comparisons](../lab/order_criterion/README.md) | [PDF](../lab/order_criterion/Order.pdf) | [Source](../lab/order_criterion/) |
 | [A common cube ratio on repeated squarings](../lab/cube_orbits/README.md) | [PDF](../lab/cube_orbits/Orbit.pdf) | [Source](../lab/cube_orbits/) |

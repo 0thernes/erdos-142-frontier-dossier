@@ -1,0 +1,9 @@
+{
+  "affine_pair_trials": 74088,
+  "candidate_rows": 102633,
+  "layered_sets": 5488,
+  "lift_width_phases": 120,
+  "lifted_rows": 121620,
+  "pointwise_variances": 42,
+  "widths": 132
+}
