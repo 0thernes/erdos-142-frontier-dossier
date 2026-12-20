@@ -4,16 +4,16 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
-# Clean-clone end-to-end reproduction of every kernel, Rust, SAT/LRAT, Python, and SHA-256 check
+# Reproduce the Lean core and the selected finite and integrity checks below
 reproduce: lean rust sat python checksums
 
 # Alias for reproduce
 verify: reproduce
 
-# Build and audit all 132 sovereign zero-Mathlib Lean 4.35.0 theorems + leanchecker + tamper rejection
+# Replay the 132 named Lean 4.35.0 declarations and the precise negative control
 lean:
-    cd lean && lake build --wfail && lake env lean VerifyAxioms.lean && lake env leanchecker Neon4Erdos142
-    cd lean && if lake env lean NegativeTamperTest.lean; then echo "ERROR: tamper accepted"; exit 1; else echo "PASS: NegativeTamperTest rejected"; fi
+    python3 -B -m unittest scripts/test_check_lean_core.py
+    python3 -B scripts/check_lean_core.py
 
 # Replay joint defect profiles and least future gaps separately from the core (notes/PROFILE_REPLAY.md)
 profiles:

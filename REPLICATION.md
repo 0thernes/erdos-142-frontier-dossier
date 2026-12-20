@@ -37,15 +37,21 @@ The 14 round-two certificates include 13 upper bounds strictly below $1/2$ per s
 - **Python 3.12+** (standard library for all verifiers; `markdown` + Chrome optional only for HTML/PDF paper rendering)
 - **Tectonic** (optional, only to compile `paper/NEON4_ERDOS142_WHITE_PAPER.tex`)
 
+## Scope of the Lean core check
+
+The [core replay](scripts/check_lean_core.py) checks the pinned Lean 4.35.0 toolchain, empty package list and 24 direct module imports. It runs `lake build --wfail` and compares each of the 132 queries in [VerifyAxioms.lean](lean/VerifyAxioms.lean) to the [published axiom reports](CLAIMS.md). Only `propext`, `Quot.sound` and `Classical.choice` are allowed. Exactly 51 of the named declarations avoid choice. The script runs `leanchecker Neon4Erdos142` and requires exit 1 with the specific `decide` diagnostic for the [false 17-site assertion](lean/NegativeTamperTest.lean). A missing import, syntax error or different rejected proposition fails this check.
+
+These reports concern the listed declarations. They do not establish the interpretation of a statement, the absence of unused assumptions in arbitrary source files, or the validity of the separate lab studies. Each new toolchain, changed dependency or edited negative test requires a fresh review of its expected output.
+
 ## Step-by-Step Clean-Clone Reproduction
 
 ```bash
 git clone https://github.com/0thernes/erdos-142-frontier-dossier.git
 cd erdos-142-frontier-dossier
 
-# 1. Verify all 132 sovereign zero-Mathlib Lean 4.35.0 theorems + leanchecker + negative tamper test
-(cd lean && lake build --wfail && lake env lean VerifyAxioms.lean && lake env leanchecker Neon4Erdos142)
-(cd lean && ! lake env lean NegativeTamperTest.lean)
+# 1. Run negative controls and then the full Lean core replay
+python3 -B -m unittest scripts/test_check_lean_core.py
+python3 -B scripts/check_lean_core.py
 
 # 2. Compile & run zero-unsafe Rust verifiers (including cutoff52 208.6M-transition binary cert)
 rustc --edition=2021 -C opt-level=3 rust/verify_beta_independent.rs -o rust/verify_beta_independent

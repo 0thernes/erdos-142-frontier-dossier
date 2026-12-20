@@ -364,13 +364,9 @@ See [REPLICATION.md](REPLICATION.md), [docs/glossary.md](docs/glossary.md), [LIM
 ## Clean-Clone Quickstart
 
 ```bash
-# 1. Verify all 132 Lean 4.35.0 theorems (24 modules) + independent leanchecker + negative tamper test
-cd lean
-lake build --wfail
-lake env lean VerifyAxioms.lean
-lake env leanchecker Neon4Erdos142
-! lake env lean NegativeTamperTest.lean   # MUST fail (exit 1)
-cd ..
+# 1. Check 132 named core declarations against CLAIMS.md, replay the kernel and test the 17-site rejection
+python3 -B -m unittest scripts/test_check_lean_core.py
+python3 -B scripts/check_lean_core.py
 
 # 2. Check 110 SAT records, replay 45 stored proof pairs and run six tamper tests
 python3 -B -m unittest discover -s sat -p "test_*.py" -v

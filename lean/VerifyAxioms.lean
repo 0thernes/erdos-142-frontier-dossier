@@ -1,7 +1,7 @@
 /-
-Verbatim Axiom Audit for Neon4Erdos142 (0thernes-research-publishing §3.1).
-Every exported headline theorem is checked to use ZERO sorryAx, ZERO native axioms,
-and target ZERO Classical.choice!
+Named declarations in the core axiom ledger.
+scripts/check_lean_core.py compares these reports against CLAIMS.md.
+Of 132 declarations, 51 avoid Classical.choice and 81 depend on it.
 -/
 
 import Neon4Erdos142

@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **133 study guides** and **131 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **135 study guides** and **134 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -172,6 +172,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Which vertical shears straighten Heisenberg progressions?](../lab/h5_shears/README.md) | [PDF](../lab/h5_shears/Shear.pdf) | [Source](../lab/h5_shears/) |
 | [MORQ71CountingBridge — Every-N Container-Counting Bridge & Bad-Scale Barriers (Dossier Point 37)](../lab/mor_q71_counting_bridge/README.md) | [PDF](../lab/mor_q71_counting_bridge/paper.pdf) | [Source](../lab/mor_q71_counting_bridge/) |
 | [Multi-Band Constant-Weight Prefix Lifts (`k = 5, 6, 7, 8`)](../lab/multiband_lifts/README.md) | [PDF](../lab/multiband_lifts/MultiBandLifts.pdf) | [Source](../lab/multiband_lifts/) |
+| [One cubing sequence and a signed square mean](../lab/orbit_transfer/README.md) | [Packing](../lab/orbit_transfer/Packing.pdf) · [Transfer](../lab/orbit_transfer/Transfer.pdf) | [Source](../lab/orbit_transfer/) |
 | [A repeated group in the order-16 progression census](../lab/order16_correction/README.md) | [PDF](../lab/order16_correction/Order16Correction.pdf) | [Source](../lab/order16_correction/) |
 | [What the proposed answer language can encode](../lab/periodic_selector/README.md) | [PDF](../lab/periodic_selector/PeriodicSelector.pdf) | [Source](../lab/periodic_selector/) |
 | [`lab/persistent_rank` — Retaining Rational Value Spaces Through Density Increments](../lab/persistent_rank/README.md) | See guide | [Source](../lab/persistent_rank/) |
@@ -180,6 +181,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [The Universal Post-Szekeres Echo `1, 4, 14, 41, 99, 260 (+2)` & All-$m \ge 6$ Bridge Obstruction](../lab/post_szekeres_echo/README.md) | [PDF](../lab/post_szekeres_echo/paper.pdf) | [Source](../lab/post_szekeres_echo/) |
 | [SA3Refutes8Over21 — 11-Integer 50/131 Round-3 Sherali–Adams Witness & Lean 4 Foundations (Dossier Point 26)](../lab/sa3_refutes_8_over_21/README.md) | [PDF](../lab/sa3_refutes_8_over_21/paper.pdf) | [Source](../lab/sa3_refutes_8_over_21/) |
 | [Zero-Mathlib Pure-Kernel Ellenberg–Gijswijt Slice-Rank Theorem & All-$d$, All-$m$ Midpoint-Reducible Torus Volume Decay](../lab/slice_rank_torus_decay/README.md) | [PDF](../lab/slice_rank_torus_decay/paper.pdf) | [Source](../lab/slice_rank_torus_decay/) |
+| [Erdős 142 · Sliding progressions at the square scale](../lab/square_increment/README.md) | [PDF](../lab/square_increment/Square.pdf) | [Source](../lab/square_increment/) |
 | [Three-part bounds for interval splits in progression-free sets](../lab/three_part_splits/README.md) | [PDF](../lab/three_part_splits/Splits.pdf) | [Source](../lab/three_part_splits/) |
 | [No reducible line of sizes 19, 18, 18](../lab/torus55/README.md) | [PDF](../lab/torus55/Triple55.pdf) | [Source](../lab/torus55/) |
 | [Torus–Cap-Set Bridge & Pure-Kernel Lean 4 Proof of Pellegrino's Theorem (`r_3(F_3^4) = 20`)](../lab/torus_cap_bridge/README.md) | [PDF](../lab/torus_cap_bridge/TorusCapBridge_Pellegrino20.pdf) | [Source](../lab/torus_cap_bridge/) |
