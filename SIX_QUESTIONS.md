@@ -1,5 +1,7 @@
 # Six questions about progression-free sets
 
+**SP-46 · Proof-checked · 20 December 2026.** [The complete Lean proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) gives a single infinite three-term-progression-free set and a fixed positive integer $q$ with $(q+1)r_3(n)\le4q A(n)$ at every length. The [direct comparison](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter/Audit.lean) quantifies over every finite competitor. The [adaptive manuscript](lab/adaptive_prefix/README.md) pursues the same qualitative conclusion with different estimates. Its larger numerical gain is a separate claim.
+
 **Research guide 1.0.0 · 17 December 2026**
 
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID](https://orcid.org/0009-0006-8168-9648)
@@ -8,7 +10,7 @@ Write $r_k(n)$ for the maximum size of a subset of $[0,n)$ with no nonconstant $
 
 | Question | Strongest conclusion here | Evidence and limit |
 |---|---|---|
-| [1. Infinite prefixes](lab/adaptive_prefix/README.md) | One construction appears to exceed one quarter at every length. | Written proof candidate with 18 Lean checks of selected steps. |
+| [1. Infinite prefixes](lab/adaptive_prefix/README.md) | One infinite set exceeds a quarter by a fixed positive margin at every length. | [Full Lean proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter). The separate adaptive paper has 18 checks of selected steps. |
 | [2. Adjacent lengths](lab/gap_corridor/README.md) | For $k=3$ a growing gap holds throughout long runs in every sufficiently long window. | Nine Lean declarations for finite estimates. Sparse exceptions remain possible. |
 | [3. Integer transfer](https://github.com/0thernes/erdos-142-behrend-4c-record-v3/tree/5e18f07b3280f962f0e73a31ec44f474aa077600/studies/integer-extraction) | The corrected signed construction gives a proposed loss coefficient below 2.505332198192. | Computer-assisted argument. Continuous comparison and extraction under review. |
 | [4. Ternary seed](lab/ternary365/README.md) | A 65-point example on 365 sites could retain at most 48 of the 64 seed sites. | C++ search through 15 deletions. Unrestricted existence is undecided. |
