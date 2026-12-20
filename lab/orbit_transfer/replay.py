@@ -27,14 +27,29 @@ def check(source, lines):
     if names != expected:
         raise ValueError((names,expected))
 
-def verify_sources(files):
-    pins = dict((name,digest) for digest,name in
-                (s.split() for s in (HERE / "sources.sha256").read_text().splitlines()))
-    if len(files)!=30 or set(pins)!={p.name for p in files}:
+def verify_sources(files, manifest=HERE / "sources.sha256"):
+    """Read each file once. Only these checked bytes may be staged for Lean."""
+    pins = {}
+    for row in manifest.read_text(encoding="utf8").splitlines():
+        digest, name = row.split()
+        if name in pins:
+            raise ValueError("Duplicate source pin for " + name)
+        pins[name] = digest
+    if len(files) != 30 or len(pins) != 30 or set(pins) != {p.name for p in files}:
         raise ValueError("Source inventory mismatch")
+    snapshots = {}
     for p in files:
-        if hashlib.sha256(p.read_bytes()).hexdigest()!=pins[p.name]:
+        raw = p.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != pins[p.name]:
             raise ValueError("Source revision mismatch for " + str(p))
+        snapshots[p] = raw
+    return snapshots
+
+
+def stage_source(directory, source, snapshots):
+    target = Path(directory) / source.name
+    target.write_bytes(snapshots[source])
+    return target
 
 def main():
     p=argparse.ArgumentParser(description="Validate and recompile the interval and single-chain study")
@@ -47,7 +62,7 @@ def main():
     p.add_argument("--packing-only",action="store_true",help="Only compile Interval and the three separated-point modules")
     args=p.parse_args()
     files=sources(args.lab.resolve())
-    verify_sources(files)
+    snapshots = verify_sources(files)
     lib=args.mathlib.resolve()
     if subprocess.check_output(["git","-C",str(lib),"rev-parse","HEAD"],text=True).strip()!=PIN:
         raise ValueError("Mathlib pin mismatch")
@@ -67,8 +82,7 @@ def main():
         env=dict(os.environ,LEAN_NUM_THREADS="1",LEAN_PATH=os.pathsep.join([tmp,*modules]))
         reports=[]
         for src in files:
-            file=Path(tmp)/src.name
-            file.write_bytes(src.read_bytes())
+            file = stage_source(tmp, src, snapshots)
             for attempt in range(5):
                 run=subprocess.run([args.lean,"-j1","-DwarningAsError=true","-o",file.stem+".olean",file.name],
                                    cwd=tmp,env=env,capture_output=True,encoding="utf8")
@@ -78,7 +92,7 @@ def main():
             if run.returncode!=0 or run.stderr:
                 raise SystemExit(run.stdout+run.stderr)
             lines=run.stdout.splitlines()
-            check(file.read_text(encoding="utf-8-sig"),lines)
+            check(snapshots[src].decode("utf-8-sig"),lines)
             reports+=lines
             print(src.name,len(lines),flush=True)
     if reports!=expected:

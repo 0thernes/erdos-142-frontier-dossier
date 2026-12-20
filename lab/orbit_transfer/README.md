@@ -26,7 +26,15 @@ Let $G(n)=\log(n/r_k(n))$, $f=G+d\log\log n-B$, $k\ge 3$, $d\ge 0$ and $B$ real.
 
 ## Replay
 
-The [GitHub workflow](../../.github/workflows/orbit-studies.yml) runs the finite tests separately from compilation. Its two fresh builds share one source, Interval.lean. Together they cover 31 distinct modules and 71 distinct declaration reports. Edits to the two study directories or the imported Lean sources trigger a run on main. Run `python -B scripts/check_orbit_transfer.py` from the repository root for the finite tests alone. The workflow checks the presence of paper inputs and PDF headers. It does not typeset the papers or establish the proposed Fourier estimate.
+The [GitHub workflow](../../.github/workflows/orbit-studies.yml) runs the finite tests separately from compilation. Its two fresh builds share one source, Interval.lean. Together they cover 31 distinct modules and 71 distinct declaration reports. Edits to the two study directories or the imported Lean sources trigger a run on main. Run `python -B scripts/check_orbit_transfer.py` from the repository root for the finite tests alone. The verifier rejects duplicate source pins, missing files and changes to pinned bytes. It stages the verified bytes in a fresh directory, so a concurrent edit cannot substitute a different source during compilation. A later invocation checks the edited tree again.
+
+A separate job rebuilds Transfer, Packing and Square with Tectonic 0.17.0. To repeat the comparison, install Tectonic and Poppler (or PyMuPDF if pdftotext is unavailable). From the repository root run
+
+~~~sh
+python -B scripts/check_orbit_transfer.py --papers
+~~~
+
+Use --only-cached with --papers for an offline run after populating the Tectonic cache. The checker compares extracted text one page at a time with the published PDFs, rejects unresolved references, and tests a swapped document and a changed final page. The comparison does not cover pixel identity, every typographic detail or the mathematical validity of the paper-only Fourier estimate.
 
 Use Python 3.12 and Lean 4.35.0, with a clean built Mathlib at revision 56a005855ea17e0b0958f73ec801ae140b0a1679. In this directory run
 

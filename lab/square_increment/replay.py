@@ -19,9 +19,13 @@ SOURCES = (
 
 
 def check_sources():
+    snapshots = {}
     for source, pin, _ in SOURCES:
-        if hashlib.sha256(source.read_bytes()).hexdigest() != pin:
+        raw = source.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != pin:
             raise ValueError(f"Source mismatch for {source.name}")
+        snapshots[source] = raw
+    return snapshots
 
 
 def main():
@@ -30,7 +34,7 @@ def main():
     parser.add_argument("lean", nargs="?", default="lean")
     args = parser.parse_args()
     lib = args.mathlib.resolve()
-    check_sources()
+    snapshots = check_sources()
     version = subprocess.check_output([args.lean, "--version"], text=True).strip()
     revision = subprocess.check_output(["git", "-C", str(lib), "rev-parse", "HEAD"], text=True).strip()
     if "version 4.35.0," not in version or revision != MATHLIB:
@@ -41,11 +45,8 @@ def main():
         roots = [lib, *sorted((lib / ".lake/packages").iterdir())]
         paths = [p / ".lake/build/lib/lean" for p in roots if p.is_dir()]
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [temp, *paths])), LEAN_NUM_THREADS="1")
-        for source, pin, names in SOURCES:
-            raw = source.read_bytes()
-            if hashlib.sha256(raw).hexdigest() != pin:
-                raise ValueError(f"Source changed before compilation of {source.name}")
-            (Path(temp) / source.name).write_bytes(raw)
+        for source, _, names in SOURCES:
+            (Path(temp) / source.name).write_bytes(snapshots[source])
             result = subprocess.run(
                 [args.lean, "-j1", "-DwarningAsError=true", "-o", source.stem + ".olean", source.name],
                 cwd=temp, env=env, capture_output=True, encoding="utf8")

@@ -30,7 +30,9 @@ Use Lean 4.35.0 with an already built Mathlib checkout at 56a005855ea17e0b0958f7
     python controls.py
     tectonic Square.tex
 
-The replay verifies the two source hashes, checks the Mathlib revision and tracked diff, builds in a fresh directory and checks all four dependency reports. Only propext, Classical.choice and Quot.sound appear. The independent finite control covers 4,335 sets, 540,666 caps and 169,558 sliding bounds. No numerical test covers the proposed asymptotic extension.
+For a page-by-page comparison with the published PDF, see the [three-paper replay](../orbit_transfer/README.md#replay).
+
+The replay stages the exact bytes checked against the two source hashes, checks the Mathlib revision and tracked diff, builds in a fresh directory and checks all four dependency reports. Only propext, Classical.choice and Quot.sound appear. The independent finite control covers 4,335 sets, 540,666 caps and 169,558 sliding bounds. No numerical test covers the proposed asymptotic extension.
 
 Interval.lean is unchanged from the [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier/blob/bb69ecbfa31a18ee52736a8966da8336c090afa6/lab/power_residual/Interval.lean). The replay reads the [shared source](../power_residual/Interval.lean) directly. Sliding.lean contains the new formal results. The work accompanies the [orbit study](../orbit_transfer/README.md).
 
