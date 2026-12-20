@@ -4,7 +4,7 @@
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
 - **License:** Apache-2.0
-- **Toolchain:** Zero-Mathlib Lean `v4.35.0` (zero `sorry`, zero `admit`, zero `native_decide`, zero `Classical.choice` — strictly `[propext, Quot.sound]` or 0 axioms)
+- **Proof modules** [UniformPrefixK3Wall.lean](UniformPrefixK3Wall.lean) and [Solution.lean](Solution.lean) use Lean without Mathlib at `v4.35.0` (zero `sorry`, zero `admit`, zero `native_decide`, zero `Classical.choice` — strictly `[propext, Quot.sound]` or 0 axioms)
 
 ## Overview
 
@@ -20,6 +20,8 @@ Companion to `erdos-142-atlas` Issue #8 and `lab/uniform_prefix_k4/` (which brok
 
 ## Reproduction
 
+Run the commands in this directory. [Challenge.lean](Challenge.lean) contains deliberately admitted statements for comparison. The proof modules are checked separately. The [checksum list](CHECKSUMS.sha256) covers the files distributed here except the list itself. The standalone repository’s CI workflows and ignore file are outside this mirror.
+
 ```bash
 lake build
 lake env lean -DwarningAsError=true VerifyAxioms.lean
@@ -30,4 +32,4 @@ sha256sum -c CHECKSUMS.sha256
 
 ## Honest Verification Boundaries
 
-AI assistance was used for formalization and proof engineering under human mathematical direction. This work has not undergone external peer review. These theorems establish sharp structural barriers for pure-gap and parallel mod-3 constructions at $k = 3$; the unrestricted $k = 3$ uniform prefix $\liminf > 1/4$ question (allowing non-pure-gap / non-congruence interleaving) and Erdős Problem #142 remain open.
+AI assistance was used for formalization and proof engineering under human mathematical direction. This work has not undergone external peer review. These theorems establish sharp structural barriers for pure-gap and parallel mod-3 constructions at $k = 3$. The [strict-quarter proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) subsequently exceeded $1/4$ at every length for a single infinite three-term-progression-free set. That proof is separate from this restricted construction. The asymptotic formula in Erdős problem #142 remains open.

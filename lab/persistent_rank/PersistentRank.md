@@ -164,7 +164,7 @@ Run the following from this directory with Lean 4.35.0.
 lean +leanprover/lean4:v4.35.0 PersistentRank.lean
 ~~~
 
-The Lean constructors add one live dimension, permute live weights, cut a dimension down one level, or end a dimension at weight one. Theorems `conservation` and `horizon` check §3 for those transitions. Theorems `majorant` and `beats_reset` check the iteration of a given natural-number majorant and strict degree comparison. Their axiom lists are in [the log](Lean.txt). The geometry, analytic hypotheses and passage to real density estimates are outside this file.
+The Lean constructors add one live dimension, permute live weights, cut a dimension down one level, or end a dimension at weight one. Theorems `conservation` and `horizon` check §3 for those transitions. Theorems `majorant` and `beats_reset` check the iteration of a given natural-number majorant and strict degree comparison. Their axiom lists are in [the log](AXIOMS.txt). The geometry, analytic hypotheses and passage to real density estimates are outside this file.
 
 OpenAI's [density definition](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Model.lean#L30-L39) and [concluding declarations](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Results/Conclusions.lean#L24-L39) give the exponent $(\log\log N)^{1+\eta}$ in the exponential for fixed $k$. The [selected comparator](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/159.md) is the reciprocal-sum consequence. Neither supplies the manuscript's exponent $(\log N)^{\epsilon_k}$. We inspected the declarations without rebuilding the upstream development.
 
