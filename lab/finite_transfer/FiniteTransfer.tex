@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183852}
+\definecolor{sea}{HTML}{086A69}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Finite coset transfer, skew bounds and product moments},pdfauthor={Alexander Stephen Donahue}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A. S. Donahue\quad / \quad Finite transfer estimates}
+\fancyhead[R]{\small\color{ink}Working note \quad 20 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{sea}\bfseries ERD\H OS 142 \quad / \quad FINITE MODELS \qquad 20 DECEMBER 2026}\par
+{\LARGE\color{ink}\bfseries Finite coset transfer, skew bounds\\[3pt] and product moments\par}
+{\large Alexander Stephen Donahue}\par
+Independent Researcher, Spokane, Washington, USA \quad
+\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}
+
+\section*{What the estimates give}
+A correlation with a function that changes little under certain shifts
+forces a large sum on a coset of a given subgroup. We quantify the loss
+for four shifts and give the precise additional conditions under which
+the coset sum bounds a rank parameter. Separately, a coordinate
+recursion controls even moments on every finite product alphabet.
+
+The main obstacle in applying these estimates to arithmetic progressions
+is to construct data meeting all the hypotheses together. In particular,
+an arbitrary section of a projection need not be linear. We give a
+finite-field calculation that applies to a linear section or extension
+and isolate the step at which this matters.
+
+\subsection*{How to check the argument}
+The companion sources use Lean 4.36.0 with the standard library.
+The following distinction applies throughout the note.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.27\linewidth}p{.64\linewidth}@{}}
+\toprule
+Result & Evidence and limits\\\midrule
+Difference counts and graphs & Lean proofs for finite sums and a subgroup supplied as data.\\[3pt]
+Coset transfer & Lean proof including the four-shift cover as a hypothesis.\\[3pt]
+Skew estimate & Written proof for odd primes. Lean checks the seven-slot trace inequality and a conditional matrix estimate.\\[3pt]
+Rank and iteration & Lean implications from numerical or graph hypotheses. Construction of an increment remains separate.\\[3pt]
+Coordinate moments & Lean proof for centered bounded integer functions on product alphabets.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For fixed $k\geq3$, let $r_k(N)$ be the largest cardinality of a subset of
+$\{1,\ldots,N\}$ containing no $k$-term arithmetic progression of positive
+difference. The \href{https://www.erdosproblems.com/142}{original question}
+asks for an asymptotic formula. None of the results here identifies
+an explicit $f_k$ with $r_k(N)/f_k(N)\to1$.
+
+\smallskip
+{\small\emph{Provenance.} Working note prepared from the author's Gemini-assisted
+iteration drafts with proof repairs and additional arguments by OpenAI Codex.
+The source labels refer to internal module numbers. No claim of independent
+peer review, global ranking or priority is made.}
+\clearpage
+\section{Finite sums and subgroup projections}
+\input{differences.tex}
+\input{graph.tex}
+
+\clearpage
+\section{A spectral choice of subgroup}
+\input{bogolyubov.tex}
+\clearpage
+\section{Transferring mass}
+\input{transfer.tex}
+\paragraph{Why the factor is sixteen.}
+A common defect bound $D$ for \emph{each} of four shifts gives a sum of
+four defects bounded by $4D$. The four-term Cauchy--Schwarz factor is
+another four. Replacing $16D$ by $4D$ in the last budget would require
+a stronger estimate. No normalization by $|G|$ is implicit.
+
+\clearpage
+\section{An affine skew estimate}
+Let $p$ be an odd prime, $V=\mathbb F_p^n$, $N=p^n$, and $M:V\to V$ linear.
+Write $K=|\ker(M-M^{\mathsf T})|$. Use the standard dot product.
+For $z\in\mathbb F_p$, set $c(z)=p\,{\bf1}_{z=0}-1$. This equals
+$\sum_{t\ne0}\exp(2\pi i t z/p)$ by a finite geometric sum.
+For real functions $f,g$ write $L_f=\sum_x f(x)^2$ and define
+\[
+ W(h,b)=\sum_{x,y\in V}f(x)g(x+h)f(y)g(y+h)c(b\cdot(x-y)).
+\]
+This is a sum of $p-1$ squared Fourier magnitudes and is nonnegative.
+The sign in the character has no effect after summing over $t$.
+
+\begin{theorem}
+For every $b_0\in V$, writing $\Phi=\sum_h W(h,Mh+b_0)$, one has
+\[
+ \Phi^2\leq (p-1)^2 NK(L_f L_g)^2 .
+\]
+The same bound holds with $h+h_0$ in the first argument of $W$ for
+any fixed $h_0$. The factor $(p-1)^2$ is sharp in this normalization.
+\end{theorem}
+
+\begin{proof}
+Set $s=x+y+h$, $v_s(x)=f(x)g(s-x)$ and
+\[
+ A_s(x,y)=(M(s-x-y)+b_0)\cdot(x-y).
+\]
+Then $\Phi=\sum_{s,x,y}v_s(x)v_s(y)c(A_s(x,y))$ by the bijection
+$h\leftrightarrow s$ for each $x,y$. Also $\sum_{s,x}v_s(x)^2=L_f L_g$.
+For $t\ne0$ write $\chi_t(a)=\exp(2\pi i t a/p)$ and
+$u_{s,x,t}=\sum_y v_s(y)\chi_t(A_s(x,y))$.
+Cauchy--Schwarz over $(s,x)$ and then over $t$ gives
+\[
+ \Phi^2\leq L_f L_g (p-1)\sum_{s,x}\sum_{t\ne0}|u_{s,x,t}|^2 ,
+\]
+where both spatial variables range over $V$.
+Expanding the last sum gives a quadratic form in $v_s$ for each $s$ with matrix
+\[
+ G_s(y,z)=\sum_x c(A_s(x,y)-A_s(x,z)).
+\]
+The terms quadratic in $x$ cancel. The coefficient of $x$ in the
+difference is $(M^{\mathsf T}-M)(y-z)$. A nonzero linear functional
+has equal fibre sizes, so the sum of $c$ vanishes unless $y-z$ belongs
+to the kernel. In the remaining case $|G_s(y,z)|\leq(p-1)N$.
+Thus the symmetric matrix of absolute values has row sums at most
+$(p-1)NK$. Summing $2|v_s(y)v_s(z)|\leq v_s(y)^2+v_s(z)^2$ proves the
+claim. For $h_0$, translate $g$ by $h_0$ and use invariance of $L_g$.
+With $M=0$, $b_0=0$ and $f=g=1$, one has $K=N$ and $\Phi=(p-1)N^3$,
+so equality holds.
+\end{proof}
+
+\subsection{What the matrix proof checks}
+For integer inputs let $a_j=\sum_{y:A_s(x,y)=j}v_s(y)$. Expanding the
+squares gives $\sum_{t\ne0}|u_{s,x,t}|^2=p\sum_j a_j^2-(\sum_j a_j)^2$.
+At $p=7$, the Lean file \texttt{TraceSeven.lean} proves the exact gap
+\[
+ 6\left(7\sum_{j=0}^6 a_j^2-\left(\sum_{j=0}^6 a_j\right)^2\right)
+ -\left(7a_0-\sum_{j=0}^6 a_j\right)^2
+ =7\sum_{1\leq i<j\leq6}(a_i-a_j)^2 .
+\]
+The implementation uses cyclic convolution followed by trace for
+the expression in parentheses. In \texttt{TraceForm.lean} flatten the
+pairs $(s,x)$ to indices. Use the block diagonal matrix with blocks
+$G_s$ and the majorant $(p-1)N{\bf1}_{y-z\in\ker(M-M^{\mathsf T})}$
+within each block. The Lean implication assumes the expansion of the
+total squared norm and the majorant bounds. The change of variables,
+orthogonality and identification with the field model above are
+written arguments. The accompanying exact examples test both sides
+of the change of variables for $p=5,7$ in dimensions zero to two.
+
+\section{Rank bounds and missing implications}
+Here $N=p^n$ counts single vectors. Write $\rho=p^r$. For $N,\rho,B\geq0$ and $\Delta>0$ suppose
+\[
+ \rho K\leq N,\qquad \Delta^2\leq B^2 NK,\qquad BN\leq R\Delta .
+\]
+Then $\rho\Delta^2\leq B^2N^2\leq R^2\Delta^2$, hence $\rho\leq R^2$.
+For $p=7$, $f=g$ and $0<\Delta\leq\Phi$ the preceding theorem
+allows $B=6L_f^2$. The true matrix rank of $M-M^{\mathsf T}$ gives
+$\rho K=N$ by rank--nullity. In Lean the kernel size inequality is an input.
+
+For $p=5$ specialize to $g=f$ and suppose the transferred mass satisfies
+$\Delta\leq M_F S$, where $M_F=\sum F>0$ and $S$ is the sum on
+the selected coset. If each of its $C$ graph sums has square at most
+$16NK L_f^4$, then $S^2\leq16 C^2 NK L_f^4$. The cancellation step
+applies with $B=4M_F C L_f^2$ provided $BN\leq R\Delta$.
+The declaration \texttt{graph\_to\_rank} combines the transfer,
+the graph identity, summation over fibres and the arithmetic step.
+It still requires a uniform bound on those graph sums.
+
+To obtain that bound for $g=f$ in the spectral model above, choose a basis of
+the projected space $U$ and choose a lift of each basis vector in $H$.
+Their linear combinations define a linear section. Extend the resulting
+map to $V$ by completing a basis and assigning zero on the added basis
+vectors. The projection can be proper. Since $W$ is nonnegative, the
+sum over $U$ is bounded by the full sum over $V$ for this extension.
+The rank parameter must refer to this same extension. This argument
+would not justify replacing a signed weight by its unrestricted sum.
+
+\paragraph{Counting successful increments.}
+Suppose $V_0=5^n$, $V_t>0$, $V_0\leq K_0 A_0$, $A_T\leq V_T$,
+and for each $0\leq t<T$ one has
+$6A_t V_{t+1}\leq5 A_{t+1}V_t$ and $V_t\leq5^c V_{t+1}$.
+Multiplication gives $6^T\leq5^T K_0$ and $5^n\leq5^{Tc}V_T$.
+The file \texttt{Rounds.lean} checks this statement from module 126.
+It does not supply any successful increment.
+
+\clearpage
+\section{An independent product estimate}
+\input{chang.tex}
+
+
+\clearpage
+\section{Finite checks and counterexamples}
+\input{barrier.tex}
+
+\subsection{Four witnesses from the earlier drafts}
+The file \texttt{Witnesses.lean} tests the following finite claims.
+They use different ambient groups and different conventions for zero
+steps, so the numerical values cannot be compared directly.
+
+\paragraph{A twenty-point cap.}
+Using four base-three digits for each element of $\mathbb F_3^4$, take
+\[
+ \{0,1,3,9,15,16,19,25,26,27,35,59,61,62,63,64,70,73,74,80\}.
+\]
+For each pair of distinct points $a,b$ the point $-(a+b)$ is absent.
+The check gives a lower witness for the \href{https://fougeron.perso.math.cnrs.fr/materiel/PP2/17\%20set.pdf}{known optimum of twenty due to Pellegrino}.
+It contains no upper-bound argument.
+
+\paragraph{Four-term count.}
+In $\mathbb F_5^2$, the condition $x^2+y^2\in\{0,1\}$ defines a set
+of size $13$. Its ordered four-term progression count, over all starts
+and steps \emph{including zero}, is $69$. Thus $625\cdot69>13^4$,
+contradicting the proposed universal upper bound in that normalization.
+
+\paragraph{Squared masses.}
+Put masses $2,1,1,1$ at $000,010,100,111$, respectively, on the binary
+cube. Write $E_I$ for the sum of squares of the marginal masses indexed
+by $I$. Then $E_{XZ}E_{YZ}=11^2>7\cdot17=E_{XYZ}E_Z$.
+Dividing the masses by their sum leaves the comparison unchanged.
+
+\paragraph{Five-term count.}
+In $\mathbb Z/23\mathbb Z$ take all $x$ with
+$x^2\in\{1,2,3,4,8\}$. There are ten points. Each of the 22 nonzero
+steps yields zero five-term progressions. This refutes a positive
+universal lower bound for the best step at this modulus.
+
+\paragraph{Reproduction.}
+Run \texttt{python verify.py} in the study directory with the named
+Lean toolchain installed. The script rebuilds the sources in an empty
+directory, compares the dependency reports and runs the integer examples.
+The accompanying inventory lists the exact source and PDF digests.
+\end{document}

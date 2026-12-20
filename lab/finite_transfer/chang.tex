@@ -1,0 +1,60 @@
+\subsection{Even moments and a dimension bound for product alphabets}
+\label{sec:product-moments}
+
+Fix $q\geq 1$ and write $V=\{0,\ldots,q-1\}^d$.
+On each coordinate let $g_j$ be integer valued, with
+$\sum_{r=0}^{q-1}g_j(r)=0$ and $|g_j(r)|\leq B$, where $B\geq 0$.
+Write $S(v)=\sum_{j=1}^d g_j(v_j)$. The Lean definition
+\texttt{S\_coordQ} reads the digits from least to most significant.
+All expectations below are uniform averages, with the formal statements
+written as integer sums after multiplication by the denominators.
+
+\paragraph{Even moments.}
+For $p\geq0$ let $c_0=1$ and $c_{p+1}=(2p+1)c_p$.
+Then
+\[
+ \sum_{v\in V}S(v)^{2p}\leq q^d c_p(4dB^2)^p .
+\]
+To prove this, fix one coordinate and freeze the others. Write $X$ for
+their sum and $Y$ for the coordinate value. Take an independent copy
+$Z$ of $Y$. With $\ell=2p+1$, centering gives
+\[
+ \mathbb E[Y(X+Y)^\ell]
+ =\mathbb E\bigl[Y\bigl((X+Y)^\ell-(X+Z)^\ell\bigr)\bigr].
+\]
+Factoring a difference of powers yields
+$|a^\ell-b^\ell|\leq\ell|a-b|\max(|a|,|b|)^{2p}$.
+Use $|Y|\leq B$, $|Y-Z|\leq2B$ and
+$\max(|a|,|b|)^{2p}\leq a^{2p}+b^{2p}$.
+The last expectation is at most
+$4\ell B^2\mathbb E[(X+Y)^{2p}]$.
+Summing over coordinates gives
+$\mathbb E[S^{2p+2}]\leq4d(2p+1)B^2\mathbb E[S^{2p}]$.
+Induction proves the estimate. The formal recursion allows an arbitrary
+integer offset so that the induction on the number of digits is valid.
+
+\paragraph{Dimension from correlation.}
+Take $d,k\geq1$, $p=2^{k-1}$ and weights $0\leq m(v)\leq C$ with
+$M=\sum_v m(v)>0$. For integers $\eta\geq0,\Delta,K$, assume
+\[
+ d\eta M\leq\Delta\leq\sum_v m(v)S(v),\qquad
+ Cq^d\leq KM,\qquad K\leq2^p .
+\]
+Weighted Cauchy--Schwarz iterated $k$ times gives
+$(\sum_v m(v)S(v))^{2p}\leq M^{2p-1}\sum_v m(v)S(v)^{2p}$.
+Bounding each final weight by $C$ and using the moment estimate gives
+\[
+ \Delta^{2p}\leq CM^{2p-1} q^d c_p(4dB^2)^p .
+\]
+Since $c_p\leq(2p)^p$, the hypotheses imply
+$(d\eta M)^{2p}\leq M^{2p}(16pdB^2)^p$.
+Cancel $M^{2p}d^p$ and use monotonicity to get $d\eta^2\leq16pB^2$.
+
+\paragraph{Formal scope.}
+The four checked declarations of iteration 134, module 129, include a
+separate Jensen estimate for a centered digit, the even moments, the
+weighted bound and its specialization to $q=7$. The coordinate argument
+replaces the draft's binomial expansion. It does not rely on Jensen.
+The bound concerns the number of product coordinates under the stated
+hypotheses. Applying it to a Fourier spectrum would require a separate
+argument producing those coordinates, weights and correlation.

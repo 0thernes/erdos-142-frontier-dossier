@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **136 study guides** and **135 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **137 study guides** and **136 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -171,6 +171,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | --- | --- | --- |
 | [`lab/ag3q_farkas_records` — Universal Asymptotic & Finite World Records for Line-Free Sets in $\mathrm{AG}(3, q)$](../lab/ag3q_farkas_records/README.md) | [PDF](../lab/ag3q_farkas_records/AG3QFarkasRecords.pdf) | [Source](../lab/ag3q_farkas_records/) |
 | [Seven-dimensional ternary cap-set construction and finite certificates](../lab/capset_world_record/README.md) | [PDF](../lab/capset_world_record/CapSetWorldRecord.pdf) | [Source](../lab/capset_world_record/) |
+| [Finite coset transfer, skew bounds and product moments](../lab/finite_transfer/README.md) | [PDF](../lab/finite_transfer/FiniteTransfer.pdf) | [Source](../lab/finite_transfer/) |
 | [Which vertical shears straighten Heisenberg progressions?](../lab/h5_shears/README.md) | [PDF](../lab/h5_shears/Shear.pdf) | [Source](../lab/h5_shears/) |
 | [MORQ71CountingBridge — Every-N Container-Counting Bridge & Bad-Scale Barriers (Dossier Point 37)](../lab/mor_q71_counting_bridge/README.md) | [PDF](../lab/mor_q71_counting_bridge/paper.pdf) | [Source](../lab/mor_q71_counting_bridge/) |
 | [Multi-Band Constant-Weight Prefix Lifts (`k = 5, 6, 7, 8`)](../lab/multiband_lifts/README.md) | [PDF](../lab/multiband_lifts/MultiBandLifts.pdf) | [Source](../lab/multiband_lifts/) |

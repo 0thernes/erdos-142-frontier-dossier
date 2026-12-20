@@ -1,0 +1,53 @@
+\subsection{Transferring a correlation to a coset}
+\label{sec:coset-transfer}
+
+For $n\geq 0$ put $G=(\mathbb F_5^n)^2$. All sums use counting measure.
+For integer weights $F,W$ on $G$ and $H\subseteq G$, define
+\[
+ d_F(t)=\sum_{x\in G}(F(x+t)-F(x))^2,\qquad
+ S_HF(x)=\sum_{h\in H}F(x+h),\qquad
+ \langle W,F\rangle=\sum_{x\in G}W(x)F(x).
+\]
+The Lean encoding stores each coordinate as a base-five word in
+$[0,5^n)$ and adds the digits modulo five without carries.
+
+\paragraph{Transfer statement.}
+Suppose $F\geq 0$, $P\subseteq G$, and $H$ is a subgroup contained in
+$P+P-P-P$. Let $D,\Delta$ be integers with $\Delta\geq 0$.
+Assume $d_F(t)\leq D$ for every $t\in P$ and
+\[
+ 2\Delta\leq |H|\langle W,F\rangle,\qquad
+ 16D|H|^2\langle W,W\rangle\leq\Delta^2 .
+\]
+Then $\langle F,S_HW\rangle\geq\Delta$ and some $x_0\in G$ satisfies
+\[
+  \Bigl(\sum_{x\in G}F(x)\Bigr)\sum_{y\in x_0+H} W(y)\ \geq\ \Delta .
+\]
+
+\paragraph{Proof.}
+Translation preserves the sum, so $d_F(-t)=d_F(t)$.
+Splitting a difference at the intermediate translate gives
+$d_F(t+u)\leq 2(d_F(t)+d_F(u))$.
+Applying this estimate to the two pairs and then to their sum yields
+$d_F(a+b-c-d)\leq 4(d_F(a)+d_F(b)+d_F(c)+d_F(d))$.
+Thus $d_F(h)\leq 16D$ on $H$.
+Cauchy--Schwarz first over $h$ and then over $x$ gives
+\begin{align*}
+ \sum_x (|H|F(x)-S_HF(x))^2
+    &\leq |H|\sum_{h\in H}d_F(h) \leq 16D|H|^2,\\
+ (|H|\langle W,F\rangle-\langle W,S_HF\rangle)^2
+    &\leq 16D|H|^2\langle W,W\rangle \leq \Delta^2 .
+\end{align*}
+The correlation assumption implies $\langle W,S_HF\rangle\geq\Delta$.
+Changing variables $(x,h)\mapsto(x+h,-h)$ and using $H=-H$
+gives $\langle W,S_HF\rangle=\langle F,S_HW\rangle$.
+Taking $x_0$ to maximize $S_HW$ finishes the proof since $F\geq 0$.
+
+\paragraph{Formal scope.}
+The Lean corollary \texttt{coset\_transfer\_from\_fourfold}
+combines the four repaired statements of iteration 132, module 127.
+The smoothing bound holds for any set $H$, and symmetry suffices for the
+adjoint identity. Closure under addition and the presence of zero give
+the subgroup interpretation. The argument assumes the cover, the defect
+bound and both numerical inequalities. It supplies no bound on the
+codimension of $H$ and no passage from $G$ to an integer interval.

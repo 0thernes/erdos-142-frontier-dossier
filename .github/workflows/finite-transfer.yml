@@ -1,0 +1,33 @@
+name: Finite transfer proofs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/finite_transfer/**'
+      - '.github/workflows/finite-transfer.yml'
+  pull_request:
+    paths:
+      - 'lab/finite_transfer/**'
+      - '.github/workflows/finite-transfer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Lean from the pinned release
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check Lean declarations, dependency sets and finite examples
+        run: python3 -B lab/finite_transfer/verify.py

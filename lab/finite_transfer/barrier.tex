@@ -1,0 +1,25 @@
+\subsection{Finite differences and three small cyclic groups}
+\label{sec:polynomial-barrier}
+
+For integers $x,d$ write $\Delta_d f(x)=f(x+d)-f(x)$.
+Pascal's recurrence gives
+\[
+ \Delta_d^k f(x)=\sum_{j=0}^k(-1)^{k-j}\binom{k}{j} f(x+jd).
+\]
+For $f(u)=u^m$ this vanishes when $m<k$ and equals $k!\,d^k$
+when $m=k$. Indeed, the first difference removes the highest power
+and the next coefficient is $md$. Induction gives both identities,
+including $d=0$ and the order-zero identity.
+
+Separately, let $r_k(\mathbb Z/p\mathbb Z)$ denote the largest size
+of a subset containing no $k$-term progression with nonzero step.
+Exhaustion of the binary masks gives
+\[
+ r_4(\mathbb Z/5\mathbb Z)=3,\qquad
+ r_4(\mathbb Z/7\mathbb Z)=4,\qquad
+ r_5(\mathbb Z/7\mathbb Z)=4 .
+\]
+Witnesses in this order are $\{0,1,2\}$, $\{0,1,2,4\}$ and
+$\{0,1,2,3\}$. The proof in \texttt{Barrier.lean} checks that mask
+encoding preserves membership and that every free set passes the
+finite test. These computations give no interval asymptotic.

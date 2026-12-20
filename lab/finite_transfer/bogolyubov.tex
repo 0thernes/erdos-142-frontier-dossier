@@ -1,0 +1,66 @@
+\subsection{A trace proof of fourfold containment}
+\label{sec:trace-fourfold}
+
+Let $G=(\mathbb F_5^n)^2$, $N=|G|=5^{2n}$, $A\subseteq G$ and
+$C=|A|$. Use the integral group ring $\mathbb Z[z]/(z^5-1)$.
+Conjugation sends $z$ to $z^{-1}$. For $u=\sum_{j=0}^4u_jz^j$ write
+\[
+ T(u)=4u_0-\sum_{j=1}^4u_j,\qquad
+ Q(u)=T(u\bar u)=\sum_{i<j}(u_i-u_j)^2 .
+\]
+This representation keeps all five coefficients. In particular $Q$
+vanishes on multiples of $1+z+z^2+z^3+z^4$.
+For $v=u\bar u$ the two elementary identities used below are
+\begin{align*}
+ Q(u)^2-2Q(v)&=2Q\bigl(u\,u(z^2)\bigr),\\
+ 2\bigl(Q(v)+T(v^2z^r)\bigr)&=Q\bigl(v(1+z^r)\bigr).
+\end{align*}
+Both follow by cyclic convolution of coefficients. Hence
+$2T(v^2z^r)\geq-2Q(v)\geq-Q(u)^2$.
+
+Write $\chi_\xi(x)=z^{\xi\cdot x}$ and
+$u_\xi=\sum_{x\in A}\chi_\xi(x)$, $v_\xi=u_\xi\bar u_\xi$.
+Summing one digit at a time gives
+\[\sum_{\xi\in G}T(w\chi_\xi(x))=N T(w)1_{\{x=0\}}.\]
+In a nonzero coordinate the sum contributes a multiple of
+$1+z+\cdots+z^4$, which the trace kills even after multiplication by $w$.
+Expanding the Fourier factors one at a time therefore gives
+\[
+ \sum_\xi Q(u_\xi)=4NC,\qquad
+ 4N r_4(t)=\sum_\xi T(v_\xi^2\overline{\chi_\xi(t)}),
+\]
+where $r_4(t)$ counts ordered quadruples in $A^4$ with
+$x_1+x_2-x_3-x_4=t$.
+
+For an integer threshold $\eta\geq0$, define
+$\Sigma=\{\xi:Q(u_\xi)>\eta\}$ and
+$H=\{t:\xi\cdot t=0\ \text{for all }\xi\in\Sigma\}$.
+Parseval gives $\eta|\Sigma|\leq4NC$.
+If $t\in H$, the zero frequency contributes $4C^4$ and every other
+frequency of $\Sigma$ contributes a nonnegative value.
+Outside $\Sigma$ twice the contribution is at least
+$-Q(u_\xi)^2\geq-\eta Q(u_\xi)$.
+Bounding the loss using the full Parseval sum yields
+\[
+ 2N r_4(t)\ \geq\ 2C^4-\eta NC .
+\]
+Thus $C>0$ and $\eta N<2C^3$ give $H\subseteq A+A-A-A$.
+
+\paragraph{Formal scope.}
+Module 118 verifies the identities, inequalities and preservation of
+the Fourier transform and spectrum under transposition of a symmetric
+input. The added declarations \texttt{annihilator\_subgroup} and
+\texttt{annihilator\_fourfold} check subgroup closure and extract
+witnesses in the representation used by module 127. Bounding the
+number of frequencies does not alone give the desired quantitative
+codimension bound or an estimate for integer intervals.
+
+\paragraph{Composition with the graph estimate.}
+The declaration \texttt{spectral\_to\_rank} takes $A=P$, a set of
+shifts with a prescribed squared-defect bound. For $|P|>0$ and
+$\eta N<2|P|^3$ it uses the spectral annihilator as $H$ and proves
+that its vertical kernel contains zero. The preceding containment
+supplies the covering hypothesis of \texttt{graph\_to\_rank}.
+The conclusion $5^r\leq R^2$ still requires the correlation and
+smoothing inequalities, a section satisfying the graph bound, the
+rank inequality and the final numerical comparison.

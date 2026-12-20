@@ -1,0 +1,29 @@
+\subsection{Fibres of a subgroup and translated graphs}
+\label{sec:graph-fibres}
+
+Write $V=\mathbb F_5^n$, let $H\leq V\times V$,
+and set $U=\{h:\exists g,\ (h,g)\in H\}$ and
+$K=\{k:(0,k)\in H\}$. Choose a function $s$ on $U$ with
+$(h,s(h))\in H$. Such a section exists by choosing one witness
+over each $h\in U$.
+
+For $h\in U$, subtracting $(h,s(h))$ shows that $(h,g)\in H$
+if and only if $g-s(h)\in K$. Thus $|H|=|U||K|$. Given any
+integer weight $W$ on $V\times V$ and any $(x,y)\in V\times V$,
+the sum on a coset satisfies
+\[
+ \sum_{(h,g)\in H} W(x+h,y+g)
+ = \sum_{k\in K}\sum_{h\in U} W(x+h,y+s(h)+k).
+\]
+A maximizer $k_0\in K$ exists because $0\in K$.
+The total is at most $|K|$ times the inner sum for $k_0$, even
+when the weights take both signs.
+
+\paragraph{Formal scope.}
+Module 119 proves the fibre identity, cardinality formula,
+decomposition and averaging step. The added declarations
+\texttt{section\_exists} and \texttt{translate\_graph\_bound}
+supply a section and handle the translated sum used in module 127.
+A section selected by choice need not be additive. Applying an
+estimate for a linear map requires a separate additive section
+and any further domain or extension hypotheses of that estimate.

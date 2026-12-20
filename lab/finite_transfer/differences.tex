@@ -1,0 +1,39 @@
+\subsection{Difference counts, two-paths and the Ruzsa triangle inequality}
+\label{sec:difference-counts}
+
+Work in $G=(\mathbb F_5^n)^2$.
+For $S\subseteq G$, let $r(t)=|\{x\in S:x+t\in S\}|$,
+$E=\sum_t r(t)^2$ and $P_\tau=\{t:r(t)>\tau\}$.
+There are $|S|^2$ ordered pairs, so $\sum_t r(t)=|S|^2$.
+For an integer $\tau$ with $2\tau|S|^2\leq E$ we have
+\[
+ E\leq 2\sum_{t\in P_\tau}r(t)^2
+   \leq 2|S|^2|P_\tau|.
+\]
+Indeed, for $\tau\geq0$ the omitted terms sum to at most
+$\tau\sum_t r(t)$, while for negative $\tau$ there are no omitted
+terms. The second estimate uses $r(t)\leq |S|$.
+Also, $r$ vanishes off $S-S$, so Cauchy--Schwarz gives
+$|S|^4\leq |S-S|E$.
+
+For a bipartite graph with two copies of $G$ and all right endpoints
+in $R$, let $d(z)$ be the right degree and $c(u,v)$ the number
+of common neighbours. Counting ordered pairs of edges with a common
+right endpoint, including repetitions, gives
+\[
+ \sum_{u,v}c(u,v)=\sum_z d(z)^2,\qquad
+ \biggl(\sum_z d(z)\biggr)^2\leq |R|\sum_{u,v}c(u,v).
+\]
+The inequality follows by Cauchy--Schwarz on $R$.
+
+Finally, for $A,B,C\subseteq G$ put $U=A-B$ and $V=A-C$.
+For $t=b-c\in B-C$, every $a\in A$ gives a distinct
+$u=a-b\in U$ with $u+t=a-c\in V$. Thus
+$\sum_u 1_U(u)1_V(u+t)\geq|A|$ for each such $t$.
+Summing over $t$ gives \href{https://people.maths.ox.ac.uk/greenbj/papers/additive-combinatorics.pdf}{Ruzsa's triangle inequality (Green, Lemma 4.2.1)}
+$|A||B-C|\leq |A-B||A-C|$.
+
+\paragraph{Formal scope.}
+Module 117 checks the four finite estimates above. These counting
+lemmas do not by themselves produce a large subset with small
+doubling or a subgroup of controlled codimension.
