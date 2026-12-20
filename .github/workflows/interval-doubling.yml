@@ -12,6 +12,7 @@ on:
       - 'lab/triangle_criterion/Triangle.lean'
       - 'docs/INTERVAL_DOUBLING.md'
       - 'scripts/check_interval_doubling.py'
+      - 'scripts/test_interval_doubling.py'
       - '.github/workflows/interval-doubling.yml'
   pull_request:
     paths:
@@ -22,6 +23,7 @@ on:
       - 'lab/triangle_criterion/Triangle.lean'
       - 'docs/INTERVAL_DOUBLING.md'
       - 'scripts/check_interval_doubling.py'
+      - 'scripts/test_interval_doubling.py'
       - '.github/workflows/interval-doubling.yml'
 
 permissions:
@@ -36,6 +38,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Reject corrupt sources and incomplete inventories
+        run: python3 -B scripts/test_interval_doubling.py
       - name: Install the study toolchain
         run: |
           sudo apt-get update -qq
@@ -44,3 +48,41 @@ jobs:
           echo "LEAN_EXE=$HOME/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean" >> "$GITHUB_ENV"
       - name: Replay local declarations and finite controls
         run: python3 -B scripts/check_interval_doubling.py --mode std
+
+  mathlib:
+    name: All four studies with pinned Mathlib
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.35.0
+      MATHLIB_REV: 56a005855ea17e0b0958f73ec801ae140b0a1679
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          echo "LEAN_EXE=$(elan which lean)" >> "$GITHUB_ENV"
+      - name: Fetch the exact Mathlib revision and the imported modules
+        run: |
+          cd "$RUNNER_TEMP"
+          git init -q mathlib
+          git -C mathlib fetch --quiet --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git -C mathlib checkout --quiet --detach FETCH_HEAD
+          cd mathlib
+          test "$(git rev-parse HEAD)" = "$MATHLIB_REV"
+          lake exe cache get \
+            Mathlib.Algebra.BigOperators.Ring.Finset \
+            Mathlib.Algebra.Order.BigOperators.Group.Finset \
+            Mathlib.Basic.Real.Basic \
+            Mathlib.Data.Finset.Max \
+            Mathlib.Data.Finset.Powerset \
+            Mathlib.Data.Finset.Prod \
+            Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.Ring
+          echo "MATHLIB_DIR=$PWD" >> "$GITHUB_ENV"
+      - name: Check 30 new declaration reports, four enumerations and both negative Lean controls
+        run: python3 -B scripts/check_interval_doubling.py --mode all

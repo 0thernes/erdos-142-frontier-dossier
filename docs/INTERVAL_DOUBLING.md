@@ -34,14 +34,18 @@ One sufficient route would find such a $C$ of size $r(n)-o(r(n))$ with $d_b=o(n)
 From the repository root use Python 3.11 or newer. Run these commands in ascending order of dependencies.
 
 ```sh
+python -B scripts/test_interval_doubling.py
 python -B scripts/check_interval_doubling.py --mode finite
 python -B scripts/check_interval_doubling.py --mode std
 python -B scripts/check_interval_doubling.py --mode all
 ```
 
+- **test_interval_doubling.py** exercises seven controls in disposable copies. It checks that the bundled source passes, changed or missing files fail, duplicate and out-of-directory entries fail, unexpected source is rejected, and local compiled files are excluded from replay.
 - **finite** checks per-study manifests and reruns all four finite controls using only Python. The controls include repeated labels, truncation, affine pair counts and exact deletion masks.
 - **std** adds 17 new Lean dependency reports from the two studies using only Lean 4.35.0 and its standard library. Set LEAN_EXE to the absolute binary path if needed.
 - **all** adds the other 13 reports and two deliberately false statements that must fail to compile. Set MATHLIB_DIR to a built [Mathlib checkout at revision 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). The local replay trusts the installed compiler and compiled Mathlib dependencies. Rebuild dependencies from independently obtained pinned sources for a stronger check.
+
+The [GitHub workflow](../.github/workflows/interval-doubling.yml) runs two independent jobs. The first uses Lean Std. The second checks all four studies at the pinned Mathlib revision with its standard cache. The workflow covers changes to these studies, their shared dependency, this guide and their validators.
 
 The verifier copies study inputs into temporary directories. The artifacts include a SHA-256 inventory for each study. Compare the enclosing repository commit with an independently trusted reference before relying on these digests. Rebuild each PDF from its own paper.tex using Tectonic in a separate copy. TeX bundles and PDF metadata may affect the byte sequence.
 
