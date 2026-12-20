@@ -1,0 +1,283 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\J}{\mathcal J}
+\newcommand{\B}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Exact sizes on one interval]{Exact sizes on one interval from a sharper\\ Fourier mask comparison}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted research. Independent review is pending.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 90C22. Secondary 11B25, 05D05, 42B05}
+\keywords{Boolean moments, arithmetic progressions, Lasserre relaxations, Fourier analysis}
+\begin{abstract}
+We remove two families of identically zero terms in the mask comparison
+for a Fourier moment construction. This reduces the relative error bound
+from $1/2$ to $1/6$ at the same density parameter $p$. We verify the
+rejection estimate for this law by a Fourier expansion in the external
+vertex. With the finite size transfer this gives every integer size through
+$\max(1,\lfloor pN/4\rfloor)$ in the order-$r$ relaxation on the original
+interval. We distinguish the written proof from the Lean components.
+\end{abstract}
+\maketitle
+
+\section{Result and scope}
+Let $r\ge1$ be an integer, $R=2r$, $G=\F_q^a$ for an odd prime $q$,
+and $V\subseteq G$ with $|V|=N\ge1$. Call a support active if it
+contains no three distinct points $u,v,w$ with $u+w=2v$.
+We keep the constants of the Fourier construction \cite{bar} at order $R$,
+\begin{align*}
+U&=((2R)^3+1)^{2R},& A&=(2R+1)^R U,\\
+D&=R!\,4^R((R+1)(4R)^R)^2(8R)^{2R},&
+C&=(R+1)^3 U\,2^{3R}(2AD),\\
+p&=1/(4C^2),& K&=UC .
+\end{align*}
+An order-$r$ exact-size witness is a real table $y_S$, $|S|\le 2r$,
+with $y_\varnothing=1$, $y_S\ge0$, $y_S=0$ for inactive $S$,
+$[y_{I\cup J}]_{|I|,|J|\le r}\succeq0$ and
+$\sum_{i\in V}y_{S\cup\{i\}}=m y_S$ for $|S|<2r$.
+
+\begin{theorem}\label{main}
+For each integer $0\le m\le\max(1,\lfloor pN/4\rfloor)$ an order-$r$
+exact-size witness exists on $V$. This holds in particular on the original
+integer interval $[0,N-1]$ with positive-step progressions, for each
+forbidden length $k\ge3$.
+\end{theorem}
+
+The previous same-domain calculations gave denominators 64 and 9
+\cite{size,sharp}. The improvement uses the same $p$, which can be very
+small. Integer rounding can leave the range unchanged. For fixed $r$
+the maximum feasible size is at least $pN/8$ since
+$\max(1,\lfloor t\rfloor)\ge t/2$ for $t\ge0$. Thus even the cardinality
+identities and entrywise positivity permit a linear objective. The theorem
+concerns a relaxation. It does not construct a set of positive density
+or resolve the asymptotic question in Erd\H{o}s problem 142.
+
+\section{The law and the comparison}
+Use the precise finite law in \cite{bar}. The grid variable $t$ is
+uniform on $\{1/2+j/(2R):0\le j\le R\}$, the phases $\zeta_j$ are
+independent uniform fourth roots of unity, and the frequency vector
+$\omega\in G^R$ has the rational law \texttt{domLaw}, independent of
+$t,\zeta$. Conditional on these data the Boolean coordinates $x_v$
+are independent with means $p f_v$, where
+\[
+ f_v=t\left(1+\frac{1}{8R}\sum_{j=1}^R
+ (\zeta_j\chi_{\omega_j}(v)+\overline{\zeta_j\chi_{\omega_j}(v)})\right),
+ \qquad 3/8\le f_v\le5/4 .
+\]
+Here $\chi_\lambda(v)=\exp(2\pi i\langle\lambda,v\rangle/q)$.
+Write $x_S=\prod_{v\in S}x_v$, $X=\sum_v x_v$ and
+$Q(g)=\E g^2$. Masking replaces each inactive moment $\E x_S$ by zero.
+Write $\E_*$ for this linear functional and $Q_*(g)=\E_*g^2$.
+Every extension of an inactive support is inactive.
+
+\begin{lemma}\label{comp}
+For every polynomial $g$ supported on active rows of degree at most $R$,
+\[
+ |Q(g)-Q_*(g)|\le
+ \frac{R(R+1)(2R+1)}{12(R+1)^3} Q(g)\le Q(g)/6 .
+\]
+\end{lemma}
+\begin{proof}
+In the overlap expansion of \cite{bar}, a panel is the contribution
+indexed by $s,m,l$ with $0\le s\le R$, $0\le m,l\le R-s$.
+Its two rows have the form $H\cup X'$ and $H\cup Y'$ of sizes
+$s+m,s+l$, with $H$ the shared tuple of length $s$. The panel
+contributes only when their union is inactive. If $m=0$ or $l=0$
+that union is one of the two rows, so its coefficient is zero.
+By \texttt{panel\_bound} each remaining contribution is bounded in
+absolute value by
+$U2^{3R}(2AD)\sqrt p\, Q(g)=Q(g)/(2(R+1)^3)$.
+The number of remaining indices is
+$\sum_{s=0}^R(R-s)^2=R(R+1)(2R+1)/6$.
+The triangle inequality gives the result, including $Q(g)=0$.
+\end{proof}
+
+\section{Cost of adjoining one external point}
+Fix $g=\sum a_Ix_I$ supported on active rows through degree $R-1$.
+Set $a_I=0$ for every other row and write $b_I=p^{|I|}a_I$.
+Let $h_i$ retain exactly the terms for which $I\cup\{i\}$ is inactive.
+We give the details linking the rejection argument of \cite{size}
+to the actual kernel class. No independence among the $\omega_j$ is used.
+
+\begin{lemma}\label{reject}
+For the law above, $\sum_{i\in V} Q(h_i)\le K Q(g)$.
+\end{lemma}
+\begin{proof}
+Fix the profile. Write $f_S=\prod_{v\in S}f_v$ and
+\[
+ G_H(i)=\sum_{\substack{I\supseteq H\\I\cup\{i\}\ {\rm inactive}}}
+ b_I f_{I\setminus H}.
+\]
+The centered products $\prod_{v\in H}(x_v-pf_v)$ are orthogonal
+conditionally. Their coefficients in $h_i$ are $p^{-|H|}G_H(i)$, so
+\begin{equation}\label{ov}
+ Q(h_i)=\sum_{s=0}^R p^{-s}\E\sum_{|H|=s}
+ \left(\prod_{v\in H} f_v(1-pf_v)\right)|G_H(i)|^2.
+\end{equation}
+
+For ordered $h\in V^s,x\in V^l$, write $b(h,x)$ for $b_I$ on the
+joint support if all labels are distinct, and zero otherwise. For a
+fixed ordering of $H$ the degree $s+l$ part of $G_H(i)$ equals
+\[
+ \frac{1}{l!}\sum_{x\in V^l} b(h,x)\prod_{j=1}^l f_{x_j}\,
+ \ind_{\{(h,x)\ {\rm rejects}\ i\}} .
+\]
+Use zero for noninjective $h$. Each nonzero row is active, so the
+indicator is the union of equations using $i$ and two distinct internal
+slots. For each pair of slots use each of the three possible midpoints.
+The coefficients of a form are $1,1,-2$ in some order. Two distinct
+internal labels force the external solution to differ from both, since
+$q$ is odd. If $i$ already occurs elsewhere in the tuple, an equation
+would contradict activity. The indicator is therefore correct also in
+case of a collision. In characteristic three some equations coincide,
+which does not change the union.
+
+Index the at most $(2R)^3$ forms in a fixed order. In inclusion--exclusion,
+toggle the first index whose row belongs to the span of the selected
+earlier rows, whether or not the index itself was selected. This
+preserves the first such index, the solution space and nonemptiness,
+and reverses the sign. Nonemptiness follows because no form is zero.
+The surviving lists are independent and have length at most $s+l+1
+\le R$. Increasing lists padded with zeros therefore give at most $U$
+possibilities. This is the cancellation of \texttt{lemma\_short\_ie}
+in \cite{bar}.
+
+Expand each surviving equation by character orthogonality with a
+uniform multiplier. Pad to $2R$ multipliers $\eta$. Each free-slot
+profile factor has a Fourier expansion of coefficient mass at most
+$t(1+2R/(8R))\le5/4$. Fix $t,\zeta$. Every term, apart from its scalar
+coefficient, has the form
+\begin{align}
+ F_i(h,\omega)&=\E_\eta \chi_{\xi(\eta)}(i)\,
+            \psi(h,\omega,\eta) T(h;\lambda(\omega,\eta)),\label{term}\\
+ T(h;\lambda)&=\sum_{x\in V^l} b(h,x)
+                       \prod_{j=1}^l\chi_{\lambda_j}(x_j).\notag
+\end{align}
+Here $|\psi|=1$ accounts for the fixed slots. The initial
+$\lambda_j$ is zero or a signed coordinate of $\omega$. Each multiplier
+adds a column obtained by projecting the three slots onto the free
+slots. Concretely, send an internal free slot to its index, and a
+fixed or external slot to \texttt{none}. Retain the two $+1$ positions
+and the $-2$ position in that order. This is exactly a
+\texttt{ColSpec} in \cite{bar}. Unused columns are triples of
+\texttt{none}, and unused output positions start at zero. Thus
+\texttt{lemma\_extract\_kernel} gives
+\[
+ \E_{\omega,\eta}\sum_h |T(h;\lambda(\omega,\eta))|^2
+ \le 2AD\,p^s Q(g).
+\]
+
+At least one external coefficient $c_e$ in
+$\xi(\eta)=\sum_e c_e\eta_e$ is nonzero, since every nonempty
+list contains an equation using $i$. For arbitrary complex $z(\eta)$,
+\begin{equation}\label{external}
+ \sum_{i\in V}\left|\E_\eta \chi_{\xi(\eta)}(i)z(\eta)\right|^2
+ \le \E_\eta |z(\eta)|^2 .
+\end{equation}
+Indeed shifting just $\eta_e$ by a uniform variable shifts $\xi$ by a
+uniform variable. Character orthogonality makes the map
+$u\mapsto\sum_{i\in V}u_i\chi_{\xi(\eta)}(i)$ an isometry from counting
+measure to probability measure. Its adjoint is a contraction, with
+complex conjugation giving the sign convention in \eqref{external}.
+This permits arbitrary dependence of $z$ on the multipliers.
+
+Apply \eqref{external} to $\psi T$ and sum over $h$ before averaging
+over $\omega$. Each term of \eqref{term} has squared norm at most
+$2AD\,p^s Q(g)$. The coefficient mass over lengths, lists and profile
+choices is at most $(R+1)U2^R$. These coefficients are fixed before
+drawing $\omega$. The triangle inequality and then averaging over
+$t,\zeta$ give
+\[
+ \E\sum_i\sum_{|H|=s}|G_H(i)|^2
+ \le ((R+1)U2^R)^2\,2AD\,p^s Q(g).
+\]
+Counting all orderings only increases the left side. In \eqref{ov}
+the remaining product is bounded by $2^R$. Summing $R+1$ levels
+gives $(R+1)^3 U^2 2^{3R}(2AD)=UC=K$.
+\end{proof}
+
+\section{Transfer to exact size}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $m\ge R$ and $p^2N\ge8$. We may discard inactive rows in
+each masked test. For active $g$ of degree below $R$, condition on the
+profile and split $g=u_i+v_i$ by averaging over bit $i$ and taking
+the centered remainder. Write $a_i,b_i$ for the conditional squared
+norms of these parts. Then $a_i+b_i$ is the conditional energy, and
+$\sum b_i$ is at most $R$ times that energy, by counting coordinates
+in the orthogonal centered products. Since
+$(u+v)^2\ge31u^2/32-31v^2$ and $p f_i\ge3p/8$, the conditional
+expectation of $x_i g^2$ is at least
+$(93p/256)(a_i+b_i)-32b_i$. Thus
+\[
+ \E[Xg^2]\ge(93pN/256-32R)Q(g).
+\]
+Every term retained in $x_i(g-h_i)$ is active of degree at most $R$.
+Using Boolean idempotence, Lemma~\ref{comp}, the same square inequality
+and Lemma~\ref{reject}, we obtain
+\[
+ \E_*[Xg^2]=\sum_i Q_*(x_i(g-h_i))
+ \ge \tfrac56\left(\tfrac{31}{32}\E[Xg^2]-31KQ(g)\right).
+\]
+For $R\ge2$ we have $R\le U$ and $C\ge2048U$, by retaining just
+$(R+1)^3 2^{3R}\cdot2$ in $C/U$. Consequently
+$R,K\le1/(8192p)\le pN/65536$. Set $x=pN$. Even at the extreme
+values $R=K=x/65536$ and $m=x/4$, the scalar difference
+\[
+ \tfrac56\left(\tfrac{31}{32}(93x/256-32R)-31K\right)
+       -\tfrac76(m+R)
+\]
+equals $105x/131072>0$. Therefore $\E_*[Xg^2]\ge(m+R)Q_*(g)$.
+The masked form is positive through order $R$ by Lemma~\ref{comp}.
+Set moments above degree $2R$ to zero and invert on the Boolean
+lattice. The resulting signed weight is supported on active sets
+because every superset of an inactive set is inactive. It preserves
+all moments needed here. The finite transfer \cite[Theorem 1]{size}
+gives the required witness.
+
+For $4m\le pN$ and $p^2N<8$ we have $2m^2<N$. If $p^2N\ge8$
+and $m<R$ the same inequality follows from $R\le pN/65536$ and
+$pR\le1$. Greedily choose $m$ points. At step $j<m$ the used
+points and all completions of pairs exclude at most
+$j+3\binom j2\le2j^2$ points. The chosen set gives actual moments.
+Zero and one are immediate. Finally embed the integer interval into
+a prime field of size greater than $2N+3$. No midpoint equation wraps
+around, and a progression of length $k\ge3$ contains a triple.
+\end{proof}
+
+\section{Verification boundary}
+The accompanying Lean 4.35.0 modules use Mathlib and the six Fourier
+sources of \cite{bar}. \texttt{MaskComparison} proves the improved
+comparison and \texttt{ExternalSlot} proves \eqref{external}.
+\texttt{Rejection} checks the kernel term, mixture and summation
+estimates. \texttt{Assembly} derives the rejection inequality from
+the explicit representation \texttt{HasExpansion}. Its construction
+by inclusion--exclusion and profile expansion is a written argument.
+\texttt{Budget} checks the numerical transfer and the greedy range.
+The complete statement of Theorem~\ref{main} is a paper proof.
+The finite tests exercise identities on small inputs. They do not
+certify the uniform claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bar} A. S. Donahue and collaborators, \emph{Unconditional
+all-order Lasserre barrier}, 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/9351da89595b13fb3c25e382adaa3904d17d7ccf/lab/omni_unconditional_lasserre/UnconditionalLasserre}{Fourier construction, extraction and panel lemmas}.
+\bibitem{size} A. S. Donahue, \emph{Exact cardinality in Boolean
+moment relaxations for progression-free sets}, 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/54e099d54937672a48f5182a0155ae4ecd59f7d8/lab/exact_cardinality}{Theorem 1 and Section 6}.
+\bibitem{sharp} A. S. Donahue, \emph{A sharp copy threshold for the
+product cardinality inequality and a Fourier application}, 2026.
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/54e099d54937672a48f5182a0155ae4ecd59f7d8/lab/sharp_copies}{Section 4}.
+\end{thebibliography}
+\end{document}

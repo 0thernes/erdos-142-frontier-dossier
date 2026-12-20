@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fourier study 1.0.0 · gap · 20 December 2026.** The [comparison](lab/fourier_direct/Comparison/MaskComparison.lean) is proof-checked. The [same-interval proof](lab/fourier_direct/README.md) improves the denominator from 9 to 4 for the relaxation. The full construction of the rejection expansion remains paper-only. Added the truncated Boolean transfer and finite Bernoulli calculations.
+
 - [Nine-term blocking construction](lab/nine_slots/geometry) · 20 December 2026. A slice can pass the averaging test and violate the proposed fourth-to-seventh power bound. The paper proves the construction with two targets per pivot. Lean checks eight components. [Issue 10](https://github.com/0thernes/erdos-142-frontier-dossier/issues/10) remains open.
 
 - **SP-46 · 20 December 2026 · proof-checked.** Linked the [end-to-end strict prefix proof](https://github.com/0thernes/erdos-142-atlas/tree/55c7981d9144c6d05a0a051f758d0a3d0f1f859c/lab/strict_quarter) and distinguished its existential gain from the earlier adaptive manuscript’s numerical claim.

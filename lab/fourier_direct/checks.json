@@ -1,0 +1,8 @@
+{
+  "centered_checks": 26,
+  "extreme_slack": "105/131072",
+  "independent_terms": 2928,
+  "panel_orders": 128,
+  "parseval_checks": 108,
+  "rejection_checks": 2724
+}

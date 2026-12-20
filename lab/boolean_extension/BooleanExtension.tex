@@ -1,0 +1,96 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Boolean extension]{From truncated Boolean moments to exact layers}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted formalization. Independent review is pending.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 90C22. Secondary 05A19, 11B25}
+\begin{abstract}
+We formalize the Boolean inversion step needed for a signed product
+construction. We also give a sufficient test on two truncated union-moment
+matrices for an exact layer on the original integer interval.
+\end{abstract}
+\maketitle
+\section{Extension of the table}
+Let $V$ be finite and $d\ge1$. A real table $y$ is given on subsets
+of size at most $2d$. Put $M_d(y)_{S,T}=y(S\cup T)$ for rows and
+columns of size at most $d$. Let $x_S(A)=\mathbf1_{S\subseteq A}$.
+We use Boolean degree, so repeated coordinates cost no extra degree
+in the multilinear expansion. A set is forbidden when it contains a
+member of a fixed family of edges.
+\begin{theorem}
+Assume $y(\varnothing)=1$, $M_d(y)\succeq0$ and $y(T)=0$ for every
+forbidden $T$ in the table. Then
+\[
+ w(A)=\sum_{\substack{T\supseteq A\\|T|\le2d}}(-1)^{|T\setminus A|}y(T)
+\]
+is a signed weight of mass one supported on allowed sets. It has
+the prescribed moments through degree $2d$, mean cardinality
+$\sum_{i\in V} y(\{i\})$, and $\sum_A w(A)f(A)^2\ge0$ for every
+Boolean polynomial $f$ of degree at most $d$.
+\end{theorem}
+\begin{proof}
+In $\sum_{A\supseteq S}w(A)$ the coefficient of $y(T)$ vanishes unless
+$S\subseteq T$. For such $T$ the change of variable $U=T\setminus A$
+gives $\sum_{U\subseteq T\setminus S}(-1)^{|U|}$, which is one when
+$S=T$ and zero otherwise. Thus the recovered moments above the cutoff
+are zero. The empty and singleton cases yield the mass and mean.
+If $A$ is forbidden, every summand of its weight vanishes.
+Collecting like monomials gives $f=\sum_S a_S x_S$. Since
+$x_Sx_T=x_{S\cup T}$ and $|S\cup T|\le 2d$, its weighted square is
+$a^\top M_d(y)a\ge0$. Individual weights can be negative.
+\end{proof}
+
+\newpage
+\section{Two applications}
+An exact layer of order $r$ has normalized moments $z$ vanishing on
+forbidden sets, with $M_r(z)\succeq0$, $z(S)\ge0$ for $|S|\le2r$,
+and $\sum_i z(S\cup\{i\})=m z(S)$ for $|S|<2r$.
+\begin{theorem}
+Take $d=2r$ with $r\ge1$ in Theorem~1 and let $m\ge2r$ be an integer.
+\begin{enumerate}
+\item If $n=|V|\ge1$, $\sum_i y(\{i\})=pn$ with $0\le p\le1$,
+$9Bp\ge128r$ and $m\le Bpn/4$, an exact layer exists on the
+disjoint union of $B$ copies with the corresponding forbidden sets.
+\item On $\{0,\ldots,N-1\}$ forbid nonconstant three-term arithmetic
+progressions. Define
+\[
+ b(S)=\sum_i y(S\cup\{i\})-(m+2r)y(S).
+\]
+If $M_{2r-1}(b)\succeq0$, a single exact layer works on the original
+interval for every progression length $k\ge3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Theorem~1 supplies every signed input required by the product
+theorem of \cite{product}. For the second assertion, the weight
+$w(A)(|A|-m-2r)$ has moment $b(S)$ through degree $4r-2$, since
+$|A|=\sum_i x_{\{i\}}(A)$. The largest moment of $y$ used here
+has degree at most $4r-1$. The quadratic-form calculation applied
+to this shifted weight establishes the localizing inequality
+on all polynomials of degree at most $2r-1$. Apply the interval
+transfer of \cite{transfer}. Every longer progression contains a triple.
+\end{proof}
+\section{Formal scope}
+The Lean module \texttt{BooleanExtension} proves
+\texttt{table\_layer} and \texttt{interval\_table}. Values of the input
+table above the cutoff are arbitrary. The interval criterion still
+requires the shifted matrix to be positive semidefinite.
+It does not establish the Fourier rejection estimate or solve
+Erd\H{o}s problem 142. Boolean inversion is classical. Our contribution
+is the formal connection to the two existing transfer theorems.
+\begin{thebibliography}{9}
+\bibitem{product} A. S. Donahue, \emph{Exact layers for products of signed Boolean weights},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a12a28a673ce2c6ae465963b70fd560af417f0ad/lab/sharp_copies_product}{2026, signed product proof}.
+\bibitem{transfer} A. S. Donahue, \emph{Exact cardinality study},
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/a12a28a673ce2c6ae465963b70fd560af417f0ad/lab/exact_cardinality}{2026, Transfer.lean}.
+\end{thebibliography}
+\end{document}

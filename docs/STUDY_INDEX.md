@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **126 study guides** and **123 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **129 study guides** and **126 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -107,6 +107,9 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Exact cardinality in Boolean moment relaxations for progression-free sets](../lab/exact_cardinality/README.md) | [PDF](../lab/exact_cardinality/ExactSize.pdf) | [Source](../lab/exact_cardinality/) |
 | [A sharp threshold for the product cardinality inequality](../lab/sharp_copies/README.md) | [PDF](../lab/sharp_copies/SharpCopies.pdf) | [Source](../lab/sharp_copies/) |
 | [Exact layers for products of signed Boolean weights](../lab/sharp_copies_product/README.md) | [PDF](../lab/sharp_copies_product/ProductLayer.pdf) | [Source](../lab/sharp_copies_product/) |
+| [Exact sizes on one interval from a sharper Fourier comparison](../lab/fourier_direct/README.md) | [PDF](../lab/fourier_direct/FourierDirect.pdf) | [Source](../lab/fourier_direct/) |
+| [From truncated Boolean moments to exact layers](../lab/boolean_extension/README.md) | [PDF](../lab/boolean_extension/BooleanExtension.pdf) | [Source](../lab/boolean_extension/) |
+| [Bernoulli symmetric layers](../lab/bernoulli_layers/README.md) | [PDF](../lab/bernoulli_layers/Layers.pdf) | [Source](../lab/bernoulli_layers/) |
 
 ## Constructions, upper bounds and transfer to intervals
 

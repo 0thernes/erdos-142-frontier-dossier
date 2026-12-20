@@ -1,0 +1,5 @@
+'BernoulliLayers.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliLayers.local_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliLayers.mul_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliLayers.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliLayers.raw' depends on axioms: [propext, Classical.choice, Quot.sound]

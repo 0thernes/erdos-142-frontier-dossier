@@ -1,0 +1,59 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Bernoulli monomials and the symmetric layer test}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. AI-assisted work. Independent review is pending.}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 42C05. Secondary 90C22}
+\begin{abstract}
+We derive the entries of the finite cardinality matrix used in the
+sharp copy test. The computation uses a product of Bernoulli bits
+with a parameter strictly between zero and one.
+\end{abstract}
+\maketitle
+\section{Finite product}
+Write $X=\sum_{i=1}^B x_i$ for the sum of $B$ independent bits
+with $\Pr(x_i=1)=p$, where $0<p<1$. Put $\sigma=\sqrt{p(1-p)}$,
+$z_i=(x_i-p)/\sigma$ and $Z_S=\prod_{i\in S} z_i$.
+The two-point sums give $\mathbb E z_i=0$ and $\mathbb E z_i^2=1$.
+The product measure therefore gives $\mathbb E[Z_SZ_T]=[S=T]$.
+The two local multiplication rules are
+\[
+ x_i=p+\sigma z_i,\qquad x_i z_i=\sigma+(1-p)z_i.
+\]
+Consequently $x_i Z_S$ has a diagonal coefficient $1-p$ for $i\in S$
+and $p$ for $i\notin S$. In both cases its other coefficient is
+$\sigma$ on the set obtained by toggling $i$.
+\section{Symmetric layers}
+For $0\le j\le B$ define $A_j=\sum_{|S|=j}Z_S$,
+$C_j=\binom Bj$ and $e_j=A_j/\sqrt{C_j}$.
+Then $\langle e_j,e_k\rangle=[j=k]$. For $j\le k$,
+summing first over $i$ and then over the $C_j$ choices of $S$ gives
+\[
+ \langle XA_j,A_k\rangle=C_j\left(
+ [j=k]\big((B-j)p+j(1-p)\big)
+ +[j+1=k](B-j)\sigma\right).
+\]
+For $j<B$ the identity $C_j(B-j)=C_{j+1}(j+1)$ gives
+$\langle Xe_j,e_{j+1}\rangle=\sqrt{(B-j)(j+1)p(1-p)}$.
+All entries at distance greater than one vanish by symmetry.
+Thus a vector alternating in sign over consecutive layers has squared
+norm equal to the number of layers and its energy is the diagonal
+sum minus twice the sum of the internal adjacent entries.
+\section{Verification scope}
+The accompanying Lean files and replay guide give the exact checked
+declarations. The upstream \texttt{Window.lean} proves the resulting
+scalar asymptotic inequality. This finite calculation concerns the
+product test in \cite{sc}. It gives no obstruction to the existence of
+ordinary sets of the requested cardinality.
+\begin{thebibliography}{1}
+\bibitem{sc} A. S. Donahue, \emph{A sharp copy threshold for the product
+cardinality inequality and a Fourier application}, 2026,
+\href{https://github.com/0thernes/erdos-142-atlas/releases/tag/sharp-copies-v1.0.0}{Sharp Copies v1.0.0}, section 3.
+\end{thebibliography}
+\end{document}
