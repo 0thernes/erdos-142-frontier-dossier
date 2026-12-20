@@ -1,0 +1,77 @@
+nine=2106 eight=63180
+pair_reps=24 covered=6084 forms=78
+extendible_pairs=2268 lines=32616 centre_classes=1962
+shared=1647 joint=420138
+five_fibre_pass=19188
+side_mask_histogram=3528,2034,2034,954,2034,882,954,486,2034,954,882,486,954,486,486,0
+all_four_sides=0
+PASS
+Distinct ordered corner quadruples 16302
+nine=2106 eight=63180
+pair_reps=6084 covered=6084 forms=78
+extendible_pairs=2268 lines=32616 centre_classes=1962
+shared=1647 joint=420138
+five_fibre_pass=19188
+side_mask_histogram=3528,2034,2034,954,2034,882,954,486,2034,954,882,486,954,486,486,0
+all_four_sides=0
+PASS
+Distinct ordered corner quadruples 16302
+Using local dependency cache. This mode does not authenticate the cached objects.
+source Plane76 ab318309ddb31c255355feed5135122eab06f81bb38274f406168134f509bcdb
+'TorusReducible.Plane.exact_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.passing_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.counterexample_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.noPlane76_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.shatter222_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.lift74_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+source Catalogue 57f2cd4bbfd859497f088e3c7efee79ae4d8728df2eee4d3a57e58fa26838c54
+'TorusReducible.Plane.catalogue_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.canon_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.canon_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+source CatalogueSound e7c14c809fccfec6f4dcf462f30f45f145e1365cca2d7c51562641337d7c4252
+'TorusReducible.Plane.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.raw_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+source Codec 149f80a8221fa67d3200f8c1ccd8d88536852ffe5001191c1d08bf723134f081
+'TorusReducible.Plane.capCode_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.capCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.canon_bit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+source Normalize bff8df569102f0c81ba68cd0b9feecb6177362888ee435ab4bcbe14f59877920
+'TorusReducible.Plane.shear_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.moved_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.normalize_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.local_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.noPlane76_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+source NormalizedCatalogue 5b3a7baaae921e44f600d26db0206ee5e3b1b355da941d0f663b44bd991875f0
+'TorusReducible.Plane.listed_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.listed_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.noPlane76_of_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+source JoinData 60394d1b0f688284a1ddc863dda1fea94347c94aacff3382e65329279ab71654
+source JoinCheck e755aeada15084782b6d07eb2d73ea4809ee917c58ad1aca34414a3e3a8e1ecc
+'TorusReducible.Plane.Join.rows_checked' depends on axioms: [propext]
+'TorusReducible.Plane.Join.no_join' depends on axioms: [propext, Quot.sound]
+source Coverage ab233e998a4e5556e6125406c4eab827090ec4b712cab9804cda8de145375036
+'TorusReducible.Plane.Join.exclusion_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.Join.local_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.Join.noPlane76_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.Join.cube_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.Join.lifted_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+source FormData e139d984ffcab7106567cb3d399e7a087a5503fbb03db6ee44f077efdb24f7b5
+source FormChecks 81523f6ee2066317ec4039d302e789169b2998e6744986f3076a068adb3fa641
+'TorusReducible.Plane.FormBridge.planesOK' depends on axioms: [propext]
+'TorusReducible.Plane.FormBridge.validShifts' depends on axioms: [propext, Quot.sound]
+'TorusReducible.Plane.FormBridge.validRows' depends on axioms: [propext]
+source FormBridge 5632f3a42a0bdcf558f8396a0c7909fca9e17ef0e0613766f7d235b51874835b
+'TorusReducible.Plane.FormBridge.forms_shape' does not depend on any axioms
+'TorusReducible.Plane.FormBridge.nine_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.FormBridge.nine_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.FormBridge.nine_catalogue_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+source Blocks 7bded321c9ab09311495f10282b8d07b27a05a48ed5934ffe1844fdc9814a817
+source Cross 8346e0cf24ce9eeebded2a0c1e50c4b407ad343fd123e1a1b8ea08226d156970
+'TorusReducible.Plane.Blocks.nonempty' depends on axioms: [propext]
+'TorusReducible.Plane.Blocks.contained' depends on axioms: [propext]
+'TorusReducible.Plane.Blocks.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+source SixLines 163e9bcaf9dfdb3843997ee99c2f29e67797a1b502431622be92a6bf5cf41f9f
+'TorusReducible.Plane.Blocks.split_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.Blocks.exclusion_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.Blocks.noPlane76_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. The two routes still assume table coverage or SixCoverage as explicit hypotheses.

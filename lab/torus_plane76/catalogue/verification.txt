@@ -1,0 +1,33 @@
+Lean 4.35.0 with upstream 42040e9e849f98cf3a2a6366341924f91ea3cb2c
+
+'TorusReducible.Plane.catalogue_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.canon_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.canon_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.raw_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.capCode_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.capCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.canon_bit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'TorusReducible.Plane.FormBridge.planesOK' depends on axioms: [propext]
+'TorusReducible.Plane.FormBridge.validShifts' depends on axioms: [propext, Quot.sound]
+'TorusReducible.Plane.FormBridge.validRows' depends on axioms: [propext]
+'TorusReducible.Plane.FormBridge.forms_shape' does not depend on any axioms
+'TorusReducible.Plane.FormBridge.nine_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.FormBridge.nine_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Plane.FormBridge.nine_catalogue_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Evaluation of Census.lean, sizes 9 and 8 in order, on the same Lean sources before final whitespace normalization
+(2106, 78)
+(63180, 2340)
+
+57f2cd4bbfd859497f088e3c7efee79ae4d8728df2eee4d3a57e58fa26838c54  Catalogue.lean
+e7c14c809fccfec6f4dcf462f30f45f145e1365cca2d7c51562641337d7c4252  CatalogueSound.lean
+149f80a8221fa67d3200f8c1ccd8d88536852ffe5001191c1d08bf723134f081  Codec.lean
+28c0e9787eee4c9c5ca19ecb0919876c71418686b839fd28851321931e8c7d67  Census.lean
+e139d984ffcab7106567cb3d399e7a087a5503fbb03db6ee44f077efdb24f7b5  FormData.lean
+5632f3a42a0bdcf558f8396a0c7909fca9e17ef0e0613766f7d235b51874835b  FormBridge.lean
+81523f6ee2066317ec4039d302e789169b2998e6744986f3076a068adb3fa641  FormChecks.lean
+759a4b8569a5b508dc2d5911f2e31d20b56202e12a8e5a49ebc4f45574588c2b  make_form_data.py
+ede1bbc4f51f2e7be325a93da1b8c3e94a7242ffabb7afac5fda578c7cadc4a3  Caps.tex
+46397adf244b2c5b1d7f46aa18e66f95a57f00d20855b35ee15f79b3d5a0c85b  Caps.pdf

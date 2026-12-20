@@ -1,0 +1,158 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\title{An exact cap catalogue for the five-fibre obstruction}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Unrefereed verification note prepared with AI assistance in proof search,
+programming, formalization and writing.}
+\subjclass[2020]{05B25, 05D05, 11B25}
+\keywords{Caps, finite affine space, formal proof, midpoint reducibility}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+We give a size-parametric enumerator for ternary caps in three dimensions.
+Lean verifies both implications of its membership criterion and recovers
+every point of a translated support from the output mask. The computed
+lists for sizes eight and nine supply an independently executable input
+to the local obstruction for four specified nine-point fibres.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+Write $V=\F_3^3$. In $C_3\times C_9^2$ fix the two residues
+modulo three of the last two coordinates. Each resulting fibre is
+an affine copy of $V$. Three collinear points of $V$ form a permanent
+midpoint obstruction, since each is the midpoint of the other two.
+Thus the fibre of a set reducible by successive free-point deletions
+is a cap, a set having no three distinct collinear points. The
+five-fibre test studies a configuration with four fibres of size nine
+and five of size eight. We address the precise input lists here.
+
+For $p=(x,y,z)$ represented by digits in $\{0,1,2\}$ put
+$i(p)=9x+3y+z$. For an indicator $T$ define
+\[
+ b(T)=\sum_{p\in V} 2^{i(p)}T(p),\qquad
+ c(T)=\min_{t\in V} b(p\mapsto T(p+t)).
+\]
+These formulas use one common coordinate convention. Selecting a
+representative for an individual fibre does not imply that arbitrary
+independent translations preserve a joint configuration.
+
+\section{Enumeration and proof}
+Maintain a selected list $A$, remaining candidates $X$, and number
+$k$ still required. Start with the empty list and all 27 points in
+coordinate order. If $k=0$, emit $A$. If $|X|<k$, emit nothing.
+Otherwise write $X=x::Y$. Recurse first on $A,Y,k$. Then prepend
+$x$ to $A$, decrease $k$ by one, and recurse on the sublist of $Y$
+keeping precisely those $q$ for which $x+q\ne 2z$ for every $z\in A$.
+The initial recursion allowance of 27 is sufficient since $X$
+strictly shrinks in either branch. Replace each emitted support by
+its minimum code and remove duplicate numbers to get $L_k$.
+
+\begin{theorem}
+For all $k,n\in\mathbb N$ one has
+\[
+ n\in L_k\quad\Longleftrightarrow\quad
+ \exists\, T\text{ a cap in }V,\quad |T|=k,\quad c(T)=n.
+\]
+For every $p\in V$, bit $i(p)$ of $b(T)$ equals $T(p)$.
+\end{theorem}
+\begin{proof}
+For completeness follow the branch decisions of a fixed cap. If
+$x$ belongs to it, no other required point can be discarded by
+the new filter, since $x,q,z$ would then form a line. The number
+of required points among the remaining candidates always equals
+the remaining target size. The resulting list is the reversed
+support in the original coordinate order.
+
+For soundness maintain a cap $A$ such that every single point in
+$X$ extends it to a cap. On selecting $x$, any newly forbidden
+line involving a remaining $q$ must use $x,q$ and some previous
+$z$. In characteristic three the midpoint equation is symmetric
+in the three points. The filter therefore excludes every such
+line. The selected and remaining lists stay disjoint and without
+repetitions, and every terminal support has the prescribed size.
+
+For bit recovery, terms above bit $i$ are multiples of $2^{i+1}$,
+and all lower terms together contribute at most $2^i-1$ because
+the index is injective on $V$. The single term at $i$ therefore
+determines that bit. The minimum ranges over a nonempty finite
+list and is attained. Codes agree exactly for indicators that
+agree on $V$. Consequently the minimum codes agree exactly for
+translates, since translating permutes the 27 comparisons.
+\end{proof}
+
+\section{Formal verification and computation}
+The Lean 4.35.0 files \texttt{Catalogue.lean} and
+\texttt{CatalogueSound.lean} prove the membership criterion as
+\texttt{catalogue\_iff}. The file \texttt{Codec.lean} proves
+bit recovery, injectivity on the grid and the translated
+support formula. The imported grid definitions are pinned in
+the accompanying replay guide \cite{src}.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule Size & Raw list length & Distinct minimum codes\\
+\midrule
+8 & 63,180 & 2,340\\
+9 & 2,106 & 78\\
+\bottomrule
+\end{tabular}
+\end{center}
+These four numbers are evaluation results from \texttt{Census.lean}.
+The characterization is kernel-checked independently of those
+evaluations. Join compatibility, the full plane exclusion and the
+asymptotic question in Erd\H{o}s problem \#142 are outside this theorem.
+
+\section{The 78 forms used by the incidence test}
+Let $F$ be the particular list of 78 integers called
+\texttt{Join.forms} in the companion incidence calculation. Its
+membership criterion has to be linked to the cap definitions
+independently of the printed counts.
+
+\begin{theorem}
+For every nine-point cap $T$ in $V$, its minimum code $c(T)$
+belongs to $F$. Thus its zero-based index in $F$ is less than 78.
+\end{theorem}
+\begin{proof}
+By \texttt{cap9\_agl\_to\_cap9Witness} in \cite{src}, there exist
+an invertible matrix $M$ and $b\in V$ with
+$T(p)=K(Mp+b)$, where $K$ is the specified cap of nine points.
+The offset is absorbed by replacing $p$ with $p+M^{-1}b$.
+
+For $a\in V$ and $d\in\mathbb F_3$, form the mask of
+$\{p:a\cdot p=d\}$. The kernel checks all 81 masks point by
+point. For rows $a,b',c$ of $M$, membership of $Mp$ in $K$
+can therefore be tested by unions and intersections of plane
+masks. For the first two coordinates the allowed pairs are
+$(0,0),(0,1),(1,0)$ when the third coordinate is zero or one,
+and $(1,1),(1,2),(2,1)$ when it is two.
+
+For each of the $27^3$ ordered triples of rows, a checked
+certificate gives either a nonzero vector in the kernel or a
+matching mask in a table of $78\cdot27$ translations. The first
+case is impossible for $M$. For each table entry the proof checks
+that its bits are precisely those of the indicated translate,
+that its representative belongs to $F$, and that the entry is
+at least the representative. Translating back realizes that
+representative. This proves the minimum-code assertion.
+The length and pairwise distinctness of $F$ are checked directly.
+\end{proof}
+
+The proof uses \texttt{FormChecks.lean} and
+\texttt{FormBridge.lean}. The external generator only supplies
+data for the kernel checks. The result certifies the availability
+of an index for every nine-point cap. It leaves the sound
+coverage of side lines and crosses by incidence records separate.
+
+\begin{thebibliography}{1}
+\bibitem{src} A. S. Donahue, \emph{Torus reducibility in dimension three},
+\href{https://github.com/0thernes/erdos142-torus-reducibility-v3/tree/42040e9e849f98cf3a2a6366341924f91ea3cb2c/TorusReducible}{Lean sources, revision 42040e9}.
+\end{thebibliography}
+\end{document}

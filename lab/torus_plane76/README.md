@@ -1,5 +1,7 @@
 # A local obstruction for NoPlane76
 
+**20 December supplement.** The [cap catalogue](catalogue/README.md) and [normalization and incidence proof](extension/README.md) reduce the geometric coverage question. A [second route](cross/README.md) proves in Lean that every one of 6,732 supplied crosses contains a nonempty core. Its remaining hypothesis, `SixCoverage`, requires the list to cover every normalized board of the prescribed sizes passing the six line tests. The computational exclusion stands separately from this conditional Lean result.
+
 Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648)
 
 ## Result and proof status

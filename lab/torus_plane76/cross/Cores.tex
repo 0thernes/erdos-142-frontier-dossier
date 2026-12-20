@@ -1,0 +1,108 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A simultaneous certificate for 6,732 midpoint obstructions}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI assistance in proof search, checking and drafting. Unrefereed research note.}
+\subjclass[2020]{11B25, 05B25, 05D05}
+\date{17 December 2026}
+\begin{document}
+\begin{abstract}
+Filtering two diagonals by four separate side tests leaves 6,732
+configurations in $C_3\times C_9^2$. We check a nonempty obstruction
+in each of them in the Lean kernel, using one integer per group element.
+We isolate the additional enumeration result needed for the geometric application.
+\end{abstract}
+\maketitle
+\section{Introduction and notation}
+In $G=C_3\times C_9\times C_9$ a nonempty set $K$ is a \emph{core}
+if each $y\in K$ admits distinct $x,z\in K$ with $x+z=2y$.
+A set is reducible if it contains no core. Equivalently one can delete
+all its points, deleting only a point which is free of such pairs at the
+time of removal. A core stays intact throughout this process. A nonempty
+remainder with no free point is itself a core.
+
+Write $(x,3y+a,3z+b)$ with all five digits in $\{0,1,2\}$. The fibre
+label is $3a+b$. By the earlier reduction \cite{local} a putative
+reducible set of size at least 76 with nine points at each of the corners
+$0,1,3,4$ must have the following sizes:
+\[
+\begin{pmatrix}9&9&8\\9&9&8\\8&8&8\end{pmatrix}.
+\]
+The cross uses labels $0,1,3,4,8$. Independent translations
+at labels $0,1,8$ extend to an affine shear, so we can take canonical
+cap representatives there.
+
+\section{Constructing the finite input}
+We use the two diagonals $048,138$ and four sides $012,036,345,147$.
+Match the canonical eight-point centres of the two diagonals. For
+translations $u,t$ of the first endpoint and the centre, translate
+the other endpoint by $-u-t$ in $\mathbb F_3^3$. This preserves the
+sum of the three translations on that line. See \cite{local} for
+the enumeration of reducible lines.
+
+The 420,138 diagonal matches are filtered by existence of four
+separate side completions. This keeps 6,732 crosses. Direct and
+symmetry-reduced enumeration give identical sorted columns.
+Each cross peels to a nonempty remainder of size 24 through 44.
+The proof below uses only the supplied sets and remainders.
+
+\section{Formal proof}
+Index $p=(p_0,p_1,p_2)$ by $81p_0+9p_1+p_2$. Let bit $i$ of $B(p)$
+and $K(p)$ indicate membership in supplied cross $i$ and its proposed
+core, respectively. Write $\vee,\wedge$ for bitwise union and
+intersection. For each $y$ form
+\[
+ W(y)=\bigvee_{x\in E(y)}\bigl(K(x)\wedge K(2y-x)\bigr).
+\]
+Use for $E(y)$ the fibre over the opposite corner if $y$ is a corner,
+the two fibres over the first corners if $y$ has label 8, and the empty
+set otherwise. For each summand check the endpoint domain, distinctness
+and midpoint identity explicitly, contributing zero on failure.
+\begin{theorem}
+Every one of the 6,732 supplied crosses contains a core.
+\end{theorem}
+\begin{proof}
+Kernel reduction checks
+\[
+ \bigvee_{p\in G}K(p)=2^{6732}-1,\qquad
+ K(y)\wedge(B(y)\wedge W(y))=K(y)\quad(y\in G).
+\]
+Fix $0\le i<6732$. The first equality gives an element of the
+$i$th core. The second implies that each of its elements lies in
+cross $i$ and has a witness in the disjunction defining $W$.
+The two corresponding bits of $K$ equal one. Hence both endpoints
+belong to the same core.
+\end{proof}
+
+\section{Lean verification and limits}
+The Lean 4.35.0 declarations \texttt{nonempty} and \texttt{contained}
+check the two equalities. The theorem \texttt{blocked} proves
+nonreducibility for every column of \texttt{Blocks.lean} without
+assuming correctness of the C++ enumeration.
+
+The further statement \texttt{SixCoverage} asks that every board
+with the indicated sizes and normalizations whose six separate lines
+peel contains a listed cross on labels $0,1,3,4,8$.
+The theorem \texttt{noPlane76\_of\_six} deduces the desired
+bound 75 from that hypothesis. Indeed a reducible cross restricts
+to two reducible diagonals. The four side tests are necessary as well.
+By coverage a certified core would be present, a contradiction.
+The enumeration supplies computational evidence of coverage. Its
+geometric completeness remains to be formalized. The result concerns
+a finite obstruction and leaves the asymptotic Erd\H{o}s problem open.
+
+\begin{thebibliography}{9}
+\bibitem{local} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/83f49ef9086e2f248847ad813bf66282c1318aea/lab/torus_plane76}{\emph{A local obstruction for NoPlane76}},
+verification study, 17 December 2026.
+\bibitem{torus} A. S. Donahue,
+\href{https://github.com/0thernes/erdos142-torus-reducibility-v3/tree/42040e9e849f98cf3a2a6366341924f91ea3cb2c}{\emph{3D Midpoint-Reducible Torus Density Bounds}},
+Lean sources.
+\end{thebibliography}
+\end{document}

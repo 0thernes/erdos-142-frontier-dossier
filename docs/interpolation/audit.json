@@ -1,0 +1,28 @@
+{
+  "source_revision": "e17dfad0403a4ed5328a4df5310d5992dd9a7b61",
+  "profile_sha256": "911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b",
+  "heights_sha256": "9325b28515740fabc994558b3e26906f2c9e1a9198d95fd0f65187d7d050b86f",
+  "script_sha256": "8204e420e414efe6d3cb89c7ff973527744a6c63bc0c58269431faf0bbfdfcf8",
+  "residuals_sha256": "a96ad16458ab683701859c37665a5ed0d331158cb4cea1d7cd12b7c2fef32d93",
+  "checked": 4096,
+  "threshold": "228561/1000000000000000000",
+  "strictly_above_threshold": 4096,
+  "mu": "5805185281/10000000000",
+  "lambda": "58051852769/100000000000",
+  "parent_to_child": {
+    "0->0": 1400,
+    "0->2": 1,
+    "0->1": 647,
+    "1->0": 1389,
+    "1->2": 49,
+    "1->1": 610
+  },
+  "minimum": "8925493143483253737317831897853866786175460349497/39050692946525531660245148160000000000000000000000000000000000",
+  "minimum_index": 0,
+  "minimum_multiplicity": 1,
+  "minimum_floor_scaled_1e18": 228561,
+  "minimum_floor_scaled_1e25": 2285617096655,
+  "nonpositive_if_mu_plus_1e_minus_11": 4096,
+  "nonpositive_if_H_and_P_zero": 4046,
+  "scope": "Section 5 residuals given pinned profile, heights, selector and error assumptions. No marked sample, analytic or transfer validation."
+}
