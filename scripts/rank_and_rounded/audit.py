@@ -27,12 +27,80 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
+RANK_NAMES = (
+    "RankConcentration.jump",
+    "RankConcentration.prefixBound",
+    "RankConcentrationContracts.twoRank",
+    "RankConcentrationContracts.evenPrefix",
+)
+TOWER_NAMES = (
+    *("RoundedTower.PowerEnvelope." + name for name in
+      ("sandwich", "bernoulli", "compare", "rates", "ratArch")),
+    *("RoundedTower.BandComparison." + name for name in
+      ("comparison", "covered", "sound", "checked", "allRows", "everyCell",
+       "testFunctions", "volume", "seedThree", "allDepths", "lowerObstruction",
+       "upperObstruction")),
+)
+TRUST = {"propext", "Classical.choice", "Quot.sound"}
+REPORT = re.compile(
+    r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\[\]]+)\])"
+)
+
+
+def check_reports(lines, names, study):
+    """Match each complete Lean report against a fixed declaration in source order."""
+    require(len(lines) == len(names), f"{study} dependency reports: count")
+    for line, name in zip(lines, names, strict=True):
+        match = REPORT.fullmatch(line)
+        require(match is not None and match[1] == name,
+                f"{study} dependency reports: expected {name}, got {line!r}")
+        axioms = match[2].split(", ") if match[2] is not None else []
+        require(len(set(axioms)) == len(axioms) and set(axioms) <= TRUST,
+                f"{study} unexpected dependencies for {name}: {axioms}")
+
+
 def printed_reports(source, transcript):
     names = re.findall(r"^#print axioms (\S+)", source, re.M)
-    actual = re.findall(r"^'([^']+)' (?:depends on axioms|does not depend on any axioms)", transcript, re.M)
-    groups = ["PowerEnvelope"] * 5 + ["BandComparison"] * 12
-    expected = [f"RoundedTower.{g}.{n}" for g, n in zip(groups, names, strict=True)]
-    require(actual == expected and len(set(actual)) == 17, "unexpected tower dependency reports")
+    require(names == [n.rsplit(".", 1)[1] for n in TOWER_NAMES],
+            "tower dependency reports: source list")
+    # The transcript also contains numerical output from the witness reconstruction.
+    lines = [line for line in transcript.splitlines()
+             if line.lstrip().startswith("'") or "axiom" in line]
+    check_reports(lines, TOWER_NAMES, "tower")
+    require(lines[8] == "'RoundedTower.BandComparison.checked' does not depend on any axioms",
+            "tower table certificate must be axiom-free")
+
+
+def rank_reports(output):
+    # The combined file prints the two original declarations before the two contracts.
+    check_reports(output.splitlines(), RANK_NAMES, "rank")
+
+
+def report_controls():
+    lines = [f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+             for name in RANK_NAMES]
+    free = "'RankConcentrationContracts.evenPrefix' does not depend on any axioms"
+    rank_reports("\n".join(lines) + "\n")
+    rank_reports("\n".join([*lines[:-1], free]))
+    cases = {
+        "different declaration": [*lines[:-1], lines[-1].replace("evenPrefix", "unrelated")],
+        "extra axiom-free report": [*lines, free.replace("evenPrefix", "extra")],
+        "missing contract": lines[:-1],
+        "duplicate declaration": [*lines[:-1], lines[-2]],
+        "reordered contracts": [*lines[:2], lines[3], lines[2]],
+        "wrong namespace": [*lines[:-1], lines[-1].replace("Contracts", "")],
+        "extra text": [*lines[:-1], lines[-1] + " suffix"],
+        "unapproved axiom": [*lines[:-1], lines[-1].replace("propext", "untrusted")],
+        "duplicate axiom": [*lines[:-1], lines[-1].replace("propext", "Quot.sound")],
+        "malformed list": [*lines[:-1], lines[-1][:-1]],
+    }
+    for label, bad in cases.items():
+        try:
+            rank_reports("\n".join(bad))
+        except ValueError:
+            continue
+        raise ValueError(f"undetected rank mutation: {label}")
+    print(f"PASS both dependency formats and {len(cases)} rank rejection tests")
 
 
 def compare(source, tex, readme, shifts, transcript):
@@ -80,6 +148,7 @@ def compare(source, tex, readme, shifts, transcript):
 
 
 def quick():
+    report_controls()
     subprocess.run([sys.executable, "-I", "-B", str(TOWER / "replay.py"), "--check"], check=True)
     inputs = [read(TOWER / "Rounded.lean"), read(TOWER / "Rounded.tex"),
               read(TOWER / "README.md"), zlib.decompress((TOWER / "delta.zlib").read_bytes()),
@@ -92,6 +161,8 @@ def quick():
         (2, "26879", "26880", "obstruction"),
         (2, "65981 | 55", "65981 | 54", "README row"),
         (4, ".allDepths'", ".seedThree'", "dependency reports"),
+        (4, "depends on axioms: [propext,", "depends on axioms: [untrusted,", "unexpected dependencies"),
+        (4, "does not depend on any axioms", "depends on axioms: [propext]", "must be axiom-free"),
     ]
     for pos, old, new, reason in mutations:
         changed = inputs.copy()
@@ -104,7 +175,7 @@ def quick():
                 raise
         else:
             raise ValueError(f"undetected mutation for {reason}")
-    print("PASS six delta frequencies, 514 bands, four minima and six rejection tests")
+    print("PASS six delta frequencies, 514 bands, four minima and eight tower rejection tests")
     stress = subprocess.check_output([sys.executable, "-I", "-B", str(RANK / "stress.py")],
                                      encoding="utf-8")
     require(stress.splitlines() == read(RANK / "verification.txt").splitlines()[2:],
@@ -125,11 +196,7 @@ def rank(lib):
         output = subprocess.check_output(["lean", "-j1", "-DwarningAsError=true", str(src)],
                                          cwd=lib, env=env, encoding="utf-8")
         print(output, end="")
-        reports = re.findall(r"^'RankConcentrationContracts\.(\S+)' depends on axioms: \[([^\]]*)\]",
-                             output, re.M)
-        require(len(reports) == 2 and len({name for name, _ in reports}) == 2, "rank statements")
-        for name, axioms in reports:
-            require(set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, name)
+        rank_reports(output)
 
 
 def tower():

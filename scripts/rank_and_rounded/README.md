@@ -20,7 +20,9 @@ python -I -B scripts/rank_and_rounded/audit.py --tower
 
 ## What would falsify the checks?
 
-The quick test changes one item at a time in memory. It must reject a change count, the boxed lower endpoint, a scaled slack, an obstruction endpoint, the width in the README, and a duplicated theorem name. It also compares the earlier endpoints with the [reference checker](../../lab/tower_envelope_record/independent_dual.py). No input file is rewritten.
+The quick check accepts both forms of Lean dependency output. It requires four reports in order, one each for `RankConcentration.jump`, `RankConcentration.prefixBound`, `RankConcentrationContracts.twoRank` and `RankConcentrationContracts.evenPrefix`. Ten synthetic changes test the parser, including a renamed theorem and an extra axiom-free report. Only the `--mathlib` run compiles the combined rank source and checks its live output.
+
+The tower check fixes all 17 declaration names independently of the source and transcript. The table theorem `RoundedTower.BandComparison.checked` must remain axiom-free. The other reports may use only `propext`, `Classical.choice` and `Quot.sound`. Eight changes test the frequencies, boxed bound, minimum slack, obstruction endpoint, interval width, declaration names and dependency restrictions. The [reference checker](../../lab/tower_envelope_record/independent_dual.py) supplies the earlier endpoints. All test mutations stay in memory.
 
 For the seed at depth three, the last strict inequality is checked as
 $60\cdot58050965981^3>11\cdot10^{33}$. The calculation uses integers throughout. For the table below, increasing the lower endpoint or reducing the upper one by one unit means a change of $10^{-11}$.
