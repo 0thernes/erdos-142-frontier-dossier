@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **123 study guides** and **120 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **125 study guides** and **122 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -63,6 +63,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Prescribed prefix counts in infinite sets without three-term progressions](../lab/prefix_profiles/README.md) | [PDF](../lab/prefix_profiles/Prefixes.pdf) | [Source](../lab/prefix_profiles/) |
 | [Common prefix cuts for separated blocks](../lab/quarter_windows/README.md) | [PDF](../lab/quarter_windows/QuarterWindows.pdf) | [Source](../lab/quarter_windows/) |
 | [Adaptive prefixes for three-term-progression-free sets](../lab/adaptive_prefix/README.md) | [Adaptive](../lab/adaptive_prefix/Adaptive.pdf) · [TwoBands](../lab/adaptive_prefix/TwoBands.pdf) | [Source](../lab/adaptive_prefix/) |
+| [Long intervals between the three- and four-term maxima](../lab/gap_corridor/README.md) | [PDF](../lab/gap_corridor/Corridor.pdf) | [Source](../lab/gap_corridor/) |
 | [Quadratic concentration of progression-free sets](../lab/partition_law/README.md) | [PDF](../lab/partition_law/paper.pdf) | [Source](../lab/partition_law/) |
 | [One infinite set for all finite progression-free optima](../lab/uniform_prefix/README.md) | [PDF](../lab/uniform_prefix/Paper.pdf) | [Source](../lab/uniform_prefix/) |
 | [Tracking finite progression-free maxima with complete dyadic blocks](../lab/short_blocks/README.md) | [PDF](../lab/short_blocks/ShortBlocks.pdf) | [Source](../lab/short_blocks/) |
@@ -81,6 +82,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Power lower bounds for progression saturation](../lab/saturation_powers/README.md) | [PDF](../lab/saturation_powers/Saturation.pdf) | [Source](../lab/saturation_powers/) |
 | [Dyadic density losses and maximal progression-free sets in intervals](../lab/scale_windows/README.md) | [Slots](../lab/scale_windows/Slots.pdf) · [Windows](../lab/scale_windows/Windows.pdf) | [Source](../lab/scale_windows/) |
 | [Signed projections for small maximal progression-free sets](../lab/signed_slots/README.md) | [PDF](../lab/signed_slots/Signed.pdf) · [TeX](../lab/signed_slots/Signed.tex) | [Source](../lab/signed_slots/) · [Lean](../lab/signed_slots/Signed.lean) · [Replay](../lab/signed_slots/replay.py) |
+| [Wrapped progressions near the interval length](../lab/wrapped_count/README.md) | [PDF](../lab/wrapped_count/Wrapped.pdf) | [Source](../lab/wrapped_count/) |
 | [A seven-pair bound for nine-term progression saturation](../lab/nine_slots/README.md) | [PDF](../lab/nine_slots/Nine.pdf) · [TeX](../lab/nine_slots/Nine.tex) | [Source](../lab/nine_slots/) · [Lean](../lab/nine_slots/Finish.lean) · [Replay](../lab/nine_slots/replay.py) |
 | [Prime-length progressions and exact mixed thresholds](../lab/prime_thresholds/README.md) | [Grid](../lab/prime_thresholds/Grid.pdf) · [ProjectedCounts](../lab/prime_thresholds/ProjectedCounts.pdf) · [Thresholds](../lab/prime_thresholds/Thresholds.pdf) | [Source](../lab/prime_thresholds/) |
 | [Three second moves suffice and two fail on 31 cells](../lab/mb5_boundary/README.md) | See guide | [Source](../lab/mb5_boundary/) |

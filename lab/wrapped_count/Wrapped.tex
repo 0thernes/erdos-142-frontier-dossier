@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Wrapped progressions near the interval length\\
+\large A finite obstruction to excess independent-set entropy}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small \href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
+\date{17 December 2026 \enspace$\cdot$\enspace Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose an induced host of bounded progression degree maximizes the
+number of independent sets at that degree cap. We prove a necessary
+condition on its progressions modulo the interval length, or modulo
+one more if the length is divisible by $k$. A fixed relative excess in
+entropy forces linearly many vertex-disjoint modular progressions
+which are not ordinary progressions. This holds at every scale, with
+no regularity assumption on extremal densities. Varying the modulus
+forces distinct wrapped edges in the original vertex set even after
+adversarial deletions. A separate affine
+projection gives a stronger edge-count obstruction on flat scales.
+The Cameron--Erd\H os counting question remains open.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D10, 05C65.
+
+\section{Introduction}
+
+Write $a_k(n)$ for the number of subsets of an interval of length $n$
+with no nonconstant $k$-term progression. The question in \cite{M}
+asks whether $\log_2 a_k(n)=(1+o(1))r_k(n)$ for each fixed $k\ge3$.
+We study a necessary property of a counterexample. The key operation
+is an affine permutation of a cyclic group. It erases some ordinary
+progressions and may create others. A fixed set of vertices controls
+the new progressions for every such permutation at one modulus.
+
+\section{Preliminaries and the obstruction at two consecutive moduli}
+
+Fix $k\ge3$, $D\ge1$ and $n\ge k$. Write $[n]=\{0,\ldots,n-1\}$.
+The edges of a host $U\subseteq[n]$ are its ordinary nonconstant
+$k$-term arithmetic progressions as sets. Write $e=e(U)$ for their
+number and $h(U)$ for the binary logarithm of the number of
+independent subsets, including the empty set. Put
+\[
+ R=r_k(n)=\max_{e(A)=0,\ A\subseteq[n]} |A|,
+ \qquad H_D(n)=\max_{\Delta(U)\le D,\ U\subseteq[n]} h(U).
+\]
+Here $\Delta$ is the maximum number of edges through one vertex.
+Yang's Proposition 5.3 \cite{Y} reduces the all-length counting
+question to $H_D(n)=R+o(R)$ for every fixed $D$. We test this
+reduction at an actual maximizer.
+
+For $M\ge n$, a modular edge in $U$ is a set of $k$ distinct residues
+$a+jd\bmod M$, $0\le j<k$, all belonging to $U$. Call it wrapped when
+the set is not an ordinary edge in the interval, irrespective of its
+ordering. Let $\tau_M$ be the minimum number of points meeting every
+wrapped edge. Put $b=-\log_2(1-2^{-kD})$.
+
+\begin{theorem}\label{t}
+For any host under the degree cap, any $M\ge n$ with $k\nmid M$
+and $\eta=H_D(n)-h(U)$,
+\[
+ \boxed{\quad \eta+\tau_M+\frac{M-n}{M}|U|\ \ge\ \frac b3 e(U).\quad}
+\]
+In particular, choose $M=n$ if $k\nmid n$ and $M=n+1$ otherwise.
+If $U$ attains $H_D(n)\ge(1+\epsilon)R$, the wrapped edges contain
+a matching of size at least $(b\epsilon R/3-1)/k$.
+\end{theorem}
+
+The conclusion concerns one host at a time. Its steps may be arbitrarily
+divisible. There is no need to choose primes or compare $R$ with
+extremal numbers on shorter intervals.
+
+\section{Random affine permutations}
+
+Choose $x\mapsto ax+c\bmod M$ uniformly with $a$ a unit and $c$ an
+arbitrary residue. Read the images in $[M]$.
+
+\begin{lemma}\label{l}
+For a fixed ordinary edge of step $d$, set $L=M/\gcd(M,d)$. If
+$L>k$, the probability that the image is no longer an ordinary edge
+is at least $1/3$. If $L=k$, it is zero.
+\end{lemma}
+\begin{proof}
+All $k$ points lie in one coset of the subgroup of order $L$, and
+$L\ge k$ since they are distinct. Sorting the coset and replacing
+its elements by $0,\ldots,L-1$ preserves ordinary progressions.
+In these coordinates the edge becomes $x+ju\bmod L$, where $x$ is
+uniform on $[L]$ and $u$ is a uniform unit modulo $L$ independently.
+Indeed $d/\gcd(M,d)$ is a unit there, and reduction of the units
+modulo $M$ onto those modulo $L$ is surjective by prime powers and
+the Chinese remainder theorem. Uniform translation gives the stated
+independence even conditional on the coset.
+
+For $L=k$ the image fills the coset. For $L=k+1$ a uniform site is
+missing, and only the two missing endpoints leave an ordinary
+progression. Its survival probability is $2/L$.
+
+Suppose $L\ge k+2$. If the image is an ordinary progression of
+step $v$, then $v$ is a unit modulo $L$, since its differences
+generate a group containing $u$. Hence the two representations
+give an affine permutation of $\Z/L\Z$ preserving $[k]$. Such a
+permutation has multiplier $1$ or $-1$. In fact it preserves both
+$[k]$ and the complementary interval. The shorter interval has
+length $s$ with $2\le s\le L/2$. Translate it to $[s]$. The images
+of its consecutive elements have integer second differences of
+magnitude at most $2(s-1)<L$, divisible by $L$. Thus they form an
+ordinary progression covering $[s]$, necessarily in forward or
+reverse order. For $s=2$ the conclusion follows directly.
+Consequently, if the image is ordinary it is traversed in its
+original order or the reverse, since a translate of a proper cyclic
+interval with step $1$ has a unique start.
+
+For a given $u$ the survival probability is therefore
+$(1-(k-1)\|u/L\|)_+$, with $\|t\|$ the distance from the nearest
+integer. The loss is at least $2\|u/L\|$. To average it, let $\mu$
+and $\phi$ denote the M\"obius and Euler functions. Inclusion-exclusion
+and the identity $\sum_{i=0}^{q-1}\min(i,q-i)=\lfloor q^2/4\rfloor$
+give
+\[
+ \E\|u/L\|=
+ \frac{\sum_{d\mid L}\mu(d)d\lfloor(L/d)^2/4\rfloor}{L\phi(L)}
+ =\frac14-\frac{\sum_{d\mid L,\ L/d\ {\rm odd}}\mu(d)d}{4L\phi(L)}.
+\]
+The numerator of the correction vanishes for $4\mid L$. For odd
+$L$ it equals $\prod_{p\mid L}(1-p)$, of magnitude at most
+$\phi(L)$. For $L$ twice an odd integer it equals $-2$ times the
+corresponding odd product, of magnitude at most $2\phi(L)$.
+Since $L\ge5$ and an even such $L$ is at least six, the mean is at
+least $1/6$. Equality in the loss estimate occurs at $k=3,L=6$.
+\end{proof}
+
+\section{Formal proof of the entropy comparison}
+
+\begin{proof}[Proof of Theorem \ref{t}]
+In a simple $k$-uniform hypergraph of maximum degree $D$, inserting
+one of its missing edges costs at least $b$ bits of entropy
+\cite{E}. Indeed choose a vertex outside the new edge in each
+existing edge meeting it. Clear these vertices and fill the new edge.
+This maps every previously independent set into one containing the
+new edge but no old edge. The changed coordinates lie in a fixed set
+of size at most $k+k(D-1)=kD$, so at least a fraction $2^{-kD}$
+of all independent sets is forbidden by the insertion.
+
+For each affine permutation first discard exactly the old constraints
+whose images cease to be ordinary edges. Write $J$ for their number.
+The relaxed entropy is at least $h(U)+bJ$, by adding the deleted
+edges back one at a time. Next delete a fixed minimum transversal
+of the wrapped edges and all points mapped outside $[n]$. Write $Z$
+for the latter count. Removing vertices costs at most one bit per
+point, by restriction of independent sets.
+
+Every ordinary edge in the remaining image pulls back to a modular
+edge in $U$. It cannot be wrapped, by the transversal, so its
+constraint was retained. Conversely each surviving constraint maps
+to an ordinary edge. The image is therefore an induced host of degree
+at most $D$ in $[n]$. Hence $h(U)+bJ-\tau_M-Z\le H_D(n)$.
+The condition $k\nmid M$ rules out $L=k$, and Lemma \ref{l}
+gives $\E J\ge e/3$. Also $\E Z=(M-n)|U|/M$. This proves the bound.
+
+Finally $h(U)\le|U|\le R+e$ by deleting one vertex per edge.
+The union of a maximal matching of wrapped edges meets all of them.
+For the stated choice of $M$, $\E Z\le1$, proving the last claim.
+\end{proof}
+
+The divisibility condition matters. At $M=n=k$ the whole interval
+maximizes entropy for $D\ge1$. It has one ordinary edge and no
+wrapped edge. As a sufficient condition for sharp counting, it
+would be enough, for each $D$, to find hosts with $\eta=o(R)$ and
+$\tau_M=o(R)$ at the indicated modulus. The proof gives no such
+existence result. Even an ordinary independent set can have many
+wrapped edges.
+
+
+\section{Distinct wrapped edges across several moduli}
+
+For any $M\ge n$ let $e_M$ count ordinary edges of step $d$ for which
+$M\mid kd$. These are precisely the full cosets in Lemma~\ref{l}.
+The same proof, allowing all $M$, gives
+\[
+ \eta+\tau_M+\frac{M-n}{M}|U|\ \ge\ \frac b3(e-e_M).
+\]
+Since $0<kd<2n$, divisibility implies $M=kd$. Thus the exceptional
+families for distinct moduli are disjoint, even if all moduli in a
+range are used.
+
+\begin{corollary}
+Let $U$ attain $H_D(n)\ge(1+\epsilon)R$ with $0<\epsilon\le1$.
+Put $c=1+(k-1)D$, $\delta=b\epsilon/(24c)$, and
+$\mathcal M=[n,(1+\delta)n]\cap\Z$. For every $X\subseteq U$ with
+$|X|\le b\epsilon R/24$, the number of distinct $k$-element subsets
+of $U\setminus X$ wrapped at some modulus in $\mathcal M$ is at least
+\[
+ \frac{(|\mathcal M|-1)b\epsilon R}{36k\binom{k}{3}}.
+\]
+In particular the necessary count is of order at least $nR$ for
+fixed $k,D,\epsilon$ as $n\to\infty$.
+\end{corollary}
+\begin{proof}
+At most one modulus has $e_M>e/2$. Color the graph joining vertices
+of the same ordinary edge greedily using $c$ colors. This gives
+$|U|\le cR$. Thus every other modulus has
+$\tau_M\ge be/6-\delta cR\ge b\epsilon R/8$. After removing $X$ the
+transversal number drops by at most $|X|$. A maximal matching of the
+remaining wrapped edges therefore has size at least $b\epsilon R/(12k)$.
+
+For each occurrence of a wrapped set choose an ordering as a modular
+progression. Some consecutive three entries $x,y,z$ have
+$a=|x+z-2y|>0$, since otherwise the ordering would be an ordinary
+progression. We have $a<2n$ and $M\mid a$, so $M=a$. The underlying
+set supplies only $\binom{k}{3}$ triples and three choices of the
+middle entry for each. Dividing the matching count summed over moduli
+by this upper bound on multiplicity proves the claim.
+\end{proof}
+
+This result controls the multiplicity of a single wrapped set. It
+does not rule out the required number of different wrapped sets.
+
+\section{A separate projection test}
+
+Let $p\ge n$ be prime. Let $T_p(V)$ count ordered pairs $(a,d)$
+modulo $p$ with $d\ne0$ and $a+jd\in V$ for $0\le j<k$. Put
+$A_k(m)=\sum_{d\ge1}(m-(k-1)d)_+$. For $k\le m\le n$,
+\begin{equation}\label{eq}
+ m(p-1)|V|\le p(p-1)r_k(m)+A_k(m)T_p(V).
+\end{equation}
+Indeed pull $V$ back to $[m]$ under each affine embedding modulo
+$p$. Delete the first point of each ordinary progression present.
+Each point in $V$ is hit $m(p-1)$ times in total. For a given
+index progression with start $i$ and step $j$, the map
+$(a,d)\mapsto(a+di,dj)$ permutes the affine parameters, so exactly
+$T_p(V)$ embeddings contain it in the pullback. Summing proves
+\eqref{eq}. Replacing $T_p$ by twice the ordinary count is invalid.
+For $p=5,k=m=3,V=[4]$, the two sides are $48$ and $48$, while
+that replacement would give $44$ on the right.
+
+Suppose along a sequence that $C r_k(\lceil n/C\rceil)/R\to1$
+for each fixed positive integer $C$. Let $0<\epsilon\le1$ and
+$h(U)\ge(1+\epsilon)R$ under the degree cap. For every prime
+$n\le p\le(1+\epsilon/4)n$ and every $V$ formed by deleting at
+most $\epsilon R/4$ vertices from $U$, \eqref{eq} with
+$m=\lceil n/C\rceil$ forces $T_p(V)/R\to\infty$ uniformly.
+Indeed $|V|-p r_k(m)/m\ge\epsilon R/3$ eventually for each $C$,
+while $A_k(m)\le m^2$ and $(p-1)/m\to C$ or has larger lower
+limit. Now take $C$ arbitrarily large. Ordinary edges are $O_{k,D}(R)$
+by greedily coloring the graph joining pairs in the same edge with
+$1+(k-1)D$ colors. Each unordered edge contributes at most $k!$
+orderings. Thus superlinearly many wrapped edges survive.
+
+\newpage
+\section{Lean 4 verification architecture and limits}
+The companion \texttt{Cyclic.lean} treats the finite affine projection
+with an explicit extremal hypothesis. The file \texttt{Wrapped.lean}
+proves the finite deletion and entropy comparisons via integer
+products, given certificates for the retained family, optimality and
+mean edge loss for maximizing hosts. Its additional lemmas
+\texttt{jump\_modulus}, \texttt{full\_coset} and
+\texttt{exceptional\_sum} check the integer uniqueness argument and
+the two-modulus disjointness estimate. The cyclic ordering argument, construction of the
+certificates, logarithms and limiting consequences are written proofs.
+The nonmaximizer version with error $\eta$, matching extraction and
+count of distinct sets remain written arguments.
+Exact finite checks test the implementation.
+
+\subsection*{How to reproduce the checks}
+
+Use the included sources with Lean 4.35.0, a built Mathlib checkout
+at the revision in the README and Python 3.12. From the unpacked
+folder replace \texttt{LIB} by the Mathlib path and execute
+\begin{verbatim}
+python -B run.py --mathlib LIB --check
+python -B run.py --mathlib LIB --file Wrapped.lean --check
+python -B verify.py
+python -B wrap.py
+python -B multiplicity.py
+\end{verbatim}
+The first two commands compile with warnings treated as errors,
+print axiom dependencies for the stated results and run
+\texttt{leanchecker}. The last three use integer arithmetic.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Test family & Cases\\
+\hline
+Projection inequalities at primes $5,7,11,13$ & 374,688\\
+Affine grids tested directly & 39,664\\
+Ordered images at moduli $3$ through $38$ & 556,048\\
+Maximizer and degree-cap pairs through $n=13$ & 341\\
+Full-coset tests for $n\le20$, $n\le M<2n$ & 3,474\\
+Wrapped orderings for the same ranges & 27,532\\
+\hline
+\end{tabular}
+\end{center}
+The last row for $3\le k\le\min(n,7)$ gives 13,612 distinct
+occurrences when orderings of a set at one modulus are identified,
+and 10,708 distinct sets after identifying across moduli within each
+interval. A single set occurs at three moduli in some examples.
+These are deterministic checks of finite instances. They give no
+asymptotic estimate by themselves.
+
+This AI-assisted working draft makes no priority or peer-review claim.
+
+\begin{thebibliography}{9}
+\bibitem{Y} T. Yang, \href{https://tianchi-yang.github.io/papers/counting-sets-without-arithmetic-progressions.pdf}{Counting sets without arithmetic progressions}, Proposition 5.3,
+companion to \href{https://arxiv.org/abs/2611.39808}{Hypergraph containers with deferred constraints}.
+\bibitem{E} Erd\H os 142 Atlas collaboration,
+\href{https://github.com/0thernes/erdos-142-atlas/blob/db1d1de4/lab/entropy_e1/crossing.tex}{Overlapping progressions and the all-length counting question},
+section on partitions.
+\bibitem{M} P. Morris, M. Ortega and J. Ru\'e,
+\href{https://arxiv.org/abs/2607.17746}{Counting subsets of integers free of arithmetic configurations}, Question 7.1.
+\end{thebibliography}
+\end{document}

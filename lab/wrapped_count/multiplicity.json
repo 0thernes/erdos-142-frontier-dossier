@@ -1,0 +1,8 @@
+{
+  "intervals": 80,
+  "exception_checks": 3474,
+  "ordered_wraps": 27532,
+  "occurrences": 13612,
+  "distinct_sets": 10708,
+  "max_multiplicity": 3
+}

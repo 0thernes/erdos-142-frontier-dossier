@@ -1,0 +1,218 @@
+{
+  "tests": 374688,
+  "direct_grids": 39664,
+  "fail_ordinary": {
+    "p": 5,
+    "k": 3,
+    "m": 3,
+    "host": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "twice_ordinary": 4,
+    "directed": 8,
+    "lhs": 48,
+    "wrong": 44,
+    "correct": 48
+  },
+  "cases": [
+    {
+      "p": 5,
+      "k": 3,
+      "tests": 96,
+      "equalities": 6,
+      "direct_grids": 240,
+      "wrap": [
+        11,
+        0,
+        2
+      ],
+      "interval_max": 4,
+      "interval_count": 23
+    },
+    {
+      "p": 5,
+      "k": 4,
+      "tests": 64,
+      "equalities": 6,
+      "direct_grids": 160,
+      "wrap": [
+        23,
+        0,
+        4
+      ],
+      "interval_max": 4,
+      "interval_count": 29
+    },
+    {
+      "p": 7,
+      "k": 3,
+      "tests": 640,
+      "equalities": 8,
+      "direct_grids": 840,
+      "wrap": [
+        19,
+        0,
+        2
+      ],
+      "interval_max": 4,
+      "interval_count": 65
+    },
+    {
+      "p": 7,
+      "k": 4,
+      "tests": 512,
+      "equalities": 8,
+      "direct_grids": 672,
+      "wrap": [
+        27,
+        0,
+        2
+      ],
+      "interval_max": 5,
+      "interval_count": 103
+    },
+    {
+      "p": 7,
+      "k": 5,
+      "tests": 384,
+      "equalities": 8,
+      "direct_grids": 504,
+      "wrap": [
+        47,
+        0,
+        2
+      ],
+      "interval_max": 6,
+      "interval_count": 120
+    },
+    {
+      "p": 7,
+      "k": 6,
+      "tests": 256,
+      "equalities": 8,
+      "direct_grids": 336,
+      "wrap": [
+        95,
+        0,
+        6
+      ],
+      "interval_max": 6,
+      "interval_count": 125
+    },
+    {
+      "p": 11,
+      "k": 3,
+      "tests": 18432,
+      "equalities": 12,
+      "direct_grids": 3960,
+      "wrap": [
+        67,
+        0,
+        2
+      ],
+      "interval_max": 6,
+      "interval_count": 443
+    },
+    {
+      "p": 11,
+      "k": 4,
+      "tests": 16384,
+      "equalities": 12,
+      "direct_grids": 3520,
+      "wrap": [
+        99,
+        0,
+        2
+      ],
+      "interval_max": 8,
+      "interval_count": 1222
+    },
+    {
+      "p": 11,
+      "k": 5,
+      "tests": 14336,
+      "equalities": 12,
+      "direct_grids": 3080,
+      "wrap": [
+        199,
+        0,
+        2
+      ],
+      "interval_max": 9,
+      "interval_count": 1716
+    },
+    {
+      "p": 11,
+      "k": 6,
+      "tests": 12288,
+      "equalities": 12,
+      "direct_grids": 2640,
+      "wrap": [
+        231,
+        0,
+        2
+      ],
+      "interval_max": 9,
+      "interval_count": 1912
+    },
+    {
+      "p": 13,
+      "k": 3,
+      "tests": 90112,
+      "equalities": 14,
+      "direct_grids": 6864,
+      "wrap": [
+        131,
+        0,
+        2
+      ],
+      "interval_max": 7,
+      "interval_count": 1117
+    },
+    {
+      "p": 13,
+      "k": 4,
+      "tests": 81920,
+      "equalities": 14,
+      "direct_grids": 6240,
+      "wrap": [
+        195,
+        0,
+        2
+      ],
+      "interval_max": 9,
+      "interval_count": 3987
+    },
+    {
+      "p": 13,
+      "k": 5,
+      "tests": 73728,
+      "equalities": 14,
+      "direct_grids": 5616,
+      "wrap": [
+        391,
+        0,
+        2
+      ],
+      "interval_max": 11,
+      "interval_count": 6389
+    },
+    {
+      "p": 13,
+      "k": 6,
+      "tests": 65536,
+      "equalities": 14,
+      "direct_grids": 4992,
+      "wrap": [
+        455,
+        0,
+        2
+      ],
+      "interval_max": 11,
+      "interval_count": 7404
+    }
+  ]
+}

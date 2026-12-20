@@ -1,0 +1,23 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Gap.lean 7959596fff6760a2b265482c6967f138a6e00a7bbb78d36aa6997c6bf8e9fbf4
+'Adjacent.transfer_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Window.lean 3487dc445e4083f7d62c0767ea1d37b7b4e2278f55aa47c63f1294e5970086ea
+'Adjacent.Window.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.fixed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Window.of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Corridor.lean 681c705f676cacaaac51dc58a81d6a4e19581e3fda79b55f9ff51ee94841f539
+'Adjacent.Corridor.trough_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.trough_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.sum_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.sum_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.corridor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adjacent.Corridor.exists_corridor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS 9 corridor theorems with checked dependency reports

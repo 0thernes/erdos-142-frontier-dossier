@@ -1,0 +1,19 @@
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Wrapped.lean 3f226823caa718671c3d84647aefcd45866595f7b76c9690935418e9bde0c9bf
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+Crossing.lean 7404da87a11ddf913b9a115c7f6f7b48e8e9ac677b09a3c528c78e5ff5a1d6b7
+'E1.one_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+'Wrapped.jump_modulus' depends on axioms: [propext, Quot.sound]
+'Wrapped.full_coset' depends on axioms: [propext, Quot.sound]
+'Wrapped.exceptional_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wrapped.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wrapped.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wrapped.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wrapped.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+PASS Wrapped.lean including leanchecker

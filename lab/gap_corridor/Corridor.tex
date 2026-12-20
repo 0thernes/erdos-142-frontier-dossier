@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\Delta}
+\newcommand{\B}{B_{b,s}}
+\title{Long intervals of additive separation between\\three- and four-term progression-free maxima}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, Washington\\
+\small ORCID 0009-0006-8168-9648}
+\date{17 December 2026 \qquad SP-35 \qquad Study 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $\D(n)=r_4(n)-r_3(n)$. We bound the number of starts in
+any interval of $H$ integers for which some one of the next $s+1$
+lengths has $\D\le b$. The estimate costs $2m-1+s$ in place of the
+factor $(2m-1)(s+1)$ from counting the lengths separately.
+On an unbounded sequence of $H$, uniformly over all translates,
+all but $o(H)$ starts give runs of $H^{1-o(1)}$ consecutive lengths
+throughout which $\D$ exceeds $H^{1-o(1)}$. A smaller growing bound
+holds at every sufficiently large $H$. Lean verifies the finite
+estimates. The asymptotic deductions use external theorems.
+\end{abstract}
+\noindent\textbf{MSC 2020.} 11B25, 11B30, 05D10.
+
+\section{Introduction}
+For $k=3,4$ let $r_k(n)$ be the largest size of a subset of the integers
+in $[0,n)$ containing no arithmetic progression of length $k$ and positive
+common difference. Then $\D(n)\ge0$. A question associated with
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}
+asks for separation at a specified adjacent pair. We fix $3,4$.
+
+The translated-interval argument of \cite{windows} counts individual
+lengths with small gap. We count starts of intervals containing
+\emph{any} such length, even when the length of the interval grows.
+The device is to charge an attained minimum to a single increment
+across the enlarged interval. The argument has a second form using
+the increments of $r_4$ to avoid a restriction near zero.
+
+Here is the strength and limitation of the conclusion. Along certain
+scales $H$, every interval of $H$ consecutive lengths contains a run
+of nearly $H$ in the exponent with a comparably large gap. This
+does not establish $\D(n)\to\infty$ as $n\to\infty$. The exceptional
+lengths might be infinite and sparse. The full asymptotic formula for
+$r_k(n)$ remains open.
+
+\newpage
+\section{Preliminaries and finite statement}
+All parameters are integers, with $m,H\ge1$ and $x,n,b,s\ge0$.
+Put $w=2m-1$, $u_+=\max(u,0)$ and define
+\[
+ g_s(n)=\min_{0\le j\le s}\D(n+j),\quad
+ E(n)=(r_4(m)-g_s(n))_+,\quad
+ \B(x,H)=\#\{0\le i<H:g_s(x+i)\le b\}.
+\]
+We count $H$ possible starts. The final tested length can lie beyond
+the last start. Both maxima are nondecreasing and subadditive by
+inclusion and restriction to subintervals.
+
+\begin{theorem}\label{finite}
+For every $x$ one has
+\begin{align}
+ \B(x+w,H)(r_4(m)-b)_+
+ &\le \sum_{i=0}^{H-1} E(x+w+i)\le (w+s)r_3(H),\label{debit}\\
+ \B(x,H)(r_4(m)-b)_+
+ &\le \sum_{i=0}^{H-1} E(x+i)\le (w+s)r_4(H).\label{credit}
+\end{align}
+In particular, if $(w+s)r_3(H)<H(r_4(m)-b)$, some $0\le i<H$
+satisfies $\D(x+w+i+j)>b$ simultaneously for all $0\le j\le s$.
+\end{theorem}
+
+\section{Formal proof of the finite estimates}
+We recall two ingredients verified in \cite{windows}.
+For every $y\ge0$,
+\begin{equation}\label{buffer}
+ r_3(y)+r_4(m)\le r_4(y+w).
+\end{equation}
+Place a three-free optimum in $[0,y)$ and a four-free optimum in
+$[y+m-1,y+2m-1)$. A crossing four-term progression cannot have
+three terms in the left interval. If it has two or more in the right,
+the common difference is at most $m-1$, while crossing requires
+at least $m$. Internal progressions are excluded by construction.
+Also, for $q\ge0$ and $k=3,4$,
+\begin{align}
+ \sum_{i=0}^{H-1}\big(r_k(y+i+q)-r_k(y+i)\big)
+ &=\sum_{j=0}^{q-1}\big(r_k(y+j+H)-r_k(y+j)\big)\nonumber\\
+ &\le q r_k(H).\label{sum}
+\end{align}
+Expand into unit differences and interchange the sums, then apply
+subadditivity.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Choose $j\le s$ attaining the minimum at $n=y+w$. By
+\eqref{buffer} and monotonicity,
+\[
+ r_3(y)+r_4(m)\le r_4(n+j)=r_3(n+j)+g_s(n)
+ \le r_3(y+w+s)+g_s(n).
+\]
+Thus $E(y+w)\le r_3(y+w+s)-r_3(y)$. In the other direction, choose
+$j\le s$ attaining the minimum at $y$. Now
+\[
+ r_4(y)-g_s(y)+r_4(m)\le r_3(y+j)+r_4(m)
+ \le r_4(y+j+w)\le r_4(y+s+w).
+\]
+Hence $E(y)\le r_4(y+s+w)-r_4(y)$. Both increments are nonnegative.
+Sum for $y=x,\ldots,x+H-1$ and use \eqref{sum}. At each counted
+start, $E$ is at least $(r_4(m)-b)_+$. The strict inequality rules
+out $H$ counted starts in \eqref{debit}.
+\end{proof}
+
+\section{Estimates at every scale and at record values}
+All logarithms are natural. Put $D(t)=t/r_3(t)$ and $F(t)=\log D(t)$
+for $t\ge1$. When $s\le m$ and $2b\le r_4(m)$, \eqref{debit} gives
+\begin{equation}\label{key}
+ \sup_{x\ge0}\frac{\B(x,H)}{H}
+ \le \frac{2m}{H}+6\frac{D(m)}{D(H)}.
+\end{equation}
+Indeed at most $w$ starts of $[x,x+H)$ lie outside $[x+w,x+w+H)$.
+Use $w+s\le3m$ and $r_4(m)\ge r_3(m)$.
+By the bound of Bloom and Sisask \cite{bs} and Behrend's construction
+\cite{behrend}, for some positive $c,C$ and all sufficiently large $t$,
+\begin{equation}\label{external}
+ c(\log t)^{1/9}\le F(t)\le C\sqrt{\log t}.
+\end{equation}
+
+\begin{corollary}\label{all}
+There exist $a,c_1>0$ such that for every sufficiently large $H$,
+with $L=\log H$, taking $b=s=\lfloor\exp(a L^{2/9})\rfloor$ gives
+\[
+ \sup_{x\ge0}\B(x,H)/H\le\exp(-c_1 L^{1/9}).
+\]
+\end{corollary}
+\begin{proof}
+Choose $a>0$ so $C\sqrt{2a}\le c/2$ and take
+$m=\lfloor\exp(2aL^{2/9})\rfloor$. Then $F(m)\le cL^{1/9}/2$.
+Since $\log r_4(m)\ge\log m-F(m)$, we have $2b\le r_4(m)$
+eventually. Apply \eqref{key}, using $m/H=\exp(-L+o(L))$ and
+reducing $c_1$ to absorb constant factors.
+\end{proof}
+
+\begin{theorem}\label{record}
+For $H\ge2$ put $L=\log H$. There is an unbounded sequence of $H$
+on which, for a constant $c_2>0$ and
+\[
+ b=s=\left\lfloor H\exp(-2L^{17/18})\right\rfloor,
+ \qquad
+ \sup_{x\ge0}\B(x,H)/H\le\exp(-c_2 L^{1/18}).
+\]
+Thus for all sufficiently large $H$ in that sequence every interval
+of $H$ consecutive lengths contains $s+1$ consecutive lengths
+throughout which the gap exceeds $b$.
+\end{theorem}
+\begin{proof}
+Take successive strict records over integers $H\ge2$ of
+$F(H)/(\log H)^{1/18}$. By \eqref{external} these are unbounded.
+Set $m=\lfloor H\exp(-L^{17/18})\rfloor$. For large records $2\le m<H$,
+and the record property gives
+\[
+ F(m)\le F(H)\left(\frac{\log m}{L}\right)^{1/18}
+ \le F(H)(1-L^{-1/18})^{1/18}
+ \le F(H)(1-L^{-1/18}/18).
+\]
+The last step uses concavity. Consequently
+$F(H)-F(m)\ge (c/18)L^{1/18}$. Moreover
+\[
+ \log r_4(m)\ge L-L^{17/18}-\log 2-C\sqrt{L}.
+\]
+This exceeds $\log(2b)$ eventually. Equation~\eqref{key} proves
+the claimed estimate with a sufficiently small $c_2$.
+Excluding the final $s=o(H)$ possible starts still leaves a good start
+whose entire tested interval lies inside the original interval.
+\end{proof}
+
+\newpage
+\section{Lean 4 verification architecture and scope}
+The standard-library file \texttt{Corridor.lean} imports the pinned
+modules \texttt{Gap} and \texttt{Window} from \cite{windows}.
+The finite maximum uses lists of distinct natural numbers and a
+positive common difference. In \texttt{Adjacent.Corridor},
+\texttt{trough\_le} and \texttt{trough\_attained} certify the minimum.
+The declarations \texttt{debit}, \texttt{credit}, \texttt{sum\_debit}
+and \texttt{sum\_credit} verify both increments and sums.
+\texttt{small} supplies the common lower bound.
+\texttt{corridor} and \texttt{exists\_corridor} give the count
+and existence forms. Subtraction on naturals implements positive parts.
+
+Theorem~\ref{finite} is covered by these declarations. Equation~\eqref{key},
+Corollary~\ref{all} and Theorem~\ref{record} are written deductions.
+Run \texttt{python -I -B replay.py --atlas PATH} with the Atlas
+Git checkout and Lean 4.35.0. The replay verifies the two source pins,
+rebuilds all three modules and checks nine printed dependency lists.
+With the bundled sources, omit \texttt{--atlas PATH}.
+This AI-assisted work is unrefereed. No claim of priority is made.
+
+\paragraph{What sparsity permits.}
+Even the stronger estimate in Theorem~\ref{record} cannot exclude
+an infinite exceptional sequence just by comparing counts. For example,
+an isolated exceptional length spoils at most $s+1$ starts, which at
+the stated choice of $s$ is smaller than $H\exp(-c_2 L^{1/18})$
+for every sufficiently large record. In fact, if exceptions were confined
+to powers of two, any interval of $H+s$ possible lengths would contain
+at most $1+\log_2(H+s)$ such powers. Their contribution would still fit
+both bounds. This example concerns the counting estimates alone and
+makes no prediction about which lengths are exceptional for $\D$.
+
+\begin{thebibliography}{9}
+\bibitem{behrend} F.~A. Behrend, On sets of integers which contain no
+three terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{Original article}.
+\bibitem{bs} T.~F. Bloom and O. Sisask,
+\href{https://arxiv.org/abs/2309.02353}{An improvement to the Kelley--Meka bounds
+on three-term arithmetic progressions}, 2023.
+\bibitem{windows} A.~S. Donahue,
+\href{https://github.com/0thernes/erdos-142-atlas/tree/f9b941ce66ac05a41e738d866e401f4ecfd8adb7/lab/translated_gaps}{Adjacent progression-free maxima in translated intervals},
+Atlas research note and Lean sources, 2026.
+\end{thebibliography}
+\end{document}
