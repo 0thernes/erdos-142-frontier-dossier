@@ -7,7 +7,7 @@
 \newtheorem{theorem}{Theorem}
 \title{An obstruction inside a nine-term\\blocking family}
 \author{Alexander Stephen Donahue\\[3pt]
-\small Independent Researcher, Spokane, WA, USA\\
+\small Independent Researcher, Spokane, Washington\\
 \small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
 \date{17 December 2026, revised 20 December 2026}
 \begin{document}
@@ -19,6 +19,7 @@ set. One slice passes the numerical selection test of the projection
 argument and has unbounded ratio of its fourth power to the seventh
 power of its token count. The bound for maximal sets remains open.
 \end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 68V15.
 
 \section{What one slice can certify}
 Let $A$ be a finite set of nonnegative integers, $m=|A|$.
@@ -133,7 +134,7 @@ since $m\ge2r\ge2$. Finally
 The result allows a different slice to meet both the selection
 test and the stronger power bound. Further, $|X|\le m$ here.
 To test the difficult regime, one would need many targets per pivot.
-For instance, when $|X|\ge m^{12/7}$, deleting fibres smaller than
+For instance, when $m>0$ and $|X|\ge m^{12/7}$, deleting fibres smaller than
 $|X|/(2m)$ retains at least half the targets because there are at most
 $m$ pivots. Finally $A$ can be extended to a maximal free set while
 keeping all chosen targets excluded, but this can add new tokens.
@@ -141,8 +142,9 @@ No bound on their number after extension is asserted.
 
 This unrefereed written proof uses \texttt{Geometry.lean} for component
 checks of the tags, floor division, moment and pivot identities,
-no-carry calculation and cost arithmetic. The product construction
-and assembly are paper arguments. OpenAI Codex assisted with the
+no-carry calculation and cost arithmetic. The companion
+\texttt{Barrier.lean} proves digit-word injectivity in \texttt{pivotInj}.
+The product construction and counting remain paper arguments. OpenAI Codex assisted with the
 proof and verification. No priority claim is made.
 \begin{thebibliography}{9}
 \bibitem{walk} A. S. Donahue,

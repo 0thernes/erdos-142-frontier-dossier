@@ -10,6 +10,8 @@ $$
 
 for every positive integer $L$. Hence no absolute $C$ works. This rules out one route to the stronger bound. The original question about maximal nine-term progression-free sets remains open. The proved exponent $27/47$ is unchanged.
 
+The [pivot and strict comparison](Barrier.lean) have separate statements. `pivotInj` recovers both bounded-digit words from the pivot. `gapStrict` assumes the strict lower bound on the number of rows and the upper bound on the data. The paper supplies these counting arguments. The [blocking example](../geometry/README.md) uses the pivot result.
+
 ## Verification
 
 The paper proves the construction by counting the choices for each next vector with specified digit counts. The Lean file checks the factorial bounds, both word injections, the projection identities and the exponent arithmetic. The general counting argument and assembly of the counterexample are written mathematics. A full formalization of the counterexample is outstanding.

@@ -10,3 +10,4 @@
 'SlotBound.Lift.Nine.innerSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SlotBound.Lift.Nine.middleSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SlotBound.Lift.Nine.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotBound.Lift.Nine.middleExact' depends on axioms: [propext, Classical.choice, Quot.sound]

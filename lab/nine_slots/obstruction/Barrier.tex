@@ -9,9 +9,9 @@
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \title{Two injective outputs do not suffice\\for the nine-term projection argument}
 \author{Alexander Stephen Donahue\\[3pt]
-\small Independent Researcher, Spokane, WA, USA\\
+\small Independent Researcher, Spokane, Washington\\
 \small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
-\date{17 December 2026}
+\date{17 December 2026, revised 20 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -21,6 +21,7 @@ uses integer rows, two injective output maps and a common set of
 nonnegative data. Exact multinomial bounds give an exponential separation.
 This obstruction leaves the nine-term saturation question open.
 \end{abstract}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 68V15.
 
 \section{The auxiliary question}
 In the reduction of~\cite{walk}, a point outside a maximal set is blocked
@@ -182,8 +183,9 @@ abstract row family by the proposed power.
 
 \paragraph{Verification boundary.}
 \texttt{Barrier.lean} checks the exact factorial bounds, injectivity
-of the two integer word maps, the six linear identities and the
-final exponent arithmetic with explicit size hypotheses. The
+of both outputs and the pivot on digit words, and the six linear identities.
+Under explicit size hypotheses, \texttt{gapStrict} proves the strict
+exponent comparison by integer arithmetic. The
 combinatorial construction, multinomial counting, support bounds and
 assembly of the theorem are supplied in the written proof.
 \texttt{check.py} independently evaluates the factorial ratios using

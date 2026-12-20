@@ -11,9 +11,9 @@
 \newcommand{\m}{\mathcal M}
 \title{A seven-pair bound for nine-term\\progression saturation}
 \author{Alexander Stephen Donahue\\[3pt]
-\small Independent Researcher, Spokane, WA, USA\\
+\small Independent Researcher, Spokane, Washington\\
 \small\href{https://orcid.org/0009-0006-8168-9648}{ORCID 0009-0006-8168-9648}}
-\date{17 December 2026}
+\date{17 December 2026, revised 20 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -26,7 +26,8 @@ The exact inequality has a Lean 4 proof. The exponent $27/47$ improves
 the $4/7$ estimate in the earlier argument and leaves a gap to $7/12$.
 \end{abstract}
 
-\section{The middle position}
+\noindent\textbf{2020 Mathematics Subject Classification.} 11B25, 05D05, 68V15.
+\section{Introduction and preliminaries}
 Put $I_N=\{0,\ldots,N-1\}$. A progression has positive integer step.
 An inclusion-maximal nine-term progression-free set $A\subseteq I_N$
 contains no such progression and gains one when any missing point is
@@ -56,7 +57,7 @@ injectivity at \emph{two} output sites, a fact available for further work.
 The decoder below uses just one of them.
 
 \newpage
-\section{A walk on pairs}
+\section{Proof by a walk on pairs}
 \begin{lemma}\label{inner}
 Let $w$ distinct rows $(r,b)$ of integers have distinct outputs $r+b$.
 Suppose that $r+ib\in B$ for $i\in\{-3,-2,2,3\}$, where $|B|=t$.
@@ -76,7 +77,7 @@ the outgoing link and the stored entries at each vertex.
 \begin{center}
 \begin{tabular}{@{}cccrrr@{}}
 \toprule
-Vertex & Link & Stored entries & $500\Delta a/D$ & $500\Delta b/D$ & $500\Delta c/D$\\
+Vertex & Link & Stored entries & $A_j$ & $B_j$ & $C_j$\\
 \midrule
 0 & $(-5,-5)$ & $a-4b,\ a-4c$ &500&125&125\\
 1 & $(1,-4)$  & $a$ &0&25&25\\
@@ -88,9 +89,11 @@ Vertex & Link & Stored entries & $500\Delta a/D$ & $500\Delta b/D$ & $500\Delta 
 \bottomrule
 \end{tabular}
 \end{center}
-The last columns denote coefficients multiplying $D=\Delta a_0$,
-with no division by $D$ required. Indeed, subtract two walks with
-identical stored entries. At each link both differences
+Subtract two walks with identical stored entries. With $D=\Delta a_0$,
+the last columns satisfy, even for $D=0$,
+\[
+500(\Delta a_j,\Delta b_j,\Delta c_j)=D(A_j,B_j,C_j).
+\] At each link both differences
 $\Delta a+u\Delta b$ and $\Delta a+v'\Delta c$ are carried forward.
 The next stored difference is zero. These three equations give
 the next row of the table. Thus $\Delta(a_6-c_6)=0$. The quantity
@@ -155,7 +158,9 @@ pair count.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Use $(e,f)=(14,27)$ in Lemma~\ref{lift}. This gives $|X|^{54}\le m^{94}$.
+Use $(e,f)=(14,27)$ in Lemma~\ref{lift}. For $m>0$, this gives
+$|X|^{54}\le m^{94}$. Taking square roots gives the central estimate.
+If $m=0$, no target has a witness, so $X$ is empty.
 For saturation, assign each missing point one blocking progression.
 Group the points by absolute distance from its midpoint, in slots
 $0,1,2,3,4$. Reverse steps if necessary. Include the $m$ occupied
@@ -168,7 +173,7 @@ The case $N=0$ is immediate.
 \end{proof}
 
 \newpage
-\section{Verification and the remaining gap}
+\section{Formal proof in Lean 4 and the remaining gap}
 \noindent The formal result is
 \texttt{SlotBound.Lift.Nine.nine} in \texttt{Finish.lean}.
 The underlying definition \texttt{Maximal 9 N A} requires a list with
@@ -183,9 +188,9 @@ File & Role\\
 \midrule
 \texttt{Count.lean} & The lower bound for walks, for any six maps into a common label set.\\
 \texttt{Seven.lean} & Six integer transitions, output recovery and the estimate with exponents $14,27$.\\
-\texttt{Double.lean} & The slice argument and the sufficient two-output estimate for $7/12$.\\
+\texttt{Double.lean} & The slice argument and conditional implication for $7/12$.\\
 \texttt{NineCover.lean} & Tensorization and the five classes for the proposed endpoint.\\
-\texttt{Finish.lean} & Unconditional central and saturation bounds for $27/47$.\\
+\texttt{Finish.lean} & \texttt{middleExact} and \texttt{nine} prove both conclusions. A separate type check expands maximality.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -197,15 +202,18 @@ dependencies and runs \texttt{leanchecker}. The separate
 the decoder and examines every subset for $0\le N\le19$.
 These checks are independent of the formal proof.
 
-\paragraph{What would suffice.}
-Lemma~\ref{lift} with $e=4$, $f=7$ would give $|X|^{14}\le m^{24}$
-and hence $N^7\le5^7m^{12}$. The hypothesis in that application
-is unresolved. In particular, the seven-pair estimate has
-$t$-exponent $27/14$, larger than the required $7/4$.
-The present exponent gains $1/329$ over $4/7$ and falls
-$5/564$ short of $7/12$.
-The two-output reduction is sufficient. Its failure would not by
-itself disprove the original nine-term inequality.
+\paragraph{Why the proposed shortcut fails.}
+The case $(e,f)=(4,7)$ in Lemma~\ref{lift} would give $N^7\le5^7m^{12}$.
+Its hypothesis is false. For $w$ rows with both outputs injective and
+$t$ distinct data values, the
+\href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/c63c41433332a4150b749b27425ef6d257492a39/lab/nine_slots/obstruction}{base-25 construction}
+gives $w^4/t^7>2^{401L-67173}$ for every positive integer $L$.
+Even a \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/b36437b378bc51085fe1646746a3c3ca094d574d/lab/nine_slots/geometry}{slice in a progression-free set}
+can pass the averaging test and violate the proposed estimate.
+That example has two targets per pivot. Another slice might work.
+Both constructions are written proofs with component checks in Lean.
+The unconditional exponent $27/47$ gains $1/329$ over $4/7$ and
+falls $5/564$ short of the open $7/12$ endpoint.
 
 \paragraph{Status.}
 Unrefereed research note. The comparisons concern prior project

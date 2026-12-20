@@ -18,13 +18,24 @@ def require(ok, why):
     if not ok:
         raise RuntimeError(why)
 
-def main():
+REQUIRED = {name+'.lean' for name in NEW} | {
+    'README.md','Nine.tex','Nine.pdf','replay.py','test_seven.py',
+    'lean-toolchain','axioms.txt','imports.txt','test_integrity.py',
+}
+
+def verify_sources():
+    # Requiring the input list separately prevents omissions from passing silently.
     files = {}
     for line in (ROOT/'SHA256SUMS').read_text('utf8').splitlines():
         h, name = line.split('  ',1)
         require(name not in files and Path(name).name == name, name)
         require(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==h,name)
         files[name] = h
+    require(set(files)==REQUIRED, 'manifest mismatch: '+str(sorted(REQUIRED ^ set(files))))
+    require((ROOT/'lean-toolchain').read_text('utf8').strip()==VERSION,'wrong toolchain')
+    paper = ' '.join((ROOT/'Nine.tex').read_text('utf8').split())
+    require('hypothesis is false' in paper and 'hypothesis in that application is unresolved' not in paper
+            and 'gap to $7/12$' in paper, 'paper no longer records the obstruction and open endpoint')
     source = {name:ROOT/name for name in files}
     for line in (ROOT/'imports.txt').read_text('utf8').splitlines():
         h, name = line.split('  ',1)
@@ -33,6 +44,7 @@ def main():
         path = ROOT.parent/folder/name
         require(hashlib.sha256(path.read_bytes()).hexdigest()==h,name)
         source[name]=path
+    require(len(source)==len(files)+14, 'expected fourteen imported Lean files')
     mods = {}
     def visit(m):
         if m in mods:
@@ -47,6 +59,12 @@ def main():
         mods[m]=name
     visit('Finish')
     require(len(mods)==19 and all(m in mods for m in NEW), list(mods))
+    require(set(mods.values())=={name for name in source if name.endswith('.lean')},
+            'unreachable Lean files in manifest')
+    return source,mods
+
+def main():
+    source,mods=verify_sources()
     expected = (ROOT/'axioms.txt').read_text('utf8').splitlines()
     results = []
     with TemporaryDirectory(dir=os.getenv('NINE_BUILD_ROOT')) as d:
@@ -67,11 +85,13 @@ def main():
                 if m in NEW:
                     results.append(line)
             print(m,'compiled',flush=True)
-        require(sorted(results)==sorted(expected) and len(results)==12,results)
-        require(any("Nine.nine'" in t for t in results),results)
+        require(sorted(results)==sorted(expected) and len(results)==13,results)
+        for name in ('nine','middleExact'):
+            require(any(t.startswith("'SlotBound.Lift.Nine."+name+"' depends on axioms: ")
+                        for t in results), 'missing declaration '+name)
         checker=lean.with_name('leanchecker'+lean.suffix)
         sp.run([checker,*mods],cwd=d,env=env,check=True)
-    print('Kernel replay passed for all 19 modules. Checked 12 theorem reports.',flush=True)
+    print('Kernel replay passed for all 19 modules. Checked 13 theorem reports.',flush=True)
     sp.run([sys.executable,'-B',str(ROOT/'test_seven.py')],check=True)
 
 if __name__ == '__main__':

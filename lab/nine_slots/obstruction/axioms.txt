@@ -2,3 +2,5 @@
 'NineBarrier.output' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NineBarrier.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NineBarrier.gap' depends on axioms: [propext, Quot.sound]
+'NineBarrier.pivotInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NineBarrier.gapStrict' depends on axioms: [propext, Quot.sound]

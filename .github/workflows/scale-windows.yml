@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   replay:
-    name: Check source identifiers, core Lean proofs and four finite tests
+    name: Check saturation proofs, paper status, input integrity and finite tests
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -46,6 +46,8 @@ jobs:
         run: |
           python -B lab/signed_slots/test_signed.py
           python -B lab/signed_slots/replay.py
+      - name: Test omissions, changed imports and superseded paper claims
+        run: python -B lab/nine_slots/test_integrity.py
       - name: Verify the seven-pair decoder and nine-term saturation theorem
         run: python -B lab/nine_slots/replay.py
       - name: Check the two-output digit obstruction and exact factorial bounds

@@ -74,8 +74,39 @@ theorem gap {L w t : Nat} (lp : 1 ≤ L)
   rw [← Nat.pow_mul,← Nat.pow_mul,← Nat.pow_add,← Nat.pow_add]
   exact Nat.le_of_eq (congrArg (fun e : Nat => 2^e) (by omega))
 
+/-- The pivot determines both base-25 words. This is used in the blocking family. -/
+theorem pivotInj {n : Nat} {x y u v : Int}
+    (hx : Word n x) (hy : Word n y) (hu : Word n u) (hv : Word n v)
+    (eq : 10*y-2*x=10*v-2*u) : x=u ∧ y=v := by
+  induction n generalizing x y u v with
+  | zero => cases hx; cases hy; cases hu; cases hv; exact ⟨rfl,rfl⟩
+  | succ n ih =>
+    cases hx with | @next _ X i li ui tx =>
+     cases hy with | @next _ Y j lj uj ty =>
+      cases hu with | @next _ U p lp up tu =>
+       cases hv with | @next _ V q lq uq tv =>
+        have di : i=p := by
+          have h : i-p=5*(j-q+25*(Y-V)-5*(X-U)) := by omega
+          omega
+        have dj : j=q := by
+          have h : j-q=5*(X-U-5*(Y-V)) := by omega
+          omega
+        have t := ih tx ty tu tv (by omega)
+        omega
+
+/-- Strict lower bound from the strict word-count hypothesis in the paper. -/
+theorem gapStrict {L w t : Nat} (lp : 1 ≤ L)
+    (hw : 2^(5630*(2*L-1)) < w)
+    (ht : t ≤ 2^(6377*(L+1)+2)) :
+    2^(401*L)*t^7 < 2^67173*w^4 := by
+  have lower := gap (w := 2^(5630*(2*L-1))) lp (Nat.le_refl _) ht
+  exact Nat.lt_of_le_of_lt lower (Nat.mul_lt_mul_of_pos_left
+    (Nat.pow_lt_pow_left hw (by decide : (4 : Nat) ≠ 0)) (Nat.pow_pos (by decide)))
+
 end NineBarrier
 #print axioms NineBarrier.sizes
 #print axioms NineBarrier.output
 #print axioms NineBarrier.identities
 #print axioms NineBarrier.gap
+#print axioms NineBarrier.pivotInj
+#print axioms NineBarrier.gapStrict

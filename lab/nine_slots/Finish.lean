@@ -161,6 +161,43 @@ theorem nine {N : Nat} {A : List Nat} (sat : Maximal 9 N A) :
   rw [Nat.mul_pow,← Nat.pow_mul,← Nat.pow_mul,← Nat.pow_mul] at c
   exact Nat.not_lt_of_le (nineSquared sat) c
 
+/-- The central estimate in the paper, including the empty data set.
+The statement expands the eight membership conditions directly. -/
+theorem middleExact (xs A : List Nat) (nd : xs.Nodup)
+    (cov : ∀ x ∈ xs, ∃ b : Int, ∀ i : Int, -4 ≤ i → i ≤ 4 → i ≠ 0 →
+      ∃ y ∈ A, (y : Int) = (x : Int) + i*b) :
+    xs.length^27 ≤ A.length^47 := by
+  by_cases hm : 0 < A.length
+  · have h := middleSeven xs nd A hm (by
+      intro x hx
+      obtain ⟨b,hb⟩ := cov x hx
+      refine ⟨b,?_⟩
+      intro i lo hi ne
+      obtain ⟨y,hy,eq⟩ := hb i lo hi ne
+      exact List.mem_map.mpr ⟨y,hy,by simpa using eq⟩)
+    apply Nat.le_of_not_gt
+    intro bad
+    have c := Nat.pow_lt_pow_left bad (by decide : (2 : Nat) ≠ 0)
+    rw [← Nat.pow_mul, ← Nat.pow_mul] at c
+    exact Nat.not_lt_of_le h c
+  · have nil : A = [] := List.length_eq_zero_iff.mp (by omega)
+    subst A
+    cases xs with
+    | nil => exact Nat.le_refl 0
+    | cons x xs =>
+      obtain ⟨b,hb⟩ := cov x (by simp)
+      obtain ⟨y,hy,_⟩ := hb 1 (by decide) (by decide) (by decide)
+      contradiction
+
+/-- Check the exact interval hypothesis without relying on the name Maximal. -/
+example {N : Nat} {A : List Nat} (nd : A.Nodup) (inside : ∀ x ∈ A, x < N)
+    (free : ∀ a d : Nat, 0 < d → (∀ i : Nat, i < 9 → a+i*d ∈ A) → False)
+    (blocked : ∀ x < N, x ∉ A → ∃ a d : Nat, 0 < d ∧
+      ∀ i : Nat, i < 9 → a+i*d ∈ x :: A) :
+    (N+4*A.length)^27 ≤ 5^27*A.length^47 :=
+  nine ⟨nd, inside, free, blocked⟩
+
 end SlotBound.Lift.Nine
 #print axioms SlotBound.Lift.Nine.middleSeven
 #print axioms SlotBound.Lift.Nine.nine
+#print axioms SlotBound.Lift.Nine.middleExact
