@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pinned the [Five Fronts verification guide](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/VERIFICATION.md) and separated the earlier five-term bounds from their sharper successors. The three-interval digit test and the two-interval concentration proof remain separate.
+
 - **20 December 2026.** Updated the [prefix and gap guide](PREFIX_AND_GAP.md) with separate replay instructions for the strict quarter theorem and the joint proof of the persistent gap. Distinguished the original two studies, the adaptive numerical claim and the remaining question for $k=3$.
 
 - **20 December 2026 · Citation correction.** Linked the [v2.7.0 archive](docs/DOSSIER_CITATION.md) to its release commit and DOI. The metadata check now distinguishes the primary citation from historical records and the collection DOI.

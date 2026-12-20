@@ -1,5 +1,7 @@
 # A sharp two-band limit for five-term progressions
 
+**Follow-up · 20 December 2026.** The [later two-interval theorem](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/digits/SharpBound.lean) sharpens the uniform additive allowance from 20 to 1 and proves attainment. The limiting density remains $3/5$. [Replay the four Lean projects](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/VERIFICATION.md). The files below document the earlier result.
+
 **Research edition 1.1.0 · 17 December 2026 · proof-checked upper bound**
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Theorem](Barrier.lean) · [Definition of the test](Transfer.lean) · [Atlas question 11](https://github.com/0thernes/erdos-142-atlas/issues/11)

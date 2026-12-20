@@ -1,5 +1,7 @@
 # An exact coefficient for a five-term lower bound
 
+**Follow-up · 20 December 2026.** The [later concentration proof](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/concentration/SharpReal.lean) improves the logarithmic power from $-2/3$ to $-1/3$ with the original binary exponential coefficient and the same threshold. [Replay the four Lean projects](https://github.com/0thernes/erdos-142-atlas/blob/b7375ff55e1e599b00a9f7680792624cada0d063/lab/five_fronts/VERIFICATION.md). The files below document the earlier result.
+
 **Research edition 1.1.0 · 17 December 2026 · proof-checked**
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Integer theorem](FiveUniform.lean) · [Real theorem](Asymptotic.lean) · [Dossier question 6](https://github.com/0thernes/erdos-142-frontier-dossier/issues/6)
