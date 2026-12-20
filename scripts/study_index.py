@@ -10,7 +10,7 @@ SECTIONS = {
     "Dilation, sampling and asymptotic tests": (
         "growth_bridge prime_block_doubling half_prime interval_models sp34_bridge interval_growth five_blocks uniform_doubling five_thirds scale_growth scale_limits growing_windows wide_windows real_windows scale_stability "
         "angle28 dyadic_regularity dyadic_sampling dyadic_splits rounded_cuts triangle_criterion half_triangle interior_moments block_duplication shift_pair layer_control constraint_deletion "
-        "power_residual order_criterion cube_orbits exceptional_cutoffs"
+        "power_residual order_criterion cube_orbits orbit_transfer square_increment exceptional_cutoffs"
     ),
     "Adjacent lengths, distributions and prescribed prefixes": (
         "persistent_gap_km adjacent_agreement prime_windows adjacent_windows power_profiles adjacent_persistence profile_supplement persistent_gap "
@@ -101,6 +101,12 @@ def render() -> str:
                 stem = {"signed_slots": "Signed", "rank_concentration": "Ranks", "tower_rounded": "Rounded"}[name]
                 papers += f" · [TeX](../{base}{stem}.tex)"
                 files += f" · [Lean](../{base}{stem}.lean) · [Replay](../{base}replay.py)"
+            if name == "orbit_transfer":
+                papers += f" · [TeX](../{base}Transfer.tex) · [Packing TeX](../{base}Packing.tex)"
+                files += f" · [Criterion](../{base}OneChain.lean) · [Bound](../{base}SquareBound.lean) · [Replay](../{base}replay.py)"
+            if name == "square_increment":
+                papers += f" · [TeX](../{base}Square.tex) · Fourier extension under review"
+                files += f" · [Lean](../{base}Sliding.lean) · [Replay](../{base}replay.py)"
             if name == "nine_slots":
                 papers += f" · [TeX](../{base}Nine.tex)"
                 files += f" · [Lean](../{base}Finish.lean) · [Replay](../{base}replay.py)"
