@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Interval doubling and the real infimum]{Interval doubling and the real infimum\\A formal companion to the one-prime estimate}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+AI-assisted proof development and exposition. Version 1.0.0. No independent peer review or priority claim.}
+\date{20 December 2026}
+\emergencystretch=1em
+\begin{document}
+\begin{abstract}
+We formalize the last step of the interval doubling bounds in the companion
+study \cite{study}. Two integer inequalities control every positive length.
+A third computation gives an explicit member of the ratio set. We show
+how these facts bound its real infimum, with no assumption that a minimum
+exists. The numerical estimates are unchanged.
+\end{abstract}
+\maketitle
+\section{The quantity being bounded}
+For nonnegative integers $n$ and integers $k\ge3$, let $r_k(n)$ be the
+maximum cardinality of a subset of $\{0,\ldots,n-1\}$ containing no
+$k$-term arithmetic progression of positive integer step. Write
+\[
+ S_k=\left\{\frac{r_k(2n)}{r_k(n)}: n\in\mathbb N,\ n\ge1\right\}
+ \subseteq \mathbb R,\qquad D_k=\inf S_k .
+\]
+The set is nonempty by $n=1$. For each allowed $n$, monotonicity and
+the one-point interval give $r_k(n)\ge r_k(1)=1$. Thus every denominator
+is positive, and zero is a lower bound for $S_k$.
+\begin{theorem}\label{bounds}
+For every $k\ge4$, with $h_0=\lfloor k/2\rfloor$ and $u=\lceil k/2\rceil$,
+\[
+ 2-\frac{1}{h_0-1}\ \le D_k\le\ 2-\frac1u.
+\]
+The upper bound also holds for $k=3$.
+\end{theorem}
+\begin{proof}
+Suppose $A,B$ are nonnegative integers, $B>0$, and
+$A r_k(n)\le B r_k(2n)$ for every $n$. For positive $n$ cast this inequality
+to the reals and divide by $B r_k(n)>0$. Every member of $S_k$ is at
+least $A/B$. Hence $A/B\le D_k$ by the greatest lower bound property.
+
+For $k\ge4$ use the integer estimate \texttt{HalfPrime.uniform}
+from \cite{study} with $A=2h_0-3$ and $B=h_0-1>0$. This gives the
+left side after division. For $k\ge3$, \texttt{HalfPrime.endpoint}
+gives $r_k(u)=u$ and $r_k(2u)=2u-1$. Consequently $2-1/u\in S_k$,
+so $D_k$ is at most this value. Membership alone does not prove equality.
+\end{proof}
+\newpage
+\section{The refinement with a remainder}
+The arithmetic choice below allows any $h$ with $2\le h\le k/2$.
+\begin{theorem}\label{refinement}
+Let $h,p,a,t$ be nonnegative integers, $h\ge2$, $2h\le k$, $p$ prime,
+$p+a+1=2h$, $t\ge1$ and $ta\le p$. Then
+\[
+ D_k\ge 2-\frac{2}{2h-1-1/t}.
+\]
+\end{theorem}
+\begin{proof}
+Set $m=t(2h-2)-1$. The assumptions give $m\ge1$ and $m+t>0$.
+The integer result \texttt{HalfPrime.remainder} in \cite{study} gives
+\[
+ 2m\,r_k(n)\le (m+t)r_k(2n)
+\]
+for every $n$. Apply the same division argument with $A=2m$, $B=m+t$.
+Since $2h-1-1/t=(m+t)/t>0$,
+\[
+ D_k\ge \frac{2m}{m+t}=2-\frac{2t}{m+t}=2-\frac{2}{2h-1-1/t}.
+\]
+\end{proof}
+For example, $k=16$, $h=8$, $p=13$, $a=2$, $t=6$ give $ta=12\le13$
+and $m=83$. Thus $166/89\le D_{16}\le15/8$. The gap between the
+two rational bounds is $7/712$. This interval does not determine $D_{16}$.
+
+\section{What the formal check covers}
+The source \texttt{Infimum.lean} uses the same \texttt{IntervalGrowth.r}
+as the integer proofs. The following names belong to the
+\texttt{HalfPrime} namespace.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\texttt{ratios}, \texttt{doublingInfimum} & $S_k$ and its real infimum\\
+\texttt{lowerReal}, \texttt{upperReal} & Separate bounds with their own domains\\
+\texttt{sandwich} & The two inequalities of Theorem~\ref{bounds} for $k\ge4$\\
+\texttt{refinedReal} & Theorem~\ref{refinement} for the stated integer parameters
+\end{tabular}
+\end{center}
+The four theorem dependency reports list \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The study guide gives
+the Lean 4.35.0 replay command and the Mathlib revision. The example
+above is a rational substitution. The prime number theorem application
+in \cite{study} remains a paper argument. These bounds do not give the
+fixed-$k$ asymptotic formula asked for in
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s problem 142}.
+\begin{thebibliography}{1}
+\bibitem{study} A. S. Donahue, \emph{One prime suffices for a second-order estimate
+in interval doubling}, version 1.0.0, 17 December 2026.
+\href{https://github.com/0thernes/erdos-142-atlas/tree/552333f39660ead99802607980618deac9c570b3/lab/half_prime}{Study, integer proofs and preprint at revision 552333f39660}.
+\end{thebibliography}
+\end{document}

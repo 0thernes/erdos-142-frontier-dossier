@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   proof:
-    name: Eight modules and six theorem dependency reports
+    name: Nine modules and ten theorem dependency reports
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -82,7 +82,7 @@ jobs:
           sha256sum --strict --check SHA256SUMS.txt
           git diff --exit-code
   paper:
-    name: Compile the manuscript and resolve references
+    name: Compile both manuscripts and resolve references
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -96,17 +96,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends texlive-latex-recommended poppler-utils
           out=$(mktemp -d)
-          for pass in 1 2; do
-            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
-              -output-directory="$out" HalfPrime.tex
-          done
-          test -s "$out/HalfPrime.log"
-          if grep -E 'undefined (references|citations)|multiply defined|Overfull \\[hv]box|Missing character:' "$out/HalfPrime.log"; then
-            exit 1
-          fi
-          for file in HalfPrime.pdf "$out/HalfPrime.pdf"; do
-            pdftotext "$file" "$out/rendered.txt"
-            grep -F '0009-0006-8168-9648' "$out/rendered.txt"
-            if grep -F '??' "$out/rendered.txt"; then exit 1; fi
+          for paper in HalfPrime Infimum; do
+            for pass in 1 2; do
+              pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+                -output-directory="$out" $paper.tex
+            done
+            test -s "$out/$paper.log"
+            if grep -E 'undefined (references|citations)|multiply defined|Overfull \\[hv]box|Missing character:' "$out/$paper.log"; then
+              exit 1
+            fi
+            for file in $paper.pdf "$out/$paper.pdf"; do
+              pdftotext "$file" "$out/rendered.txt"
+              grep -F '0009-0006-8168-9648' "$out/rendered.txt"
+              if grep -F '??' "$out/rendered.txt"; then exit 1; fi
+            done
           done
           git diff --exit-code

@@ -1,6 +1,6 @@
 # One prime suffices for interval doubling
 
-**Study 1.0.0 · 17 December 2026**
+**Study 1.0.0 · 17 December 2026** · **Formal companion 1.0.0 · 20 December 2026**
 
 Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID](https://orcid.org/0009-0006-8168-9648)
 
@@ -14,11 +14,11 @@ $$
 2-\frac{1}{h-1}\le D_k\le 2-\frac1{\lceil k/2\rceil}.
 $$
 
-Lean checks the integer inequality for every length and both counts giving the upper example. Passing to a real infimum is elementary and is stated on paper. At $k\ge9$ the lower estimate improves the three-prime bound in [the original study](https://github.com/0thernes/erdos-142-atlas/releases/tag/prime-blocks-v1.0.0). Stronger special-purpose estimates may apply at individual lengths.
+Lean checks the integer inequality for every length and both counts giving the upper example. The [companion proof](Infimum.lean) takes the infimum over **all positive integer lengths** using these same interval counts. The upper example is a member of the ratio set. Its optimality is open here. At $k\ge9$ the lower estimate improves the three-prime bound in [the original study](https://github.com/0thernes/erdos-142-atlas/releases/tag/prime-blocks-v1.0.0). Stronger special-purpose estimates may apply at individual lengths.
 
 The proof uses one prime between $h$ and $2h$. Take a prime digit lift, cut off any number of equal-width strips and bound the discarded mass by subadditivity. The surviving block has enough mass for a gap of length $\lfloor n/h\rfloor$. The two capacities $h$ and $h-1$ exclude every crossing progression. The Lean declaration `HalfPrime.recover` derives the previous integer estimate unconditionally from Mathlib's [Bertrand theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html). The general ternary Goldbach theorem itself is outside this work.
 
-**Proof-checked refinement.** If $p+a+1=2h$, $p$ is prime, $a$ is a nonnegative integer, and $t$ is a positive integer with $ta\le p$, the bound is $2-2/(2h-1-1/t)$. At $t=1$ this recovers the first estimate. The improvement is strict for $t>1$. For $k=16$ use $p=13$, $a=2$, $t=6$ to obtain $166/89$.
+**Proof-checked refinement.** More generally take integers $h\ge2$ and $2h\le k$. If $p+a+1=2h$, $p$ is prime, $a$ is a nonnegative integer, and $t$ is a positive integer with $ta\le p$, the bound is $2-2/(2h-1-1/t)$. At $t=1$ this recovers the first estimate. The improvement is strict for $t>1$. For $k=16$ use $p=13$, $a=2$, $t=6$ to obtain $166/89$.
 
 **Derived on paper.** Applying the prime number theorem to the refined estimate gives the following bounds for $E_k=k^2(D_k-2+2/k)$.
 
@@ -29,11 +29,17 @@ The proof uses one prime between $h$ and $2h$. Take a prime digit lift, cut off 
 
 The existence and value of a second-order coefficient remain open in this study. The proof leaves the triple case and the fixed-length asymptotic in [Erdős #142](https://www.erdosproblems.com/142) open.
 
+## Real infimum
+
+[Two-page note](Infimum.pdf) · [TeX](Infimum.tex) · [Lean](Infimum.lean) · [Dependency reports](replay.json)
+
+In the HalfPrime namespace, `lowerReal` uses positivity of the one-point count and monotonicity. `upperReal` works from $k=3$. `sandwich` combines them for $k\ge4$. `refinedReal` proves the bound with a positive $t$. For $k=16$ the resulting interval is $[166/89,15/8]$, of width $7/712$. The formalization extends the proof coverage of the original estimate. It gives the same numerical bounds.
+
 ## Replay
 
-The two Mathlib fingerprints in the receipt are SHA-256 of the pinned Git source bytes. The first version used the hashes of a Windows checkout, which caused the Linux replay to stop at the first Mathlib source. Only a uniform CRLF checkout of those two dependencies is converted to LF for this comparison. Mixed endings and changed bytes fail. The six study and imported local files retain byte-exact checks. No theorem or paper statement changed.
+The two Mathlib fingerprints in the receipt are SHA-256 of the pinned Git source bytes. The first version used the hashes of a Windows checkout, which caused the Linux replay to stop at the first Mathlib source. Only a uniform CRLF checkout of those two dependencies is converted to LF for this comparison. Mixed endings and changed bytes fail. The seven study and imported local files retain byte-exact checks. The line-ending correction preserved the original statements.
 
-[Automated checks](https://github.com/0thernes/erdos-142-frontier-dossier/actions/workflows/half-prime.yml) run when this study or either imported local source changes. The proof job recomputes the finite table, tests receipt protection and replays all eight modules. It compares six theorem dependency reports with the stored receipt. The paper job builds the manuscript twice and checks references and extracted text. These checks do not formalize the passage to the infimum or the prime number theorem argument.
+[Automated checks](https://github.com/0thernes/erdos-142-frontier-dossier/actions/workflows/half-prime.yml) run when this study or either imported local source changes. The proof job recomputes the finite table, tests receipt protection and replays all nine modules. It compares ten theorem dependency reports with the stored receipt. The paper job builds both manuscripts twice and checks references and extracted text. The prime number theorem argument remains outside this replay.
 
 Use Python 3.10 or later, Git, Lean 4.35.0 with Lake, and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Use LF checkout on all platforms. Prepare Mathlib in a separate directory. From that checkout run
 
@@ -50,8 +56,9 @@ out=$(mktemp -d)
 python -B test_half_prime.py | diff -u finite.json -
 python -B replay.py --mathlib /path/to/mathlib4 --receipt "$out/actual.json"
 tectonic --outdir "$out" HalfPrime.tex
+tectonic --outdir "$out" Infimum.tex
 ~~~
 
-The replay compares the pinned Mathlib revision, module hashes and theorem dependencies with [the reference receipt](replay.json). The local platform identifier may differ. The two original modules may sit next to the new sources as in the portable package or under `uniform_variation` and `prime_block_doubling` in the enclosing lab. Pass `--lab /path/to/lab` for a separate lab checkout. Use `--overlay` only for a matching supplemental cache. The replay trusts the compiled Mathlib prerequisites, checks the revision and four source digests, rebuilds eight modules in a fresh directory, and verifies six axiom reports against exactly `propext`, `Classical.choice` and `Quot.sound`. The two Mathlib sources are recompiled with their original module names. The setup files locate the isolated artifacts without writing into Mathlib.
+The replay compares the pinned Mathlib revision, module hashes and theorem dependencies with [the reference receipt](replay.json). The local platform identifier may differ. The two original modules may sit next to the new sources as in the portable package or under `uniform_variation` and `prime_block_doubling` in the enclosing lab. Pass `--lab /path/to/lab` for a separate lab checkout. Use `--overlay` only for a matching supplemental cache. The replay trusts the compiled Mathlib prerequisites, checks the revision and four source digests, rebuilds nine modules in a fresh directory, and verifies ten axiom reports against exactly `propext`, `Classical.choice` and `Quot.sound`. The two Mathlib sources are recompiled with their original module names. The setup files locate the isolated artifacts without writing into Mathlib.
 
 The separate finite checks solve a minimum hitting-set problem on every positive-step progression. They cover 252 small pairs, 21 endpoint pairs and 3,456 parameter checks. These examples provide independent regression tests. They cannot establish a universal bound.

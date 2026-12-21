@@ -1,4 +1,4 @@
-"""Build the integer comparisons with Lean 4.35.0, using only standard Python."""
+"""Build the integer comparisons and real infimum bounds with Lean 4.35.0, using only standard Python."""
 from pathlib import Path
 import argparse, hashlib, json, os, subprocess, tempfile, sys, re, time
 
@@ -9,7 +9,8 @@ HASHES={'UniformVariation':'b6507b7c141dbbf2664223c30369e2c9c57bb032890fc2819d57
         'Mathlib.Tactic.NormNum.Prime':'297b67690a57f171d3a63e1ad7aea3bcbd244aa42ec092d71aeb5367f663b211',
         'Mathlib.NumberTheory.Bertrand':'7eab7ffd816cf6ec845b9641ed693724b51549b8ef344d4c5e04725688a8f190'}
 CHECKS={'HalfPrime':['trim','localBound'],'Remainder':['remainder'],
-        'Endpoint':['endpoint'],'Internal':['uniform','recover']}
+        'Endpoint':['endpoint'],'Internal':['uniform','recover'],
+        'Infimum':['lowerReal','upperReal','sandwich','refinedReal']}
 
 def require(ok,reason):
     if not ok:raise RuntimeError(reason)
@@ -43,7 +44,7 @@ def replay(a,out):
     deps={}
     results={}
     for name in ['UniformVariation','PrimeBlocks','HalfPrime','Remainder','Endpoint',
-                 'Mathlib.Tactic.NormNum.Prime','Mathlib.NumberTheory.Bertrand','Internal']:
+                 'Mathlib.Tactic.NormNum.Prime','Mathlib.NumberTheory.Bertrand','Internal','Infimum']:
         lib=name.startswith('Mathlib.')
         base=m if lib else HERE
         if not lib and name in HASHES and not (base/(name+'.lean')).is_file():
@@ -56,7 +57,7 @@ def replay(a,out):
         if name in CHECKS:
             require(not re.search(rb'\b(sorry|admit|axiom|native_decide)\b',data),name)
         args=[a.lean,'-j1','-o',str(out/(name+'.olean'))]
-        if lib or name=='Internal':
+        if lib or name in ('Internal', 'Infimum'):
             setup=out/(name+'.setup.json')
             setup.write_text(json.dumps(dict(name=name,isModule=lib,importArts=deps,
                                              dynlibs=[],plugins=[],options={})),encoding='utf-8')
@@ -87,7 +88,7 @@ def replay(a,out):
     if a.receipt:
         with a.receipt.open('x', encoding='utf-8', newline='\n') as output:
             output.write(json.dumps(actual, indent=2) + '\n')
-    print('PASS: eight modules built, six axiom reports verified and finite tests passed.')
+    print('PASS: nine modules built, ten axiom reports verified and finite tests passed.')
 
 def main():
     p=argparse.ArgumentParser()

@@ -31,6 +31,13 @@
       "sha256": "18b253e3cf6f621f65a036af9dd17376ddb74c3d331878ac7fe3591390e4a4df",
       "uniform": "propext, Classical.choice, Quot.sound",
       "recover": "propext, Classical.choice, Quot.sound"
+    },
+    "Infimum": {
+      "sha256": "d6da881c366024859a06d959d93b2ef2519cb024ca416ba6ca46055142f1a2ec",
+      "lowerReal": "propext, Classical.choice, Quot.sound",
+      "upperReal": "propext, Classical.choice, Quot.sound",
+      "sandwich": "propext, Classical.choice, Quot.sound",
+      "refinedReal": "propext, Classical.choice, Quot.sound"
     }
   }
 }
