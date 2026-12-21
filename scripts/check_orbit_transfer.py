@@ -138,7 +138,25 @@ def main():
         reject(lambda: orbit["verify_sources"](files, duplicate))
         reject(lambda: orbit["verify_sources"](files[:-1] + files[:1]))
         print("Post-verification edit, duplicate pin and duplicate source controls passed.")
-    reject(lambda: orbit["check"]("#print axioms test", ["'test' depends on axioms: [sorryAx]"]))
+    # Use the real two-declaration module so the intended defect is the
+    # only difference between a passing and a rejected transcript.
+    interval = snapshots[LAB / "power_residual" / "Interval.lean"].decode("utf-8-sig")
+    good = reports[:2]
+    orbit["check"](interval, good)
+    for old, new in (
+        ("Defect142.almost", "Other.almost"),
+        ("Classical.choice", "propext"),
+        ("Classical.choice, ", ""),
+        ("Quot.sound", "sorryAx"),
+    ):
+        first = good[0].replace(old, new)
+        if first == good[0]:
+            raise RuntimeError("Ineffective negative control for " + old)
+        reject(lambda: orbit["check"](interval, [first, good[1]]))
+    reject(lambda: orbit["check"](interval, good[::-1]))
+    reject(lambda: orbit["check"](interval, good[:1]))
+    reject(lambda: orbit["check"](interval, good + good[:1]))
+    print("Rejected namespace, duplicate axiom, missing axiom, sorryAx, order and length changes.")
     for directory in (ORBIT, SQUARE):
         text = (directory / "README.md").read_text(encoding="utf8")
         for link in re.findall(r"\]\(([^)]+)\)", text):

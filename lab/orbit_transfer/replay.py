@@ -14,18 +14,31 @@ def sources(lab):
                for name in names.split()]
     return modules + [HERE / (name + ".lean") for name in STUDY]
 
+# Each of the 30 pinned modules has one namespace and unqualified print commands.
+# Fail closed if that layout changes. Lean checks the declarations themselves.
+FULL = "propext, Classical.choice, Quot.sound"
+EXCEPTIONS = {
+    "Rank17.empty": "propext",
+    "Rank17.span": "propext, Quot.sound",
+    "Rank17.sharp": "propext, Quot.sound",
+}
+
+
 def check(source, lines):
-    expected = re.findall(r"^#print axioms (\w+)",source,re.M)
-    if not expected or re.search(r"\b(sorry|admit|native_decide|unsafe|axiom)\b",source):
-        raise ValueError("Invalid source or missing dependency report")
-    names = []
-    for line in lines:
-        m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]+)\]",line)
-        if not m or not set(m[2].split(", ")) <= {"propext","Classical.choice","Quot.sound"}:
-            raise ValueError("Unexpected Lean output " + line)
-        names.append(m[1].split(".")[-1])
-    if names != expected:
-        raise ValueError((names,expected))
+    namespaces = re.findall(r"^namespace ([\w.]+)$", source, re.M)
+    names = re.findall(r"^#print axioms (\w+)$", source, re.M)
+    if len(namespaces) != 1 or not names or len(names) != len(set(names)):
+        raise ValueError("Expected one namespace and distinct #print axioms declarations")
+    if re.search(r"\b(sorry|admit|native_decide|unsafe|axiom)\b", source):
+        raise ValueError("Invalid source")
+    expected = []
+    for name in names:
+        qualified = namespaces[0] + "." + name
+        dependencies = EXCEPTIONS.get(qualified, FULL)
+        expected.append(f"'{qualified}' depends on axioms: [{dependencies}]")
+    if lines != expected:
+        raise ValueError(f"Dependency reports differ for {namespaces[0]}: {lines!r} != {expected!r}")
+
 
 def verify_sources(files, manifest=HERE / "sources.sha256"):
     """Read each file once. Only these checked bytes may be staged for Lean."""

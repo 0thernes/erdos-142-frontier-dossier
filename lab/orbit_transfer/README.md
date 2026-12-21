@@ -46,6 +46,12 @@ python -B replay.py --mathlib /path/to/mathlib4
 
 Pass --lean with the absolute path to the Lean executable when necessary. The default lab tree supplies the 20 shared modules. Use --lab to supply an alternative lab tree. The script checks all 30 source hashes, compiles in a temporary directory with warnings as errors and compares 69 dependency reports. Use --packing-only to compile the four modules for the supplement alone. The --check-only option validates source and toolchain pins without compiling. Rebuild the paper by running tectonic Transfer.tex in the paper directory with Drift.tex and Models.tex alongside it. Run tectonic Packing.tex for the supplement.
 
+### Checking the dependency reports
+
+Each of the 30 pinned modules has one namespace. For each `#print axioms` command the replay compares the fully qualified name and the ordered dependency list against [the recorded output](axioms.txt). Of the 69 declarations, 66 use `propext`, `Classical.choice` and `Quot.sound`. The remaining three lie in `Rank17`. Only `propext` occurs for `empty`. Both `span` and `sharp` use `propext` and `Quot.sound`.
+
+Run `python -B scripts/check_orbit_transfer.py` from the repository root for the fast checks. They reject a substituted namespace, repeated or missing axioms, `sorryAx`, reordered reports, and missing or extra rows. These checks compare saved evidence. Use the compilation command above to produce fresh reports from Lean.
+
 The control script checks rational bounds, finite phase comparisons and interval maxima through seven by enumeration. It does not test any limit. The manuscript and proof search were AI-assisted. No priority or peer review claim is made.
 
 
