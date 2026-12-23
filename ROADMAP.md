@@ -10,6 +10,19 @@ The [working version](VERSION) tracks updates on main. [Erdős #142](https://www
 
 The [two-power criterion](lab/order_criterion/README.md) gives a precise target for any fixed log power and offset. Prove that both signed means vanish for the actual three-term extremum, or show that at least one fails for the proposed parameters. A failure excludes only that choice. A finite table or the vanishing of just one mean does not settle the question.
 
+## Four-Stage Bridge to Erdős #142 (22–23 December 2026)
+
+Closing Erdős #142 requires crossing four ordered mathematical barriers beyond constant tuning or finite verification:
+
+1. **Stage 1 — Close the 80-year $k=3$ exponent gap ($\theta_3 \in [1/4, 1/2]$):**
+   - *Path 1A (Upper bound $\theta_3 \to 1/2$):* Under the kernel-verified Kelley–Meka log-loss law $\theta_3 = 1/(a+b)$ ([`0thernes/erdos-142-eleven-blindspots`](https://github.com/0thernes/erdos-142-eleven-blindspots), `B21_EntropicU3U4Sifting.lean`), moving from $\log^4(1/\alpha)$ to $\log^2(1/\alpha)$ requires removing two full $\log(1/\alpha)$ factors via integer PFR and single-shot spectral/entropic compression or $O(1)$ macro-rounds.
+   - *Path 1B (Lower bound $\theta_3 < 1/2$):* The unconditional $dM^2$ separable-norm $x^p$ Behrend curvature lock ($\forall p \ge 2$, `B06_HigherKBarrierAndRecords.lean`) proves that every convex-shell variant cancels $M^p$ identically and stays locked at $\theta_3 = 1/2$; escaping $\sqrt{\log N}$ requires $o(d)$ carry-coupled encodings or non-Archimedean / high-girth hypergraph constructions.
+2. **Stage 2 — Renormalization stability and exponent existence:** Bypass the failure of Fekete's lemma at the $\sqrt{\log N}$ scale to decide whether $\lim_{N\to\infty} \log(N/r_3(N))/\sqrt{\log N}$ exists.
+3. **Stage 3 — Higher-$k$ upper bounds ($k \ge 4$) and the Rankin staircase:** Prove Quadratic Spreadness $\implies$ 4-AP Mixing over $\mathbb{F}_5^n \to \mathbb{Z}$ (`M03`) and Single-Atom Conditioned Cubic Regularity (`M04`, algebraic core in `B19_TensorRankDegree.lean`), and test whether Rankin's power-of-two exponent staircase $1/\lceil\log_2 k\rceil$ (constants certified through Tier 7 $k=65\text{--}128$ in `B06_HigherKBarrierAndRecords.lean`) reflects true asymptotics.
+4. **Stage 4 — Exact structural stability and discrete-dimension oscillation:** Even $r_3(N) = N\exp(-(c_3+o(1))\sqrt{\log N})$ leaves $\exp(o(\sqrt{\log N}))$ multiplicative error; resolve whether discrete dimension jumps $d \in \mathbb{Z}$ induce permanent periodic ripples preventing any smooth closed-form $f_k(N) \in \mathcal{F}_1$.
+
+Active companion targets across the 84-suite Lean 4 corpus are indexed live in the hosted [**ISR-IPB v67.0 Unified Master Atlas & Frontier Dossier Hub**](https://0thernes.github.io/erdos142-battlespace-dashboard/atlas-v67.html).
+
 ## Earlier research targets
 
 This list records the questions from the earlier core edition. Check the [Atlas bound register](https://github.com/0thernes/erdos-142-atlas/blob/main/BOUND_ZOO.csv) and [current studies](README.md) for subsequent changes.
