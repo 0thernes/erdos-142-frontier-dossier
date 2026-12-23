@@ -21,7 +21,7 @@ Closing Erdős #142 requires crossing four ordered mathematical barriers beyond 
 3. **Stage 3 — Higher-$k$ upper bounds ($k \ge 4$) and the Rankin staircase:** Prove Quadratic Spreadness $\implies$ 4-AP Mixing over $\mathbb{F}_5^n \to \mathbb{Z}$ (`M03`) and Single-Atom Conditioned Cubic Regularity (`M04`, algebraic core in `B19_TensorRankDegree.lean`), and test whether Rankin's power-of-two exponent staircase $1/\lceil\log_2 k\rceil$ (constants certified through Tier 7 $k=65\text{--}128$ in `B06_HigherKBarrierAndRecords.lean`) reflects true asymptotics.
 4. **Stage 4 — Exact structural stability and discrete-dimension oscillation:** Even $r_3(N) = N\exp(-(c_3+o(1))\sqrt{\log N})$ leaves $\exp(o(\sqrt{\log N}))$ multiplicative error; resolve whether discrete dimension jumps $d \in \mathbb{Z}$ induce permanent periodic ripples preventing any smooth closed-form $f_k(N) \in \mathcal{F}_1$.
 
-Active companion targets across the **88-suite / 48,968-declaration** live CI-GREEN Lean 4 corpus (including `0TH-2026-076` Eleven-Blindspots, `0TH-2026-077` Campaign `v65.0`, `0TH-2026-078` Target M04, `0TH-2026-079` Five Grand Singularities, **`0TH-2026-080` All-Order Gowers / $\mathrm{UT}_{s+1}(\mathbb{Z})$ / Extremals**, and **`0TH-2026-081` Operations OP-10–OP-21 (`erdos-142-ops10-to-21-campaign-v67`)**) are indexed live in the hosted [**ISR-IPB v71.0 True 12-Tab Unified Master Atlas & Combined Frontier Dossier Hub**](https://0thernes.github.io/erdos142-battlespace-dashboard/atlas-v71.html).
+Active companion targets across the **90-suite / 49,681-declaration** live CI-GREEN Lean 4 corpus (including `0TH-2026-076` Eleven-Blindspots, `0TH-2026-077` Campaign `v65.0`, `0TH-2026-078` Target M04, `0TH-2026-079` Five Grand Singularities, `0TH-2026-080` All-Order Gowers / $\mathrm{UT}_{s+1}(\mathbb{Z})$ / Extremals, `0TH-2026-081` Operations OP-10–OP-21, `0TH-2026-082` Campaign `v67.0`, and **`0TH-2026-083` Target M03 Effective $r_4(\mathbb{F}_5^n)$ & M18 $(\mathbb{Z}/4\mathbb{Z})^n$ Sharp Threshold**) are indexed live in the hosted [**ISR-IPB v73.0 True 12-Tab Unified Master Atlas & Combined Frontier Dossier Hub**](https://0thernes.github.io/erdos142-battlespace-dashboard/atlas-v73.html).
 
 ## Earlier research targets
 
@@ -37,7 +37,7 @@ This list records the questions from the earlier core edition. Check the [Atlas 
 3. **Saturation Exponents (`Q10`):**
    - Resolve convergence of $s_3(N)/\sqrt{N} \in [\sqrt{2/3}, 2]$ and tighten the unconditional $k=4$ exponent interval $[1/2, \log_5 3]$.
 4. **Finite Groups (`Q13` higher ranks):**
-   - Close $120 \le \alpha_4(\mathbb{Z}_4^4) \le 135$ (order 256) and higher odd-prime Heisenberg caps $\alpha_p(H_p)$ for $p \ge 7$.
+   - Close $128 \le \alpha_4(\mathbb{Z}_4^4) \le 135$ (order 256; raised from $120$ to $128$ via `r4_z4_4_ge_128` in `0TH-2026-083`, strictly beating $36^{4/3}$) and higher odd-prime Heisenberg caps $\alpha_p(H_p)$ for $p \ge 7$.
 5. **Exact Combinatorial Frontiers (`Q9`, `Q12`, `Q14`):**
    - Decide $r_3(212) \in \{43, 44\}$; close the $N \in \{101, 102, 103\}$ top-tail log-concavity gap and scan $N \ge 105$; close $31 \le M_{\mathrm{BF}}(5) \le 37$ and kernel-verify Breaker's $N=27$ 5-AP refutation.
 
