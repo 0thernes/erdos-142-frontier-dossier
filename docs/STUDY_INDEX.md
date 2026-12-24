@@ -2,7 +2,7 @@
 
 Erdős #142 asks for an asymptotic formula for the largest size of a subset of an interval containing no arithmetic progression of a fixed length. The problem remains open.
 
-Browse **137 study guides** and **137 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
+Browse **138 study guides** and **137 PDFs**. The first link in each row opens the study guide. The last link opens its source directory. We count direct children of `lab/` with a tracked `README.md` and PDFs in those directories.
 
 ## Where to start
 
@@ -189,6 +189,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [The first deletion from a smaller fibre](../lab/torus_first_small/README.md) | [PDF](../lab/torus_first_small/FirstSmall.pdf) | [Source](../lab/torus_first_small/) |
 | [Sharp overlap tests for 163 points on the 21-grid](../lab/torus_overlap/README.md) | [PDF](../lab/torus_overlap/Overlap.pdf) | [Source](../lab/torus_overlap/) |
 | [A local obstruction for NoPlane76](../lab/torus_plane76/README.md) | [PDF](../lab/torus_plane76/Plane76.pdf) | [Source](../lab/torus_plane76/) |
+| [Triple-crown verification supplements](../lab/triple_crown_verification/README.md) | See guide | [Source](../lab/triple_crown_verification/) |
 | [Sharp All-$k$ Uniform Interval Doubling and Binary-Tree Cantor Packing for $r_k(N)$](../lab/uniform_doubling_k/README.md) | See guide | [Source](../lab/uniform_doubling_k/) |
 
 ---

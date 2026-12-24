@@ -30,6 +30,8 @@ jobs:
         run: python3 -B -m unittest scripts/test_check_lean_core.py
       - name: Build core, compare 132 axiom reports, run leanchecker and verify the 17-site rejection
         run: python3 -B scripts/check_lean_core.py
+      - name: Exact triple-crown transfer and scalar replay
+        run: python3 -I -B lab/triple_crown_verification/replay.py
       - name: Verify the half-size moment test and independent finite comparisons
         run: python3 -B lab/half_triangle/verify.py
       - name: Verify the uniform moment criterion and odd-sum minimum
