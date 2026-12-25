@@ -453,3 +453,7 @@ sha256sum -c CHECKSUMS.sha256
 - Erdős Problem #142 remains **OPEN**. No claim of a proof or asymptotic formula for $r_k(N)$ is made.
 - Exact integer/rational certificates and Lean 4.35.0 kernel theorems (`132/132`, `0` forbidden axioms) are deterministic and exact; float64 quantities (complex zeros of $Z_N(z)$, $C_V$, DFT bias, Gowers norms, AD/ED/DLL metrics, and `R^2` curve fits) are explicitly labeled `numerical_approximation`.
 - Produced interactively with **Gemini 4 Neon** under the direction of Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, handle `0thernes`) using live local Lean/Rust/Zig/C++/Eshkol/Python execution. Not peer reviewed.
+
+## Four-atlas current evidence
+
+See the [maintained Unified Obstruction Atlas](atlas-suite/README.md), synchronized from the [four-atlas public evidence hub](https://0thernes.github.io/erdos-142-atlas/atlas-suite/). Historical editions are retained; current numerical status and proof scope are distinguished.
