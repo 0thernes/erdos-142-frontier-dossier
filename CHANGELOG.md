@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **26 December 2026.** Add [finite length and step obstructions](lab/angle16/Lengths.pdf), an [integer calculator](lab/angle16/screen.py), five Lean modules and an independent replay. The partition theorem transfers exact small-block bounds. The growing-level rate remains open. Pin and verify the Lean installer for the main test job.
+
 - **26 December 2026.** Record the two [closed cyclic Lasserre gaps](lab/angle16/README.md), distinguish rounded capacities from fractional values, and link the full paper, standalone integer check and bounded-size obstruction. The 11 December interval note and earlier roadmap snapshots remain dated evidence.
 
 - **26 December 2026.** Add the [734-point candidate checker](docs/AFFINE_734.md) for affine three-space over the field of order 19. Compare two exhaustive line traversals and run three geometric controls and eleven input checks in CI. This is an independent Python tool. The Lean core and its theorem counts are unchanged.

@@ -1,0 +1,305 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[vmargin=1in,hmargin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{20,57,89}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={How long must a test interval be?},pdfauthor={Alexander Stephen Donahue}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\obj}{L_r^+}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Lengths for growing Lasserre levels]{How long must a test interval be?\\
+Interval and step bounds at growing Lasserre levels}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\date{26 December 2026}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Unrefereed research note. AI tools assisted the formalization, computation and writing.}
+\subjclass[2020]{Primary 11B25. Secondary 05D10, 90C22}
+\keywords{Arithmetic progressions, Behrend construction, Lasserre hierarchy, Lean}
+\linespread{1.12}
+\begin{document}
+\begin{abstract}
+At level $4096$, no positive Boolean moment bound for three-term
+progression-free sets can give $L_{4096}^+(N)\le N/4096$ on any interval
+of length $1$ through $10^7$. An actual set obstructs the estimate, even at
+higher levels with the same numerical target. If only steps through $2\,097\,152$ are forbidden, the same target fails on every interval. We give a finite test for
+general levels and exponents, with a Lean proof and an integer search.
+The underlying sphere argument is classical.
+\end{abstract}
+\maketitle
+
+\section{A necessary length}
+Let $[N]=\{0,\ldots,N-1\}$ for $N\ge1$. Write $r_3(N)$ for the largest
+cardinality of a subset of $[N]$ avoiding $x<y<z$ with $x+z=2y$.
+Let $\obj(N)$ maximize $\sum_i y_{\{i\}}$ with $y_\varnothing=1$,
+$0\le y_I\le1$, $y_I=0$ when $I$ contains such a triple, and
+$(y_{I\cup J})_{|I|,|J|\le r}$ positive semidefinite. Here $r\ge1$ and
+only supports of size at most $2r$ enter the relaxation.
+
+For integers $b,d\ge1$, put
+\[
+ H=\left\lfloor (b-1)^2/4\right\rfloor,\qquad
+ K=2^d(1+dH),\qquad M=(2b)^d .
+\]
+\begin{theorem}\label{main}
+Every $1\le N\le M$ satisfies
+$\obj(N)\ge r_3(N)\ge \lceil N/K\rceil$ at every level.
+Consequently, for positive integers $p,q$, the two inequalities
+\begin{equation}\label{test}
+ \obj(N)\le N r^{-p/q},\qquad K^q<r^p
+\end{equation}
+imply $N>M$.
+\end{theorem}
+
+For example, $b=5$ and $d=7$ give $H=4$, $K=3712$ and $M=10^7$.
+At $p=q=1$, the strict comparison $3712<4096$ excludes the full
+range in the abstract. A longer interval may still fail. Equality
+$K^q=r^p$ would give no contradiction from the continuous bound $N/K$
+alone.
+
+The target in \href{https://github.com/0thernes/erdos-142-atlas/issues/30}{Atlas issue 30}
+asks for some fixed $c,C>0$ and explicit $r<N(r)\le\exp(r^C)$ with
+$\obj(N(r))\le N(r)r^{-c}$. The theorem restricts the choice of length.
+It leaves this question and the asymptotic formula for $r_3(N)$ open.
+
+\newpage
+\section{A coloring of every prefix}
+Use $d$ base-$2b$ digits, including leading zeros. Write the digit at
+position $i$ as $b\varepsilon_i+u_i$ with $\varepsilon_i\in\{0,1\}$ and
+$0\le u_i<b$. Record the vector of bits and one integer
+\[
+ S(x)=\sum_{i=0}^{d-1} w(u_i), \qquad w(u)=u(b-1-u).
+\]
+Completing the square gives $4w(u)=(b-1)^2-(2u-b+1)^2$.
+Thus $0\le w(u)\le H$ and there are at most $K$ colors. This is a
+centered version of the Behrend sphere method \cite{behrend}. All points
+of the box take a color, so restriction to any prefix costs no additional
+factor.
+
+\begin{lemma}
+Every monochromatic triple in $[M]$ satisfying $x+z=2y$ is constant.
+\end{lemma}
+\begin{proof}
+At the bottom digit, the three bit contributions cancel. The residuals
+obey $u_x+u_z\equiv 2u_y\pmod{2b}$. Both sides lie between $0$ and
+$2b-2$, so equality holds in the integers. Subtraction and division by
+$2b$ give the same midpoint equation on the tails. Induction yields the
+midpoint relation in every residual coordinate.
+
+For $u+t=2v$, the exact concavity gap is
+\[
+ 2w(v)-w(u)-w(t)=(u-t)^2/2.
+\]
+The sum of these gaps is $2S(y)-S(x)-S(z)=0$. Each summand vanishes,
+so all three residual vectors coincide. The bits already agree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Take a largest color class $A$ in $[N]$. It has size at least
+$\lceil N/K\rceil$, and the lemma excludes nonconstant progressions.
+Put $m_I=1$ when $I\subseteq A$ and $m_I=0$ otherwise. These moments
+have the prescribed zeros and normalization. For every real coefficient
+family $a_I$ on supports of size at most $r$,
+\[
+ \sum_{I,J}a_I a_J m_{I\cup J}
+ =\biggl(\sum_I a_I m_I\biggr)^2\ge0.
+\]
+The objective is $|A|$. The same construction for a largest
+progression-free set proves $\obj(N)\ge r_3(N)$. Finally $K^q<r^p$
+gives $N/K>Nr^{-p/q}$ since $N>0$, contradicting \eqref{test}.
+\end{proof}
+
+The argument persists for every stronger relaxation containing the
+moments of all actual progression-free sets. In particular the size
+restriction has an arithmetic origin, independent of the cost of solving
+a semidefinite program.
+
+\subsection*{Why both parts of the color matter}
+When $b=2$, all residual weights vanish, so forgetting the bits admits
+the progression $0,1,2$. When $b=3$ and $d=1$, these three digits have
+identical bits, so forgetting the weight also fails. Finally, extending
+the coloring by merely ignoring higher digits allows $0,M,2M$.
+The next section explains which progression steps can be controlled
+on arbitrarily long intervals.
+
+\newpage
+\section{Blocks, steps and growing levels}
+
+\begin{theorem}\label{two}
+Two complementary bounds hold.
+\begin{enumerate}
+\item For $1\le r\le N$, $\obj(N)\le \lceil N/r\rceil r_3(r)$.
+\item At every $N\ge1$, there is an actual subset of $[N]$ of size at
+least $\lceil N/(2K)\rceil$ avoiding all triples whose positive common
+difference is at most $M$. In particular, if $(2K)^q<r^p$, then a
+bound of $Nr^{-p/q}$ based solely on forbidding steps through $D$
+requires $D>M$, regardless of $N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On any block $B$ with at most $r$ points, consider the Boolean indicator
+of each assignment $I\subseteq B$,
+\[
+ P_I=\prod_{i\in I}x_i\prod_{j\in B\setminus I}(1-x_j).
+\]
+Let $\Lambda$ denote the moment functional. The values
+$\Lambda(P_I)=\Lambda(P_I^2)$ are nonnegative by positivity on squares
+of degree at most $r$ before squaring. They sum to one because the
+indicators partition the cube. If $I$ contains a progression, every term
+of the expansion contains that progression, so the mass is zero.
+The average of $|I|$ is $\sum_{i\in B}y_{\{i\}}$. For a consecutive
+block this is at most $r_3(r)$ by translation and padding. Partition
+$[N]$ into consecutive blocks of length $r$ and at most one shorter
+block to prove the first assertion.
+
+For the second, write $x=jM+u$, $0\le u<M$. Color $x$ by the parity
+of $j$ together with the color of $u$ on page 2. Two points of the
+same color at distance at most $M$ have block indices differing by at
+most one. Equal parity forces equal indices. Hence a monochromatic
+triple of step at most $M$ lies in a single block, where it must be
+constant. Averaging over the $2K$ colors proves the claim.
+\end{proof}
+
+\subsection*{Two consequences}
+Roth's theorem \cite{roth} gives $r_3(r)/r\to0$. The first bound gives
+$\obj(N)/N\le 2r_3(r)/r$ uniformly in $N\ge r$. Thus any growing level
+gives vanishing density. This argument alone does not yield a prescribed
+power of $r$.
+
+For $r=4096$ and $p=q=1$, choose $b=4,d=7$. The periodic coloring
+uses $3840$ colors and excludes the target for every step cutoff
+$D\le 2\,097\,152$. Larger steps matter even if the truncated optimization
+is solved exactly. A monochromatic triple of step $2M$ exists on the
+infinite periodic extension, so this witness cannot be transferred
+unchanged to the unrestricted problem.
+
+\newpage
+\section{Scale of the obstruction}
+Here logarithms have base two. Take $b=2^t$ and $d=2t$ for an integer
+$t\ge1$. Then $H\le 2^{2t}$, and the convenient estimates
+\[
+ K\le (2t+1)2^{4t},\qquad M=2^{2t(t+1)}
+\]
+give a simple sufficient test for exclusion. Fix any real $c>0$.
+For large $r$, put $s=c\log_2 r$ and
+\[
+ t=\left\lfloor\frac{s-\log_2(s+1)-1}{4}\right\rfloor .
+\]
+Since $2t+1\le s+1$, we have $\log_2 K\le s-1$. Therefore
+$\obj(N(r))\le N(r)r^{-c}$ requires
+\[
+ \log_2 N(r)>2t(t+1),\qquad
+ \liminf_{r\to\infty}\frac{\log_2 N(r)}{(\log_2 r)^2}\ge\frac{c^2}{8}.
+\]
+The calculation uses $t/s\to 1/4$ and applies along any unbounded
+sequence of successful levels. In particular every fixed polynomial
+length schedule eventually fails. The allowed upper scale
+$\exp(r^C)$ in issue 30 still leaves room above this obstruction.
+
+The step assertion of Theorem \ref{two} gives the same necessary
+log-squared scale for $D$. Indeed $2K\le 2^s$ by this choice of $t$.
+Decreasing $t$ by one guarantees strict inequality without changing
+the limit. Consequently, allowing an arbitrarily large $N$ while
+restricting steps to a fixed polynomial in $r$ cannot achieve this
+power saving from the truncated constraints alone.
+
+\subsection*{Comparison with published and preprint estimates}
+The order of this restriction follows from the classical construction.
+Sharper lower bounds for $r_3$ give a larger constant. In general a
+bound $r_3(N)\ge N2^{-(A+o(1))\sqrt{\log_2 N}}$ with $A>0$ implies
+the same lower limit with $c^2/A^2$ in place of $c^2/8$, by comparing
+the exponents. The hypothesis $N(r)>r$ ensures $N(r)\to\infty$.
+See Elsholtz, Hunter, Proske and Sauermann \cite{ehps} and the
+preprint of Elsholtz and Roth \cite{er}, which reports $A<2.60685$.
+Taking the latter estimate as input gives at least $c^2/(2.60685)^2$.
+Neither external result enters the finite proof. No record constant
+or priority claim is intended.
+
+\subsection*{What the cutoff can decide}
+A search for a strict change between successive levels tests a different
+claim. For example a decrease from level two to level three at a fixed
+length can coexist with a linear lower bound at each fixed level.
+The present test rules out some proposed rates even if one solves the
+integer problem exactly. It cannot furnish the upper certificate needed
+on the remaining lengths.
+
+\subsection*{Using a stronger integer construction}
+For any $D\ge1$, repeat a largest progression-free subset of $[D]$
+with period $2D$. Distinct copies are separated by at least $D+1$,
+so every step through $D$ is safe. Averaging over all $2D$ translations
+gives a prefix of any prescribed length with density at least
+$r_3(D)/(2D)$. Thus sharper integer estimates also improve the
+asymptotic step restriction. The explicit coloring avoids dependence
+on the unknown value of $r_3(D)$.
+
+\newpage
+\section{Finite checks and formal scope}
+For a fixed exponent $p/q$, start at $d=1$ and stop when
+$2^{dq}\ge r^p$. For each earlier $d$, find the largest $b$ satisfying
+$K^q<r^p$ by doubling and then bisection. The function $K$ is
+nondecreasing and unbounded in $b$ for fixed positive $d$.
+The endpoint $(2b)^d$ increases in $b$. Taking the largest endpoint
+over the searched dimensions is therefore exhaustive within this
+two-parameter family.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Level $r$ & $p/q$ & $b$ & $d$ & $K$ & Excluded through $N$\\
+\midrule
+$2^{10}$ & $1$ & 4 & 6 & 832 & 262\,144\\
+$2^{12}$ & $1$ & 5 & 7 & 3\,712 & 10\,000\,000\\
+$2^{32}$ & $1/2$ & 12 & 8 & 61\,696 & 110\,075\,314\,176\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+\textbf{Lean 4.35.0.}
+\code{DigitColor.lean} proves the range and constant-triple properties.
+\code{Window.lean} selects a class by averaging and proves the rank-one
+identity for integer coefficients, with concatenated lists representing
+Boolean products. Its support law removes repetitions and order. The
+theorem \code{length\_needed} assumes the upper test on scaled integer
+moments, in the form $r^p(\sum_i m_{\{i\}})^q\le(ND)^q$ where $D$
+is the integer normalization. Only the case $D=1$ is needed for the
+contradiction. The theorem \code{dyadic\_length} proves the finite
+power-of-two specialization.
+
+\code{Block.lean} proves nonnegativity of all assignment masses by the
+Boolean square identity and transfers any valid block cardinality cap
+to a partition in the integer model. \code{Steps.lean} constructs the
+periodic coloring on all lengths and proves the cutoff test.
+\code{Audit.lean} checks the three length examples, the step example
+and a six-site block estimate. Its 26 reports use only the standard
+axioms of Lean.
+
+\smallskip
+\noindent
+\textbf{Independent checks.}
+Run \code{python -I -B replay.py} in this directory with Lean on the
+path. The script tests all progressions in 28 small boxes, compares 768
+parameter choices to direct search and reruns the Lean kernel.
+Use \code{python -I -B screen.py 4096 1 1} for the middle row. Append \code{-{}-step} to compute the step cutoff.
+Optimality within the family, the real formulation and the limiting
+calculation on page 4 are paper arguments.
+
+\begin{thebibliography}{9}
+\bibitem{behrend} F. A. Behrend,
+\href{https://pubmed.ncbi.nlm.nih.gov/16578230/}{On sets of integers which contain
+no three terms in arithmetical progression}, Proc. Natl. Acad. Sci. USA
+\textbf{32} (1946), 331--332.
+\bibitem{ehps} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann,
+Improving Behrend's construction, \href{https://arxiv.org/abs/2406.12290}{arXiv:2406.12290} (2024).
+\bibitem{er} C. Elsholtz and A. Roth,
+A tower of reducible sets and new lower bounds for three-term progression-free sets,
+\href{https://arxiv.org/abs/2611.40206}{arXiv:2611.40206} (2026).
+\bibitem{roth} K. F. Roth, On certain sets of integers, J. London Math. Soc.
+\textbf{28} (1953), 104--109. See also
+\href{https://people.maths.ox.ac.uk/greenbj/papers/addcomb2009-1.pdf}{B. Green's notes, Section 1}.
+\end{thebibliography}
+\end{document}

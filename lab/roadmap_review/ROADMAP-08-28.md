@@ -1,6 +1,6 @@
 # Erdős #142 · Roadmap 8–28
 
-> **26 December 2026 addendum.** [Row 16](../angle16/README.md) is now complete for the requested strict inequalities at 23 and 29 and the minimal interval. The sharper executable upper values have a separate status. The dated table below records the earlier evidence.
+> **26 December 2026 addendum.** [Row 16](../angle16/README.md) is now complete for the requested strict inequalities at 23 and 29 and the minimal interval. The sharper executable upper values have a separate status. A [follow-up](../angle16/Lengths.pdf) gives necessary interval lengths and progression steps for powers of a growing level. The dated table below records the earlier evidence.
 
 > **17 December 2026 addendum.** [Rows 18, 25 and 26](../../notes/THREE_QUESTIONS.md) now have sharper restrictions and new tests. All three questions remain open. The table below preserves the 11 December evidence and commit references.
 

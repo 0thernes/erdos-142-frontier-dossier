@@ -27,6 +27,33 @@ The level-two optimum exceeds the integer maximum at both orders. Rounding down 
 
 These examples show that the extra square tests change the achievable values. They give small exact tests for a proof method. There is a limit to extending them by local constraints alone. For fixed $M$, assign probability $1/M$ to each singleton on any set of at most $M$ sites and put the remaining mass on the empty set. These local distributions agree on intersections. Their objective is $n/M$. The [Lean obstruction](https://github.com/0thernes/erdos-142-atlas/blob/33edec1aac891bdfef321ba7abc6899e6d5b68c4/lab/angle16_kernel/LocalLimit.lean) proves the integer-scaled limit, and a single square involving all sites gives $1-n/M<0$ when $n>M$. A global argument can use information these local tests miss.
 
+## How long must a test interval be?
+
+[Five-page note](Lengths.pdf) · [TeX source](Lengths.tex) · [Exact calculator](screen.py) · [Independent checks](replay.py) · [Open question on growing levels](https://github.com/0thernes/erdos-142-atlas/issues/30)
+
+Consider an upper bound of $N/r^{p/q}$ at level $r$, with $p,q$ positive integers. At $r=4096$ and $p=q=1$ there are two restrictions.
+
+| Proposed test | What rules it out |
+| --- | --- |
+| Full interval through $N=10{,}000{,}000$ | A progression-free class has at least $N/3712$ points. |
+| Any positive length with only steps $1$ through $2{,}097{,}152$ forbidden | A periodic class has at least $N/3840$ points and avoids every forbidden step. |
+
+Both obstructions use actual sets. The periodic class can contain longer progressions. Its conclusion concerns methods that use only the truncated constraints. Larger parameters remain undecided.
+
+For $b,d\ge1$ set $M=(2b)^d$ and $K=2^d(1+d\lfloor(b-1)^2/4\rfloor)$. The [centered coloring](DigitColor.lean) and [rank-one witness](Window.lean) exclude all lengths through $M$ when $K^q<r^p$. The [periodic coloring](Steps.lean) excludes every step cutoff through $M$ when $(2K)^q<r^p$. The [block argument](Block.lean) transfers a valid cardinality bound on any block of at most $r$ sites to feasible moments. In particular, consecutive blocks and Roth's theorem give vanishing relative density as $r$ grows with $N\ge r$. Getting a specified power of $r$ remains open here.
+
+[Audit.lean](Audit.lean) tests the three length examples in the paper, the step example and a six-site partition. The Lean statements use integer-scaled moments and integer polynomial coefficients. The paper handles real coefficients, the asymptotic estimates and the proof that the parameter search exhausts this family. The construction uses the classical Behrend method. No claim of a new asymptotic constant is intended.
+
+With Python 3.10 or newer and Lean 4.35.0 on the path, run from this directory
+
+```sh
+python -I -B replay.py
+python -I -B screen.py 4096 1 1
+python -I -B screen.py 4096 1 1 --step
+```
+
+The arguments are $r,p,q$ in that order. The calculator uses exact integers and needs only the Python standard library. The full replay checks five Lean modules, 26 axiom reports, a fresh kernel replay, 85,512 progression tests inside the boxes, 690,060 tests on repeated boxes and 768 parameter comparisons.
+
 ## Sharper computer-assisted upper bounds
 
 | Group | Upper bound on positive level three | Lower bound on positive level two |
