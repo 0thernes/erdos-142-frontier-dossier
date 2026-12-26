@@ -1,5 +1,6 @@
 """Negative controls for the Lean core reproduction protocol."""
 
+from subprocess import CompletedProcess
 import unittest
 
 from scripts import check_lean_core as audit
@@ -11,6 +12,13 @@ class CoreTests(unittest.TestCase):
         cls.source = (audit.LEAN / "VerifyAxioms.lean").read_text(encoding="utf-8")
         cls.ledger = audit.published_report()
         cls.lines = cls.ledger.splitlines()
+
+    def test_compiler_revision(self):
+        expected = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+        audit.check_compiler(CompletedProcess([], 0, expected + "\r\n"))
+        for status, out in [(1, expected), (0, ""), (0, "0" * 40), (0, expected + " extra")]:
+            with self.subTest(status=status, out=out), self.assertRaises(ValueError):
+                audit.check_compiler(CompletedProcess([], status, out))
 
     def test_current_record(self):
         audit.verify_core()

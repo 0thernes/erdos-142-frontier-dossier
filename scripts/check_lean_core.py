@@ -78,6 +78,13 @@ def run_lean(filename: str) -> subprocess.CompletedProcess[str]:
     return proc
 
 
+def check_compiler(result: subprocess.CompletedProcess[str]) -> None:
+    """Catch toolchain overrides even when the local pin is unchanged."""
+    expected = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+    check(result.returncode == 0 and result.stdout.strip() == expected,
+          f"Expected Lean 4.35.0 revision {expected}, got {result.stdout!r}")
+
+
 def verify_core() -> None:
     check((LEAN / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.35.0",
           "Review the ledger before changing the core toolchain")
@@ -92,6 +99,7 @@ def verify_core() -> None:
 
 def main() -> None:
     verify_core()
+    check_compiler(run_lean("--githash"))
     subprocess.run(["lake", "build", "--wfail"], cwd=LEAN, check=True)
     source = (LEAN / "VerifyAxioms.lean").read_text(encoding="utf-8")
     proc = run_lean("VerifyAxioms.lean")
