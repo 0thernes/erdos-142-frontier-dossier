@@ -1,24 +1,33 @@
 # Angle 14 · Round three on integer intervals
 
-**11 December 2026 · Unrefereed.** Let A(N) be the optimum for three-term progressions in an N-site interval, with atoms through degree four and edge inequalities multiplied by at most three literals. Restriction to consecutive blocks gives subadditivity. The normalized limit exists.
+**26 December 2026 · Unrefereed.** Write A(N) for the maximum singleton sum on N consecutive sites, with atoms through degree four and each three-term progression inequality multiplied by at most three literals. The question is the limit of A(N)/N.
 
-| Interval statement | Evidence | Scope |
+| Statement | Evidence | Scope |
 |---|---|---|
-| A(N)/N ≥ **952/2475** ≈ 0.384646465 | [Exact construction](refined.mjs) and [independent symbolic enumeration](symbolic.mjs) | Computer-assisted for every N ≥ 1 |
-| lim A(N)/N ≤ **7776/20165** ≈ 0.385618646 | [35 lifted rows](upper.json), [integer check](check_upper.py), [Lean proof](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sa3-angle14/Angle14.lean) | Proof-checked finite threshold for each accuracy 1/m. The limit passage is in the paper. |
-| The restricted optimum is 952/2475 for N ≥ 28 | [19 tight rows](refined.mjs) | Requires shape invariance and the extra triple and quadruple relations in the paper. |
+| A(N)/N ≥ 952/2475 | [Six-ratio Lean theorem](https://github.com/0thernes/erdos-142-sa3-952-alln-lean4/blob/8afa695098e543887bc0bafe6d1fc3fbfccdc019/SA3AllN/Main.lean), [assignment](refined.mjs) and [symbolic enumeration](symbolic.mjs) | For every N ≥ 1 the theorem gives feasibility and singleton sum 19040N at scale 49500. This already refutes 8/21. |
+| A(N)/N ≥ 1616/4195 | [Twelve-ratio study](https://github.com/0thernes/sa3-h3-world-record-lean4/tree/eeef7a6f1018506391b1ba456a9a6e2a16aaaaf5) | Computer-assisted for N ≥ 1. The all-interval edge argument requires the written reduction and Rust calculation. Lean proves full feasibility on six sites. |
+| lim A(N)/N ≤ 7776/20165 | [35 lifted rows](upper.json), [integer check](check_upper.py) and [interval theorem](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/Angle14.lean) | Proof-checked finite upper estimate. The real LP interpretation uses the written argument below. |
+| Restricted optimum 952/2475 for N ≥ 28 | [19 tight rows](refined.mjs) | Requires shape invariance and additional triple and quadruple relations from the six-ratio paper. |
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex)
+[Original paper](paper.pdf) · [Source](paper.tex) · [Rational window supplement](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/rational-window.pdf) · [Supplement source](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/rational-window.tex)
 
-## What changed
+The six-ratio theorem `SA3AllN.sa3_952_symFeasible_all_N` asserts `SARoundSymFeasible 3 3 N D952 y952` and the singleton identity for every natural N. Divide by 49500N only when N is positive. The twelve-ratio witness is a different assignment.
 
-The proposed interval equality 8/21 is **refuted**. The new lower bound exceeds it by 64/17325. The small cyclic results are compatible because cyclic wraparound introduces more edges. The earlier Atlas proof in [RookFolnerFourLevel.lean](https://github.com/0thernes/erdos-142-atlas/blob/main/lean/RookFolnerFourLevel.lean) already improved the roadmap upper bound 848/2177 to 188/487. The project's earlier interval manuscript and SA3Ratio7 construction already gave 53/138. The refinement distinguishes extra triple ratios and seven four-point shapes. A separate dual lowers the other endpoint.
+## From finite intervals to a limit
 
-The remaining width is **9704/9981675**, about 0.000972182. The exact interval limit is open. These are relaxation values. They do not improve the asymptotic bounds on the size of an actual progression-free set or solve Erdős #142.
+The [threshold theorem](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/SubadditiveLimit.lean) bounds a rational ratio reached by feasible integer-scaled arrays at arbitrarily large lengths. For a subadditive sequence, the normalized terms are bounded below by their infimum. If their limit exceeded the upper bound, a rational number strictly between the two would be exceeded at every sufficiently large length.
+
+The [rational Cauchy estimate](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/RationalWindow.lean) is proof-checked for nonnegative rational subadditive sequences vanishing at zero. Denominators may vary with length. The proof constructs an integer ceiling and a near-minimizing block. For every positive integer m it bounds the difference between any two sufficiently late normalized terms by 1/m. Rational optimal vertices, restriction of an LP solution to consecutive subintervals and completeness of the reals enter in the [paper](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/rational-window.pdf).
+
+## Comparison with the earlier construction
+
+The original six-ratio width was 9704/9981675. The twelve-ratio comparison leaves **6736/16918435**, about 0.000398146. Both differences use the same upper endpoint. A feasible assignment and a dual upper certificate with the same objective in the same model would suffice to establish equality. No asymptotic formula for progression-free sets follows here.
+
+The [earlier Atlas bound](https://github.com/0thernes/erdos-142-atlas/blob/7e394e337d280c929ed23f45cb02059e821e4154/lean/RookFolnerFourLevel.lean) and the earlier interval construction 53/138 provide historical comparisons. The two lower enumerations in this folder replay the six-ratio case. For the twelve-ratio calculation follow the [separate reproduction instructions](https://github.com/0thernes/sa3-h3-world-record-lean4/blob/eeef7a6f1018506391b1ba456a9a6e2a16aaaaf5/REPLICATION.md).
 
 ## Replay
 
-From this directory with Node.js, Python 3 installed, run the following commands. No optimization package, Mathlib or network is needed. The Python command also rejects four corrupted certificates.
+With Node.js and Python 3 installed, run the following commands. No optimization package, Mathlib or network is needed. The Python command also rejects four corrupted certificates.
 
 ```sh
 node refined.mjs
@@ -26,15 +35,15 @@ node symbolic.mjs
 python check_upper.py
 ```
 
-For Lean 4.35.0, use [the Atlas replay script](https://github.com/0thernes/erdos-142-atlas/blob/main/lab/sa3-angle14/replay_lean.py) in its original checkout. This companion result is separate from the Dossier’s 132-theorem audit.
+For the Lean proof, run `python -B test_window.py` and `python -B replay_lean.py` in the [pinned Atlas study](https://github.com/0thernes/erdos-142-atlas/tree/7e394e337d280c929ed23f45cb02059e821e4154/lab/sa3-angle14/). It includes the Lean 4.35.0 toolchain pin in the repository's lean directory. The proof targets are separate from the Dossier core. Its regression tests cover the exact comparison fractions, rounding and missing, duplicated or corrupted dependency reports.
 
-The two lower checks enumerate 6,528,583 independent systems with distinct conditioning sites, giving 240,098 ordered profiles and 1,920,784 lifted rows. Both minima are zero. One checker uses BigInt specialization, the other uses affine coefficients and recursive inclusion–exclusion. They share the mathematical reduction. Its justification is in the paper. Lean checks the **upper** certificate and arithmetic comparisons. It does not certify the lower enumeration.
+The two six-ratio checks enumerate 6,528,583 independent systems with distinct conditioning sites, giving 240,098 ordered profiles and 1,920,784 lifted rows. Both minima are zero. One checker uses BigInt specialization, the other uses affine coefficients and recursive inclusion–exclusion. They share the mathematical reduction. Its justification is in the paper. The separate Lean source states all-length feasibility for the six-ratio assignment. The twelve-ratio lower bound still uses the written reduction and the external enumeration.
 
 For a dual row [w,u,d,x,y,z,m], use weight w, edge (u,u+d,u+2d) and conditioning sites (x,y,z). Least-significant bit first, a one in m selects a positive literal. After identifying primitive shapes up to reversal, deleting progression-containing moments and writing a for the singleton, the sum is 7776 − 20165a − 54y({0,2,11,23}). The last moment is nonnegative. The Lean file pairs these rows with their reflections and applies the Atlas Følner theorem to unrestricted arrays. The shape calculation alone would not justify the interval statement.
 
-## Next calculation
+## Open question
 
-To beat the lower certificate with another affine-invariant array, separate at least two of the twelve triple values in the 19-row obstruction, or break its four-point relation. To prove a matching upper endpoint, remove those residual terms without imposing either extra hypothesis. See the paper for all coefficients.
+Can one raise the twelve-ratio lower bound or decrease the unrestricted interval upper bound? Keep the extra relations behind the 19-row obstruction explicit when testing new assignments.
 
 ## Credits
 
