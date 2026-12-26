@@ -8,11 +8,10 @@ Closes the finite-to-asymptotic parameter optimization gap from `MultibandBounds
   1. `three_band_five_bound` (density `17/28 = 51/84`, weight `(d+1)^2`)
   2. `two_band_seven_bound`  (density `31/48`, weight `d+1`)
   3. `two_band_eight_bound`  (density `31/48`, unconditional weight `1`)
-directly into explicit all-`N` asymptotic lower bounds on `r 5 N`, `r 6 N`, `r 7 N`, and `r 8 N`
-over `Nat`, for every `N` in the cube-root shell `2^(u^3) ≤ N ≤ 2^((u+1)^3)` above an explicit
-threshold:
+directly into explicit integer lower bounds on `r 5 N`, `r 6 N`, `r 7 N`, and `r 8 N`
+over `Nat`, for every `N` in the cube-root shell `2^(u^3) ≤ N ≤ 2^((u+1)^3)` under two growth
+conditions. GrowthThresholds.lean verifies both conditions for u ≥ 6.
   - `three_band_five_asymptotic_537744`:  `C_5 = 6 * 89624 / 100000 = 5.37744 < 5.3775`
-    (strictly beating `FiveTerms.tex` `5.419597` and `FiveAsymptotic.lean` `5.41986`!)
   - `three_band_six_asymptotic_537744`:   `C_6 = 5.37744 < 5.3775` directly on `r 6 N`
   - `two_band_seven_asymptotic_5145666`:  `C_7 = 6 * 857611 / 1000000 = 5.145666 < 5.1457`
   - `two_band_eight_asymptotic_5145666`:  `C_8 = 5.145666 < 5.1457` with `O(u+1) = O(L^(1/3))`
@@ -586,7 +585,7 @@ theorem witness_log2_28_17 : 28 ^ 382 ≤ 17 ^ 382 * 2 ^ 275 := by decide
 theorem witness_cbrt_28_17 : 275 * 100000 ^ 3 ≤ 382 * 89624 ^ 3 := by decide
 
 set_option exponentiation.threshold 512 in
-/-- WORLD-RECORD ASYMPTOTIC THEOREM FOR `r 5 N`:
+/-- INTEGER SHELL ESTIMATE FOR `r 5 N`:
     Binary leading exponent `C_5 = 5.37744 < 5.3775` (strictly beating `FiveTerms.tex` `5.4196`
     and `FiveAsymptotic.lean` `5.41986`) directly on `MultibandBounds.r 5 N`. -/
 theorem three_band_five_asymptotic_537744 {u N : Nat}
@@ -602,7 +601,7 @@ theorem three_band_five_asymptotic_537744 {u N : Nat}
     witness_log2_28_17 witness_cbrt_28_17 hu hN_lo hN_hi hd_2u hs_thresh
 
 set_option exponentiation.threshold 512 in
-/-- WORLD-RECORD ASYMPTOTIC THEOREM FOR `r 6 N`:
+/-- INTEGER SHELL ESTIMATE FOR `r 6 N`:
     Binary leading exponent `C_6 = 5.37744 < 5.3775` directly on `MultibandBounds.r 6 N`. -/
 theorem three_band_six_asymptotic_537744 {u N : Nat}
     (hu : 4 ≤ u)
@@ -873,7 +872,7 @@ theorem witness_log2_48_31 : 48 ^ 65 ≤ 31 ^ 65 * 2 ^ 41 := by decide
     (giving binary coefficient `6 * 857611 / 1000000 = 5.145666 < 5.1457`). -/
 theorem witness_cbrt_48_31 : 41 * 1000000 ^ 3 ≤ 65 * 857611 ^ 3 := by decide
 
-/-- WORLD-RECORD ASYMPTOTIC THEOREM FOR `r 7 N`:
+/-- INTEGER SHELL ESTIMATE FOR `r 7 N`:
     Binary leading exponent `C_7 = 5.145666 < 5.1457` directly on `MultibandBounds.r 7 N`. -/
 theorem two_band_seven_asymptotic_5145666 {u N : Nat}
     (hu : 4 ≤ u)
@@ -887,7 +886,7 @@ theorem two_band_seven_asymptotic_5145666 {u N : Nat}
     (by omega) (by omega) (by omega) (by omega)
     witness_log2_48_31 witness_cbrt_48_31 hu hN_lo hN_hi hd_2u hs_thresh
 
-/-- WORLD-RECORD ASYMPTOTIC THEOREM FOR `r 8 N` (UNCONDITIONAL, ZERO WEIGHT FACTOR):
+/-- INTEGER SHELL ESTIMATE FOR `r 8 N` (UNCONDITIONAL, ZERO WEIGHT FACTOR):
     Binary leading exponent `C_8 = 5.145666 < 5.1457` with linear `(u + 1) = O(L^(1/3))`
     prefactor directly on `MultibandBounds.r 8 N`. -/
 theorem two_band_eight_asymptotic_5145666 {u N : Nat}

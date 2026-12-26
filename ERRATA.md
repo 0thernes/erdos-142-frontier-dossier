@@ -2,6 +2,12 @@
 
 This register records every post-release correction, retraction, and prior-art update for `0thernes/erdos-142-frontier-dossier` (mirroring cross-seat errata in `0thernes/erdos-142-atlas`). Historical commits are never silently rewritten; every correction is logged append-only here and in `CLAIMS.md`.
 
+## Clarifications for the working edition, 26 December 2026
+
+The earlier [multiband study](https://github.com/0thernes/erdos-142-frontier-dossier/tree/03975ea1ab5a8c2fd826792c849c60eb21a9a2bd/lab/multiband_lifts) specialized its integer inequalities under two growth hypotheses. [The additional proof](lab/multiband_lifts/GrowthThresholds.lean) verifies them at all indices from 6 onward. The earlier ranking language is withdrawn. [Lewis’s table](https://github.com/ZachL111/erdos-142/blob/51801158fdfaca691de9aa423e6a38eec4c5013b/COMPARISON.md#L67-L84) reports smaller binary coefficients at each of lengths 5 through 8.
+
+The [signed-circle bound](lab/four_ap_signed_circle/FourAPSignedCircle.lean) requires odd $s$ and $N\ge(9s)^d$. Of the four [Behrend results](lab/behrend_integer_transfer/README.md), two directly bound $r_3$. The histogram result assumes injective doubling along with cancellation. The power comparison certifies arithmetic for an input parameter. These clarifications leave the original declarations unchanged.
+
 ## Correction & Withdrawal Policy
 - **Minor / editorial / metadata fixes:** Logged in `ERRATA.md` and `CHANGELOG.md` with a patch release tag.
 - **Mathematical / formalization defects:** Immediately marked `retracted` or `corrected` in `CLAIMS.md`, `AUDIT_LEDGER_R7.md`, and `ERRATA.md` with a replacement proof or counterexample; never silently deleted.

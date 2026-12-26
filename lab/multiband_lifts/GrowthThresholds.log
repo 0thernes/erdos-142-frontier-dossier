@@ -1,0 +1,9 @@
+'MultibandAsymptotic.fifth_shell_obstruction' does not depend on any axioms
+'MultibandAsymptotic.shell_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.simultaneous_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.three_band_growth' depends on axioms: [propext, Quot.sound]
+'MultibandAsymptotic.two_band_growth' depends on axioms: [propext, Quot.sound]
+'MultibandAsymptotic.three_band_five_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.three_band_six_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.two_band_seven_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultibandAsymptotic.two_band_eight_shell' depends on axioms: [propext, Classical.choice, Quot.sound]

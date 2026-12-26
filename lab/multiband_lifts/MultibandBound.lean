@@ -580,7 +580,7 @@ private theorem count_colours5 {I J W0 W1 R Z N : Nat} (hp : 0 < I)
   subst l
   exact ⟨rfl, hj i j b h k t e3⟩
 
-/-- MAIN THEOREM 1 (NEW WORLD RECORD FOR r_5(N)):
+/-- MAIN THEOREM 1 (FINITE BOUND FOR r_5(N)):
 Exact finite inequality for the three-band constant-histogram lift of density
 `17/28 = 51/84 > 3/5`, giving asymptotic constant `C_5 = 6*(log_2(28/17))^(1/3) = 5.3774169993...`
 (strictly beating the `3/5` / `5.419596929...` two-interval barrier!). -/
@@ -895,7 +895,7 @@ private theorem count_colours8 {I J R Z N : Nat} (hp : 0 < I)
   have eq := hi i l h s (rank_inj first (hu l b s t) e4); subst l
   exact ⟨rfl, hj i j b h k t e3⟩
 
-/-- MAIN THEOREM 2 (NEW WORLD RECORD FOR r_7(N)):
+/-- MAIN THEOREM 2 (FINITE BOUND FOR r_7(N)):
 Exact finite inequality for the two-band constant-weight lift of density `31/48`,
 giving asymptotic constant `C_7 = 6*(log_2(48/31))^(1/3) = 5.1456556...`. -/
 theorem two_band_seven_bound (s d m t N : Nat) (hs : 0 < s) (hm : 1 < m)
@@ -945,7 +945,7 @@ theorem two_band_seven_bound (s d m t N : Nat) (hs : 0 < s) (hm : 1 < m)
   · intro i j l _ k h e; apply gi j l k h
     have := val i j k; have := val i l h; change Y j = Y l; omega
 
-/-- MAIN THEOREM 3 (NEW WORLD RECORD FOR r_8(N), ZERO WEIGHT FACTOR!):
+/-- MAIN THEOREM 3 (FINITE BOUND FOR r_8(N), ZERO WEIGHT FACTOR!):
 Exact finite inequality for the UNCONDITIONAL carry-free two-band lift of density `31/48`,
 giving asymptotic constant `C_8 = 6*(log_2(48/31))^(1/3) = 5.1456556...` with NO `(d+1)` factor! -/
 theorem two_band_eight_bound (s d m t N : Nat) (hs : 0 < s) (hm : 1 < m)

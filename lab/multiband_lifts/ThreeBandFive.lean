@@ -18,7 +18,7 @@ the asymmetric two-label Farkas inequality:
 with equality forcing `((2*a)%q, (2*b)%q, (2*c)%q, (2*d)%q, (2*e)%q)` to be an
 ordinary 5-term arithmetic progression over `Int`. Fixing both band-0 and band-1
 prefix weights costs only `(d + 1)^2` classes (polynomial in dimension `d`), yielding
-the new world-record binary exponent constant:
+the binary coefficient of this construction:
 
   `C_5 = 6 * (log_2(28/17))^(1/3) = 5.3774169993...`  (vs prior `5.419596929...`).
 

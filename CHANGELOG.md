@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **26 December 2026.** [Multiband prefix lifts](lab/multiband_lifts/README.md) now prove both growth conditions from index 6, test failure at 5 and cover all $N\ge2^{216}$ in Lean. Added a [clean replay](lab/multiband_lifts/replay.py), dependency reports, a revised [paper](lab/multiband_lifts/MultiBandLifts.pdf) and a dedicated workflow. Corrected the comparison with Lewis, the signed-circle hypotheses and the descriptions of the Behrend transfer results.
+
 - [HalfPrime formal companion 1.0.0](lab/half_prime/README.md#real-infimum) proves the real infimum bounds over all positive integer lengths. The [replay](.github/workflows/half-prime.yml) checks nine modules, ten theorem dependency reports and two manuscripts. The numerical estimates are unchanged. The prime number theorem application remains on paper.
 
 **20 December 2026 · computer-assisted.** The [first-deletion study](lab/torus_first_small/README.md) checks the torus bound of 162 by a second approach. The [combined prime argument](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/prime_thresholds/allprime) uses four native evaluations. [Kernel-only work](lab/prime_thresholds/README.md) remains at 17, 19 and 23. The [cap-set proof](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/capset_packing) states two packing hypotheses. The [upper-bound audit](https://github.com/0thernes/erdos-142-atlas/tree/d2273bd8be398c83bd2c1a999a2567f35330b38a/lab/upper_comparison) checks scalar inequalities and separates them from the analytic estimates.
