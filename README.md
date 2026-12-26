@@ -1,5 +1,7 @@
 # Erdős #142 Frontier Dossier (`0thernes/erdos-142-frontier-dossier`)
 
+**26 December 2026 · [Angle 16 is complete for all three requested domains](lab/angle16/README.md).** The two cyclic gaps and the shortest interval now have closed Lean proofs. A separate obstruction explains the limit of extending these finite examples by bounded-size local tests alone.
+
 **26 December 2026 · [Can 734 points meet every line?](docs/AFFINE_734.md)** The [candidate checker](scripts/check_blocker19.py) tests all 137,541 lines in affine three-space over the field of order 19 and returns a missed line on failure. The guide separates the 6,125 upper bound, the limits of three certificate tests and the unresolved equality case.
 
 **24 December 2026 verification update:** [Tao 4a, 4b and 4c proof-scope and reproducibility ledger](docs/TRIPLE_CROWN_VERIFICATION_2026-12-24.md). This documents the corrected 4a numerical certificate, 4b binary bridge and 4c expression refinement, with exact commit links. Historical dashboard claims about the former 4a v2 trial and the unconditional 0TH-106 instantiation are superseded by this correction. No new triple crown is claimed.
@@ -277,7 +279,7 @@ Start with [the finite five-term construction](lab/scale_stability/FiveTerms.pdf
 
 **Adjacent ratios · 11 December 2026.** For one fixed $3\le j\le4096$, the ratio $r_j(n)/r_{j+1}(n)$ tends to zero on a set of upper natural and upper logarithmic density one. The range $3\le j\le64$ uses Raghavan’s preprint. The numerical index and the all-length limit remain open. [Proof and scope](lab/adjacent_windows/README.md) · [Paper](lab/adjacent_windows/paper.pdf) · [Lean](lab/adjacent_windows/Windows.lean)
 
-**Angle 16 · 11 December 2026.** The [shortest interval separation](lab/angle16/README.md) occurs at eight sites. Lean proves level three equals 4 while positive level two reaches 4.00304. The [note](lab/angle16/angle16.pdf) also gives computer-assisted cyclic gaps at orders 23 and 29. Closing the two cyclic Lean checker hypotheses remains open.
+**Angle 16 · 11–26 December 2026.** The [shortest interval separation](lab/angle16/README.md) occurs at eight sites. Lean also proves [strict positive level gaps at 23 and 29](https://github.com/0thernes/erdos-142-atlas/tree/33edec1aac891bdfef321ba7abc6899e6d5b68c4/lab/angle16_kernel). Level two strictly exceeds the integer maxima 6 and 8, although rounding down recovers them. The [eight-page paper](https://github.com/0thernes/erdos-142-atlas/blob/33edec1aac891bdfef321ba7abc6899e6d5b68c4/lab/angle16_kernel/CyclicGaps.pdf) prints the input tables and explains why fixed-size local tests alone cannot give a sublinear bound.
 
 **Cap-set constant 4a · 11 December 2026.** The [32-step rule](lab/capacity32/README.md) gives a candidate Λ > 2.22965686417 under Lu’s filling hypotheses. The [paper](lab/capacity32/paper.pdf) and [exact verifier](lab/capacity32/verify_walk.py) separate the finite checks from the asymptotic argument. This is a result in 𝔽₃ⁿ. Erdős #142 remains open.
 

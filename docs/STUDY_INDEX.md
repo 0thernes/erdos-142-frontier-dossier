@@ -102,7 +102,7 @@ A formal proof covers the declarations in its source. Some papers also use unfor
 | [Angle 14 · Round three on integer intervals](../lab/sa3-angle14/README.md) | [PDF](../lab/sa3-angle14/paper.pdf) | [Source](../lab/sa3-angle14/) |
 | [Sparse steps suffice at round two](../lab/sa2_sparse_steps/README.md) | [PDF](../lab/sa2_sparse_steps/IntervalRate.pdf) | [Source](../lab/sa2_sparse_steps/) |
 | [How many common differences suffice at round two for three-term progressions?](../lab/sa2_step_budget/README.md) | [PDF](../lab/sa2_step_budget/StepBudget.pdf) | [Source](../lab/sa2_step_budget/) |
-| [Angle 16 · The shortest Lasserre separation on an interval](../lab/angle16/README.md) | [PDF](../lab/angle16/angle16.pdf) | [Source](../lab/angle16/) |
+| [Angle 16 · Strict Lasserre gaps on the interval and two cyclic groups](../lab/angle16/README.md) | [PDF](../lab/angle16/angle16.pdf) | [Source](../lab/angle16/) |
 | [Sharp localizing degrees for progression-free sets](../lab/edge_transfer/README.md) | [PDF](../lab/edge_transfer/EdgeTransfer.pdf) | [Source](../lab/edge_transfer/) |
 | [The exact positivity order of an isolated progression witness](../lab/edge_moments/README.md) | [PDF](../lab/edge_moments/ExactOrder.pdf) | [Source](../lab/edge_moments/) |
 | [Counting pair completions for the consecutive progression cutoff](../lab/edge_pairs/README.md) | [PDF](../lab/edge_pairs/PairCharges.pdf) | [Source](../lab/edge_pairs/) |

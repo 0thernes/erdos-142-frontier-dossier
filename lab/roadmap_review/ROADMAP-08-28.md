@@ -1,5 +1,7 @@
 # Erdős #142 · Roadmap 8–28
 
+> **26 December 2026 addendum.** [Row 16](../angle16/README.md) is now complete for the requested strict inequalities at 23 and 29 and the minimal interval. The sharper executable upper values have a separate status. The dated table below records the earlier evidence.
+
 > **17 December 2026 addendum.** [Rows 18, 25 and 26](../../notes/THREE_QUESTIONS.md) now have sharper restrictions and new tests. All three questions remain open. The table below preserves the 11 December evidence and commit references.
 
 **All 21 topics have evidence in the shared repositories. Several original targets remain open.** The central question asks for an asymptotic formula for the maximum size rₖ(N) of a k-term progression-free subset of an interval of length N. None of these records supplies it.

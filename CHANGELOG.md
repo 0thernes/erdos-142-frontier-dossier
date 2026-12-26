@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **26 December 2026.** Record the two [closed cyclic Lasserre gaps](lab/angle16/README.md), distinguish rounded capacities from fractional values, and link the full paper, standalone integer check and bounded-size obstruction. The 11 December interval note and earlier roadmap snapshots remain dated evidence.
+
 - **26 December 2026.** Add the [734-point candidate checker](docs/AFFINE_734.md) for affine three-space over the field of order 19. Compare two exhaustive line traversals and run three geometric controls and eleven input checks in CI. This is an independent Python tool. The Lean core and its theorem counts are unchanged.
 
 - **26 December 2026.** [Multiband prefix lifts](lab/multiband_lifts/README.md) now prove both growth conditions from index 6, test failure at 5 and cover all $N\ge2^{216}$ in Lean. Added a [clean replay](lab/multiband_lifts/replay.py), dependency reports, a revised [paper](lab/multiband_lifts/MultiBandLifts.pdf) and a dedicated workflow. Corrected the comparison with Lewis, the signed-circle hypotheses and the descriptions of the Behrend transfer results.
