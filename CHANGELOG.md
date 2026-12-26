@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **26 December 2026.** Add the [734-point candidate checker](docs/AFFINE_734.md) for affine three-space over the field of order 19. Compare two exhaustive line traversals and run three geometric controls and eleven input checks in CI. This is an independent Python tool. The Lean core and its theorem counts are unchanged.
+
 - **26 December 2026.** [Multiband prefix lifts](lab/multiband_lifts/README.md) now prove both growth conditions from index 6, test failure at 5 and cover all $N\ge2^{216}$ in Lean. Added a [clean replay](lab/multiband_lifts/replay.py), dependency reports, a revised [paper](lab/multiband_lifts/MultiBandLifts.pdf) and a dedicated workflow. Corrected the comparison with Lewis, the signed-circle hypotheses and the descriptions of the Behrend transfer results.
 
 - [HalfPrime formal companion 1.0.0](lab/half_prime/README.md#real-infimum) proves the real infimum bounds over all positive integer lengths. The [replay](.github/workflows/half-prime.yml) checks nine modules, ten theorem dependency reports and two manuscripts. The numerical estimates are unchanged. The prime number theorem application remains on paper.

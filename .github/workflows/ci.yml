@@ -110,6 +110,7 @@ jobs:
           python3 -m py_compile lab/*.py sat/*.py paper/render_paper.py scripts/audit_build_standard.py scripts/lint_math_prose.py scripts/check_release_metadata.py scripts/test_check_release_metadata.py
           python3 -B scripts/study_index.py --check
           python3 -B scripts/checksum_inventory.py --check
+          python3 -I -B scripts/check_blocker19.py --self-test
           python3 scripts/audit_build_standard.py
           python3 scripts/lint_math_prose.py
           python3 -B scripts/check_release_metadata.py
